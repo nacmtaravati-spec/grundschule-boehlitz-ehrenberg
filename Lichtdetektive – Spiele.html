@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lichtdetektive – Spiele</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, klar, für 7-Jährige an der Tafel
+   IDEA: ein dunkles Detektivbüro, in das eine Taschenlampe leuchtet
+   PICTURE: das Spiel selbst ist das Bild, groß in der Mitte
+   COLOUR+TYPE: Nachtblau der Präsentation, Lichtgelb, Orange, Creme; Baloo 2
+   LAYOUT: alles auf einen Bildschirm, nichts zum Scrollen */
+:root{--night:#14213d;--night2:#1f3160;--sun:#ffc928;--orange:#ff7a2f;--cream:#fff7df;--ok:#2fb66a;--no:#e5484d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 15% 10%,#2b4180 0,var(--night) 55%);color:var(--cream);font:700 2.3vh/1.25 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+header{height:9vh;display:flex;align-items:center;gap:2vh;padding:0 3vw;flex:none}
+header h1{font-size:4.4vh;margin:0;font-weight:800;flex:1;color:var(--sun)}
+#back{background:var(--cream);color:var(--night);border-radius:99px;padding:.6vh 2.4vh;font-size:2.6vh;display:none}
+#score{font-size:3vh;color:var(--sun)}
+main{flex:1;padding:0 3vw 2.5vh;display:flex;flex-direction:column;gap:1.6vh;overflow:auto}
+.hint{font-size:2.8vh;text-align:center;color:var(--cream);flex:none}
+.msg{min-height:6vh;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:3vh;border-radius:2vh;padding:0 2vh}
+.msg.ok{background:rgba(47,182,106,.25)}.msg.no{background:rgba(229,72,77,.25)}
+/* Menü */
+.menu{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2.4vh}
+.tile{background:var(--cream);color:var(--night);border-radius:3vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;padding:2vh;box-shadow:0 1vh 0 #c9a63b;position:relative;transition:transform .15s}
+.tile:hover{transform:translateY(-.5vh)}
+.tile .big{font-size:9vh;line-height:1}
+.tile b{font-size:3.6vh;line-height:1.1}
+.tile small{font-size:2.3vh;font-weight:500;text-align:center}
+.tile .star{position:absolute;top:1.4vh;right:2vh;font-size:4.5vh;display:none}
+.tile.done .star{display:block}
+/* Sortieren */
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4vh;flex:none}
+.card{background:var(--cream);color:var(--night);border-radius:2vh;height:15.5vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vh;box-shadow:0 .7vh 0 #c9a63b;transition:transform .15s}
+.card .ic{height:8vh;display:flex;align-items:center}
+.card .ic svg{height:8vh;width:8vh}
+.emo{font-size:7vh;line-height:1}
+.card.sel{background:var(--sun);transform:translateY(-1vh) scale(1.04);box-shadow:0 0 0 .6vh #fff,0 1.2vh 2vh rgba(0,0,0,.4)}
+.card.gone{visibility:hidden}
+.bins{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vh;min-height:0}
+.bin{border-radius:3vh;border:.5vh dashed var(--sun);background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;padding:1.6vh;gap:.4vh;text-align:center}
+.bin b{font-size:3.3vh;color:var(--sun);line-height:1.1}
+.bin small{font-size:2.2vh;font-weight:500}
+.got{display:flex;flex-wrap:wrap;justify-content:center;gap:.8vh;margin-top:.8vh}
+.got span{background:var(--cream);color:var(--night);border-radius:1.2vh;padding:.2vh 1vh;font-size:2.2vh;display:flex;align-items:center;gap:.5vh}
+.got svg{height:3vh;width:3vh}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-1.2vh)}50%{transform:translateX(1.2vh)}75%{transform:translateX(-.6vh)}}
+.pop{animation:pp .45s}
+@keyframes pp{50%{transform:scale(1.08)}}
+/* Quiz */
+.qbox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
+.count{font-size:2.6vh;color:var(--sun)}
+.state{background:var(--cream);color:var(--night);border-radius:3vh;padding:4vh 5vh;font-size:5.2vh;line-height:1.15;text-align:center;max-width:80vw;box-shadow:0 1vh 0 #c9a63b}
+.yn{display:flex;gap:4vh}
+.yn button{font-size:4.6vh;padding:2vh 6vh;border-radius:99px;box-shadow:0 .8vh 0 rgba(0,0,0,.35)}
+.yes{background:var(--ok);color:#fff}.nope{background:var(--no);color:#fff}
+.next{background:var(--sun);color:var(--night);font-size:3.4vh;padding:1.4vh 5vh;border-radius:99px}
+.expl{font-size:3vh;text-align:center;max-width:75vw;min-height:8vh}
+/* Schattenrätsel */
+.riddle{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vh;align-items:center;min-height:0}
+.wall{height:100%;max-height:62vh;border-radius:3vh;background:radial-gradient(circle at 50% 50%,#fff6c4 0,#ffd95a 45%,#f2a93b 75%,#6b4a1e 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sil{font-size:30vh;line-height:1;filter:brightness(0);opacity:.88;transition:filter .6s,opacity .6s}
+.sil.show{filter:none;opacity:1}
+.opts{display:flex;flex-direction:column;gap:2.2vh}
+.opt{background:var(--cream);color:var(--night);border-radius:2.4vh;display:flex;align-items:center;gap:3vh;padding:1.2vh 3vh;font-size:4vh;box-shadow:0 .7vh 0 #c9a63b}
+.opt .emo{font-size:7.5vh}
+.opt.right{background:var(--ok);color:#fff}.opt.wrong{background:var(--no);color:#fff}
+/* Labor */
+.lab{flex:1;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:3vh;min-height:0}
+.scene{background:#0c1530;border-radius:3vh;overflow:hidden;position:relative}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.side{display:flex;flex-direction:column;gap:1.6vh}
+.task{background:var(--cream);color:var(--night);border-radius:2.4vh;padding:2vh;font-size:3.4vh;line-height:1.15;text-align:center}
+.task small{display:block;font-size:2.2vh;color:#7a5a12}
+.ctrl{background:var(--sun);color:var(--night);border-radius:2vh;padding:1.6vh;font-size:3vh;box-shadow:0 .6vh 0 #b88c12}
+.ctrl.off{background:#3d4b70;color:var(--cream);box-shadow:0 .6vh 0 #111a33}
+.steps{display:flex;justify-content:center;gap:1vh;font-size:3.2vh}
+/* Merksätze */
+.sent{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh}
+.line{background:var(--cream);color:var(--night);border-radius:3vh;padding:4vh 5vh;font-size:4.8vh;line-height:1.6;text-align:center;max-width:85vw}
+.gap{display:inline-block;min-width:22vh;border-bottom:.6vh solid var(--orange);color:var(--orange);margin:0 .6vh;line-height:1.1}
+.gap.f{color:var(--ok);border-color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh}
+.chip{background:var(--sun);color:var(--night);border-radius:99px;padding:1.2vh 4vh;font-size:4vh;box-shadow:0 .7vh 0 #b88c12}
+/* Gewonnen */
+#win{position:fixed;inset:0;background:rgba(10,18,40,.86);display:none;align-items:center;justify-content:center;z-index:9}
+#win.on{display:flex}
+.wcard{background:var(--cream);color:var(--night);border-radius:4vh;padding:5vh 7vh;text-align:center;display:flex;flex-direction:column;gap:2.4vh;align-items:center}
+.wcard .stars{font-size:10vh;letter-spacing:1vh}
+.wcard h2{margin:0;font-size:6vh;line-height:1}
+.wcard p{margin:0;font-size:3vh;font-weight:500;max-width:60vh}
+.wrow{display:flex;gap:2vh}
+.wrow button{background:var(--sun);color:var(--night);border-radius:99px;padding:1.4vh 4vh;font-size:3vh}
+.wrow button+button{background:var(--night);color:var(--cream)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><button id="back">← Menü</button><h1 id="title">Lichtdetektive: Was haben wir gelernt?</h1><span id="score"></span></header>
+<main id="play"></main>
+<div id="win"><div class="wcard"><div class="stars">⭐⭐⭐</div><h2>Super, Lichtdetektive!</h2><p id="wtext"></p><div class="wrow"><button id="again">Nochmal spielen</button><button id="tomenu">Zum Menü</button></div></div></div>
+<script>
+{
+const play=document.getElementById('play'),title=document.getElementById('title'),score=document.getElementById('score'),back=document.getElementById('back');
+const done={};let current=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac=null;
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=ok?'triangle':'sine';o.frequency.setValueAtTime(ok?660:240,t);if(ok)o.frequency.setValueAtTime(990,t+.12);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)}catch(e){}}
+
+/* kleine Bilder für Dinge ohne passendes Emoji */
+const foil=(c,o)=>`<svg viewBox="0 0 60 60"><rect x="12" y="6" width="36" height="48" rx="3" fill="${c}" fill-opacity="${o}" stroke="#14213d" stroke-width="2.5"/><path d="M18 14 L26 14 M18 20 L23 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
+const glass=c=>`<svg viewBox="0 0 60 60"><path d="M16 8 H44 L40 54 H20 Z" fill="#dff3ff" fill-opacity=".35" stroke="#14213d" stroke-width="2.5"/><path d="M18.5 24 H41.5 L40 52 H20 Z" fill="${c}" fill-opacity=".85"/><path d="M22 14 L23 44" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
+const gem=c=>`<svg viewBox="0 0 60 60"><path d="M10 24 L20 10 H40 L50 24 L30 52 Z" fill="${c}" fill-opacity=".85" stroke="#14213d" stroke-width="2.5"/><path d="M10 24 H50 M20 10 L26 24 L30 52 M40 10 L34 24 L30 52" stroke="#14213d" stroke-width="1.5" fill="none" opacity=".6"/></svg>`;
+const fly=`<svg viewBox="0 0 60 60"><circle cx="40" cy="40" r="16" fill="#fff36b" opacity=".45"/><circle cx="40" cy="40" r="9" fill="#ffe23a"/><ellipse cx="26" cy="26" rx="13" ry="9" fill="#3a2b1a" transform="rotate(40 26 26)"/><circle cx="17" cy="17" r="7" fill="#e5484d"/><ellipse cx="22" cy="16" rx="9" ry="5" fill="#cfe8ff" opacity=".8" transform="rotate(-20 22 16)"/><ellipse cx="32" cy="22" rx="9" ry="5" fill="#cfe8ff" opacity=".8" transform="rotate(10 32 22)"/></svg>`;
+const icon=it=>it.svg?it.svg:`<span class="emo">${it.i}</span>`;
+const mini=it=>it.svg?it.svg:it.i;
+
+const GAMES={
+ quellen:{t:'Welche Lichtquelle ist das?',big:'💡',d:'Sortiere: natürlich, künstlich oder keine Lichtquelle',kind:'sort',
+  hint:'Tippe auf ein Bild. Dann tippe auf den richtigen Korb.',
+  bins:[{k:'n',t:'Natürliche Lichtquelle',s:'leuchtet von selbst, die Natur macht das Licht'},{k:'k',t:'Künstliche Lichtquelle',s:'leuchtet von selbst, Menschen haben sie gemacht'},{k:'x',t:'Keine Lichtquelle',s:'leuchtet nicht von selbst'}],
+  items:[
+   {i:'☀️',t:'Sonne',k:'n',no:'Die Sonne hat kein Mensch gemacht. Sie leuchtet von selbst.'},
+   {i:'⚡',t:'Blitz',k:'n',no:'Den Blitz macht die Natur bei einem Gewitter.'},
+   {i:'🔥',t:'Lagerfeuer',k:'n',no:'Feuer ist ein natürliches Licht.'},
+   {i:'⭐',t:'Stern',k:'n',no:'Sterne sind weit entfernte Sonnen. Sie leuchten von selbst.'},
+   {svg:fly,t:'Glühwürmchen',k:'n',no:'Das Glühwürmchen ist ein Tier. Es leuchtet von selbst.'},
+   {i:'💡',t:'Glühbirne',k:'k',no:'Die Glühbirne haben Menschen erfunden.'},
+   {i:'🔦',t:'Taschenlampe',k:'k',no:'Die Taschenlampe haben Menschen gebaut.'},
+   {i:'🕯️',t:'Kerze',k:'k',no:'Die Kerze haben Menschen gemacht.'},
+   {i:'📱',t:'Handy',k:'k',no:'Das Handy haben Menschen gebaut. Sein Bildschirm leuchtet.'},
+   {i:'📺',t:'Bildschirm',k:'k',no:'Den Bildschirm haben Menschen gebaut.'},
+   {i:'🌙',t:'Mond',k:'x',no:'Der Mond leuchtet nicht selbst. Er wirft das Licht der Sonne zurück.'},
+   {i:'🪞',t:'Spiegel',k:'x',no:'Ein Spiegel leuchtet nicht. Er wirft nur Licht zurück.'}]},
+ durch:{t:'Kommt das Licht durch?',big:'🔍',d:'Welcher Schatten entsteht: dunkel, hell oder bunt?',kind:'sort',
+  hint:'Tippe auf einen Gegenstand. Dann tippe auf den richtigen Korb.',
+  bins:[{k:'u',t:'Undurchsichtig',s:'Kein Licht kommt durch: dunkler Schatten'},{k:'d',t:'Durchsichtig',s:'Fast alles Licht kommt durch: heller Schatten'},{k:'b',t:'Bunt und durchsichtig',s:'Nur eine Farbe kommt durch: bunter Schatten'}],
+  items:[
+   {i:'📦',t:'Pappe',k:'u',no:'Durch dicke Pappe kommt kein Licht.'},
+   {i:'⚽',t:'Ball',k:'u',no:'Durch den Ball kommt kein Licht.'},
+   {i:'🧸',t:'Teddy',k:'u',no:'Durch den Teddy kommt kein Licht.'},
+   {i:'📕',t:'Buch',k:'u',no:'Durch ein Buch kommt kein Licht.'},
+   {svg:foil('#e8f6ff',.35),t:'Klarsichtfolie',k:'d',no:'Durch die klare Folie kommt fast alles Licht.'},
+   {svg:glass('#dff3ff'),t:'Wasserglas',k:'d',no:'Klares Glas und Wasser lassen viel Licht durch.'},
+   {i:'🪟',t:'Fenster',k:'d',no:'Durch das Fenster kommt Licht ins Zimmer.'},
+   {svg:foil('#2f6bff',.75),t:'Blaue Folie',k:'b',no:'Die blaue Folie ist ein Türsteher. Nur blaues Licht kommt durch.'},
+   {svg:gem('#22b24c'),t:'Grüner Glasstein',k:'b',no:'Durch den grünen Glasstein kommt nur grünes Licht.'},
+   {svg:glass('#ff4fa3'),t:'Pinkes Wasser',k:'b',no:'Durch das pinke Wasser kommt nur pinkes Licht.'}]},
+ quiz:{t:'Stimmt das?',big:'👍',d:'Richtig oder falsch? Daumen hoch oder runter!',kind:'quiz',
+  qs:[
+   ['Licht fährt immer geradeaus.',1,'Richtig! Licht kann nicht um die Ecke fahren.'],
+   ['Der Mond ist eine Lichtquelle.',0,'Falsch! Der Mond wirft nur das Licht der Sonne zurück.'],
+   ['Für einen Schatten brauchen wir eine Lichtquelle, einen Gegenstand und eine Fläche.',1,'Richtig! Das sind die drei Dinge für einen Schatten.'],
+   ['Im Dunkeln hat der Hase einen Schatten.',0,'Falsch! Ohne Licht gibt es keinen Schatten. Darum war Schwarzhase im dunklen Wald weg.'],
+   ['Je näher die Lampe am Gegenstand ist, desto größer ist der Schatten.',1,'Richtig! Nah an der Lampe wird der Schatten riesig.'],
+   ['Ein Spiegel leuchtet von selbst.',0,'Falsch! Ein Spiegel wirft nur Licht zurück.'],
+   ['Durch dicke Pappe kommt kein Licht.',1,'Richtig! Pappe ist undurchsichtig. Der Schatten ist dunkel.'],
+   ['Der Schatten ist immer auf derselben Seite wie die Lampe.',0,'Falsch! Der Schatten fällt immer auf die andere Seite, weg von der Lampe.'],
+   ['Weißes Licht hat alle Farben des Regenbogens.',1,'Richtig! Ein Prisma oder Regentropfen zeigen uns die Farben.'],
+   ['Hinter einer blauen Folie sehen wir blaues Licht.',1,'Richtig! Die blaue Folie lässt nur blaues Licht durch.']]},
+ raetsel:{t:'Wer macht diesen Schatten?',big:'🐰',d:'Schau dir den Schatten an und finde den Gegenstand',kind:'riddle',
+  pool:[['🐰','Hase','der'],['🦆','Ente','die'],['🧸','Teddy','der'],['✋','Hand','die'],['🐘','Elefant','der'],['🦋','Schmetterling','der'],['🐌','Schnecke','die'],['🚲','Fahrrad','das'],['🐈','Katze','die'],['🌳','Baum','der']]},
+ labor:{t:'Schatten-Labor',big:'🔦',d:'Mach den Schatten riesig, klein oder ganz weg',kind:'lab'},
+ merk:{t:'Merksätze vervollständigen',big:'✏️',d:'Tippe auf das richtige Wort',kind:'fill',
+  ss:[
+   [['Für einen Schatten brauchen wir eine '],['Lichtquelle'],[', einen '],['Gegenstand'],[' und eine '],['Projektionsfläche'],['.'],'Lichtquelle|Gegenstand|Projektionsfläche|Spiegel'],
+   [['Licht fährt immer '],['geradeaus'],['.'],'geradeaus|um die Ecke|im Kreis'],
+   [['Ohne '],['Licht'],[' gibt es keinen Schatten.'],'Licht|Wasser|Pappe'],
+   [['Je näher die Lampe ist, desto '],['größer'],[' ist der Schatten.'],'größer|kleiner|bunter'],
+   [['Pappe lässt kein Licht durch. Sie ist '],['undurchsichtig'],['.'],'undurchsichtig|durchsichtig'],
+   [['Der Mond ist '],['keine'],[' Lichtquelle. Er wirft das Licht der '],['Sonne'],[' zurück.'],'keine|eine|Sonne|Lampe']]}
+};
+/* Merksätze: Teile mit ungerader Position sind Lücken */
+const ORDER=['quellen','durch','labor','raetsel','quiz','merk'];
+
+function menu(){
+ current=null;back.style.display='none';score.textContent='';title.textContent='Lichtdetektive: Was haben wir gelernt?';
+ play.innerHTML=`<div class="hint">Wählt ein Spiel aus!</div><div class="menu">${ORDER.map(k=>{const g=GAMES[k];return `<button class="tile${done[k]?' done':''}" data-g="${k}"><span class="star">⭐</span><span class="big">${g.big}</span><b>${g.t}</b><small>${g.d}</small></button>`}).join('')}</div>`;
+ play.querySelectorAll('.tile').forEach(b=>b.onclick=()=>start(b.dataset.g));
+}
+function start(k){current=k;back.style.display='block';title.textContent=GAMES[k].t;score.textContent='';({sort:sortGame,quiz:quizGame,riddle:riddleGame,lab:labGame,fill:fillGame})[GAMES[k].kind](GAMES[k],k)}
+function win(k,text){done[k]=true;document.getElementById('wtext').textContent=text;document.getElementById('win').classList.add('on');beep(true)}
+document.getElementById('again').onclick=()=>{document.getElementById('win').classList.remove('on');start(current)};
+document.getElementById('tomenu').onclick=()=>{document.getElementById('win').classList.remove('on');menu()};
+back.onclick=menu;
+
+function sortGame(g,k){
+ const items=shuffle(g.items);let sel=null,left=items.length;
+ play.innerHTML=`<div class="hint">${g.hint}</div><div class="cards" style="grid-template-columns:repeat(${Math.ceil(items.length/2)},minmax(0,1fr))">${items.map((it,i)=>`<button class="card" data-i="${i}"><span class="ic">${icon(it)}</span><span>${it.t}</span></button>`).join('')}</div><div class="msg" id="msg"></div><div class="bins">${g.bins.map(b=>`<button class="bin" data-k="${b.k}"><b>${b.t}</b><small>${b.s}</small><div class="got"></div></button>`).join('')}</div>`;
+ const msg=play.querySelector('#msg');const cards=[...play.querySelectorAll('.card')];
+ const say=(t,c)=>{msg.textContent=t;msg.className='msg '+(c||'')};
+ score.textContent=`0 / ${items.length}`;
+ cards.forEach(c=>c.onclick=()=>{cards.forEach(x=>x.classList.remove('sel'));sel=+c.dataset.i;c.classList.add('sel');say(`${items[sel].t}: In welchen Korb gehört das?`)});
+ play.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{
+  if(sel===null){say('Tippe zuerst auf ein Bild.');return}
+  const it=items[sel];
+  if(it.k===b.dataset.k){
+   const s=document.createElement('span');s.innerHTML=mini(it)+' '+it.t;b.querySelector('.got').appendChild(s);
+   cards[sel].classList.add('gone');cards[sel].classList.remove('sel');sel=null;left--;
+   b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');beep(true);
+   say('Richtig! '+it.no,'ok');score.textContent=`${items.length-left} / ${items.length}`;
+   if(!left)setTimeout(()=>win(k,'Ihr habt alles richtig sortiert!'),700);
+  }else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');beep(false);say('Noch nicht. Überlegt noch einmal!','no')}
+ });
+}
+
+function quizGame(g,k){
+ const qs=shuffle(g.qs);let n=0,pts=0;
+ const show=()=>{
+  const q=qs[n];score.textContent=`⭐ ${pts}`;
+  play.innerHTML=`<div class="qbox"><div class="count">Frage ${n+1} von ${qs.length}</div><div class="state">${q[0]}</div><div class="yn"><button class="yes" data-a="1">👍 Stimmt</button><button class="nope" data-a="0">👎 Stimmt nicht</button></div><div class="expl" id="ex"></div></div>`;
+  const bs=[...play.querySelectorAll('.yn button')];
+  bs.forEach(b=>b.onclick=()=>{
+   const ok=+b.dataset.a===q[1];if(ok)pts++;beep(ok);score.textContent=`⭐ ${pts}`;
+   bs.forEach(x=>{x.disabled=true;if(x!==b)x.style.opacity=.35});
+   const ex=play.querySelector('#ex');ex.textContent=(ok?'Super! ':'Schade! ')+q[2];
+   const nx=document.createElement('button');nx.className='next';nx.textContent=n<qs.length-1?'Weiter →':'Fertig!';
+   nx.onclick=()=>{n++;n<qs.length?show():win(k,`Ihr habt ${pts} von ${qs.length} Fragen richtig!`)};
+   play.querySelector('.qbox').appendChild(nx);
+  });
+ };show();
+}
+
+function riddleGame(g,k){
+ const rounds=shuffle(g.pool).slice(0,6);let n=0,pts=0;
+ const show=()=>{
+  const r=rounds[n];const opts=shuffle([r,...shuffle(g.pool.filter(p=>p!==r)).slice(0,2)]);
+  score.textContent=`Rätsel ${n+1} von ${rounds.length}`;
+  play.innerHTML=`<div class="hint">Die Lampe leuchtet auf etwas. Wer macht diesen Schatten?</div><div class="riddle"><div class="wall"><span class="sil" id="sil">${r[0]}</span></div><div class="opts">${opts.map(o=>`<button class="opt" data-e="${o[0]}"><span class="emo">${o[0]}</span>${o[1]}</button>`).join('')}</div></div><div class="msg" id="msg"></div>`;
+  let tries=0;
+  play.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const msg=play.querySelector('#msg');
+   if(b.dataset.e===r[0]){
+    if(!tries)pts++;b.classList.add('right');beep(true);play.querySelector('#sil').classList.add('show');
+    msg.className='msg ok';msg.textContent=`Richtig! Das ist ${r[2]} ${r[1]}.`;
+    play.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    setTimeout(()=>{n++;n<rounds.length?show():win(k,`Ihr habt ${pts} von ${rounds.length} Schatten sofort erkannt!`)},1800);
+   }else{tries++;b.classList.add('wrong');b.disabled=true;beep(false);msg.className='msg no';msg.textContent='Schaut genau auf die Form!'}
+  });
+ };show();
+}
+
+function labGame(g,k){
+ const POS=[80,170,260,340,400];let p=2,on=true,step=0;
+ const tasks=[
+  ['Macht den Schatten RIESIG!','Tipp: Bewegt die Lampe.',()=>on&&p===POS.length-1],
+  ['Macht den Schatten ganz KLEIN!','Tipp: Wohin muss die Lampe?',()=>on&&p===0],
+  ['Lasst den Schatten verschwinden!','Wie im dunklen Wald beim Hasen …',()=>!on],
+  ['Holt den Schatten zurück!','Was braucht der Schatten?',()=>on]];
+ const merks=['Je näher die Lampe, desto größer der Schatten.','Je weiter weg die Lampe, desto kleiner der Schatten.','Ohne Licht gibt es keinen Schatten.','Mit Licht ist der Schatten wieder da!'];
+ play.innerHTML=`<div class="lab"><div class="scene"><svg id="sv" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"></svg></div><div class="side"><div class="steps" id="st"></div><div class="task" id="tk"></div><button class="ctrl" id="near">🔦 Lampe näher ran</button><button class="ctrl" id="far">🔦 Lampe weiter weg</button><button class="ctrl" id="sw">💡 Licht ausmachen</button><div class="msg" id="msg"></div></div></div>`;
+ const sv=play.querySelector('#sv'),msg=play.querySelector('#msg');
+ const draw=()=>{
+  const L=POS[p],O=560,W=880,cy=300,h=100,top=cy-h/2,bot=cy+h/2,sc=(W-L)/(O-L);
+  const yt=cy-(h/2)*sc,yb=cy+(h/2)*sc,fs=110*sc;
+  sv.innerHTML=`<rect x="0" y="0" width="1000" height="560" fill="${on?'#1b2a4a':'#060a17'}"/>
+  <rect x="0" y="470" width="1000" height="90" fill="${on?'#6b4a2a':'#1a1209'}"/>
+  ${on?`<polygon points="${L+30},${cy} ${W},${cy-260} ${W},${cy+170}" fill="#fff1a8" opacity=".55"/>`:''}
+  <rect x="${W}" y="20" width="110" height="450" fill="${on?'#fff6d2':'#202638'}"/>
+  ${on?`<clipPath id="cw"><rect x="${W}" y="20" width="110" height="450"/></clipPath><g clip-path="url(#cw)"><text x="${W+55}" y="${cy}" font-size="${fs}" text-anchor="middle" dominant-baseline="central" style="filter:brightness(0);opacity:.85">🧸</text></g>
+  <polygon points="${O},${top} ${W},${yt} ${W},${yb} ${O},${bot}" fill="#0b1222" opacity=".75"/>
+  <line x1="${L+30}" y1="${cy}" x2="${W}" y2="${yt}" stroke="#ffc928" stroke-width="5"/><line x1="${L+30}" y1="${cy}" x2="${W}" y2="${yb}" stroke="#ffc928" stroke-width="5"/>`:''}
+  <text x="${O}" y="${cy}" font-size="100" text-anchor="middle" dominant-baseline="central">🧸</text>
+  <g transform="translate(${L},${cy})"><rect x="-70" y="-26" width="80" height="52" rx="10" fill="#e5484d"/><polygon points="10,-38 34,-46 34,46 10,38" fill="#ff7a2f"/><ellipse cx="34" cy="0" rx="8" ry="46" fill="${on?'#fff6b0':'#555'}"/><rect x="-60" y="26" width="14" height="${470-cy-26}" fill="#8a6a3a"/></g>
+  <text x="${W+55}" y="510" font-size="26" fill="#fff7df" text-anchor="middle" font-family="Baloo 2,sans-serif">Wand</text>`;
+  play.querySelector('#sw').textContent=on?'💡 Licht ausmachen':'💡 Licht anmachen';play.querySelector('#sw').classList.toggle('off',!on);
+  play.querySelector('#near').disabled=play.querySelector('#far').disabled=!on;
+  play.querySelector('#near').style.opacity=p===POS.length-1||!on?.45:1;play.querySelector('#far').style.opacity=p===0||!on?.45:1;
+  play.querySelector('#st').textContent=tasks.map((t,i)=>i<step?'⭐':'☆').join(' ');
+  if(step<tasks.length)play.querySelector('#tk').innerHTML=`${tasks[step][0]}<small>${tasks[step][1]}</small>`;
+ };
+ const check=()=>{draw();if(step<tasks.length&&tasks[step][2]()){msg.className='msg ok';msg.textContent=merks[step];beep(true);step++;draw();if(step===tasks.length)setTimeout(()=>win(k,'Je näher die Lampe, desto größer der Schatten. Ohne Licht gibt es keinen Schatten.'),1500)}else if(step<tasks.length){msg.className='msg';msg.textContent=''}};
+ play.querySelector('#near').onclick=()=>{if(p<POS.length-1)p++;check()};
+ play.querySelector('#far').onclick=()=>{if(p>0)p--;check()};
+ play.querySelector('#sw').onclick=()=>{on=!on;check()};
+ draw();
+}
+
+function fillGame(g,k){
+ let n=0;
+ const show=()=>{
+  const s=g.ss[n],parts=s.slice(0,-1),words=shuffle(s[s.length-1].split('|'));let filled=0;const gaps=parts.filter((x,i)=>i%2);
+  score.textContent=`Satz ${n+1} von ${g.ss.length}`;
+  play.innerHTML=`<div class="sent"><div class="line">${parts.map((x,i)=>i%2?`<span class="gap" data-g="${(i-1)/2}">&nbsp;</span>`:x[0]).join('')}</div><div class="chips">${words.map(w=>`<button class="chip">${w}</button>`).join('')}</div><div class="msg" id="msg"></div></div>`;
+  const msg=play.querySelector('#msg'),gs=[...play.querySelectorAll('.gap')];
+  play.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+   if(c.textContent===gaps[filled][0]){gs[filled].textContent=c.textContent;gs[filled].classList.add('f');c.style.visibility='hidden';filled++;beep(true);
+    if(filled===gaps.length){msg.className='msg ok';msg.textContent='Super! Der Satz ist fertig.';setTimeout(()=>{n++;n<g.ss.length?show():win(k,'Ihr kennt alle Merksätze der Lichtdetektive!')},1500)}
+   }else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');beep(false);msg.className='msg no';msg.textContent='Passt das hier? Lest den Satz noch einmal.'}
+  });
+ };show();
+}
+menu();
+}
+</script>
+</body>
+</html>
