@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deutsch-Reise – Startseite</title>
+<style>
+:root{--ink:#2A2346;--soft:#5B5578;--bg1:#55B4EE;--bg2:#D3EEFC}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Andika","Trebuchet MS",Verdana,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 62%,#EAF7E4 100%) fixed;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0 .1em;text-align:center;text-shadow:0 2px 0 #fff8}
+.hello{text-align:center;font-size:clamp(1.2rem,3.4vw,1.7rem);margin:0 0 .3em}
+.nr{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:.1em .8em;font-weight:700}
+.sub{text-align:center;color:var(--soft);margin:0 0 1.4rem;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.tile,div.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;
+  min-height:210px;padding:18px;border:4px solid var(--ink);border-radius:26px;color:#fff;text-decoration:none;
+  box-shadow:0 7px 0 var(--ink);transition:transform .12s}
+a.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.tile .e{font-size:4.2rem;line-height:1}
+.tile b{font-size:1.7rem;text-shadow:0 2px 0 #0004}
+.tile span{font-size:1.05rem;text-shadow:0 1px 0 #0004}
+.tile.bald{background:#B7B3CC!important;color:#fff;box-shadow:0 7px 0 #7D789A;border-color:#7D789A;filter:grayscale(.2)}
+.tile .tag{margin-top:.2rem;background:#fff;color:var(--ink);border-radius:999px;padding:.1em .8em;font-size:.95rem;font-weight:700;text-shadow:none}
+.change{display:block;margin:2rem auto 0;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:.5em 1.2em;font:inherit;font-size:1.05rem;color:var(--ink);cursor:pointer}
+.pick{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:20px;text-align:center;box-shadow:0 7px 0 var(--ink)}
+.pick h2{margin:.1em 0 .6em;font-size:1.6rem}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:560px;margin:0 auto}
+.nums button{font:inherit;font-size:1.5rem;font-weight:700;padding:.55em 0;border:3px solid var(--ink);border-radius:16px;background:#FFF3C4;color:var(--ink);cursor:pointer}
+.nums button:active{background:#FFD43B}
+.tile.zu{background:#9C98B3!important;box-shadow:0 7px 0 #6E6A88;border-color:#6E6A88;cursor:not-allowed}
+.tile.zu .e{filter:grayscale(1);opacity:.55}
+.tile.zu .tag{font-size:1.1rem}
+.gear{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fff8;border:2px solid #2A234666;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;opacity:.6}
+.set{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:20px;box-shadow:0 7px 0 var(--ink);max-width:620px;margin:0 auto}
+.set h2{margin:.1em 0 .4em;text-align:center}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:2px dashed #ccc;font-size:1.2rem}
+.srow .e2{font-size:2rem}.srow b{flex:1}
+.sw{font:inherit;font-weight:700;font-size:1.05rem;border:3px solid var(--ink);border-radius:999px;padding:.4em 1em;cursor:pointer;min-width:9.5em}
+.sw.on{background:#7BD389}.sw.off{background:#F3B1B1}
+.msg{text-align:center;min-height:1.6em;margin:.8em 0 0;font-weight:700}
+.pin{display:flex;gap:10px;justify-content:center;margin:.6em 0}
+.pin input{font:inherit;font-size:2rem;width:7em;text-align:center;letter-spacing:.3em;border:3px solid var(--ink);border-radius:16px;padding:.2em}
+.btnrow{display:flex;gap:12px;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.btnrow button{font:inherit;font-size:1.1rem;font-weight:700;border:3px solid var(--ink);border-radius:999px;padding:.5em 1.2em;background:#FFD43B;color:var(--ink);cursor:pointer}
+.btnrow button.alt{background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===================== HIER ERWEITERN =====================
+   Neues Spiel = neue Zeile in dieser Liste. Mehr ist nicht nötig.
+   titel      Name auf der Kachel
+   text       kurze Erklärung darunter
+   emoji      großes Symbol
+   farbe      Kachelfarbe
+   datei      Dateiname des Spiels (liegt im selben GitHub-Ordner)
+   bald:true  graue Kachel "Bald" (noch nicht spielbar)
+   Wichtig: Jedes Spiel bekommt die Kindernummer automatisch mit (?kind=7).
+   ============================================================ */
+const SPIELE = [
+  {titel:"Verb-Reisen",  text:"Verben im Weltall und unter Wasser mit Tuki", emoji:"🚀", farbe:"#6C4BD6", datei:"Verb_Reisen_Tuki.html"},
+  {titel:"Lesewelt",     text:"Geschichten lesen mit Lino", emoji:"📚", farbe:"#2F66D9", datei:"Lesewelt.html"},
+  {titel:"Diktat-Abenteuer", text:"Sätze abschreiben und Diktat üben", emoji:"✏️", farbe:"#E8890C", datei:"Abschreib_Abenteuer.html"},
+  {titel:"Lumi und die Leuchtwörter", text:"Nomen finden und groß schreiben", emoji:"🦊", farbe:"#3E9B4F", datei:"Lumi_Leuchtwoerter.html"},
+  {titel:"Adjektive",    text:"Kommt bald", emoji:"🎨", farbe:"#E0609E", datei:"", bald:true}
+];
+
+/* ===================== SPERREN =====================
+   Gesperrte Spiele sind grau mit 🔒 und lassen sich nicht öffnen.
+   Freigeben: unten rechts ⚙️ → Lehrer-Code → Spiel auf „Frei“ stellen.
+   Die Einstellung gilt für alle 24 Kinder auf allen iPads (online gespeichert).
+   STANDARD_FREI = was frei ist, solange du noch nichts eingestellt hast. */
+const LEHRER_CODE = "2468";
+const STANDARD_FREI = ["Verb_Reisen_Tuki.html"];
+
+const KEY = "dr-kind";   /* eigener Schlüssel, damit die Spiele nicht durcheinanderkommen */
+const app = document.getElementById("app");
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function nrFromUrl(){
+  try{
+    const q = new URLSearchParams(location.search).get("kind");
+    const n = parseInt(q, 10); return n >= 1 && n <= 24 ? n : null;
+  }catch(e){ return null; }
+}
+let kind = nrFromUrl();
+if(kind) lsSet(KEY, kind); else kind = lsGet(KEY);
+if(!(kind >= 1 && kind <= 24)) kind = null;
+
+/* ---------- Online-Einstellung (steht in der Zeile jedes Kindes unter "freigabe") ---------- */
+const SB = {urls:["https://esjotlnkfltfsokcrzlo.supabase.co","https://esjotlnkfltfsokcrzlo.supabase.com"], key:"sb_publishable_XeX8jeUpDLWRQq-UmyCjMQ_BxZK-H3M", base:null};
+async function req(path, opt = {}){
+  let err;
+  for(const h of (SB.base ? [SB.base] : SB.urls)){
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 7000);
+    try{ const r = await fetch(h + path, Object.assign({}, opt, {signal:ctl.signal, headers:Object.assign({apikey:SB.key}, opt.headers || {})})); clearTimeout(t); SB.base = h; return r; }
+    catch(e){ clearTimeout(t); err = e; }
+  }
+  throw err;
+}
+async function pullRow(k){
+  const r = await req(`/rest/v1/staende?kind=eq.${k}&select=daten`, {headers:{Accept:"application/json"}});
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  const rows = await r.json(); return rows[0] ? (rows[0].daten || {}) : {};
+}
+async function pushRow(k, daten){
+  const r = await req(`/rest/v1/staende?on_conflict=kind`, {method:"POST", body:JSON.stringify({kind:k, daten, aktualisiert:new Date().toISOString()}),
+    headers:{"Content-Type":"application/json", Prefer:"resolution=merge-duplicates,return=minimal"}});
+  if(!r.ok) throw new Error("HTTP " + r.status);
+}
+const FKEY = "dr-freigabe";
+let FREI = lsGet(FKEY);                          /* zuletzt bekannte Einstellung auf diesem iPad */
+function istFrei(datei){ return FREI && FREI.frei ? FREI.frei.includes(datei) : STANDARD_FREI.includes(datei); }
+async function ladeFreigabe(k){
+  try{
+    const d = await pullRow(k);
+    if(d.freigabe && Array.isArray(d.freigabe.frei)){ FREI = d.freigabe; lsSet(FKEY, FREI); return true; }
+  }catch(e){}
+  return false;
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function showPick(){
+  app.innerHTML = `<h1>🌍 Deutsch-Reise</h1><p class="sub">Wie ist deine Nummer?</p>
+    <div class="pick"><h2>Tippe auf deine Nummer</h2><div class="nums">${
+      Array.from({length:24}, (_,i) => `<button data-n="${i+1}">${i+1}</button>`).join("")
+    }</div></div>`;
+  app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { kind = +b.dataset.n; lsSet(KEY, kind); start(); });
+}
+
+function showHome(){
+  const name = lsGet("vws-name-" + kind);   /* nur wenn dieses iPad den Namen schon kennt */
+  const tiles = SPIELE.map(s => {
+    if(s.bald || !s.datei) return `<div class="tile bald" style="background:${s.farbe}"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span class="tag">Bald</span></div>`;
+    if(!istFrei(s.datei)) return `<div class="tile zu" aria-disabled="true"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span class="tag">🔒 Gesperrt</span></div>`;
+    return `<a class="tile" style="background:${s.farbe}" href="${encodeURI(s.datei)}?kind=${kind}&t=${Date.now()}"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span>${esc(s.text)}</span></a>`;
+  }).join("");
+  app.innerHTML = `<h1>🌍 Deutsch-Reise</h1>
+    <p class="hello">${name ? `Hallo ${esc(name)}! ` : "Hallo! "}Du bist <span class="nr">Nr. ${kind}</span></p>
+    <p class="sub">Wähle dein Spiel.</p>
+    <div class="grid">${tiles}</div>
+    <button class="change" id="chg">Das ist nicht meine Nummer</button>
+    <button class="gear" id="gear" aria-label="Einstellungen für Lehrkräfte">⚙️</button>`;
+  document.getElementById("chg").onclick = showPick;
+  document.getElementById("gear").onclick = showPin;
+}
+
+/* ---------- Einstellungen für die Lehrkraft ---------- */
+function showPin(){
+  app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set"><h2>Lehrer-Code</h2>
+    <div class="pin"><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+    <p class="msg" id="pmsg"></p>
+    <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="ok">OK</button></div></div>`;
+  const inp = document.getElementById("pin"); inp.focus();
+  const go = () => { if(inp.value === LEHRER_CODE) showSettings(); else { document.getElementById("pmsg").textContent = "Falscher Code."; inp.value = ""; } };
+  document.getElementById("ok").onclick = go;
+  inp.onkeydown = e => { if(e.key === "Enter") go(); };
+  document.getElementById("back").onclick = () => kind ? showHome() : showPick();
+}
+async function showSettings(){
+  app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set"><h2>Welche Spiele sind frei?</h2><p class="msg">Einstellung wird geladen …</p></div>`;
+  await ladeFreigabe(kind || 1);
+  let frei = SPIELE.filter(s => s.datei && !s.bald && istFrei(s.datei)).map(s => s.datei);
+  const draw = (msg = "") => {
+    app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set"><h2>Welche Spiele sind frei?</h2>
+      <p style="text-align:center;margin:0 0 .6em">Gilt für <b>alle 24 Kinder</b> auf allen iPads.</p>
+      ${SPIELE.filter(s => s.datei && !s.bald).map(s => `<div class="srow"><span class="e2">${s.emoji}</span><b>${esc(s.titel)}</b>
+        <button class="sw ${frei.includes(s.datei) ? "on" : "off"}" data-d="${esc(s.datei)}">${frei.includes(s.datei) ? "✅ Frei" : "🔒 Gesperrt"}</button></div>`).join("")}
+      <p class="msg" id="smsg">${msg}</p>
+      <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="save">Speichern für alle Kinder</button></div></div>`;
+    app.querySelectorAll(".sw").forEach(b => b.onclick = () => {
+      const d = b.dataset.d; frei = frei.includes(d) ? frei.filter(x => x !== d) : [...frei, d]; draw();
+    });
+    document.getElementById("back").onclick = () => kind ? showHome() : showPick();
+    document.getElementById("save").onclick = () => speichern(frei);
+  };
+  draw();
+}
+async function speichern(frei){
+  const m = document.getElementById("smsg"), btn = document.getElementById("save");
+  btn.disabled = true;
+  const f = {frei, ts: Date.now()}; let ok = 0, fehler = 0;
+  for(let k = 1; k <= 24; k++){
+    m.textContent = `Wird gespeichert … ${k} / 24`;
+    try{ const d = await pullRow(k); d.freigabe = f; await pushRow(k, d); ok++; }   /* Spielstände bleiben erhalten */
+    catch(e){ fehler++; }
+  }
+  FREI = f; lsSet(FKEY, f); btn.disabled = false;
+  m.textContent = fehler ? `⚠️ Nur für ${ok} von 24 Kindern gespeichert. Bitte Internet prüfen und noch einmal speichern.` : "✓ Gespeichert für alle 24 Kinder.";
+  m.style.color = fehler ? "#B3261E" : "#1E7B34";
+}
+
+async function start(){
+  if(!kind){ showPick(); return; }
+  showHome();                                  /* sofort mit der zuletzt bekannten Einstellung */
+  if(await ladeFreigabe(kind) && document.getElementById("chg")) showHome();   /* dann mit der aktuellen Einstellung */
+}
+start();
+</script>
+</body>
+</html>
