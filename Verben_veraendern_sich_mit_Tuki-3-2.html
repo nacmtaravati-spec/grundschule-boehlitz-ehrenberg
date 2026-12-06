@@ -1,0 +1,2317 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verben verändern sich – mit Tuki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --ink:#2A2346; --ink-soft:#5B5578; --line:#2A2346;
+  --page:#EAF2FB; --surface:#FFFFFF; --surface-2:#F6F3FF;
+  --plum:#8B2457; --plum-soft:#F7DDE9;
+  --sun:#FFD43B; --mark-ink:#2A2346;
+  --sky-top:#55B4EE; --sky-bottom:#D3EEFC; --sun-c:#FFD43B; --cloud:#FFFFFF; --leaf:#5BB85F;
+  --brick:#E9B8A4; --brick-line:#D79A82; --glass:#3B4A7A; --lobby:#F3E3C3;
+  --ok:#2E9E5B; --no:#D9434A; --overlay:rgba(42,35,70,.55);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#F2EFFF; --ink-soft:#C3BDDF; --line:#0B0820;
+    --page:#16132A; --surface:#27223F; --surface-2:#211C38;
+    --plum:#E0609E; --plum-soft:#47233D;
+    --sky-top:#0C1840; --sky-bottom:#2D4485; --sun-c:#F4F1D0; --cloud:#3E4C80; --leaf:#3E7F41;
+    --brick:#5A3530; --brick-line:#4A2B27; --glass:#151B33; --lobby:#3A3122;
+    --ok:#5FD08E; --no:#FF7A7F; --overlay:rgba(5,3,15,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#F2EFFF; --ink-soft:#C3BDDF; --line:#0B0820;
+  --page:#16132A; --surface:#27223F; --surface-2:#211C38;
+  --plum:#E0609E; --plum-soft:#47233D;
+  --sky-top:#0C1840; --sky-bottom:#2D4485; --sun-c:#F4F1D0; --cloud:#3E4C80; --leaf:#3E7F41;
+  --brick:#5A3530; --brick-line:#4A2B27; --glass:#151B33; --lobby:#3A3122;
+  --ok:#5FD08E; --no:#FF7A7F; --overlay:rgba(5,3,15,.7);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--page)}
+body{margin:0;height:100%;display:flex;flex-direction:column;overflow:hidden;
+  font-family:"Andika","Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);background:var(--page);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+mark{background:#FFE1E1;color:#C8202A;font-weight:800;border-radius:6px;padding:0 .08em}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark{background:#4A1F25;color:#FF8A8F}}
+:root[data-theme="dark"] mark{background:#4A1F25;color:#FF8A8F}
+.hidden{display:none!important}
+#muteBtn,button[aria-label*="orlesen"]{display:none!important}
+.small{font-size:1rem;color:var(--ink-soft);margin:.5rem 0 0}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.45rem;background:none;border:0;padding:0;
+  font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.25rem;color:var(--plum)}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:.35rem;border:3px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:.35rem .85rem;font-weight:700;font-size:1rem;box-shadow:0 4px 0 var(--line);transition:transform .1s, box-shadow .1s}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pill.static{cursor:default}
+.pill.static:active{transform:none;box-shadow:0 4px 0 var(--line)}
+#app{flex:1;min-height:0;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:.5rem 1rem 2.5rem}
+.wrap{max-width:960px;margin:0 auto}
+
+/* ---------- buddies (Figuren) ---------- */
+.bd{overflow:visible;flex:none;display:block}
+.bd .bodyg{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bd .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite;animation-delay:var(--d,0s)}
+.bd .wl{transform-box:fill-box;transform-origin:100% 60%;animation:flapL 1.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bd .wr{transform-box:fill-box;transform-origin:0% 60%;animation:flapR 1.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bd .tail{transform-box:fill-box;transform-origin:0% 60%;animation:wag 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes breathe{50%{transform:scale(1.035,.975)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes flapL{50%{transform:rotate(-16deg)}}
+@keyframes flapR{50%{transform:rotate(16deg)}}
+@keyframes wag{50%{transform:rotate(14deg)}}
+.bwrap{display:inline-block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.10))}
+.bwrap.bob{animation:bob 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bwrap.jump{animation:jump .7s ease}
+.bwrap.shake{animation:shake .5s ease}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes jump{30%{transform:translateY(-28px) rotate(-6deg) scale(1.05)}60%{transform:translateY(0) rotate(4deg)}80%{transform:translateY(-6px)}}
+@keyframes shake{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
+@keyframes popin{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+.talk{display:flex;align-items:flex-end;gap:.6rem}
+.bubble{position:relative;background:var(--surface);border:3px solid var(--line);border-radius:22px;
+  padding:.8rem 1.1rem;font-size:1.3rem;line-height:1.5;margin-bottom:1.4rem;max-width:42rem}
+.bubble::before{content:"";position:absolute;left:-16px;bottom:14px;border:11px solid transparent;border-right:16px solid var(--line);border-left:0}
+.bubble::after{content:"";position:absolute;left:-10px;bottom:17px;border:8px solid transparent;border-right:12px solid var(--surface);border-left:0}
+.bubble.pulse{animation:popin .35s ease}
+
+/* ---------- person chips ---------- */
+.chip{display:inline-flex;align-items:center;justify-content:center;padding:.1rem .75rem;border-radius:999px;border:3px solid var(--pc);
+  background:color-mix(in srgb,var(--pc) 18%,var(--surface));font-weight:700;color:var(--ink);white-space:nowrap;font-size:1rem;line-height:1.45;vertical-align:middle}
+.chip.big{font-size:1.35rem;padding:.2rem 1rem}
+
+/* ---------- home ---------- */
+.hero{margin:.4rem 0 1.4rem}
+.hero h1{margin:0;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(2rem,6.5vw,3.4rem);line-height:1;color:var(--plum)}
+.morph{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1rem 0 .4rem;
+  font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(3rem,13vw,6rem);line-height:1}
+.morph .chip{font-family:"Andika",sans-serif;font-size:clamp(1.3rem,4.5vw,2rem);padding:.2rem 1rem;transition:background .3s,border-color .3s}
+.morph .me{display:inline-block;background:var(--sun);color:var(--mark-ink);border:4px solid var(--line);border-radius:16px;padding:0 .1em;margin-left:.03em}
+.morph .me.swap{animation:popin .45s ease}
+.crew{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:flex-end;margin:.6rem 0 1rem}
+.crew .member{display:flex;flex-direction:column;align-items:center}
+.crew .member .sign{margin-top:-.3rem}
+.crew .member.on .bwrap{animation:jump .7s ease}
+.crew .member.on .sign{background:var(--sun);color:var(--mark-ink)}
+.sign{background:var(--surface);border:3px solid var(--line);border-top:9px solid var(--pc);border-radius:10px;
+  padding:.1rem .55rem;font-weight:700;font-size:1.05rem;box-shadow:0 4px 0 var(--line);white-space:nowrap;transition:background .3s}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.world{position:relative;overflow:hidden;text-align:left;border:3px solid var(--line);padding:1.1rem 1.2rem 1rem;min-height:215px;
+  display:flex;flex-direction:column;gap:.35rem;background:color-mix(in srgb,var(--wc) 26%,var(--surface));
+  border-radius:30px 30px 30px 8px;box-shadow:0 8px 0 var(--line);transition:transform .12s, box-shadow .12s}
+.world:nth-child(even){border-radius:8px 30px 30px 30px}
+.world:hover{transform:translateY(-3px)}
+.world:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
+.world .num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--surface);border:3px solid var(--line);
+  display:grid;place-items:center;font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.2rem}
+.world h2{margin:.2rem 0 0;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.6rem;line-height:1.05;max-width:11ch}
+.world p{margin:0;font-size:1.05rem;line-height:1.35;max-width:15rem}
+.world .art{position:absolute;right:-.2rem;bottom:-.4rem;font-size:5.2rem;line-height:1;transform:rotate(-8deg);pointer-events:none;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-2deg) translateY(-8px)}}
+.world .stars{margin-top:auto;font-size:1.45rem;letter-spacing:.1em}
+.star-off{filter:grayscale(1);opacity:.35}
+
+/* ---------- intro ---------- */
+.ghead{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.3rem 0 1rem}
+.ghead h2{margin:0;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(1.4rem,4vw,2rem);color:var(--plum)}
+.dots{display:flex;gap:.4rem;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:var(--surface)}
+.dot.done{background:var(--ok)}
+.dot.now{background:var(--sun)}
+.progress{display:flex;align-items:center;gap:.5rem}
+.pbar{width:140px;height:14px;border:3px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.lern{border:3px solid var(--line);border-radius:28px;padding:1.2rem 1.3rem 1.4rem;background:color-mix(in srgb,var(--wc) 18%,var(--surface));box-shadow:0 8px 0 var(--line)}
+.merk{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:1rem 1.2rem;position:relative;margin-top:.4rem}
+.merk h3{margin:0 0 .4rem;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.4rem;color:var(--plum)}
+.merk p{font-size:1.2rem;line-height:1.55;margin:.45rem 0}
+.merk .ex{font-size:1.45rem;font-weight:700;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.etable{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem 1rem;margin:.6rem 0}
+.erow{display:flex;align-items:center;gap:.6rem;font-size:1.35rem;font-weight:700}
+.erow .chip{min-width:7.6rem}
+.count{margin-top:1rem;padding:1rem 1.1rem;border:3px dashed var(--plum);border-radius:20px;background:var(--plum-soft)}
+.count label{font-size:1.2rem}
+.stepper{display:flex;align-items:center;gap:.6rem;margin:.6rem 0}
+.stepper input{width:6rem;text-align:center;font:inherit;font-size:1.8rem;font-weight:700;padding:.2rem;border:3px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.big{border:3px solid var(--line);background:var(--plum);color:#fff;border-radius:999px;padding:.75rem 1.8rem;
+  font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.35rem;box-shadow:0 6px 0 var(--line);transition:transform .1s, box-shadow .1s}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.row-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.3rem}
+.say{border:3px solid var(--line);background:var(--surface);border-radius:50%;width:3rem;height:3rem;font-size:1.3rem;box-shadow:0 4px 0 var(--line);flex:none}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.sentence{font-size:clamp(2rem,6.6vw,3.3rem);line-height:1.5;font-weight:700;margin:.4rem 0 1.2rem}
+.gap{display:inline-block;min-width:4.4em;text-align:center;padding:0 .3em;border-radius:12px;background:var(--plum-soft);border:3px dashed var(--plum);color:var(--plum);line-height:1.25}
+.gap.filled{background:var(--surface);border:3px solid var(--line);color:var(--ink);animation:popin .4s ease}
+.opts{display:flex;flex-wrap:wrap;gap:1rem}
+.opt{border:3px solid var(--line);background:var(--surface);border-radius:16px;padding:.6rem 1.3rem;font-size:clamp(1.7rem,5.4vw,2.4rem);font-weight:700;
+  box-shadow:0 6px 0 var(--line);transition:transform .12s, box-shadow .12s, opacity .2s}
+.opts .opt:nth-child(1){transform:rotate(-2deg)}
+.opts .opt:nth-child(2){transform:rotate(1.5deg)}
+.opts .opt:nth-child(3){transform:rotate(-1deg)}
+.opts .opt:nth-child(4){transform:rotate(2deg)}
+.opts .opt:hover,.opt:hover{transform:translateY(-4px) rotate(0)}
+.opts .opt:active,.opt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.opt.used{opacity:.3;text-decoration:line-through;pointer-events:none}
+.opt.right{background:var(--sun);color:var(--mark-ink)}
+.opt.ghost{visibility:hidden}
+.flyer{display:flex;align-items:center;justify-content:center;pointer-events:none}
+
+/* ---------- 1 Detektiv ---------- */
+.case{display:grid;gap:.5rem;margin:.4rem 0 1rem}
+.pcard{position:relative;overflow:hidden;background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:.8rem 1.1rem;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;box-shadow:0 6px 0 var(--line)}
+.pcard.ref{background:var(--surface-2)}
+.pcard .chip{font-size:1.25rem}
+.pcard.scan::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:28%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,212,59,.45),transparent);animation:beam 2.6s ease-in-out infinite}
+@keyframes beam{to{left:110%}}
+.psent{margin:0;font-size:clamp(1.9rem,6vw,3.1rem);font-weight:700;line-height:1.5}
+.arrow{text-align:center;font-size:1.8rem;line-height:1;animation:bob 1.6s ease-in-out infinite}
+.lens{position:absolute;right:.6rem;top:.2rem;font-size:2.6rem;animation:peek 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes peek{50%{transform:rotate(-18deg) translate(-10px,6px)}}
+.letters{display:inline-flex;gap:4px;vertical-align:middle}
+.lt{border:3px solid var(--line);background:var(--surface);border-radius:10px;min-width:1.25em;padding:0 .12em;font:inherit;font-weight:700;
+  box-shadow:0 4px 0 var(--line);line-height:1.3;transition:transform .12s}
+.lt:hover{transform:translateY(-3px)}
+.lt.hit{background:var(--sun);color:var(--mark-ink);animation:popin .4s ease}
+.lt.miss{background:var(--no);color:#fff;animation:shake .45s}
+.lt:disabled{cursor:default}
+.stamp{position:absolute;right:1rem;bottom:.6rem;border:4px solid var(--ok);color:var(--ok);border-radius:12px;padding:.1rem .7rem;
+  font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.4rem;transform:rotate(-12deg);animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) both;background:var(--surface)}
+@keyframes stampIn{0%{transform:rotate(-12deg) scale(3);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+
+/* ---------- 2 Maschine ---------- */
+.machine{position:relative;border:3px solid var(--line);border-radius:30px;background:color-mix(in srgb,#E08A00 24%,var(--surface));
+  padding:1rem;box-shadow:0 8px 0 var(--line);display:grid;gap:.8rem;overflow:hidden}
+.m-top{display:flex;align-items:center;gap:.8rem}
+.m-title{font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:.04em}
+.lamps{display:flex;gap:.4rem}
+.lamps i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#6B6880}
+.machine.run .lamps i:nth-child(1){animation:lampR .25s steps(1) infinite alternate}
+.machine.run .lamps i:nth-child(2){animation:lampY .25s steps(1) infinite alternate .12s}
+.machine.run .lamps i:nth-child(3){animation:lampG .25s steps(1) infinite alternate}
+@keyframes lampR{to{background:#FF5A5F}} @keyframes lampY{to{background:#FFD43B}} @keyframes lampG{to{background:#4CD07D}}
+.m-row{display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:center}
+@media (max-width:620px){.m-row{grid-template-columns:1fr}}
+.m-card{background:var(--surface);border:3px solid var(--line);border-radius:16px;padding:.6rem 1rem;font-size:clamp(1.65rem,5.2vw,2.5rem);font-weight:700;line-height:1.45}
+.m-card .m-label{display:block;font-size:.9rem;color:var(--ink-soft)}
+.m-in{animation:slideIn .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes slideIn{from{transform:translateX(-120%) rotate(-6deg);opacity:0}}
+.m-core{display:flex;align-items:center;justify-content:center;gap:.2rem;position:relative}
+.gearsvg{width:86px;height:86px;animation:spin 7s linear infinite}
+.gearsvg.small{width:58px;height:58px;animation-direction:reverse;margin-left:-14px;margin-top:30px}
+.machine.run .gearsvg{animation-duration:.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.m-dial{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;font-weight:700;font-size:1.15rem}
+.belt{border:3px solid var(--line);border-radius:16px;padding:.7rem .7rem 1.2rem;position:relative;
+  background:repeating-linear-gradient(90deg,#4A4560 0 16px,#5E5978 16px 32px)}
+.belt::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:8px;border-radius:999px;
+  background:repeating-linear-gradient(90deg,#2A2346 0 8px,#8F8AA8 8px 16px)}
+.machine.run .belt{animation:belt .45s linear infinite}
+@keyframes belt{to{background-position:32px 0}}
+.m-out.done{animation:bump .5s ease}
+@keyframes bump{40%{transform:translateX(14px) scale(1.04)}}
+.slot{display:inline-block;min-width:1.7em;text-align:center;border:3px dashed var(--plum);border-radius:10px;background:var(--plum-soft);color:var(--plum);line-height:1.2}
+.slot.filled{border-style:solid;border-color:var(--line);background:var(--sun);color:var(--mark-ink);animation:popin .4s}
+.puff{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--line);opacity:.95;pointer-events:none;animation:puff 1.2s ease-out forwards}
+@keyframes puff{to{transform:translate(var(--px),-90px) scale(1.8);opacity:0}}
+.tiles{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+.tile{width:5.4rem;height:5.4rem;border-radius:50%;border:3px solid var(--line);background:var(--sun);color:var(--mark-ink);font-size:2rem;font-weight:700;
+  box-shadow:0 6px 0 var(--line);transition:transform .12s, box-shadow .12s, opacity .2s}
+.tile:hover{transform:translateY(-4px)}
+.tile:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.tile.used{opacity:.3;pointer-events:none;text-decoration:line-through}
+.tile.bad{animation:shake .45s}
+
+/* ---------- 3 Wer spricht ---------- */
+.stage{position:relative;border:3px solid var(--line);border-radius:28px;overflow:hidden;padding:4.4rem .8rem 1rem;box-shadow:0 8px 0 var(--line);
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--sun) 40%,var(--surface)) 0%,var(--surface-2) 60%)}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;border-bottom:3px solid var(--line);
+  background:repeating-linear-gradient(90deg,#B3263E 0 26px,#8E1C31 26px 52px)}
+.stage .floorline{position:absolute;left:0;right:0;bottom:0;height:22px;border-top:3px solid var(--line);background:repeating-linear-gradient(90deg,#C99560 0 40px,#B88350 40px 80px)}
+.hang{display:flex;justify-content:center;position:relative;z-index:1}
+.wordcard{position:relative;display:inline-block;background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:.3rem 1.6rem;
+  font-size:clamp(3rem,10vw,4.8rem);font-weight:700;box-shadow:0 6px 0 var(--line);transform-origin:50% -60px;animation:swing 3.2s ease-in-out infinite}
+.wordcard::before,.wordcard::after{content:"";position:absolute;top:-46px;width:3px;height:46px;background:var(--line)}
+.wordcard::before{left:22%} .wordcard::after{right:22%}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.wordcard.enter{animation:dropIn .6s cubic-bezier(.2,1.5,.4,1) both, swing 3.2s ease-in-out .6s infinite}
+@keyframes dropIn{from{transform:translateY(-140px)}}
+.kids{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:.4rem .8rem;margin:1rem 0 1.2rem}
+.kid{position:relative;border:0;background:none;padding:2.8rem 0 .4rem;display:flex;flex-direction:column;align-items:center;border-radius:20px}
+.kid::before{content:"";position:absolute;inset:1.6rem .2rem 0;border-radius:50% 50% 20px 20px;background:radial-gradient(ellipse at 50% 30%,rgba(255,212,59,.75),transparent 70%);opacity:0;transition:opacity .3s}
+.kid.yes::before{opacity:1}
+.kid .sign{margin-top:-.45rem;position:relative}
+.kid .kbub{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--sun);color:var(--mark-ink);border:3px solid var(--line);
+  border-radius:14px;padding:.05rem .6rem;font-weight:700;white-space:nowrap;font-size:1.05rem;animation:popin .4s;z-index:2}
+
+/* ---------- 4 Ballon ---------- */
+.bscreen{position:absolute;inset:0;display:flex;flex-direction:column}
+.bhud{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.4rem 1rem .6rem}
+.target{order:10;flex-basis:100%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem .8rem;background:var(--surface);border:4px solid var(--line);
+  border-radius:22px;padding:.3rem 1rem;box-shadow:0 5px 0 var(--line);font-weight:700;font-size:clamp(1.3rem,3.6vw,1.9rem)}
+.target .chip.big{font-size:clamp(1.6rem,5vw,2.4rem);padding:.1rem 1.2rem;border-width:4px}
+.target mark{padding:0 .25em;border:3px solid var(--line)}
+.target{border-color:var(--tc,var(--line));background:color-mix(in srgb,var(--tc,#fff) 14%,var(--surface))}
+.pips{display:inline-flex;gap:.4rem;margin-left:.4rem}
+.pip{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);background:var(--surface);transition:background .3s,transform .3s}
+.pip.on{background:var(--tc,var(--ok));transform:scale(1.15)}
+.sky{transition:border-color .4s,box-shadow .4s}
+.balloon.away{animation:away .5s ease-in forwards;pointer-events:none}
+@keyframes away{to{transform:var(--t) translateY(-170px) scale(.5);opacity:0}}
+.switch{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,var(--tc) 38%,rgba(20,16,50,.62));animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}}
+.sw-card{background:var(--surface);border:5px solid var(--tc);border-radius:30px;padding:.8rem 1.6rem 1.3rem;text-align:center;box-shadow:0 10px 0 var(--line);max-width:32rem;animation:popin .5s cubic-bezier(.2,1.6,.4,1) both}
+.sw-top{font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--plum)}
+.sw-who .chip.big{font-size:clamp(2.4rem,9vw,4rem);padding:.1rem 1.6rem;border-width:5px}
+.sw-end{font-size:clamp(1.2rem,3.6vw,1.7rem);font-weight:700;margin-top:.7rem;line-height:1.4}
+.sw-end mark{font-size:1.25em;padding:0 .3em;border:3px solid var(--line)}
+.target.swap{animation:flash 1s ease}
+@keyframes flash{0%{transform:scale(.6)}35%{transform:scale(1.07)}60%{box-shadow:0 0 0 16px color-mix(in srgb,var(--tc) 35%,transparent)}100%{transform:scale(1)}}
+.sky{position:relative;flex:1;min-height:0;overflow:hidden;margin:0 .6rem .6rem;border:3px solid var(--line);border-radius:28px;
+  background:linear-gradient(var(--sky-top),var(--sky-bottom));touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sunball{position:absolute;top:22px;right:28px;width:70px;height:70px;border-radius:50%;background:var(--sun-c);box-shadow:0 0 0 12px color-mix(in srgb,var(--sun-c) 30%,transparent);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 20px color-mix(in srgb,var(--sun-c) 22%,transparent)}}
+.cloud{position:absolute;background:var(--cloud);border-radius:999px;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:var(--cloud);border-radius:50%}
+.cloud::before{width:55%;height:150%;left:15%;top:-70%}
+.cloud::after{width:40%;height:120%;right:12%;top:-45%}
+.c1{width:130px;height:36px;top:18%;left:-140px;animation:drift 48s linear infinite}
+.c2{width:90px;height:26px;top:46%;left:-100px;animation:drift 62s linear infinite -20s}
+.c3{width:160px;height:42px;top:70%;left:-170px;animation:drift 75s linear infinite -45s}
+@keyframes drift{to{transform:translateX(130vw)}}
+.bird{position:absolute;top:12%;left:-60px;font-size:1.8rem;animation:birdfly 16s linear infinite;pointer-events:none}
+.bird.b2{top:30%;animation-duration:22s;animation-delay:-9s;font-size:1.4rem}
+@keyframes birdfly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(30vw) translateY(-14px)}50%{transform:translateX(60vw) translateY(6px)}100%{transform:translateX(130vw) translateY(-10px)}}
+.hill{position:absolute;bottom:-60px;left:-10%;width:120%;height:120px;border-radius:50%;background:var(--leaf);border-top:3px solid var(--line)}
+.hab{position:absolute;left:10px;bottom:30px;pointer-events:none;z-index:2;animation:bob 3s ease-in-out infinite}
+.hab.cheer{animation:jump .7s ease}
+.balloon{position:absolute;top:0;left:0;border:0;background:none;padding:0;will-change:transform;touch-action:manipulation;z-index:3}
+.balloon svg{display:block;width:100%;height:auto;overflow:visible}
+.balloon .bw{position:absolute;left:0;right:0;top:34%;text-align:center;font-weight:700;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none}
+.balloon.pop{animation:boom .3s ease-out forwards;pointer-events:none}
+@keyframes boom{60%{transform:var(--t) scale(1.35);opacity:.9}100%{transform:var(--t) scale(1.6);opacity:0}}
+.balloon.nope{pointer-events:none;filter:grayscale(1) brightness(1.1);opacity:.7}
+.spark{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none;animation:spark .6s ease-out forwards;z-index:4}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.plus{position:absolute;font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.8rem;color:#fff;text-shadow:0 3px 0 var(--line);pointer-events:none;animation:rise .9s ease-out forwards;z-index:4}
+@keyframes rise{to{transform:translateY(-60px);opacity:0}}
+.startcard{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;z-index:5}
+.startcard .merk{max-width:32rem;text-align:center}
+
+/* ---------- 5 Hotel ---------- */
+.hotel{position:relative;margin-top:4.8rem;border:3px solid var(--line);border-radius:12px 12px 8px 8px;padding:1rem .8rem 0;box-shadow:0 8px 0 var(--line);
+  background-color:var(--brick);
+  background-image:linear-gradient(var(--brick-line) 2px,transparent 2px),linear-gradient(90deg,var(--brick-line) 2px,transparent 2px);
+  background-size:44px 22px,44px 44px;background-position:0 0,22px 0}
+.hotel.rise{animation:rise2 .8s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes rise2{from{transform:translateY(60px);opacity:0}}
+.h-roof{position:absolute;left:-14px;right:-14px;bottom:calc(100% - 3px);min-height:74px;padding:.2rem .6rem;border:3px solid var(--line);border-radius:22px 22px 6px 6px;background:#3D2F5C;display:flex;justify-content:center;align-items:center}
+.h-sign{font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3.3rem);color:#FFE9A8;letter-spacing:.04em;
+  text-shadow:0 0 6px #FFD43B,0 0 14px #FF9F43;animation:neon 5s infinite}
+.h-sign b{color:#fff;background:var(--plum);border:3px solid #FFE9A8;border-radius:10px;padding:0 .45rem;margin-left:.2rem;text-shadow:none;box-shadow:0 0 12px #FFD43B}
+@keyframes neon{0%,18%,22%,60%,100%{opacity:1}20%,62%{opacity:.45}}
+.hotel.lit .h-sign{animation:none;text-shadow:0 0 10px #FFD43B,0 0 26px #FFD43B}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.6rem .8rem}
+.room{border:0;background:none;padding:.3rem .2rem 0;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.win{position:relative;width:72%;aspect-ratio:1.5;border:3px solid var(--line);border-radius:10px 10px 4px 4px;background:var(--glass);overflow:hidden;transition:background .5s, box-shadow .5s}
+.win::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--line);z-index:2}
+.win::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--line);z-index:2}
+.win .peek{position:absolute;left:50%;bottom:-70%;transform:translateX(-50%);transition:bottom .6s cubic-bezier(.2,1.5,.4,1) .2s;z-index:1}
+.room.full .win{background:#FFE08A;box-shadow:0 0 18px 4px rgba(255,212,59,.75)}
+.room.full .win .peek{bottom:-28%}
+.frame{position:relative;width:80%;aspect-ratio:.72;border:4px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;
+  background:radial-gradient(ellipse at 50% 70%,#FFF4C2,#FFC94D);perspective:500px;box-shadow:inset 0 0 0 5px var(--pc)}
+.door{position:absolute;inset:5px 5px 0 5px;border:3px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;transform-origin:0% 50%;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 85%,#fff),var(--pc) 60%,color-mix(in srgb,var(--pc) 70%,#000));
+  transition:transform .55s cubic-bezier(.3,1.3,.5,1);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12%;gap:.3rem}
+.door::before{content:"";position:absolute;left:14%;right:14%;top:44%;bottom:12%;border:3px solid rgba(0,0,0,.25);border-radius:6px}
+.door .knob{position:absolute;right:12%;top:52%;width:12px;height:12px;border-radius:50%;background:#FFD43B;border:2px solid var(--line)}
+.door .plate{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:0 .35rem;font-weight:700;font-size:1.1rem;white-space:normal;text-align:center;line-height:1.15}
+.room.open .door{transform:rotateY(-108deg)}
+.room.bad .frame{animation:shake .45s}
+.room.now .frame{outline:5px solid var(--sun);outline-offset:3px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{outline-offset:7px}}
+.nameplate{min-width:80%;text-align:center;min-height:1.9em;font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:700;background:var(--surface);border:3px solid var(--line);border-radius:10px;padding:0 .4rem;margin-bottom:.5rem}
+.nameplate.fill{animation:popin .4s}
+.h-ground{margin:0 -.8rem;border-top:3px solid var(--line);height:16px;background:#7A6A8E}
+.lobby{margin-top:1.2rem;border:3px solid var(--line);border-radius:22px;padding:.9rem 1rem 1.1rem;box-shadow:0 6px 0 var(--line);
+  background:var(--lobby);background-image:linear-gradient(45deg,rgba(0,0,0,.05) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.05) 75%),linear-gradient(45deg,rgba(0,0,0,.05) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.05) 75%);
+  background-size:40px 40px;background-position:0 0,20px 20px}
+.lobby h3{margin:0;font-size:1.4rem}
+.guests{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.7rem}
+.gcard{position:relative;border:3px solid var(--line);background:var(--surface);border-radius:14px 14px 14px 4px;padding:.4rem 1rem .4rem .6rem;font-size:clamp(1.8rem,5vw,2.3rem);font-weight:700;
+  box-shadow:0 5px 0 var(--line);transition:transform .15s;display:inline-flex;align-items:center;gap:.35rem}
+.gcard .bag{font-size:1.2rem}
+.gcard.sel{background:var(--sun);color:var(--mark-ink);transform:translateY(-8px) rotate(-3deg);animation:wiggle .6s ease-in-out infinite}
+@keyframes wiggle{50%{transform:translateY(-8px) rotate(3deg)}}
+.gcard.gone{visibility:hidden}
+.verbpick{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+
+/* ---------- 0 Lern-Show: Startkarte ---------- */
+.showcard{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:1rem;text-align:left;margin:0 0 1.6rem;
+  border:3px solid var(--line);border-radius:30px;padding:1rem 1.4rem;box-shadow:0 8px 0 var(--line);
+  background:linear-gradient(115deg,color-mix(in srgb,#E5533D 28%,var(--surface)) 0%,color-mix(in srgb,#FFD43B 45%,var(--surface)) 100%);transition:transform .12s,box-shadow .12s}
+.showcard:hover{transform:translateY(-3px)}
+.showcard:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
+.sc-txt{flex:1;display:flex;flex-direction:column;gap:.25rem}
+.sc-kick{align-self:flex-start;background:var(--plum);color:#fff;border:3px solid var(--line);border-radius:999px;padding:0 .7rem;font-weight:700;font-size:.95rem}
+.showcard h2{margin:.1rem 0 0;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.05}
+.showcard p{margin:0;font-size:1.1rem;line-height:1.35}
+.sc-done{align-self:flex-start;font-weight:700;font-size:.95rem;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:0 .6rem}
+.sc-go{flex:none;width:4rem;height:4rem;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:#fff;border:3px solid var(--line);font-size:1.6rem;box-shadow:0 5px 0 var(--line)}
+
+/* ---------- 0 Lern-Show: Rahmen ---------- */
+.pres{position:absolute;inset:0;display:flex;flex-direction:column}
+.pres-top{display:flex;align-items:center;gap:.5rem;padding:.2rem 1rem .5rem;flex-wrap:wrap}
+.pres-top h2{margin:0;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.3rem;color:var(--plum)}
+.pres-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:.2rem 1rem 1.4rem}
+.slide{max-width:1100px;margin:0 auto;animation:sIn .45s ease both}
+.slide.back{animation-name:sInB}
+@keyframes sIn{from{opacity:0;transform:translateX(50px)}}
+@keyframes sInB{from{opacity:0;transform:translateX(-50px)}}
+.s-title{margin:.1rem 0 .7rem;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.05;color:var(--plum)}
+.s-big{font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.5;margin:.6rem 0}
+.ask{display:flex;gap:.7rem;align-items:center;margin-top:1.4rem;padding:.7rem 1rem;border:3px dashed var(--plum);border-radius:18px;background:var(--plum-soft);font-size:1.2rem;line-height:1.4}
+.ask-i{font-size:1.8rem}
+.pres-nav{display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));border-top:3px solid var(--line);background:var(--surface)}
+.navbtn{flex:none;width:4.2rem;height:4.2rem;border-radius:50%;border:3px solid var(--line);background:var(--surface);font-size:1.7rem;box-shadow:0 5px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.navbtn.next{background:var(--plum);color:#fff;width:auto;min-width:4.2rem;border-radius:999px;padding:0 1.4rem;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.35rem}
+.navbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.navbtn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:0 5px 0 var(--line)}
+.sdots{flex:1;display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap}
+.sdot{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);background:var(--surface);padding:0;transition:transform .2s}
+.sdot.done{background:var(--ok)}
+.sdot.now{background:var(--sun);transform:scale(1.3)}
+.pimg{display:block;max-width:100%;max-height:150px;object-fit:contain;margin:0 auto}
+.center{text-align:center}
+
+/* Personen-Knöpfe */
+.pbtn{border:3px solid var(--line);border-left:12px solid var(--pc);background:color-mix(in srgb,var(--pc) 20%,var(--surface));border-radius:999px;padding:.35rem 1.1rem;
+  font-weight:700;font-size:clamp(1.2rem,3.4vw,1.6rem);box-shadow:0 5px 0 var(--line);transition:transform .1s,box-shadow .1s,background .2s,color .2s}
+.pbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.pbtn.on{background:var(--pc);color:#fff}
+.pbtn.lg{font-size:clamp(1.5rem,4.4vw,2.1rem);padding:.5rem 1.7rem}
+.pbtns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin:1rem 0}
+.vsel{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin:.6rem 0;font-weight:700;font-size:1.15rem}
+.pill.on{background:var(--sun);color:var(--mark-ink)}
+.opt.sel{background:var(--sun);color:var(--mark-ink)}
+.opt.bad{animation:shake .45s}
+
+/* Folie: Tunwort-Karten */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:.4rem}
+.act{border:0;background:none;padding:0;perspective:900px;height:190px}
+.act .in{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.act.flip .in{transform:rotateY(180deg)}
+.act .fa,.act .ba{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.4rem;
+  border:3px solid var(--line);border-radius:22px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 6px 0 var(--line)}
+.act .fa{background:var(--surface)}
+.act .ba{background:var(--sun);color:var(--mark-ink);transform:rotateY(180deg);font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700}
+.act .ba small{font-size:1rem;opacity:.75}
+.act .pic{font-size:4.6rem;line-height:1}
+.act .pic.sm{font-size:2.2rem}
+.act .q{font-size:1.05rem;color:var(--ink-soft)}
+.act .pimg{max-height:120px}
+.act .pimg.sm{max-height:56px}
+@media (max-width:560px){.act{height:160px}.act .pic{font-size:3.6rem}}
+
+/* Folie: Wortwolke */
+.wcloud{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;padding:1.2rem;border:3px solid var(--line);border-radius:28px;background:var(--surface-2)}
+.wcloud .opt.ok{background:var(--ok);color:#fff;pointer-events:none;transform:none}
+.wcloud .opt.nope{opacity:.3;pointer-events:none;transform:none}
+
+/* Folie: Grundform */
+.gfrow{display:flex;flex-wrap:wrap;gap:.8rem;margin:.4rem 0 1.2rem}
+.gfrow .opt{font-size:clamp(1.4rem,4vw,1.9rem)}
+.eqbox{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
+@media (max-width:640px){.eqbox{grid-template-columns:1fr}}
+.eqcard{background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:.7rem 1.1rem 1rem;box-shadow:0 6px 0 var(--line);text-align:center}
+.tagl{display:block;font-size:1rem;font-weight:700;color:var(--ink-soft)}
+.eqv{display:block;font-size:clamp(2.2rem,7vw,3.6rem);font-weight:700;line-height:1.35}
+.eqsign{font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(3rem,9vw,5rem);color:var(--plum);text-align:center}
+.eqsign.pop{animation:popin .45s}
+.gfsign{display:inline-block;margin-top:1.2rem;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.15;
+  background:var(--surface);border:4px solid var(--line);border-radius:12px;padding:.4rem 1.2rem;box-shadow:0 6px 0 var(--line);transform:rotate(-4deg);color:var(--plum)}
+.gfsign.show{animation:stampIn2 .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn2{from{transform:rotate(-4deg) scale(2.2);opacity:0}}
+
+/* Folie: Sätze vergleichen */
+.pairs{display:grid;gap:1rem}
+.pairbox{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border:3px solid var(--plum);border-radius:22px;padding:.8rem 1rem;background:var(--surface)}
+@media (max-width:640px){.pairbox{grid-template-columns:1fr}}
+.half{display:flex;align-items:center;gap:.7rem}
+.mini{font-size:2.1rem;flex:none;white-space:nowrap}
+.half .pimg{max-height:90px;max-width:120px;margin:0}
+.half p{margin:0;font-size:clamp(1.5rem,4.2vw,2.2rem);line-height:1.3}
+.cmp{display:grid;gap:.8rem;margin:1rem 0;padding:1rem;border:3px solid var(--line);border-radius:22px;background:var(--surface-2)}
+.cmprow{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.cmprow .chip{min-width:4.5rem}
+.lboxes{display:inline-flex;gap:5px;flex-wrap:wrap}
+.lbox{display:inline-grid;place-items:center;min-width:1.35em;height:1.6em;padding:0 .1em;border:3px solid var(--line);border-radius:10px;background:var(--surface);
+  font-weight:700;font-size:clamp(1.6rem,5vw,2.6rem);transition:background .35s,transform .35s,color .35s}
+.lbox.st.lit{background:color-mix(in srgb,var(--ok) 38%,var(--surface))}
+.lbox.en.lit{background:var(--sun);color:var(--mark-ink);transform:translateY(-8px)}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:1.15rem;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:26px;height:26px;border:3px solid var(--line);border-radius:7px;display:inline-block}
+.ansrow{display:grid;gap:.6rem;margin-top:.8rem}
+.ansrow .opt{font-size:clamp(1.3rem,3.6vw,1.7rem);text-align:left;padding:.35rem 1.2rem}
+
+.vword .lt{font-size:.95em;min-width:1.1em}
+.wq{border:3px solid var(--plum);border-radius:22px;padding:.6rem 1.1rem;background:var(--surface)}
+.wq p{margin:.3rem 0;font-size:clamp(1.4rem,3.8vw,2rem);font-weight:700;line-height:1.5}
+.stm{border-radius:8px;padding:0 .08em;transition:background .5s}
+.stm.lit{background:color-mix(in srgb,var(--ok) 38%,var(--surface))}
+
+/* Folie: Verb-Zug */
+.zsent{text-align:center;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;margin:.4rem 0 .4rem;display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap}
+.train{display:flex;justify-content:center;align-items:flex-end;margin-top:4.6rem}
+.loco,.wagon{position:relative;border:4px solid var(--line);padding:.3rem 1.4rem 1.8rem;font-size:clamp(2.6rem,9vw,4.6rem);font-weight:700;line-height:1.1;box-shadow:0 6px 0 var(--line);text-align:center}
+.loco{background:color-mix(in srgb,var(--ok) 32%,var(--surface));border-radius:40px 14px 10px 10px}
+.loco::before{content:"";position:absolute;left:24px;top:-44px;width:30px;height:40px;background:var(--line);border-radius:8px 8px 0 0}
+.loco::after{content:"";position:absolute;left:14px;top:-76px;width:40px;height:28px;border-radius:50%;background:var(--surface);border:3px solid var(--line);animation:smoke 2s ease-out infinite}
+@keyframes smoke{to{transform:translate(-24px,-22px) scale(1.5);opacity:0}}
+.wagon{margin-left:24px;background:color-mix(in srgb,var(--pc,#FFD43B) 45%,var(--surface));border-radius:14px 14px 10px 10px;min-width:3.2em}
+.wagon::before{content:"";position:absolute;left:-28px;top:58%;width:26px;height:10px;background:var(--line);border-radius:4px}
+.wagon.out{animation:wout .3s ease-in forwards}
+.wagon.in{animation:win .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes wout{to{transform:translateX(130%);opacity:0}}
+@keyframes win{from{transform:translateX(140%);opacity:0}}
+.swapA{display:inline-block;animation:popin .45s}
+.wheels{position:absolute;left:12%;right:12%;bottom:-20px;display:flex;justify-content:space-between;pointer-events:none}
+.wheels i{width:34px;height:34px;border-radius:50%;background:#4A4560;border:4px solid var(--line);box-shadow:inset 0 0 0 6px #8F8AA8}
+.rails{height:10px;margin:18px 0 .6rem;border-top:4px solid var(--line);background:repeating-linear-gradient(90deg,#8F8AA8 0 12px,transparent 12px 30px)}
+
+/* Folie: Tabelle bauen / gleiche Endungen */
+.btab{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.9rem 1.4rem}
+.btab .erow{font-size:clamp(1.5rem,4vw,2.1rem);padding:.2rem .4rem}
+.erow.now{outline:4px solid var(--sun);outline-offset:4px;border-radius:12px;background:color-mix(in srgb,var(--sun) 22%,transparent)}
+.stsw{display:inline-block}
+mark.glow{animation:glowE .9s ease}
+@keyframes glowE{50%{box-shadow:0 0 0 8px rgba(255,212,59,.65)}}
+
+.btab.c8{gap:.5rem 1.2rem;margin:.4rem 0}
+.btab.c8 .erow{font-size:clamp(1.3rem,3vw,1.8rem);padding:.1rem .4rem}
+.btab .erow > span{white-space:nowrap}
+#tl8 .tile{width:4.6rem;height:4.6rem;font-size:1.7rem}
+
+.gbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
+.gbar .big{font-size:1.2rem;padding:.5rem 1.4rem}
+
+/* Folie: Merkkasten */
+.bookbox{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;border:3px solid var(--line);border-radius:24px;padding:1rem 1.3rem;
+  background:color-mix(in srgb,#9FD3E8 35%,var(--surface));box-shadow:0 8px 0 var(--line)}
+@media (max-width:700px){.bookbox{grid-template-columns:1fr}}
+.bookbox h3{margin:0;font-size:1.5rem}
+.bb-gf{font-size:1.5rem;margin:.3rem 0 .5rem}
+.bb-right{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.bb-right .gfsign{margin-top:0}
+.bbt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:.3rem 1.2rem}
+.rowb{border:3px solid transparent;border-left:10px solid var(--pc);background:none;border-radius:14px;padding:.25rem .5rem;text-align:left;font-weight:700;font-size:clamp(1.3rem,3.4vw,1.7rem);transition:background .25s}
+.rowb:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.rowb.tw{background:var(--surface);border-color:var(--line);animation:popin .4s}
+.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin-top:1.2rem}
+.twin{border:3px solid var(--line);border-radius:18px;padding:.6rem 1rem;background:var(--surface);font-size:1.25rem;line-height:1.6}
+.siebox{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border:3px solid var(--line);border-radius:18px;padding:.7rem 1rem;background:var(--surface);font-size:1.25rem}
+.sieout{font-weight:700;font-size:1.35rem}
+
+/* Folie: Personen */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:.5rem 0 .8rem}
+.whob{display:flex;flex-direction:column;align-items:center;gap:.2rem;border:3px solid var(--line);border-top:10px solid var(--pc);border-radius:20px;background:var(--surface);padding:.5rem .4rem .7rem;box-shadow:0 5px 0 var(--line)}
+.whob .wl{font-family:"Grandstander",sans-serif;font-weight:900;font-size:clamp(1.4rem,3.6vw,1.9rem);color:var(--pc)}
+.whob .wt{font-size:1.05rem;line-height:1.3;text-align:center;min-height:2.6em;opacity:.25;transition:opacity .4s}
+.whob.on .wt{opacity:1}
+.whob.on{background:color-mix(in srgb,var(--pc) 14%,var(--surface))}
+.wbig{width:auto;margin-left:auto!important;margin-right:auto!important;text-align:center;font-family:"Grandstander",sans-serif;font-weight:900;font-size:clamp(2.4rem,7vw,4rem);line-height:1.2;min-height:1.4em;margin:.2rem 0 .5rem;border:4px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:0 6px 0 var(--line);padding:.2rem .6rem}
+.wbig .wbig-hint{font-size:.5em;font-weight:700;color:var(--ink-soft)}
+.who{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:.5rem!important}
+@media (max-width:700px){.who{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.whob{padding:.3rem .2rem .5rem!important}
+.whob .wl{font-size:clamp(1rem,2.6vw,1.5rem)!important}
+.whob.sel{outline:5px solid var(--pc);outline-offset:3px}
+.wover{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin:.4rem 0 .8rem}
+.wcol{display:grid;gap:.4rem}
+.wrow{display:flex;align-items:baseline;gap:.5rem;border:3px solid var(--line);border-left:12px solid var(--pc);border-radius:14px;background:var(--surface);padding:.25rem .8rem;font-size:clamp(1.4rem,3.6vw,2.1rem);font-weight:800;opacity:.35;transition:opacity .4s}
+.wrow.on{opacity:1}
+.wrow:not(.on) .wv{visibility:hidden}
+.wrow .wp{color:var(--pc);min-width:5.2em}
+.sie2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.3rem 0 .7rem}
+.siec{border:3px solid var(--line);border-radius:20px;background:var(--surface);padding:.5rem .8rem;text-align:center;font-size:clamp(1.05rem,2.6vw,1.35rem);box-shadow:0 5px 0 var(--line)}
+.siec.one{border-top:10px solid #E5533D}.siec.many{border-top:10px solid #0F8FA8}
+.sie-e{font-size:2rem}.sie-f{font-family:"Grandstander",sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);margin-top:.2rem}
+.sieq{text-align:center;margin:.4rem 0;width:100%;align-self:stretch}
+.sie-pic{font-size:clamp(3rem,9vw,4.8rem);line-height:1.1}
+.sie-who{font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:800}
+.sie-ask{font-size:1.2rem;color:var(--ink-soft);margin-top:.2rem}
+.sie-done{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;padding:1rem}
+#sieo{justify-content:center;width:100%}
+#sieo .opt{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+#sieo .opt.ok{background:var(--ok);color:#fff}
+#sieo .opt.ok mark{background:#fff}
+/* Folie: Personalform */
+.pfrow{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.pfbox{background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:.6rem 1.2rem .9rem;box-shadow:0 6px 0 var(--line);text-align:center;min-width:14rem}
+.pfbig{font-family:"Grandstander",sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:1.15}
+.pfarrow{font-size:2.6rem;font-weight:900}
+.pfparts{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.pfparts span{font-size:.95rem;font-weight:700;border-radius:999px;padding:.1rem .6rem;border:2px solid var(--line)}
+.pp-p{background:#DCEBFF;color:#1F4FA8}.pp-s{background:#D9F2DE;color:#1D6B3A}.pp-e{background:#FFE1E1;color:#C8202A}
+.pfper{color:#2F5FC0}.pfstm{color:var(--ink)}
+.pflist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.3rem .8rem;margin-top:.6rem;font-size:1.35rem;font-weight:700}
+.pflist div{opacity:.2;transition:opacity .4s}.pflist div.on{opacity:1}
+/* Folie: Abschluss */
+.recap{display:grid;gap:.9rem;margin-bottom:1rem}
+.rc{display:flex;align-items:center;gap:1rem;border:3px solid var(--line);border-radius:22px;padding:.8rem 1.1rem;background:var(--surface);box-shadow:0 6px 0 var(--line);animation:sIn .5s ease both}
+.rc:nth-child(2){animation-delay:.15s}
+.rc:nth-child(3){animation-delay:.3s}
+.rc:nth-child(4){animation-delay:.45s}
+.rc:nth-child(5){animation-delay:.6s}
+.rc .num{flex:none;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--sun);border:3px solid var(--line);display:grid;place-items:center;
+  font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.4rem;color:var(--mark-ink)}
+.rc p{margin:0;flex:1;font-size:clamp(1.2rem,3.2vw,1.55rem);line-height:1.4}
+.rc-e{font-size:2.2rem}
+
+/* ---------- Gruppen-Modus ---------- */
+.grpbtn{background:#2F80ED}
+.gscreen{position:absolute;inset:0;display:flex;flex-direction:column}
+.gtop{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.2rem 1rem .5rem}
+.gtop h2{margin:0;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.4rem;color:var(--plum)}
+.gsplit{flex:1;min-height:0;display:flex;gap:.6rem;padding:0 .6rem .6rem}
+.gpane{flex:1;min-width:0;display:flex;flex-direction:column;border:5px solid var(--gc);border-radius:22px;overflow:hidden;background:var(--page);box-shadow:0 6px 0 var(--line)}
+.glabel{background:var(--gc);color:#fff;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.4rem;text-align:center;padding:.2rem}
+.gpane iframe{flex:1;width:100%;border:0;display:block;background:var(--page)}
+body.team .top{display:none}
+body.team [data-back]{display:none}
+body.team .screen{padding:.4rem .6rem 2rem}
+body.team .bubble{font-size:1.1rem;padding:.5rem .9rem}
+body.team .ghead{margin:.1rem 0 .5rem}
+body.team .hotel{margin-top:4.2rem}
+body.team .win{width:60%}
+body.team .frame{width:70%}
+body.team .gcard{font-size:clamp(1.4rem,3.2vw,1.9rem);padding:.2rem .7rem .2rem .5rem}
+body.team .lobby{margin-top:.8rem;padding:.6rem .8rem .8rem}
+body.team .sentence,body.team .psent{font-size:clamp(1.6rem,4.6vw,2.6rem)}
+
+/* ---------- Gruppen bilden ---------- */
+.gmem{font-family:"Andika",sans-serif;font-weight:700;font-size:.85rem;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .6rem}
+.gsetup{border:3px solid var(--line);border-radius:28px;padding:1rem 1.3rem 1.4rem;background:var(--surface);box-shadow:0 8px 0 var(--line)}
+.gsetup h3{margin:.4rem 0 .7rem;font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.5rem;color:var(--plum)}
+.gsetup h3:not(:first-child){margin-top:1.4rem}
+.gnames{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.gname{flex:1;min-width:220px;display:flex;align-items:center;gap:.7rem;border:4px solid var(--gc);border-radius:22px;padding:.6rem 1rem;
+  background:color-mix(in srgb,var(--gc) 16%,var(--surface));font-size:clamp(1.3rem,3.4vw,1.9rem);animation:popin .45s}
+.gname .ge{font-size:2.6rem}
+.vs{font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.8rem;color:var(--plum)}
+.gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.gopt{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;text-align:left;border:3px solid var(--line);border-radius:22px;padding:.9rem 1.1rem;
+  background:var(--surface-2);box-shadow:0 6px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.gopt:hover{transform:translateY(-3px)}
+.gopt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.gopt .go-i{font-size:2.6rem;line-height:1}
+.gopt b{font-size:1.35rem}
+.gopt small{font-size:1rem;color:var(--ink-soft)}
+.present{border:3px dashed var(--plum);border-radius:20px;padding:.7rem 1rem;background:var(--plum-soft);margin-bottom:1rem;display:grid;gap:.5rem}
+.present > .pill{justify-self:start}
+.present.locked .kchip{pointer-events:none;opacity:.6}
+.kchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.kchip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:.1rem .7rem;font-weight:700;font-size:1rem}
+.kchip.off{opacity:.4;text-decoration:line-through;background:transparent}
+.kta{width:100%;min-height:16rem;font:inherit;font-size:1.1rem;border:3px solid var(--line);border-radius:14px;padding:.6rem;background:var(--surface);color:var(--ink)}
+.slotm{position:relative;max-width:760px;margin:0 auto;border:5px solid #4A4560;border-radius:34px;padding:0 1.2rem 1.2rem;
+  background:linear-gradient(#E8E6F0,#C9C5D8);box-shadow:0 10px 0 #4A4560,inset 0 3px 0 rgba(255,255,255,.7);overflow:visible}
+.sm-lights{display:flex;justify-content:center;gap:1.4rem;padding:.6rem;margin:0 -1.2rem;border-radius:28px 28px 0 0;background:linear-gradient(#F26A6A,#C93A3A);border-bottom:4px solid #8E2525}
+.sm-lights i{width:20px;height:20px;border-radius:50%;background:#E8C766;border:2px solid #8E6A1A}
+.slotm.run .sm-lights i{animation:lampY .2s steps(1) infinite alternate}
+.slotm.run .sm-lights i:nth-child(2){animation-delay:.1s}
+.sm-title{margin:1rem auto .9rem;max-width:90%;text-align:center;background:linear-gradient(#FFE38A,#F2C14E);border:4px solid #C8962C;border-radius:999px;
+  padding:.4rem 1rem;font-family:"Grandstander",sans-serif;font-weight:900;letter-spacing:.12em;color:#5A3A0A;font-size:clamp(1rem,3vw,1.5rem)}
+.sm-win{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;background:#3A3550;border-radius:22px;padding:.9rem;border:4px solid #2A2346}
+.reel{border-radius:14px;overflow:hidden;border:4px solid #2A2346;background:#fff}
+.reel-h{background:color-mix(in srgb,var(--gc) 25%,#fff);color:#2A2346;font-weight:700;text-align:center;padding:.2rem .4rem;font-size:clamp(.95rem,2.4vw,1.2rem);border-bottom:3px solid color-mix(in srgb,var(--gc) 50%,#fff)}
+.reel-b{height:6.2rem;display:grid;place-items:center;background:repeating-linear-gradient(#fff 0 16px,#F1EFF7 16px 32px);overflow:hidden}
+.rn{font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:clamp(1.8rem,5.5vw,3rem);color:var(--gc);white-space:nowrap}
+.reel-b.spin .rn{filter:blur(1.6px);animation:rollY .09s linear infinite}
+@keyframes rollY{from{transform:translateY(-35%)}to{transform:translateY(35%)}}
+.reel-b.land .rn{animation:landIn .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes landIn{0%{transform:translateY(-60%) scale(.8)}100%{transform:none}}
+.sm-bar{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;background:#F4F3F8;border:3px solid #A9A4BC;border-radius:999px;padding:.4rem .9rem}
+.sm-dots{display:flex;gap:.5rem}
+.sm-dots i{width:18px;height:18px;border-radius:50%;background:#D5D2E0;border:2px solid #8F8AA8}
+.sm-dots i.on{background:#FFD43B;border-color:#C8962C}
+.sm-slot{width:110px;height:12px;border-radius:999px;background:#2A2346}
+.lever{position:absolute;right:-46px;top:34%;width:50px;height:150px;border:0;background:none;padding:0}
+.lever .stick{position:absolute;left:21px;bottom:0;width:10px;height:120px;border-radius:6px;background:linear-gradient(90deg,#8F8AA8,#E8E6F0,#8F8AA8);transform-origin:50% 100%;transform:rotate(18deg)}
+.lever .ball{position:absolute;left:4px;top:0;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A9A,#D8343A 60%,#9E1F24);border:3px solid #7A1A1E;
+  transform-origin:22px 142px;transform:rotate(18deg)}
+.lever.pull .stick,.lever.pull .ball{animation:yank .6s ease}
+@keyframes yank{40%{transform:rotate(18deg) scaleY(.35)}}
+.lever.pull .ball{animation:yankB .6s ease}
+@keyframes yankB{40%{transform:rotate(18deg) translateY(78px)}}
+@media (max-width:820px){.lever{right:-20px}}
+.gboxes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
+@media (max-width:620px){.gboxes{grid-template-columns:1fr}}
+.gbox{border:4px solid var(--gc);border-radius:24px;padding:.7rem 1rem 1rem;background:color-mix(in srgb,var(--gc) 13%,var(--surface));min-height:9rem}
+.gbox-h{display:flex;justify-content:space-between;align-items:center;font-family:"Grandstander",sans-serif;font-weight:900;font-size:1.35rem;margin-bottom:.6rem}
+.gcnt{font-size:1.1rem;color:var(--ink-soft)}
+.gmembers{display:flex;flex-wrap:wrap;gap:.5rem}
+.mchip{border:3px solid var(--gc);background:var(--surface);color:var(--ink);border-radius:999px;padding:.15rem .9rem;font-weight:700;font-size:1.2rem;animation:popin .45s}
+
+/* ---------- overlay ---------- */
+.overlay{position:fixed;inset:0;background:var(--overlay);display:grid;place-items:center;padding:1rem;z-index:50}
+.endcard{background:var(--surface);border:3px solid var(--line);border-radius:30px;padding:1.5rem;max-width:36rem;width:100%;max-height:100%;overflow:auto;
+  text-align:center;box-shadow:0 10px 0 var(--line);animation:popin .45s ease}
+.endcard h2{font-family:"Grandstander","Comic Sans MS",sans-serif;font-weight:900;font-size:1.9rem;margin:.3rem 0;color:var(--plum)}
+.endcard .merk{text-align:left}
+.bigstars{font-size:3rem;letter-spacing:.15em;margin:.3rem 0}
+.bigstars span{display:inline-block;animation:popin .5s ease both}
+.bigstars span:nth-child(2){animation-delay:.2s}
+.bigstars span:nth-child(3){animation-delay:.4s}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%) translateY(160%);
+  background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:.6rem 1.1rem;font-size:1.12rem;font-weight:700;
+  box-shadow:0 5px 0 var(--line);transition:transform .25s;z-index:60;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (max-width:560px){
+  .bubble{font-size:1.12rem}
+  .tile{width:4.1rem;height:4.1rem;font-size:1.4rem}
+  .sunball{width:50px;height:50px}
+  .h-sign{font-size:1.6rem;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .confetti{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" aria-label="Zur Startseite"><span id="brandTuki"></span>Verben verändern sich</button>
+  <span class="spacer"></span>
+  <span class="pill static" id="starTotal">⭐ 0 / 15</span>
+  <button class="pill" id="tipBtn">💡 Merkkasten</button>
+  <button class="pill" id="muteBtn" aria-label="Ton an oder aus">🔊</button>
+</header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* Kopie der eigenen Datei – für den Gruppen-Modus (zwei Spiele nebeneinander) */
+const SELF_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+const TEAM = window.TEAM || null;
+
+/* ================= Eigene Bilder =================
+   Hier können später eigene Bilder eingesetzt werden (data:-URL oder Bild-Adresse).
+   Ist ein Eintrag leer, zeigt die App die gezeichnete Figur oder ein Emoji. */
+const IMG = {
+  tuki:"",                                   // Maskottchen Tuki
+  ich:"", du:"", er:"", wir:"", ihr:"", sie:"", // die 6 Personen-Figuren
+  spielen:"", malen:"", laufen:"", singen:"", lachen:"", springen:"", schlafen:"", essen:"", // Tunwort-Karten
+  "wir-spielen":"", "ich-spiele":"", "wir-fahren":"", "ich-fahre":"",  // Satzvergleich (Buch S. 42, Aufgabe 2)
+  lena:"", kinder:""                         // sie = eine Person / sie = viele
+};
+const img = (k, fallback, cls="") => IMG[k] ? `<img class="pimg ${cls}" src="${IMG[k]}" alt="">` : fallback;
+
+/* ================= Grundlagen ================= */
+const P = {
+  ich:{l:"ich", pr:"ich", e:"e",  c:"#E5533D", acc:"bow"},
+  du: {l:"du",  pr:"du",  e:"st", c:"#2F80ED", acc:"cap"},
+  er: {l:"er / sie / es", pr:"er", e:"t", c:"#2E9E5B", acc:"scarf"},
+  wir:{l:"wir", pr:"wir", e:"en", c:"#E08A00", acc:"shades"},
+  ihr:{l:"ihr", pr:"ihr", e:"t",  c:"#8E44AD", acc:"wizard"},
+  sie:{l:"sie (viele)", pr:"sie", e:"en", c:"#0F8FA8", acc:"phones"}
+};
+const ORDER = ["ich","du","er","wir","ihr","sie"];
+const ENDS = ["e","st","t","en"];
+const WHO = {e:"ich", st:"du", t:"er / sie / es und zu ihr", en:"wir und zu sie (viele)"};
+const FITS = {e:["ich"], st:["du"], t:["er","ihr"], en:["wir","sie"]};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const chip = (p, cls="") => `<span class="chip ${cls}" style="--pc:${P[p].c}">${P[p].l}</span>`;
+const vf = (stem, end) => `${stem}<mark>${end}</mark>`;
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function table(stem, persons=ORDER){
+  return `<div class="etable">${persons.map(p=>`<div class="erow">${chip(p)}<span>${P[p].pr} ${vf(stem,P[p].e)}</span></div>`).join("")}</div>`;
+}
+function endList(){ return `<div class="etable">${ORDER.map(p=>`<div class="erow">${chip(p)}<span>… <mark>-${P[p].e}</mark></span></div>`).join("")}</div>`; }
+function explain(p, who){
+  const w = who ? ` (${who})` : "";
+  if(p === "wir") return `Bei <b>wir</b> steht die Grundform. Grundform = Wir-Form!`;
+  if(p === "sie") return `Bei <b>sie (viele)</b>${w} endet das Verb auf <mark>-en</mark>, genau wie bei wir.`;
+  return `Bei <b>${P[p].l}</b>${w} endet das Verb auf <mark>-${P[p].e}</mark>.`;
+}
+
+/* 110 regelmäßige Verben: alle Formen = Wortanfang + Endung (geprüft) */
+const VERBS = ["spiel","mal","hol","such","spring","hör","koch","sag","bau","lach","sing","trink","kauf","mach","tipp","feg","geh","komm","schwimm","ruf",
+"schreib","flieg","zeig","frag","lern","wohn","turn","hüpf","wink","zähl","kleb","pack","leg","stell","bring","denk","lieb","hoff","renn","bleib",
+"steig","lieg","kling","zieh","steh","fühl","spül","träum","räum","schau","kämm","dreh","säg","schieb","lob","tob","kämpf","klopf","pflück","drück",
+"schmück","schluck","weck","deck","steck","schmeck","brauch","tauch","pfeif","greif","schaff","wein","schrei","roll","füll","bell","wähl","erzähl","zahl","strahl",
+"gähn","bohr","spür","probier","trainier","schenk","dank","park","merk","häng","schwing","hup","rühr","führ","kehr","frier","verlier","heb","wieg","glaub",
+"leb","kenn","nenn","schick","nick","guck","lock","hock","kühl","wühl"];
+
+/* Satzbausteine: [Wortanfang, Rest] – passen zu jeder Person (93 Sätze, 93 Verben) */
+const FRAMES = [
+["spiel","Fußball im Garten."],["mal","ein buntes Bild."],["hol","die Milch aus dem Kühlschrank."],["such","den verlorenen Schlüssel."],
+["spring","in die Pfütze."],["hör","laute Musik."],["koch","eine leckere Suppe."],["sag","laut Hallo."],["bau","einen hohen Turm."],
+["lach","über den Witz."],["sing","ein fröhliches Lied."],["trink","einen Kakao."],["kauf","frisches Brot."],["mach","die Hausaufgaben."],
+["tipp","auf den Bildschirm."],["feg","den Boden."],["geh","in den Park."],["komm","pünktlich zur Schule."],["schwimm","im See."],
+["ruf","laut nach dem Hund."],["schreib","einen Brief an Oma."],["flieg","mit dem Flugzeug nach Spanien."],["zeig","der Lehrerin das Heft."],
+["frag","die Lehrerin nach dem Weg."],["lern","neue Wörter."],["wohn","in einem gelben Haus."],["turn","am Reck."],["hüpf","auf einem Bein."],
+["wink","dem Busfahrer."],["zähl","bis hundert."],["kleb","Sticker ins Heft."],["pack","den Schulranzen."],["leg","das Buch auf den Tisch."],
+["stell","die Blumen ins Wasser."],["bring","den Müll nach draußen."],["denk","an den Urlaub."],["lieb","Schokolade."],["hoff","auf gutes Wetter."],
+["renn","zum Bus."],["bleib","heute zu Hause."],["steig","in den Bus."],["lieg","in der Sonne."],["zieh","den Schlitten den Berg hinauf."],
+["steh","an der Haltestelle."],["fühl","das weiche Fell."],["spül","das Geschirr."],["träum","von einem Pony."],["räum","die Spielsachen in die Kiste."],
+["schau","aus dem Fenster."],["kämm","die Haare."],["dreh","am Glücksrad."],["säg","ein Brett."],["schieb","den Kinderwagen."],["lob","den kleinen Hund."],
+["tob","auf dem Spielplatz."],["kämpf","mit den Kissen."],["klopf","an die Tür."],["pflück","bunte Blumen."],["drück","auf die Klingel."],
+["schmück","den Weihnachtsbaum."],["schluck","die Tablette."],["weck","die kleine Schwester."],["deck","den Tisch."],["steck","den Brief in den Briefkasten."],
+["brauch","eine Schere."],["tauch","im Schwimmbad."],["pfeif","ein Lied."],["schaff","die schwere Aufgabe."],["wein","beim traurigen Film."],
+["schrei","vor Freude."],["roll","den Ball über die Wiese."],["füll","die Flasche mit Wasser."],["wähl","die Farbe Blau."],["erzähl","eine spannende Geschichte."],
+["zahl","an der Kasse."],["gähn","am Abend."],["spür","den kalten Wind."],["probier","den neuen Kuchen."],["trainier","für das Fußballspiel."],
+["schenk","Mama einen Blumenstrauß."],["dank","der Oma für das Geschenk."],["häng","das Bild an die Wand."],["rühr","im Kochtopf."],["kehr","den Hof."],
+["frier","im Schnee."],["verlier","beim Spiel."],["heb","den schweren Stein."],["glaub","an Einhörner."],["kenn","den Weg zur Schule."],
+["schick","eine Postkarte."],["guck","einen Film."],["strahl","vor Glück."],["schwing","die Fahne."]
+];
+/* Die Sätze aus dem Buch (S. 48, Aufgabe 3) – immer in der Ich-Form */
+const BOOK_M = [["geh","in den Park."],["brauch","keine Mütze."],["spring","in die Pfütze."],["ess","gern Quark."]];
+/* Die Karten aus dem Buch (S. 49, Aufgabe 1) */
+const BOOK_W = [["sag","e"],["tipp","e"],["tanz","e"],["mal","st"],["feg","st"],["reis","en"],["schlaf","en"],["hör","en"],["erzähl","t"],["bau","t"],["antwort","et"],["koch","t"]];
+const BOOK_W_FITS = {e:["ich"], st:["du"], en:["wir","sie"], t:["er","ihr"], et:["er","ihr"]};
+/* Gruppen-Modus: Gruppe A und B bekommen verschiedene Verben und Sätze */
+if(TEAM){
+  const half = a => a.filter((_, i) => i % 2 === TEAM.id - 1);
+  [FRAMES, VERBS, BOOK_W].forEach(a => { const h = half(a); a.splice(0, a.length, ...h); });
+}
+const WER_POOL = (() => {
+  const used = new Set(BOOK_W.map(x=>x[0]));
+  const rest = shuffle(VERBS.filter(v=>!used.has(v))).map((v,i)=>[v, ENDS[i % 4]]);
+  return [...BOOK_W, ...rest];
+})();
+
+const SUBJ = {
+  ich:["Ich"], du:["Du"], wir:["Wir"], ihr:["Ihr"],
+  er:["Er","Er","Lena","Tim","Mia","Ben","Oma","Opa","Mama","Papa","Das Kind"],
+  sie:["Die Kinder","Lena und Tim","Oma und Opa","Die Freunde"]
+};
+const WHO_NAME = {Lena:"Lena = sie", Tim:"Tim = er", Mia:"Mia = sie", Ben:"Ben = er", Oma:"Oma = sie", Opa:"Opa = er", Mama:"Mama = sie", Papa:"Papa = er",
+  "Das Kind":"das Kind = es", "Die Kinder":"die Kinder = sie (viele)", "Lena und Tim":"Lena und Tim = sie (viele)", "Oma und Opa":"Oma und Opa = sie (viele)", "Die Freunde":"die Freunde = sie (viele)"};
+function subjFor(p, rest){
+  const ok = SUBJ[p].filter(s => !s.split(" ").filter(w => !["und","Die","Das"].includes(w)).some(w => rest.includes(w)));
+  return pick(ok.length ? ok : SUBJ[p]);
+}
+
+/* ================= Figuren ================= */
+let bdId = 0;
+function buddy({color="#5BB85F", acc="none", mood="happy", size=110, d=0} = {}){
+  const ink = "#2A2346";
+  let eyes, mouth, brows = "";
+  if(mood === "cheer"){
+    eyes = `<path d="M45 70 q10 -13 20 0" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M75 70 q10 -13 20 0" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M54 86 q16 26 32 0 z" fill="${ink}"/><path d="M61 96 q9 6 18 0" fill="#FF7A8A"/>`;
+  } else if(mood === "confused"){
+    eyes = `<circle cx="55" cy="68" r="11" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="57" cy="70" r="5" fill="${ink}"/>
+            <circle cx="85" cy="68" r="7" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="86" cy="69" r="3" fill="${ink}"/>`;
+    brows = `<path d="M43 50 l18 5" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><path d="M78 56 l15 -7" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
+    mouth = `<path d="M58 90 q6 -6 12 0 q6 6 12 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else {
+    eyes = `<circle cx="55" cy="68" r="11" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="57" cy="70" r="5.5" fill="${ink}"/><circle cx="59" cy="67" r="2" fill="#fff"/>
+            <circle cx="85" cy="68" r="11" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="87" cy="70" r="5.5" fill="${ink}"/><circle cx="89" cy="67" r="2" fill="#fff"/>`;
+    mouth = `<path d="M58 87 q12 13 24 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  }
+  const A = {
+    bow:`<g><path d="M40 44 l-16 -10 l0 20z M40 44 l16 -10 l0 20z" fill="#FF4D8D" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="44" r="5.5" fill="#FF8FB8" stroke="${ink}" stroke-width="3"/></g>`,
+    cap:`<g><path d="M30 54 q40 -46 80 0 z" fill="#FFD43B" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M98 52 q24 0 34 12 q-18 4 -36 -4z" fill="#FFB703" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="32" r="4" fill="#FF5A5F" stroke="${ink}" stroke-width="2"/></g>`,
+    scarf:`<g><path d="M30 94 q40 18 80 0 l0 10 q-40 18 -80 0z" fill="#FFD43B" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M90 104 l6 22 l12 -4 l-8 -20z" fill="#FFB703" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M46 100 l0 10 M62 104 l0 10 M78 104 l0 10" stroke="#E5533D" stroke-width="3"/></g>`,
+    shades:`<g><path d="M41 60 h28 v12 q-14 12 -28 0z" fill="${ink}"/><path d="M71 60 h28 v12 q-14 12 -28 0z" fill="${ink}"/><path d="M69 63 h2" stroke="${ink}" stroke-width="4"/><path d="M46 63 l8 0 M76 63 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`,
+    wizard:`<g><path d="M42 50 L74 2 L102 50z" fill="#3B3F9E" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="72" cy="50" rx="38" ry="7" fill="#2D3080" stroke="${ink}" stroke-width="3"/><path d="M64 26 l2 5 l5 1 l-4 3 l1 5 l-4 -3 l-4 3 l1 -5 l-4 -3 l5 -1z M82 38 l1.5 3 l3 .5 l-2 2 l.5 3 l-3 -1.5 l-3 1.5 l.5 -3 l-2 -2 l3 -.5z" fill="#FFD43B"/></g>`,
+    phones:`<g><path d="M30 74 q40 -78 80 0" stroke="${ink}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="76" rx="10" ry="14" fill="#FF6B5B" stroke="${ink}" stroke-width="3"/><ellipse cx="112" cy="76" rx="10" ry="14" fill="#FF6B5B" stroke="${ink}" stroke-width="3"/></g>`,
+    none:""
+  };
+  const eyeLayer = acc === "shades" ? "" : `<g class="eyes">${eyes}</g>`;
+  return `<svg class="bd" style="--d:${d}s" width="${size}" height="${size}" viewBox="0 0 140 140" aria-hidden="true">
+    <ellipse cx="70" cy="134" rx="36" ry="5" fill="rgba(0,0,0,.13)"/>
+    <g class="bodyg">
+      <path class="tail" d="M106 104 q28 4 26 -20 q-8 10 -22 8z" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+      <path class="wl" d="M28 82 q-20 -14 -6 -34 q8 20 18 22z" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+      <path class="wr" d="M112 82 q20 -14 6 -34 q-8 20 -18 22z" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 42 l7 -16 l7 16z M63 38 l7 -19 l7 19z M76 42 l7 -16 l7 16z" fill="#FF9F43" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="52" cy="128" rx="13" ry="7" fill="${color}" stroke="${ink}" stroke-width="3"/>
+      <ellipse cx="88" cy="128" rx="13" ry="7" fill="${color}" stroke="${ink}" stroke-width="3"/>
+      <ellipse cx="70" cy="80" rx="46" ry="45" fill="${color}" stroke="${ink}" stroke-width="3"/>
+      <ellipse cx="52" cy="56" rx="14" ry="8" fill="#fff" opacity=".3" transform="rotate(-25 52 56)"/>
+      <ellipse cx="70" cy="102" rx="27" ry="20" fill="#FFE7A8"/>
+      <path d="M52 99 q18 6 36 0 M56 109 q14 5 28 0" stroke="#E9C46A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="84" r="7" fill="#FF8FA3" opacity=".6"/><circle cx="100" cy="84" r="7" fill="#FF8FA3" opacity=".6"/>
+      ${brows}${eyeLayer}${mouth}${A[acc] || ""}
+    </g></svg>`;
+}
+const imgBuddy = (src, size) => `<img class="bd" src="${src}" width="${size}" height="${size}" style="object-fit:contain" alt="">`;
+const tukiSVG = (mood="happy", size=100, d=0) => IMG.tuki ? imgBuddy(IMG.tuki, size) : buddy({mood, size, d});
+const personBuddy = (p, size=90, mood="happy", d=0) => IMG[p] ? imgBuddy(IMG[p], size) : buddy({color:P[p].c, acc:P[p].acc, mood, size, d});
+const wrapB = (svg, cls="bob", d=0) => `<span class="bwrap ${cls}" style="--d:${d}s">${svg}</span>`;
+function bounce(el, cls){ if(!el) return; el.classList.remove("jump","shake"); void el.offsetWidth; el.classList.add(cls); }
+document.getElementById("brandTuki").innerHTML = tukiSVG("happy", 40);
+
+/* ================= Speicher, Ton, Hilfen ================= */
+const store = {
+  get(){ try{ return Object.assign({d:0,m:0,w:0,b:0,h:0}, JSON.parse(localStorage.getItem("verbformen-sterne")) || {}); }catch(e){ return {d:0,m:0,w:0,b:0,h:0}; } },
+  set(v){ try{ localStorage.setItem("verbformen-sterne", JSON.stringify(v)); }catch(e){} }
+};
+let stars = store.get();
+let muted = true, cleanup = null, epoch = 0;
+const app = document.getElementById("app");
+const starRow = n => [0,1,2].map(i => i<n ? "⭐" : '<span class="star-off">⭐</span>').join("");
+function updateStars(){ const t = ["d","m","w","b","h"].reduce((a,k)=>a+(stars[k]||0),0); document.getElementById("starTotal").textContent = `⭐ ${t} / 15`; }
+function saveStars(k,n){ if(n > (stars[k]||0)){ stars[k] = n; store.set(stars); } updateStars(); }
+function later(fn, ms){ const ep = epoch; setTimeout(() => { if(ep === epoch) fn(); }, ms); }
+function toast(msg){
+  const t = document.getElementById("toast"); t.innerHTML = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2400);
+}
+let actx = null;
+function ac(){ if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return actx; }
+function tone(f, dur, type="sine", when=0, vol=.18, f2=null){
+  return; /* Ton ist ganz ausgeschaltet */
+  if(muted) return; const c = ac(); if(!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + when;
+  o.type = type; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sfx = {
+  pop(){ tone(700,.12,"square",0,.12,90); tone(1400,.06,"triangle",0,.08,400); },
+  good(){ tone(660,.14,"triangle"); tone(990,.22,"triangle",.11); },
+  bad(){ tone(260,.18,"sawtooth",0,.07,180); tone(190,.25,"sawtooth",.15,.07,140); },
+  clank(){ tone(180,.08,"square",0,.1); tone(240,.08,"square",.1,.1); tone(320,.12,"square",.2,.1); },
+  door(){ tone(420,.2,"triangle",0,.12,260); tone(900,.12,"sine",.25,.1); },
+  whoosh(){ tone(300,.35,"sine",0,.08,900); },
+  win(){ [523,659,784,1046].forEach((f,i)=>tone(f,.28,"triangle",i*.14,.16)); }
+};
+function speak(text){
+  return; /* Vorlesen ist ganz ausgeschaltet */
+  if(muted || TEAM) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,"")); u.lang = "de-DE"; u.rate = .88; speechSynthesis.speak(u); }catch(e){}
+}
+document.getElementById("muteBtn").onclick = e => { muted = !muted; e.currentTarget.textContent = muted ? "🔇" : "🔊"; if(muted){ try{ speechSynthesis.cancel(); }catch(err){} } };
+function confetti(){
+  const cols = ["#FFD43B","#E5533D","#2E9E5B","#2F80ED","#8E44AD","#0F8FA8"];
+  for(let i=0;i<70;i++){
+    const c = document.createElement("i"); c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw"; c.style.background = pick(cols);
+    c.style.animationDuration = (1.8 + Math.random()*1.6) + "s"; c.style.animationDelay = Math.random()*.5 + "s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 4200);
+  }
+}
+function overlay(html){
+  const o = document.createElement("div"); o.className = "overlay"; o.innerHTML = `<div class="endcard">${html}</div>`;
+  document.body.appendChild(o); return o;
+}
+/* Ein Element fliegt von A nach B (Karte in die Lücke, Gast zur Tür) */
+function flyTo(fromEl, toEl, html, cls, dur=650){
+  return new Promise(res => {
+    if(!fromEl || !toEl || reduced){ res(); return; }
+    const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    const c = document.createElement("div"); c.className = cls + " flyer"; c.innerHTML = html;
+    Object.assign(c.style, {position:"fixed", left:a.left+"px", top:a.top+"px", width:a.width+"px", height:a.height+"px", zIndex:80, margin:0});
+    document.body.appendChild(c);
+    const dx = b.left + b.width/2 - (a.left + a.width/2), dy = b.top + b.height/2 - (a.top + a.height/2);
+    const an = c.animate([
+      {transform:"translate(0,0) scale(1) rotate(0)"},
+      {transform:`translate(${dx*.5}px,${dy*.5 - 70}px) scale(1.08) rotate(-6deg)`, offset:.5},
+      {transform:`translate(${dx}px,${dy}px) scale(.55) rotate(0)`, opacity:.85}
+    ], {duration:dur, easing:"ease-in-out"});
+    an.onfinish = () => { c.remove(); res(); };
+  });
+}
+function merkkasten(){
+  return `<div class="merk"><h3>Merkkasten</h3>
+    <p><b>Verben verändern sich.</b> Die Endung zeigt, <b>wer</b> etwas tut.</p>
+    <p>Grundform: <b>malen</b> &nbsp;·&nbsp; Grundform = Wir-Form</p>
+    <p>Personalformen:</p>${table("mal")}
+    <p>Achtung: <b>sie</b> kann eine Person sein (Lena: sie mal<mark>t</mark>) oder viele (die Kinder: sie mal<mark>en</mark>).</p></div>`;
+}
+document.getElementById("tipBtn").onclick = () => {
+  const o = overlay(`${merkkasten()}<div class="row-actions" style="justify-content:center"><button class="big" data-a="ok">Alles klar!</button></div>`);
+  o.querySelector('[data-a="ok"]').onclick = () => o.remove();
+  o.onclick = e => { if(e.target === o) o.remove(); };
+  speak("Verben verändern sich. Ich male, du malst, er malt, wir malen, ihr malt, sie malen.");
+};
+function gearSVG(cls="", col="#B8C0CC", teeth=10, r=34){
+  let t = "";
+  for(let i=0;i<teeth;i++) t += `<rect x="-7" y="${-r-10}" width="14" height="16" rx="3" transform="rotate(${i*360/teeth})"/>`;
+  return `<svg class="gearsvg ${cls}" viewBox="${-r-14} ${-r-14} ${2*r+28} ${2*r+28}" aria-hidden="true">
+    <g fill="${col}" stroke="#2A2346" stroke-width="3">${t}<circle r="${r}"/></g>
+    <circle r="${r*.38}" fill="#FFD43B" stroke="#2A2346" stroke-width="3"/><circle r="${r*.12}" fill="#2A2346"/></svg>`;
+}
+/* ================= Navigation ================= */
+function go(fn){ epoch++; if(cleanup){ cleanup(); cleanup = null; } try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll(".flyer").forEach(x=>x.remove()); fn(); }
+document.getElementById("homeBtn").onclick = () => go(home);
+const backBtn = `<button class="pill" data-back>🏠 Zurück</button>`;
+function wireBack(root){ root.querySelectorAll("[data-back]").forEach(b => b.onclick = () => go(home)); }
+function head(title, i, total){
+  const prog = total > 12
+    ? `<div class="progress"><div class="pbar"><i style="width:${Math.round(i/total*100)}%"></i></div><span class="pill static">${i+1} / ${total}</span></div>`
+    : `<div class="dots">${Array.from({length:total},(_,k)=>`<span class="dot ${k<i?"done":k===i?"now":""}"></span>`).join("")}</div>`;
+  return `<div class="ghead">${backBtn}<h2>${title}</h2><span class="spacer"></span>${prog}</div>`;
+}
+function starsFor(mistakes, total){ return mistakes <= Math.max(1, Math.round(total*.1)) ? 3 : mistakes <= Math.ceil(total*.4) ? 2 : 1; }
+function finish(k, mistakes, total, title, body){
+  const n = starsFor(mistakes, total);
+  if(TEAM){
+    sfx.win(); confetti();
+    try{ parent.postMessage({vvsTeam:TEAM.id, done:true, mistakes, total, stars:n}, "*"); }catch(e){}
+    const o = overlay(`${wrapB(tukiSVG("cheer",90),"jump")}<h2>${TEAM.name} ist fertig!</h2>
+      <div class="bigstars">${[0,1,2].map(j=> j<n ? "<span>⭐</span>" : '<span class="star-off">⭐</span>').join("")}</div>
+      <p style="font-size:1.1rem;color:var(--ink-soft);margin:.2rem 0 .6rem">${total} Aufgaben, ${mistakes} Fehler</p>
+      <div class="row-actions" style="justify-content:center"><button class="big" data-a="again">🔁 Nochmal</button></div>`);
+    o.querySelector('[data-a="again"]').onclick = () => { o.remove(); startTeam(); };
+    return;
+  }
+  saveStars(k, n); sfx.win(); confetti();
+  const idx = CATS.findIndex(c => c.k === k), nxt = CATS[idx+1];
+  const o = overlay(`${wrapB(tukiSVG("cheer",100),"jump")}<h2>${title}</h2>
+    <div class="bigstars">${[0,1,2].map(j=> j<n ? "<span>⭐</span>" : '<span class="star-off">⭐</span>').join("")}</div>
+    <p style="font-size:1.05rem;color:var(--ink-soft);margin:.2rem 0 .6rem">${total} Aufgaben, ${mistakes} Fehler</p>
+    ${body}
+    <div class="row-actions" style="justify-content:center">
+      ${nxt ? `<button class="big" data-a="next">Nächste Station: ${nxt.t}</button>` : ""}
+      <button class="pill" data-a="again">🔁 Nochmal</button><button class="pill" data-a="home">🏠 Startseite</button></div>`);
+  if(nxt) o.querySelector('[data-a="next"]').onclick = () => { o.remove(); go(() => showIntro(nxt)); };
+  o.querySelector('[data-a="again"]').onclick = () => { o.remove(); go(() => startCat(CATS[idx])); };
+  o.querySelector('[data-a="home"]').onclick = () => { o.remove(); go(home); };
+}
+
+/* ================= Kategorien ================= */
+const CATS = [
+  {k:"d", t:"Endungs-Detektiv", e:"🔍", c:"#2F80ED", p:"Was ändert sich am Verb? Finde die neue Endung.", fn:n=>gDetektiv(n),
+   cnt:{label:"Wie viele Sätze?", min:4, max:FRAMES.length, def:10, chips:[10,20,50,FRAMES.length], note:`Es gibt ${FRAMES.length} verschiedene Sätze mit ${FRAMES.length} verschiedenen Verben. Die Person wird jedes Mal neu ausgelost.`},
+   bubble:"Schau mal! Das Verb verändert sich, je nachdem, <b>wer</b> etwas tut.",
+   say:"Das Verb verändert sich. Wir spielen. Ich spiele. Der Stamm bleibt gleich, nur die Endung verändert sich.",
+   merk:()=>`<div class="merk"><h3>Merke</h3>
+     <p class="ex">${chip("wir")} Wir ${vf("spiel","en")} Fußball.</p>
+     <p class="ex">${chip("ich")} Ich ${vf("spiel","e")} Fußball.</p>
+     <p>Der Stamm <b>spiel</b> bleibt gleich. Nur die <b>Endung</b> verändert sich.</p>
+     <p>Die Grundform heißt <b>spielen</b>. Sie ist genauso wie die Wir-Form: <b>Grundform = Wir-Form</b>.</p>
+     <p>Im Spiel gibt es zwei Aufgaben: Mit der Lupe tippst du auf die neue Endung. Bei den Wortkarten wählst du aus vier Formen die richtige.</p></div>`},
+  {k:"m", t:"Die Verb-Maschine", e:"⚙️", c:"#E08A00", p:"Verwandle Wir-Sätze in ich, du, er, ihr …", fn:n=>gMaschine(n),
+   cnt:{label:"Wie viele Sätze?", min:4, max:FRAMES.length, def:10, chips:[10,20,50,FRAMES.length], note:`Es gibt ${FRAMES.length} verschiedene Sätze. Die ersten drei stammen aus dem Buch (Park, Mütze, Pfütze).`},
+   bubble:"Mein Verb-o-mat verwandelt Sätze! Du wählst die passende <b>Endung</b>.",
+   say:"So verändert sich malen: ich male, du malst, er malt, wir malen, ihr malt, sie malen.",
+   merk:()=>`<div class="merk"><h3>So verändert sich „malen“</h3>${table("mal")}
+     <p>Erst schaust du, <b>wer</b> etwas tut. Dann hängst du die passende Endung an den Stamm.</p></div>`},
+  {k:"w", t:"Wer spricht?", e:"🗣️", c:"#2E9E5B", p:"Welches Kind passt zur Verbform?", fn:n=>gWer(n),
+   cnt:{label:"Wie viele Verbformen?", min:6, max:WER_POOL.length, def:12, chips:[12,30,50,100,WER_POOL.length], note:`Es gibt ${WER_POOL.length} Verbformen von ${WER_POOL.length} verschiedenen Verben, darunter die 12 Karten aus dem Buch.`},
+   bubble:"Jede Person hat ihre eigene Endung. Schau immer auf das <b>Ende</b> vom Verb!",
+   say:"Ich: e. Du: st. Er, sie, es: t. Wir: en. Ihr: t. Sie, viele: en.",
+   merk:()=>`<div class="merk"><h3>Die Endungen</h3>${endList()}
+     <p>Achtung: <mark>-t</mark> passt zu <b>er / sie / es</b> und zu <b>ihr</b>.<br><mark>-en</mark> passt zu <b>wir</b> und zu <b>sie (viele)</b>.</p>
+     <p>Bei <b>antworten</b> kommt noch ein e dazu: er antwort<mark>et</mark>.</p>
+     <p>Passt eine Form zu zwei Personen, musst du <b>beide Kinder</b> finden!</p></div>`},
+  {k:"b", t:"Ballon-Jagd", e:"🎈", c:"#0F8FA8", p:"Lass nur die Formen platzen, die zur Personenkarte passen.", fn:n=>gBallon(n),
+   cnt:{label:"Wie viele Treffer?", min:6, max:60, step:3, def:12, chips:[9,12,21,30,60], note:`Nach je 3 Treffern kommt eine neue Personenkarte. Auf den Ballons stehen Formen von ${VERBS.length} Verben.`},
+   bubble:"Oben siehst du eine <b>Personenkarte</b>. Lass nur die Ballons platzen, die zu ihr passen!",
+   say:"Schau auf die Personenkarte. Lass nur die Ballons platzen, die dazu passen.",
+   merk:()=>`<div class="merk"><h3>Denk an die Endungen</h3>${endList()}</div>`},
+  {k:"h", t:"Das Verb-Hotel", e:"🏨", c:"#8E44AD", p:"Bring jede Verbform ins richtige Zimmer.", fn:n=>gHotel(n),
+   cnt:{label:"Wie viele Stockwerke (Verben)?", min:1, max:50, def:10, chips:[3,5,10,20,30,40,50], note:`Jedes Stockwerk ist ein neues Verb mit 5 Zimmern. Es gibt ${VERBS.length} verschiedene Verben, also bis zu 50 Stockwerke. Zuerst kommen suchen, holen und springen aus dem Buch. Am Ende baust du dein eigenes Stockwerk.`},
+   bubble:"Willkommen im Verb-Hotel! Jede Person hat ihr <b>eigenes Zimmer</b>.",
+   say:"Im Verb Hotel hat jede Person ein eigenes Zimmer. Ich suche, du suchst, er sucht, wir suchen, ihr sucht.",
+   merk:()=>`<div class="merk"><h3>So wohnt „suchen“ im Hotel</h3>${table("such",["ich","du","er","wir","ihr"])}
+     <p>Tippe auf einen Gast in der Lobby und dann auf seine Tür. Die Tür geht auf, und der Gast zieht ein.</p></div>`}
+];
+const cntKey = c => "vvs-anzahl-" + c.k;
+function clampCnt(c, v){
+  const s = c.cnt.step || 1;
+  let n = Math.round((parseInt(v,10) || c.cnt.def) / s) * s;
+  return Math.min(c.cnt.max, Math.max(c.cnt.min, n));
+}
+function getCnt(c){ try{ const v = localStorage.getItem(cntKey(c)); return v ? clampCnt(c, v) : c.cnt.def; }catch(e){ return c.cnt.def; } }
+function setCnt(c, n){ try{ localStorage.setItem(cntKey(c), String(n)); }catch(e){} }
+function startCat(c){ c.fn(getCnt(c)); }
+
+/* ================= Startseite ================= */
+function home(){
+  app.innerHTML = `<section class="screen"><div class="wrap">
+    <div class="hero">
+      <h1>Verben verändern sich</h1>
+      <div class="morph"><span class="chip" id="mp" style="--pc:${P.ich.c}">ich</span><span>spiel<span class="me" id="me">e</span></span></div>
+      <div class="crew" id="crew">${ORDER.map((p,i)=>`<div class="member" data-p="${p}">${wrapB(personBuddy(p,82,"happy",i*.3),"bob",i*.25)}<span class="sign" style="--pc:${P[p].c}">${P[p].l}</span></div>`).join("")}</div>
+      <div class="talk">${wrapB(tukiSVG("happy",96),"bob")}<div class="bubble">Der <b>Stamm</b> bleibt gleich, die <b>Endung</b> verändert sich. Sie zeigt, <b>wer</b> etwas tut. Starte mit der <b>Lern-Show</b>. Danach üben wir in 5 Stationen!</div></div>
+    </div>
+    <button class="showcard" id="showBtn">${wrapB(tukiSVG("cheer",90),"bob")}
+      <span class="sc-txt"><span class="sc-kick">Hier starten · Lern-Show</span><h2>Wie verändern sich Verben?</h2>
+        <p>Wir entdecken es zusammen: Tunwörter, Grundform, Endungen – mit Mini-Spielen für die Klasse.</p>
+        ${showDone() ? '<span class="sc-done">✅ schon angesehen</span>' : ""}</span>
+      <span class="sc-go" aria-hidden="true">▶</span></button>
+    <div class="worlds">${CATS.map((c,i)=>`<button class="world" style="--wc:${c.c}" data-i="${i}">
+      <span class="num">${i+1}</span><h2>${c.t}</h2><p>${c.p}</p><span class="stars">${starRow(stars[c.k]||0)}</span><span class="art" style="animation-delay:${i*.6}s">${c.e}</span></button>`).join("")}</div>
+  </div></section>`;
+  app.querySelectorAll(".world").forEach(b => b.onclick = () => go(() => showIntro(CATS[+b.dataset.i])));
+  document.getElementById("showBtn").onclick = () => go(() => gShow(0));
+  let k = 0;
+  const mp = document.getElementById("mp"), me = document.getElementById("me"), members = [...document.querySelectorAll(".member")];
+  const tick = () => {
+    const p = ORDER[k];
+    mp.textContent = P[p].l; mp.style.setProperty("--pc", P[p].c);
+    me.textContent = P[p].e; me.classList.remove("swap"); void me.offsetWidth; me.classList.add("swap");
+    members.forEach((m,j) => m.classList.toggle("on", j === k));
+    k = (k + 1) % ORDER.length;
+  };
+  tick();
+  const iv = setInterval(tick, 1800);
+  cleanup = () => clearInterval(iv);
+  updateStars();
+}
+
+/* ================= Lernkarte vor jeder Station ================= */
+function showIntro(cat){
+  const v = getCnt(cat), c = cat.cnt;
+  app.innerHTML = `<section class="screen"><div class="wrap">
+    <div class="ghead">${backBtn}<h2>${cat.t}</h2></div>
+    <div class="lern" style="--wc:${cat.c}">
+      <div class="talk">${wrapB(tukiSVG("happy",96),"bob")}<div class="bubble">${cat.bubble}</div></div>
+      ${cat.merk()}
+      <div class="count"><label for="cnt"><b>${c.label}</b></label>
+        <div class="stepper"><button class="say" id="minus" aria-label="Weniger">−</button>
+          <input id="cnt" type="number" min="${c.min}" max="${c.max}" step="${c.step||1}" value="${v}" inputmode="numeric">
+          <button class="say" id="plus" aria-label="Mehr">+</button></div>
+        <div class="chips">${c.chips.map(n=>`<button class="pill" data-n="${n}">${n === c.max ? "Alle " + n : n}</button>`).join("")}</div>
+        <p class="small">${c.note}</p></div>
+      <div class="row-actions"><button class="say" id="read" aria-label="Vorlesen">🔊</button><button class="big" id="go">👩‍🏫 Ganze Klasse</button><button class="big grpbtn" id="go2">⚔️ Duell: 2 Gruppen</button></div>
+      <p class="small">⚔️ <b>Duell:</b> Der Bildschirm wird geteilt. Zwei Gruppen spielen gleichzeitig, aber mit verschiedenen Aufgaben. Die Gruppen könnt ihr mit der Zufalls-Maschine auslosen.</p>
+    </div></div></section>`;
+  wireBack(app);
+  const inp = document.getElementById("cnt"), s = c.step || 1;
+  document.getElementById("minus").onclick = () => { inp.value = clampCnt(cat, +inp.value - s); };
+  document.getElementById("plus").onclick = () => { inp.value = clampCnt(cat, +inp.value + s); };
+  inp.onchange = () => { inp.value = clampCnt(cat, inp.value); };
+  app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { inp.value = clampCnt(cat, b.dataset.n); });
+  document.getElementById("read").onclick = () => speak(cat.say);
+  document.getElementById("go").onclick = () => { const n = clampCnt(cat, inp.value); setCnt(cat, n); go(() => cat.fn(n)); };
+  document.getElementById("go2").onclick = () => { const n = clampCnt(cat, inp.value); setCnt(cat, n); go(() => setupGroups(cat, n)); };
+}
+
+/* ================= 0: Lern-Show (interaktive Präsentation) ================= */
+const SHOW_KEY = "vvs-lernshow";
+const showDone = () => { try{ return localStorage.getItem(SHOW_KEY) === "1"; }catch(e){ return false; } };
+const tukiTalk = (html, size=100) => `<div class="talk"><span class="tk" data-s="${size}">${wrapB(tukiSVG("happy",size),"bob")}</span><div class="bubble tsay">${html}</div></div>`;
+function tukiSay(root, mood, html){
+  const t = root.querySelector(".tk"), b = root.querySelector(".tsay");
+  if(t) t.innerHTML = wrapB(tukiSVG(mood, +t.dataset.s || 100), mood === "cheer" ? "jump" : mood === "confused" ? "shake" : "bob");
+  if(b && html != null){ b.innerHTML = html; b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }
+}
+const pbtn = (p, cls="") => `<button class="pbtn ${cls}" data-p="${p}" style="--pc:${P[p].c}">${P[p].l}</button>`;
+const prs = p => P[p].pr === "er" ? "er" : P[p].pr;
+const dotsHTML = (i, n) => Array.from({length:n},(_,k)=>`<span class="dot ${k<i?"done":k===i?"now":""}"></span>`).join("");
+function retrigger(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+const ACTS = [
+  {v:"spielen", e:"⚽"}, {v:"malen", e:"🎨"}, {v:"laufen", e:"🏃"}, {v:"singen", e:"🎤"},
+  {v:"lachen", e:"😂"}, {v:"springen", e:"🦘"}, {v:"schlafen", e:"😴"}, {v:"essen", e:"🍎"}
+];
+const CLOUD = [["spielen","v"],["Ball","n"],["malen","v"],["Haus","n"],["lachen","v"],["rot","a"],
+  ["laufen","v"],["Hund","n"],["singen","v"],["Blume","n"],["springen","v"],["schnell","a"]];
+const PAIRS = [
+  {stem:"spiel", rest:"Fußball.", e:"⚽", kw:"wir-spielen", ki:"ich-spiele"},
+  {stem:"fahr", rest:"mit dem Bus.", e:"🚌", kw:"wir-fahren", ki:"ich-fahre"}
+];
+const WK = [
+  {s:"Das Kind", p:"er",  stem:"geh",   r:".",          ok:"t",  no:"en"},
+  {s:"Ich",      p:"ich", stem:"mal",   r:" ein Bild.", ok:"e",  no:"st"},
+  {s:"Du",       p:"du",  stem:"lach",  r:" laut.",     ok:"st", no:"en"},
+  {s:"Wir",      p:"wir", stem:"sing",  r:" ein Lied.", ok:"en", no:"t"},
+  {s:"Ihr",      p:"ihr", stem:"spiel", r:" Fußball.",  ok:"t",  no:"e"},
+  {s:"Lena und Tim", p:"sie", stem:"bau", r:" ein Haus.", ok:"en", no:"t"}
+];
+const V8 = ["mal","lach","koch","hör","bau","spring"];
+const WHO_TXT = {ich:"Das bin ich selbst.", du:"Mit dir spreche ich.", er:"ein Junge, ein Mädchen, ein Kind oder Tier",
+  wir:"ich und andere zusammen", ihr:"Mit euch spreche ich.", sie:"viele Kinder oder Leute"};
+const SIE_Q = [
+  {w:"Lena", e:"👧", st:"spiel", many:false}, {w:"Die Kinder", e:"👧👦🧒", st:"spiel", many:true},
+  {w:"Mama", e:"👩", st:"koch", many:false}, {w:"Oma und Opa", e:"👵👴", st:"lach", many:true},
+  {w:"Die Lehrerin", e:"👩‍🏫", st:"mal", many:false}, {w:"Die Mädchen", e:"👧👧👧", st:"sing", many:true},
+  {w:"Meine Schwester", e:"👧", st:"tanz", many:false}, {w:"Die Freunde", e:"🧒👦👧", st:"bau", many:true}];
+const WS = [["mal","st"],["spiel","e"],["lach","t"],["sing","en"],["koch","st"],["hüpf","e"]];
+
+const SLIDES = [
+/* 1 ---------- Begrüßung */
+{ t:"Verben verändern sich", ask:"Wer weiß schon: Was ist ein Verb?",
+  say:"Hallo! Ich bin Tuki. Heute entdecken wir ein Geheimnis: Verben verändern sich! Bist du bereit?",
+  html:() => `${tukiTalk("Hallo! Ich bin <b>Tuki</b>. Heute entdecken wir ein Geheimnis: <b>Verben verändern sich!</b> Meine Freunde helfen mit. Bist du bereit?", 130)}
+    <div class="crew">${ORDER.map((p,i)=>`<div class="member" data-p="${p}">${wrapB(personBuddy(p,92,"happy",i*.3),"bob",i*.25)}<span class="sign" style="--pc:${P[p].c}">${P[p].l}</span></div>`).join("")}</div>
+    <div class="row-actions"><button class="big" data-ready>Ja, ich bin bereit! 🙌</button></div>`,
+  init(r){
+    r.querySelector("[data-ready]").onclick = () => {
+      sfx.win(); confetti();
+      r.querySelectorAll(".member").forEach(m => { m.firstElementChild.outerHTML = wrapB(personBuddy(m.dataset.p,92,"cheer"),"jump"); });
+      tukiSay(r, "cheer", "Super! Dann geht es los. Tippe unten auf <b>Weiter ▶</b>.");
+      speak("Super! Dann geht es los.");
+    };
+  }},
+
+/* 2 ---------- Verben sind Tunwörter */
+{ t:"Verben sind Tunwörter", ask:"Was tust du gern? Nenne ein Verb!",
+  say:"Verben sagen, was jemand tut. Darum heißen sie auch Tunwörter.",
+  html:() => `${tukiTalk("Verben sagen, <b>was jemand tut</b>. Was passiert auf den Karten? Tippe eine Karte an!")}
+    <div class="acts">${ACTS.map((a,i)=>`<button class="act" data-i="${i}" aria-label="Karte ${i+1}"><span class="in">
+      <span class="fa">${img(a.v,`<span class="pic">${a.e}</span>`)}<span class="q">Was tut man hier?</span></span>
+      <span class="ba">${img(a.v,`<span class="pic sm">${a.e}</span>`,"sm")}${a.v}<small>Tunwort</small></span></span></button>`).join("")}</div>`,
+  init(r){
+    const seen = new Set();
+    r.querySelectorAll(".act").forEach(b => b.onclick = () => {
+      const a = ACTS[+b.dataset.i];
+      b.classList.toggle("flip");
+      if(!b.classList.contains("flip")) return;
+      sfx.pop(); speak(a.v);
+      const first = !seen.has(a.v); seen.add(a.v);
+      if(seen.size === ACTS.length && first){
+        later(() => { sfx.win();
+          tukiSay(r, "cheer", `Toll! ${ACTS.map(x=>`<b>${x.v}</b>`).join(", ")}: Das sind alles <b>Verben</b>. Sie sagen, was man <b>tut</b>. Darum heißen sie auch <b>Tunwörter</b>.`);
+          speak("Das sind alles Verben. Sie sagen, was man tut. Darum heißen sie auch Tunwörter."); }, 700);
+      } else if(seen.size < ACTS.length) tukiSay(r, "happy", `<b>${a.v}</b> – das kann man tun! Noch ${ACTS.length - seen.size} Karten.`);
+    });
+  }},
+
+/* 3 ---------- Spiel: Tunwörter finden */
+{ t:"Finde die Tunwörter!", ask:"Wie kannst du testen, ob ein Wort ein Verb ist?",
+  say:"Hier sind Verben versteckt. Tippe nur auf die Tunwörter. Trick: Sag Ich kann davor.",
+  html:() => `${tukiTalk("Hier sind <b>6 Verben</b> versteckt. Tippe nur auf die Tunwörter! <br>Trick: Sag <b>„Ich kann …“</b> davor. Klingt es gut? Dann ist es ein Verb.")}
+    <p class="s-big center"><span class="pill static">🔎 <b id="cfound">0</b> / 6 gefunden</span></p>
+    <div class="wcloud">${shuffle(CLOUD).map(([w,t])=>`<button class="opt" data-w="${w}" data-t="${t}">${w}</button>`).join("")}</div>`,
+  init(r){
+    let found = 0;
+    r.querySelectorAll(".wcloud .opt").forEach(b => b.onclick = () => {
+      const w = b.dataset.w, t = b.dataset.t;
+      if(t === "v"){
+        found++; b.classList.add("ok"); sfx.good(); r.querySelector("#cfound").textContent = found;
+        if(found === 6){ sfx.win(); confetti();
+          tukiSay(r, "cheer", "Du hast alle Tunwörter gefunden! 🎉 <b>spielen, malen, lachen, laufen, singen, springen</b>.");
+          speak("Du hast alle Tunwörter gefunden!"); }
+        else { tukiSay(r, "cheer", `Ja! <b>Ich kann ${w}.</b> ${w} ist ein Verb.`); speak(`Ich kann ${w}.`); }
+      } else {
+        sfx.bad(); retrigger(b, "bad"); later(() => b.classList.add("nope"), 450);
+        tukiSay(r, "confused", `„Ich kann ${w}“? Das klingt komisch. <b>${w}</b> ist kein Tunwort.` + (t === "n" ? ` ${w} ist ein <b>Nomen</b>.` : ""));
+      }
+    });
+  }},
+
+/* 4 ---------- Grundform = Wir-Form */
+{ t:"Die Grundform", ask:"Vergleicht die Grundform und die Wir-Form. Was fällt euch auf?",
+  say:"So steht ein Verb in der Wörterliste. Das nennen wir die Grundform. Die Grundform ist genauso wie die Wir-Form.",
+  html:() => `${tukiTalk("So steht ein Verb in der <b>Wörterliste</b>. Das nennen wir die <b>Grundform</b>. Sie endet meistens auf <mark>-en</mark>. Wähle ein Verb!")}
+    <div class="gfrow">${["spiel","mal","lauf","geh","sing"].map((s,i)=>`<button class="opt ${i?"":"sel"}" data-s="${s}">${vf(s,"en")}</button>`).join("")}</div>
+    <div class="eqbox">
+      <div class="eqcard"><span class="tagl">Grundform</span><span class="eqv" id="gfL">${vf("spiel","en")}</span></div>
+      <div class="eqsign" id="eqs">?</div>
+      <div class="eqcard"><span class="tagl">Wir-Form</span><span class="eqv">Wir <span class="gap" id="gfR">?</span></span></div>
+    </div>
+    <div class="pbtns">${pbtn("wir","lg")}</div>
+    <div class="center"><span class="gfsign hidden" id="gfs">Grundform = Wir-Form</span></div>`,
+  init(r){
+    let cur = "spiel";
+    const L = r.querySelector("#gfL"), R = r.querySelector("#gfR"), eq = r.querySelector("#eqs"), sign = r.querySelector("#gfs");
+    const wirB = r.querySelector(".pbtn"); wirB.textContent = "Tippe auf: wir";
+    r.querySelectorAll(".gfrow .opt").forEach(b => b.onclick = () => {
+      r.querySelectorAll(".gfrow .opt").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+      cur = b.dataset.s; L.innerHTML = vf(cur,"en"); retrigger(L, "swapA");
+      R.className = "gap"; R.textContent = "?"; eq.textContent = "?"; wirB.classList.remove("on");
+      sfx.pop(); speak(cur + "en");
+      tukiSay(r, "happy", `Die Grundform heißt <b>${cur}en</b>. Und wie heißt es bei <b>wir</b>? Tippe auf wir!`);
+    });
+    wirB.onclick = () => {
+      R.className = "gap filled"; R.innerHTML = vf(cur,"en"); wirB.classList.add("on");
+      eq.textContent = "="; retrigger(eq, "pop"); sign.classList.remove("hidden"); retrigger(sign, "show");
+      sfx.good(); speak(`Wir ${cur}en. ${cur}en. Grundform gleich Wir-Form!`);
+      tukiSay(r, "cheer", `Siehst du? <b>${cur}en</b> und <b>wir ${cur}en</b> sind gleich. Die Grundform ist genauso wie die <b>Wir-Form</b>!`);
+    };
+  }},
+
+/* 4b ---------- Wer tut etwas? Personen + Verb */
+{ t:"Wer tut etwas?", ask:"Wer spielt? Tippt nacheinander auf alle Monster und lest laut mit!",
+  say:"Ein Verb sagt, was man tut: spielen. Aber wer spielt? Tippe auf ein Monster. Dann siehst du, wie das Verb sich verändert.",
+  html:() => `${tukiTalk("Ein Verb sagt, <b>was</b> man tut: <b>spielen</b>. Aber <b>wer</b> spielt? Tippe auf ein Monster! Schau genau auf die <mark>Endung</mark>.", 80)}
+    <div class="wbig" id="wbig"><span class="wbig-hint">Tippe auf ein Monster! 👇</span></div>
+    <div class="who">${ORDER.map((p,i)=>`<button class="whob" data-p="${p}" style="--pc:${P[p].c}"><span class="bw-slot">${wrapB(personBuddy(p,64,"happy",i*.3),"bob",i*.2)}</span><span class="wl">${P[p].l}</span></button>`).join("")}</div>
+    <div class="wover">${[["ich","du","er"],["wir","ihr","sie"]].map(col=>`<div class="wcol">${col.map(p=>`<div class="wrow" data-p="${p}" style="--pc:${P[p].c}"><span class="wp">${p==="er"?"er / sie / es":P[p].pr}</span> <span class="wv">spiel<mark>${P[p].e}</mark></span></div>`).join("")}</div>`).join("")}</div>
+    <div class="siebox"><b>Achtung:</b> <b>sie</b> gibt es zweimal! &nbsp;👧 sie spiel<mark>t</mark> (ein Mädchen) &nbsp;·&nbsp; 👧👦🧒 sie spiel<mark>en</mark> (viele)</div>`,
+  init(r){
+    const seen = new Set(), big = r.querySelector("#wbig");
+    r.querySelectorAll(".whob").forEach(b => b.onclick = () => {
+      const p = b.dataset.p; seen.add(p);
+      r.querySelectorAll(".whob").forEach(x => x.classList.toggle("sel", x === b)); b.classList.add("on");
+      b.querySelector(".bw-slot").innerHTML = wrapB(personBuddy(p,64,"cheer"),"jump");
+      const who = p === "er" ? "er / sie / es" : P[p].pr;
+      big.innerHTML = `<span class="wbp" style="color:${P[p].c}">${who}</span> spiel<mark>${P[p].e}</mark>`; retrigger(big, "swapA");
+      const row = r.querySelector(`.wrow[data-p="${p}"]`); row.classList.add("on"); retrigger(row, "swapA");
+      sfx.good(); speak(`${p === "er" ? "er spielt, sie spielt, es spielt" : P[p].pr + " spiel" + P[p].e}`);
+      if(seen.size === ORDER.length){ later(() => { sfx.win(); confetti(); }, 300);
+        tukiSay(r, "cheer", "Super! Jetzt siehst du alle auf einmal. <b>spiel</b> bleibt immer gleich. Nur die <mark>Endung</mark> verändert sich – sie passt zur <b>Person</b>!"); }
+      else tukiSay(r, "happy", `<b>${who} spiel<mark>${P[p].e}</mark></b> – die Endung ist <mark>-${P[p].e}</mark>. Tippe auf das nächste Monster! (noch ${ORDER.length - seen.size})`);
+    });
+  }},
+
+/* 4c ---------- sie oder sie? */
+{ t:"sie oder sie?", ask:"Ist eine Person gemeint oder sind es viele? Zeigt mit einem Finger oder mit allen Fingern!",
+  say:"Achtung! Sie gibt es zweimal. Sie kann ein Mädchen oder eine Frau sein. Dann heißt es: sie spielt. Sie können aber auch viele sein. Dann heißt es: sie spielen.",
+  html:() => `${tukiTalk("Achtung! <b>sie</b> gibt es <b>zweimal</b>. Ist <b>eine</b> gemeint oder sind es <b>viele</b>? Tippe auf die richtige Form!", 80)}
+    <div class="sie2">
+      <div class="siec one"><div class="sie-e">👧 👩</div><b>sie</b> = <b>ein</b> Mädchen oder <b>eine</b> Frau<div class="sie-f">sie spiel<mark>t</mark></div></div>
+      <div class="siec many"><div class="sie-e">👧👦🧒</div><b>sie</b> = <b>viele</b> Kinder oder Leute<div class="sie-f">sie spiel<mark>en</mark></div></div>
+    </div>
+    <div class="gbar"><span class="pill static">🃏 Karte <b class="gn">1</b> / ${SIE_Q.length}</span><span class="pill static">✅ <b class="gg">0</b> richtig</span></div>
+    <div class="sieq" id="sieq"></div>
+    <div class="opts" id="sieo"></div>`,
+  init(r){
+    let n = 0, good = 0, solved = false, tries = 0;
+    const Q = r.querySelector("#sieq"), O = r.querySelector("#sieo");
+    function round(){
+      if(n >= SIE_Q.length){
+        Q.innerHTML = `<div class="sie-done">🎉 Super! Du kennst jetzt beide <b>sie</b>!</div>`; O.innerHTML = "";
+        sfx.win(); confetti();
+        tukiSay(r, "cheer", "Klasse! <b>Eine</b> Person: sie spiel<mark>t</mark>. <b>Viele</b>: sie spiel<mark>en</mark>. Schau immer, <b>wer</b> gemeint ist!"); return;
+      }
+      const q = SIE_Q[n]; solved = false; tries = 0;
+      r.querySelector(".gn").textContent = n + 1;
+      Q.innerHTML = `<div class="sie-pic">${q.e}</div><div class="sie-who"><b>${q.w}</b></div><div class="sie-ask">Verb: <b>${q.st}en</b></div><div class="sie-ask">Wie heißt es mit <b>sie</b>?</div>`;
+      retrigger(Q, "swapA");
+      O.innerHTML = shuffle([["t",false],["en",true]]).map(([e,m]) => `<button class="opt" data-m="${m?1:0}">sie ${q.st}<mark>${e}</mark></button>`).join("");
+      tukiSay(r, "happy", `<b>${q.w}</b> – ist das <b>eine</b> Person oder sind es <b>viele</b>?`);
+      speak(`${q.w}. Wie heißt es mit sie?`);
+      O.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+        if(solved) return;
+        const m = b.dataset.m === "1";
+        if(m === q.many){
+          solved = true; good += tries ? 0 : 1; r.querySelector(".gg").textContent = good;
+          b.classList.add("ok"); O.querySelectorAll(".opt").forEach(x => { if(x !== b) x.classList.add("used"); });
+          sfx.good(); speak(`${q.w} ${q.st}${q.many ? "en" : "t"}. Sie ${q.st}${q.many ? "en" : "t"}.`);
+          tukiSay(r, "cheer", q.many ? `Richtig! <b>${q.w}</b> sind <b>viele</b>. Also: <b>sie ${q.st}<mark>en</mark></b>.` : `Richtig! <b>${q.w}</b> ist <b>eine</b> Person. Also: <b>sie ${q.st}<mark>t</mark></b>.`);
+          later(() => { n++; round(); }, 2600);
+        } else {
+          tries++; sfx.bad(); retrigger(b, "bad"); later(() => b.classList.add("used"), 450);
+          tukiSay(r, "confused", q.many ? `Schau genau: <b>${q.w}</b> – das sind <b>viele</b>! Dann passt <mark>-en</mark>.` : `Schau genau: <b>${q.w}</b> ist nur <b>eine</b> Person. Dann passt <mark>-t</mark>.`);
+        }
+      });
+    }
+    round();
+  }},
+
+/* 6 ---------- Verb-Zug: Anfang + Endung */
+{ t:"Stamm + Endung", ask:"Welcher Teil vom Verb bleibt immer gleich? Welcher wechselt?",
+  say:"Ein Verb ist wie ein Zug. Die Lok ist der Stamm. Der Wagen ist die Endung. Der Stamm bleibt gleich, die Endung wechselt.",
+  html:() => `${tukiTalk("Ein Verb ist wie ein Zug: Die <b>Lok</b> ist der <b>Stamm</b> 🌳 – er bleibt immer gleich. Der <b>Wagen</b> ist die <b>Endung</b> – sie wechselt. Tippe auf eine Person – dann wechselt der Wagen!")}
+    <div class="zsent" id="zs"></div>
+    <div class="train"><div class="loco"><span class="tagl">Stamm</span><span id="zl">spiel</span><span class="wheels"><i></i><i></i></span></div>
+      <div class="wagon" id="zw"><span class="tagl">Endung</span><span id="ze">en</span><span class="wheels"><i></i><i></i></span></div></div>
+    <div class="rails"></div>
+    <div class="pbtns">${ORDER.map(p=>pbtn(p, p==="wir"?"on":"")).join("")}</div>
+    <div class="vsel"><span>Anderes Verb:</span>${["spiel","mal","lach","sing","koch"].map((s,i)=>`<button class="pill ${i?"":"on"}" data-s="${s}">${s}en</button>`).join("")}</div>`,
+  init(r){
+    let stem = "spiel", p = "wir";
+    const tried = new Set(), zs = r.querySelector("#zs"), zw = r.querySelector("#zw"), ze = r.querySelector("#ze"), zl = r.querySelector("#zl");
+    const upd = () => { zs.innerHTML = `${chip(p,"big")}<span>${prs(p)} ${vf(stem,P[p].e)}</span>`; zw.style.setProperty("--pc", P[p].c); };
+    upd();
+    r.querySelectorAll(".pbtns .pbtn").forEach(b => b.onclick = () => {
+      p = b.dataset.p; tried.add(p);
+      r.querySelectorAll(".pbtns .pbtn").forEach(x => x.classList.toggle("on", x === b));
+      zw.classList.remove("in"); retrigger(zw, "out"); sfx.whoosh();
+      later(() => { ze.textContent = P[p].e; upd(); zw.classList.remove("out"); retrigger(zw, "in"); sfx.clank(); }, 300);
+      speak(`${prs(p)} ${stem}${P[p].e}`);
+      if(tried.size === ORDER.length) tukiSay(r, "cheer", `Hast du es gemerkt? Der <b>Stamm</b> <b>${stem}</b> bleibt immer gleich. Nur der Wagen mit der <b>Endung</b> wechselt!`);
+      else tukiSay(r, "happy", `<b>${prs(p)} ${vf(stem,P[p].e)}</b> – der Wagen heißt jetzt <mark>-${P[p].e}</mark>. Probier noch eine Person!`);
+    });
+    r.querySelectorAll(".vsel .pill").forEach(b => b.onclick = () => {
+      stem = b.dataset.s; r.querySelectorAll(".vsel .pill").forEach(x => x.classList.toggle("on", x === b));
+      zl.textContent = stem; retrigger(zl, "swapA"); upd(); sfx.pop(); speak(`${prs(p)} ${stem}${P[p].e}`);
+      tukiSay(r, "happy", `Neuer Stamm: <b>${stem}</b>. Tippe wieder auf die Personen!`);
+    });
+  }},
+
+/* 7 ---------- Endungen selbst finden */
+{ t:"Welche Endung passt?", ask:"Sprecht die Formen zusammen im Chor: ich spiele, du spielst …",
+  say:"Jetzt bist du dran! Welche Endung braucht die Person? Sprich leise mit.",
+  html:() => `${tukiTalk("Jetzt bist du dran! Welche <b>Endung</b> braucht die Person? Sprich leise mit.")}
+    <div class="etable btab" id="bt"></div>
+    <div class="tiles">${ENDS.map(e=>`<button class="tile" data-e="${e}" aria-label="Endung ${e}">-${e}</button>`).join("")}</div>
+    <div class="row-actions"><button class="pill hidden" id="again">🔁 Nochmal mit einem anderen Verb</button></div>`,
+  init(r){
+    const LIST = ["spiel","mal","lach","hol","sing"];
+    let li = 0, k = 0, stem = "spiel";
+    const bt = r.querySelector("#bt"), again = r.querySelector("#again");
+    function build(){
+      stem = LIST[li % LIST.length]; k = 0;
+      bt.innerHTML = ORDER.map((p,j)=>`<div class="erow" data-k="${j}">${chip(p)}<span>${prs(p)} ${stem}<span class="slot">?</span></span></div>`).join("");
+      again.classList.add("hidden"); mark();
+    }
+    function mark(){
+      bt.querySelectorAll(".erow").forEach((x,j) => x.classList.toggle("now", j === k));
+      if(k < ORDER.length) tukiSay(r, "happy", `Welche Endung passt? <b>${prs(ORDER[k])} ${stem}…</b>`);
+    }
+    build();
+    r.querySelectorAll(".tile").forEach(t => t.onclick = () => {
+      if(k >= ORDER.length) return;
+      const p = ORDER[k], e = t.dataset.e;
+      if(e === P[p].e){
+        const s = bt.querySelectorAll(".slot")[k]; s.textContent = e; s.className = "slot filled";
+        sfx.good(); speak(`${prs(p)} ${stem}${e}`); k++;
+        if(k < ORDER.length) later(mark, 500);
+        else { bt.querySelectorAll(".erow").forEach(x => x.classList.remove("now")); again.classList.remove("hidden");
+          later(() => { sfx.win(); tukiSay(r, "cheer", `Super! Das sind die Endungen: <mark>-e</mark>, <mark>-st</mark>, <mark>-t</mark>, <mark>-en</mark>, <mark>-t</mark>, <mark>-en</mark>.`); }, 400); }
+      } else {
+        sfx.bad(); t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad");
+        tukiSay(r, "confused", `„${prs(p)} ${stem}${e}“? Das klingt komisch. Sprich es leise und probier noch mal!`);
+      }
+    });
+    again.onclick = () => { li++; build(); sfx.whoosh(); };
+  }},
+
+/* 7b ---------- Die Personalform */
+{ t:"Die Personalform", ask:"Sagt die Personalformen zusammen: ich spiele, du spielst …",
+  say:"Spielen ist die Grundform. Wenn eine Person dazukommt, bekommt das Verb die passende Endung. Ich spiele, du spielst. Das nennen wir Personalform.",
+  html:() => `${tukiTalk("<b>spielen</b> ist die <b>Grundform</b>. Kommt eine <b>Person</b> dazu, bekommt das Verb die passende <b>Endung</b>: <b>ich spiel<mark>e</mark></b>. Das nennen wir <b>Personalform</b>. Tippe auf eine Person!")}
+    <div class="pfrow">
+      <div class="pfbox"><span class="tagl">Grundform</span><div class="pfbig">spiel<mark>en</mark></div></div>
+      <span class="pfarrow">→</span>
+      <div class="pfbox"><span class="tagl">Personalform</span><div class="pfbig" id="pfout">?</div>
+        <div class="pfparts"><span class="pp-p">Person</span><span class="pp-s">Stamm</span><span class="pp-e">Endung</span></div></div>
+    </div>
+    <div class="pbtns">${ORDER.map(p=>pbtn(p)).join("")}</div>
+    <div class="pflist">${ORDER.map(p=>`<div data-p="${p}">${p==="er"?"er / sie / es":P[p].pr} ${vf("spiel",P[p].e)}</div>`).join("")}</div>`,
+  init(r){
+    const out = r.querySelector("#pfout"), seen = new Set();
+    r.querySelectorAll(".pbtns .pbtn").forEach(b => b.onclick = () => {
+      const p = b.dataset.p; seen.add(p);
+      r.querySelectorAll(".pbtns .pbtn").forEach(x => x.classList.toggle("on", x === b));
+      out.innerHTML = `<span class="pfper">${prs(p)}</span> <span class="pfstm">spiel</span><mark>${P[p].e}</mark>`; retrigger(out, "swapA");
+      r.querySelector(`.pflist [data-p="${p}"]`).classList.add("on");
+      sfx.good(); speak(`${prs(p)} spiel${P[p].e}`);
+      if(seen.size === ORDER.length){ later(() => { sfx.win(); confetti(); }, 300);
+        tukiSay(r, "cheer", "Das sind alle <b>Personalformen</b> von spielen! Die <b>Person</b> sagt, wer etwas tut. Der <b>Stamm</b> bleibt gleich. Die <b>Endung</b> passt zur Person."); }
+      else tukiSay(r, "happy", `<b>${prs(p)} spiel<mark>${P[p].e}</mark></b> ist eine <b>Personalform</b>. Person: <b>${prs(p)}</b> · Stamm: <b>spiel</b> · Endung: <mark>-${P[p].e}</mark>`);
+    });
+  }},
+
+/* 8 ---------- Gleiche Endungen bei allen Verben: Lückenspiel für jedes Verb */
+{ t:"Haben alle Verben diese Endungen?", ask:"Findet ihr noch ein Verb? Probiert es zusammen aus!",
+  say:"Was glaubst du: Haben andere Verben auch diese Endungen? Wähle ein Verb und setze die Endungen ein!",
+  html:() => `${tukiTalk("Haben <b>andere Verben</b> die gleichen Endungen? Wähle ein Verb und setze die Endungen ein!")}
+    <div class="vsel">${V8.map(s=>`<button class="opt" data-s="${s}" style="font-size:clamp(1.1rem,2.8vw,1.45rem);padding:.3rem .9rem">${s}en</button>`).join("")}</div>
+    <div class="etable btab c8" id="bt8"></div>
+    <div class="tiles" id="tl8" style="margin-top:.8rem">${ENDS.map(e=>`<button class="tile" data-e="${e}" aria-label="Endung ${e}">-${e}</button>`).join("")}</div>
+    <div class="row-actions"><button class="big hidden" id="nx8">Nächstes Verb ▶</button></div>`,
+  init(r){
+    const done = new Set(), bt = r.querySelector("#bt8"), nx = r.querySelector("#nx8"), btns = [...r.querySelectorAll(".vsel .opt")];
+    let stem = null, k = 0;
+    function pickVerb(s){
+      stem = s; k = 0; nx.classList.add("hidden");
+      btns.forEach(x => x.classList.toggle("sel", x.dataset.s === s));
+      bt.innerHTML = ORDER.map((p,j)=>`<div class="erow">${chip(p)}<span>${prs(p)} <span class="stsw swapA" style="animation-delay:${j*.07}s">${s}</span><span class="slot">?</span></span></div>`).join("");
+      sfx.pop(); mark();
+    }
+    function mark(){
+      bt.querySelectorAll(".erow").forEach((x,j) => x.classList.toggle("now", j === k));
+      if(k < ORDER.length) tukiSay(r, "happy", `Welche Endung passt? <b>${prs(ORDER[k])} ${stem}…</b>`);
+    }
+    btns.forEach(b => b.onclick = () => pickVerb(b.dataset.s));
+    r.querySelectorAll("#tl8 .tile").forEach(t => t.onclick = () => {
+      if(!stem){ tukiSay(r, "confused", "Wähle zuerst oben ein <b>Verb</b>!"); return; }
+      if(k >= ORDER.length) return;
+      const p = ORDER[k], e = t.dataset.e;
+      if(e === P[p].e){
+        const sl = bt.querySelectorAll(".slot")[k]; sl.textContent = e; sl.className = "slot filled";
+        sfx.good(); speak(`${prs(p)} ${stem}${e}`); k++;
+        if(k < ORDER.length) later(mark, 500);
+        else {
+          bt.querySelectorAll(".erow").forEach(x => x.classList.remove("now"));
+          done.add(stem); const b = btns.find(x => x.dataset.s === stem); if(!b.textContent.startsWith("✅")) b.textContent = "✅ " + b.textContent;
+          const rest = V8.filter(v => !done.has(v));
+          if(rest.length){ nx.classList.remove("hidden"); later(() => sfx.win(), 300);
+            tukiSay(r, "cheer", `Super! <b>${stem}en</b> hat die gleichen Endungen: <mark>-e</mark> <mark>-st</mark> <mark>-t</mark> <mark>-en</mark> <mark>-t</mark> <mark>-en</mark>. Noch ${rest.length} Verben!`); }
+          else { later(() => { sfx.win(); confetti(); }, 300);
+            tukiSay(r, "cheer", "Alle Verben geschafft! Siehst du? Die <b>Stämme</b> sind immer anders. Aber die <b>Endungen</b> bleiben immer gleich: <mark>-e</mark> <mark>-st</mark> <mark>-t</mark> <mark>-en</mark> <mark>-t</mark> <mark>-en</mark>!"); }
+        }
+      } else {
+        sfx.bad(); t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad");
+        tukiSay(r, "confused", `„${prs(p)} ${stem}${e}“? Das klingt komisch. Sprich es leise und probier noch mal!`);
+      }
+    });
+    nx.onclick = () => { const v = V8.find(x => !done.has(x)); if(v) pickVerb(v); };
+    pickVerb(V8[0]);
+  }},
+
+/* 9 ---------- Merkkasten (Buch S. 42) */
+{ t:"Das merken wir uns", ask:"Welche Personen haben die gleiche Endung?",
+  say:"Verben verändern sich. Grundform: malen. Personalformen: Ich male, du malst, er malt, wir malen, ihr malt, sie malen. Grundform gleich Wir-Form.",
+  html:() => `${tukiTalk("Das ist unser <b>Merkkasten</b>. Tippe auf eine Zeile!", 80)}
+    <div class="bookbox">
+      <div><h3>Verben verändern sich:</h3><p class="bb-gf">Grundform: <b>mal<mark>en</mark></b></p><p class="bb-gf" style="margin:.2rem 0">Personalformen:</p>
+        <div class="bbt">${ORDER.map(p=>`<button class="rowb" data-p="${p}" style="--pc:${P[p].c}">${p==="er"?"er, sie, es":P[p].pr} ${vf("mal",P[p].e)}</button>`).join("")}</div></div>
+      <div class="bb-right">${wrapB(personBuddy("wir",110),"bob")}<span class="gfsign">Grundform =<br>Wir-Form</span></div>
+    </div>
+    <div class="twins"><div class="twin">👯 <b>Endungs-Zwillinge:</b><br><mark>-t</mark> er mal<mark>t</mark> · ihr mal<mark>t</mark></div>
+      <div class="twin">👯 <b>Endungs-Zwillinge:</b><br><mark>-en</mark> wir mal<mark>en</mark> · sie mal<mark>en</mark></div></div>
+    <div class="siebox"><b>Achtung bei sie:</b>
+      <button class="pill" data-sie="1">${img("lena","👧")} Lena</button><button class="pill" data-sie="2">${img("kinder","👧👦🧒")} die Kinder</button>
+      <span class="sieout" id="sieout">Tippe!</span></div>`,
+  init(r){
+    let open = null;
+    r.querySelectorAll(".rowb").forEach(b => b.onclick = () => {
+      const p = b.dataset.p, e = P[p].e, tw = FITS[e];
+      speak(`${P[p].pr} mal${e}`); sfx.pop();
+      if(open && open !== p && FITS[P[open].e].includes(p)){
+        b.classList.add("tw"); sfx.good();
+        tukiSay(r, "cheer", `Richtig! <b>${prs(open)} ${vf("mal",e)}</b> und <b>${prs(p)} ${vf("mal",e)}</b>: gleiche Endung <mark>-${e}</mark>. Das sind <b>Zwillinge</b>!`);
+        open = null; return;
+      }
+      r.querySelectorAll(".rowb").forEach(x => x.classList.toggle("tw", x === b));
+      if(tw.length > 1){ open = p;
+        tukiSay(r, "happy", `<b>${prs(p)} ${vf("mal",e)}</b>. Wer hat noch die Endung <mark>-${e}</mark>? Tippe die Zeile an!`); }
+      else { open = null; tukiSay(r, "happy", `<b>${prs(p)} ${vf("mal",e)}</b>: Die Endung <mark>-${e}</mark> gibt es nur bei <b>${P[p].l}</b>.`); }
+    });
+    r.querySelectorAll("[data-sie]").forEach(b => b.onclick = () => {
+      const one = b.dataset.sie === "1", o = r.querySelector("#sieout");
+      o.innerHTML = one ? `Lena malt → <b>sie</b> mal<mark>t</mark> (eine Person)` : `Die Kinder malen → <b>sie</b> mal<mark>en</mark> (viele)`;
+      retrigger(o, "swapA"); sfx.pop(); speak(one ? "Lena malt. Sie malt." : "Die Kinder malen. Sie malen.");
+    });
+  }},
+
+/* 10 ---------- Spiel: Welche Wortkarte passt? (Buch S. 42, Aufgabe 1) – endlos mit „Nächste Karte“ */
+{ t:"Welche Wortkarte passt?", ask:"Lest den Satz mit beiden Karten vor. Was klingt richtig?",
+  say:"Lest den Satz. Welche Wortkarte passt?",
+  html:() => `${tukiTalk("Lest den Satz. Welche <b>Wortkarte</b> passt?", 86)}
+    <div class="gbar"><span class="pill static">🃏 Karte <b class="gn">1</b></span><span class="pill static">✅ <b class="gg">0</b> richtig</span></div>
+    <p class="sentence" id="wks"></p>
+    <div class="opts" id="wko"></div>
+    <div class="row-actions"><button class="say" data-read aria-label="Vorlesen">🔊</button></div>`,
+  init(r){
+    let n = 0, good = 0, solved = false, q = null, tok = 0, pool = [];
+    const S = r.querySelector("#wks"), O = r.querySelector("#wko");
+    function makeQ(){
+      if(n < WK.length) return WK[n];
+      if(!pool.length) pool = shuffle(FRAMES);
+      const [stem, rest] = pool.pop(), p = pick(["ich","du","er","er","wir","ihr","sie"]), ok = P[p].e;
+      return {s:subjFor(p, rest), p, stem, r:" " + rest, ok, no:pick(ENDS.filter(e => e !== ok))};
+    }
+    function round(){
+      const my = ++tok; document.querySelectorAll(".flyer").forEach(x => x.remove());
+      q = makeQ(); solved = false;
+      r.querySelector(".gn").textContent = n + 1;
+      S.innerHTML = `${q.s} <span class="gap" id="wkg">?</span>${q.r}`; retrigger(S, "swapA");
+      O.innerHTML = shuffle([q.ok, q.no]).map(e => `<button class="opt" data-e="${e}">${q.stem}${e}</button>`).join("");
+      tukiSay(r, "happy", `Lest den Satz. Welche <b>Wortkarte</b> passt?`);
+      O.querySelectorAll(".opt").forEach(b => b.onclick = async () => {
+        if(solved) return;
+        const e = b.dataset.e, v = q.stem + e;
+        if(e === q.ok){
+          solved = true; good++; r.querySelector(".gg").textContent = good; sfx.whoosh();
+          O.querySelectorAll(".opt").forEach(x => { if(x !== b) x.classList.add("used"); }); b.classList.add("ghost");
+          const ep = epoch; await flyTo(b, r.querySelector("#wkg"), v, "opt right"); if(ep !== epoch || my !== tok) return;
+          const g = r.querySelector("#wkg"); g.className = "gap filled"; g.innerHTML = vf(q.stem, e);
+          sfx.good(); speak(`${q.s} ${v}${q.r}`);
+          tukiSay(r, "cheer", `Richtig! ${explain(q.p, WHO_NAME[q.s])}`);
+          later(() => { n++; round(); }, 2600);
+        } else {
+          sfx.bad(); retrigger(b, "bad"); later(() => b.classList.add("used"), 450);
+          tukiSay(r, "confused", `„${q.s} ${v}${q.r}“ klingt falsch. Lest den Satz noch einmal leise!`);
+        }
+      });
+    }
+    r.querySelector("[data-read]").onclick = () => speak(solved ? `${q.s} ${q.stem}${q.ok}${q.r}` : `${q.s} …${q.r}`);
+    round();
+  }},
+
+/* 11 ---------- Spiel: Wer sagt das? – endlos, bei -t und -en beide Personen finden */
+{ t:"Wer sagt das?", ask:"Wer kommt nach vorne und tippt das richtige Kind an?",
+  say:"Wer sagt das? Schau auf die Endung und tippe auf das passende Kind!",
+  html:() => `${tukiTalk("Wer sagt das? Schau auf die <b>Endung</b> und tippe auf das passende Kind!", 80)}
+    <div class="gbar"><span class="pill static">🃏 Karte <b class="gn">1</b></span><span class="pill static">✅ <b class="gg">0</b> richtig</span></div>
+    <div class="stage"><div class="hang" id="wsh"></div><div class="kids" id="wsk"></div><div class="floorline"></div></div>`,
+  init(r){
+    let n = 0, good = 0, pool = [];
+    const H = r.querySelector("#wsh"), K = r.querySelector("#wsk");
+    function makeQ(){
+      if(n < WS.length) return WS[n];
+      if(!pool.length) pool = shuffle(VERBS);
+      return [pool.pop(), pick(ENDS)];
+    }
+    function round(){
+      const [stem, end] = makeQ(), form = stem + end, fits = FITS[end], found = new Set();
+      let solved = false;
+      r.querySelector(".gn").textContent = n + 1;
+      H.innerHTML = `<span class="wordcard enter">${vf(stem,end)}</span>`;
+      K.innerHTML = ORDER.map((p,j)=>`<button class="kid" data-p="${p}" aria-label="${P[p].l}"><span class="bw-slot">${wrapB(personBuddy(p,86,"happy",j*.3),"bob",j*.2)}</span><span class="sign" style="--pc:${P[p].c}">${P[p].l}</span></button>`).join("");
+      tukiSay(r, "happy", `Wer sagt <b>„${form}“</b>? Schau auf die Endung!`); speak(form);
+      K.querySelectorAll(".kid").forEach((k,j) => k.onclick = () => {
+        if(solved) return;
+        const p = k.dataset.p;
+        if(found.has(p)){ toast(`Dieses Kind hast du schon gefunden. Wer sagt noch „${form}“?`); return; }
+        if(fits.includes(p)){
+          found.add(p); sfx.good(); k.classList.add("yes");
+          k.querySelector(".bw-slot").innerHTML = wrapB(personBuddy(p,86,"cheer"),"jump");
+          k.insertAdjacentHTML("afterbegin", `<span class="kbub">${prs(p)} ${vf(stem,end)}</span>`);
+          speak(`${prs(p)} ${form}`);
+          if(found.size < fits.length){
+            tukiSay(r, "cheer", `Richtig! <b>${prs(p)} ${form}</b>. Aber Achtung: Die Endung <mark>-${end}</mark> gibt es <b>zweimal</b>! <b>Noch eine andere Person</b> sagt „${form}“. Tippe auf das zweite Kind! 🤔`);
+            return;
+          }
+          solved = true; good++; r.querySelector(".gg").textContent = good;
+          if(fits.length > 1){ later(() => sfx.win(), 300);
+            tukiSay(r, "cheer", `Super, beide gefunden: <b>${prs(fits[0])} ${form}</b> und <b>${prs(fits[1])} ${form}</b>. Die Endung <mark>-${end}</mark> gibt es zweimal!`); }
+          else tukiSay(r, "cheer", `Richtig! <b>${prs(p)} ${form}</b>. ${explain(p)}`);
+          later(() => { n++; round(); }, fits.length > 1 ? 3300 : 2600);
+        } else {
+          sfx.bad(); const slot = k.querySelector(".bw-slot");
+          slot.innerHTML = wrapB(personBuddy(p,86,"confused"),"shake");
+          later(() => { if(!k.classList.contains("yes")) slot.innerHTML = wrapB(personBuddy(p,86,"happy",j*.3),"bob",j*.2); }, 1200);
+          tukiSay(r, "confused", found.size
+            ? `„${prs(p)} ${form}“ passt nicht. Bei welcher <b>anderen</b> Person steht auch <mark>-${end}</mark>?`
+            : `„${prs(p)} ${form}“ passt nicht. Schau auf die Endung <mark>-${end}</mark>!`);
+        }
+      });
+    }
+    round();
+  }},
+
+/* 12 ---------- Abschluss */
+{ t:"Das weißt du jetzt!", ask:"Erklärt eurem Nachbarn: Was verändert sich beim Verb?",
+  say:"Verben sind Tunwörter. Die Grundform ist wie die Wir-Form. Die Personen sagen, wer etwas tut. Der Stamm bleibt gleich, die Endung verändert sich. Person und Verb mit passender Endung heißen Personalform.",
+  html:() => `<div class="recap">${[
+      ["1","Verben sind <b>Tunwörter</b>. Sie sagen, was jemand tut.","⚽🎨"],
+      ["2","Die <b>Grundform</b> steht in der Wörterliste: <b>spiel<mark>en</mark></b>. Grundform = Wir-Form.","📖"],
+      ["3","Die <b>Personen</b> sagen, <b>wer</b> etwas tut: ich, du, er/sie/es, wir, ihr, sie.","👧👦"],
+      ["4","Der <b>Stamm</b> bleibt gleich, die <b>Endung</b> verändert sich: spiel<mark>e</mark>, spiel<mark>st</mark>.","🌳"],
+      ["5","Person + Verb mit passender Endung = <b>Personalform</b>: du spiel<mark>st</mark>.","🚂"]
+    ].map(([n,t,e])=>`<div class="rc"><span class="num">${n}</span><p>${t}</p><span class="rc-e">${e}</span></div>`).join("")}</div>
+    ${tukiTalk("Jetzt seid ihr Verb-Profis! Seid ihr bereit für die Übungen?", 110)}
+    <div class="row-actions"><button class="big" data-ex>Los zu den Übungen! ▶</button><button class="pill" data-home>🏠 Startseite</button></div>`,
+  init(r){
+    try{ localStorage.setItem(SHOW_KEY, "1"); }catch(e){}
+    later(() => { sfx.win(); confetti(); tukiSay(r, "cheer", null); }, 400);
+    r.querySelector("[data-ex]").onclick = () => go(() => showIntro(CATS[0]));
+    r.querySelector("[data-home]").onclick = () => go(home);
+  }}
+];
+
+function gShow(start=0){
+  let s = start, dir = 1;
+  app.innerHTML = `<section class="pres">
+    <div class="pres-top">${backBtn}<h2>Lern-Show</h2><span class="spacer"></span>
+      <button class="pill" id="sread" aria-label="Folie vorlesen">🔊 Vorlesen</button>
+      <button class="pill" id="fs">⛶ Vollbild</button><span class="pill static" id="sn"></span></div>
+    <div class="pres-body" id="pb"></div>
+    <div class="pres-nav"><button class="navbtn" id="prev" aria-label="Vorherige Folie">◀</button>
+      <div class="sdots" id="sdots">${SLIDES.map((_,k)=>`<button class="sdot" data-k="${k}" aria-label="Folie ${k+1}"></button>`).join("")}</div>
+      <button class="navbtn next" id="next">Weiter ▶</button></div>
+  </section>`;
+  wireBack(app);
+  const pb = document.getElementById("pb"), prev = document.getElementById("prev"), nxt = document.getElementById("next");
+  function show(){
+    epoch++; try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll(".flyer").forEach(x=>x.remove());
+    const sl = SLIDES[s];
+    pb.scrollTop = 0;
+    pb.innerHTML = `<div class="slide ${dir < 0 ? "back" : ""}"><h2 class="s-title">${sl.t}</h2>${sl.html()}
+      ${sl.ask ? `<div class="ask"><span class="ask-i" aria-hidden="true">💬</span><span><b>Frage an die Klasse:</b> ${sl.ask}</span></div>` : ""}</div>`;
+    sl.init(pb.firstElementChild);
+    document.getElementById("sn").textContent = `${s+1} / ${SLIDES.length}`;
+    document.querySelectorAll(".sdot").forEach((d,k) => { d.classList.toggle("done", k < s); d.classList.toggle("now", k === s); });
+    prev.disabled = s === 0;
+    nxt.textContent = s === SLIDES.length - 1 ? "Zu den Übungen ▶" : "Weiter ▶";
+  }
+  const goS = k => { if(k < 0 || k >= SLIDES.length || k === s) return; dir = k > s ? 1 : -1; s = k; show(); };
+  const nextS = () => s === SLIDES.length - 1 ? go(() => showIntro(CATS[0])) : goS(s + 1);
+  prev.onclick = () => goS(s - 1);
+  nxt.onclick = nextS;
+  document.querySelectorAll(".sdot").forEach(d => d.onclick = () => goS(+d.dataset.k));
+  document.getElementById("sread").onclick = () => speak(SLIDES[s].say);
+  document.getElementById("fs").onclick = () => {
+    try{ if(document.fullscreenElement) document.exitFullscreen(); else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement); }catch(e){}
+  };
+  const key = e => {
+    if(document.querySelector(".overlay") || e.target.matches("input,textarea")) return;
+    if(e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); nextS(); }
+    else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); goS(s - 1); }
+  };
+  document.addEventListener("keydown", key);
+  cleanup = () => document.removeEventListener("keydown", key);
+  show();
+}
+
+/* ================= 1: Endungs-Detektiv ================= */
+function gDetektiv(n){
+  const rounds = shuffle(FRAMES).slice(0, n).map((f, i) => {
+    const type = i % 2 === 0 ? "lupe" : "karte";
+    const p = type === "lupe" ? pick(["ich","du","er","ihr"]) : pick(ORDER);
+    return {type, stem:f[0], rest:f[1], p, subj:subjFor(p, f[1])};
+  });
+  let i = 0, mistakes = 0;
+  next();
+  function next(){ rounds[i].type === "lupe" ? lupe(rounds[i]) : karte(rounds[i]); }
+  function advance(){ later(() => { i++; i < rounds.length ? next() :
+    finish("d", mistakes, rounds.length, "Super, Detektiv!", `<p style="font-size:1.15rem">Der <b>Stamm</b> bleibt gleich, die <b>Endung</b> verändert sich.</p>${table("spiel")}`); }, 2700); }
+  function talk(txt){ return `<div class="talk"><span id="tk">${wrapB(tukiSVG("happy",86),"bob")}</span><div class="bubble" id="say">${txt}</div></div>`; }
+  function react(mood){ const tk = document.getElementById("tk"); tk.innerHTML = wrapB(tukiSVG(mood,86), mood === "cheer" ? "jump" : "shake"); }
+
+  function lupe({stem, rest, p, subj}){
+    const end = P[p].e, word = stem + end, who = WHO_NAME[subj] || "";
+    app.innerHTML = `<section class="screen"><div class="wrap">${head("Endungs-Detektiv", i, rounds.length)}
+      ${talk("Was hat sich am Verb verändert? Tippe auf die <b>neue Endung</b>.")}
+      <div class="case">
+        <div class="pcard ref">${chip("wir")}<p class="psent">Wir ${vf(stem,"en")} ${rest}</p></div>
+        <div class="arrow" aria-hidden="true">⬇️</div>
+        <div class="pcard scan" id="pc2">${chip(p)}<p class="psent">${subj} <span class="letters">${[...word].map((ch,k)=>`<button class="lt" data-k="${k}">${ch}</button>`).join("")}</span> ${rest}</p><span class="lens" aria-hidden="true">🔍</span></div>
+      </div>
+      <div class="row-actions"><button class="say" id="read" aria-label="Sätze vorlesen">🔊</button></div>
+    </div></section>`;
+    wireBack(app);
+    const say = document.getElementById("say"), pc2 = document.getElementById("pc2");
+    let solved = false;
+    document.getElementById("read").onclick = () => speak(`Wir ${stem}en ${rest} ${subj} ${word} ${rest}`);
+    app.querySelectorAll(".lt").forEach(b => b.onclick = () => {
+      if(solved) return;
+      if(+b.dataset.k >= stem.length){
+        solved = true; sfx.good(); react("cheer");
+        app.querySelectorAll(".lt").forEach(x => { if(+x.dataset.k >= stem.length) x.classList.add("hit"); x.disabled = true; });
+        pc2.classList.remove("scan"); pc2.querySelector(".lens").remove();
+        pc2.insertAdjacentHTML("beforeend", `<span class="stamp">Gefunden!</span>`);
+        say.innerHTML = `Richtig! ${explain(p, who)} Der Stamm <b>${stem}</b> bleibt gleich.`;
+        speak(`${subj} ${word} ${rest}`); advance();
+      } else {
+        mistakes++; sfx.bad(); react("confused");
+        b.classList.remove("miss"); void b.offsetWidth; b.classList.add("miss"); setTimeout(()=>b.classList.remove("miss"), 600);
+        say.innerHTML = `Das „${b.textContent}“ steht oben auch. Es bleibt gleich. Schau ans <b>Ende</b> vom Verb!`;
+      }
+    });
+  }
+
+  function karte({stem, rest, p, subj}){
+    const end = P[p].e, right = stem + end, who = WHO_NAME[subj] || "";
+    const opts = shuffle(ENDS.map(e => stem + e));
+    let solved = false, wrong = 0;
+    app.innerHTML = `<section class="screen"><div class="wrap">${head("Endungs-Detektiv", i, rounds.length)}
+      ${talk(`Lies den Satz. Welche Wortkarte passt zu ${chip(p)}?`)}
+      <p class="sentence">${subj} <span class="gap" id="gap">?</span> ${rest}</p>
+      <div class="opts">${opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join("")}</div>
+      <div class="row-actions"><button class="say" id="read" aria-label="Satz vorlesen">🔊</button></div>
+    </div></section>`;
+    wireBack(app);
+    const say = document.getElementById("say"), gap = document.getElementById("gap");
+    document.getElementById("read").onclick = () => speak(solved ? `${subj} ${right} ${rest}` : `${subj} … ${rest}`);
+    app.querySelectorAll(".opt").forEach(btn => btn.onclick = async () => {
+      if(solved) return;
+      const v = btn.dataset.v;
+      if(v === right){
+        solved = true; sfx.whoosh(); react("cheer");
+        app.querySelectorAll(".opt").forEach(x => { if(x !== btn) x.classList.add("used"); });
+        btn.classList.add("ghost");
+        await flyTo(btn, gap, v, "opt right");
+        sfx.good();
+        gap.className = "gap filled"; gap.innerHTML = vf(stem, end);
+        say.innerHTML = `Richtig! ${explain(p, who)}`;
+        speak(`${subj} ${right} ${rest}`); advance();
+      } else {
+        mistakes++; wrong++; sfx.bad(); react("confused"); btn.classList.add("used");
+        say.innerHTML = `„${subj} ${v} ${rest}“ klingt falsch.` + (wrong >= 2 ? ` Tipp: ${explain(p, who)}` : " Lies den Satz noch einmal leise.");
+      }
+    });
+  }
+}
+
+/* ================= 2: Verb-Maschine ================= */
+function gMaschine(n){
+  const bookStems = new Set(BOOK_M.map(b=>b[0]));
+  const book = (!TEAM && n >= 6) ? BOOK_M.slice(0,3).map(([s,r]) => ({stem:s, rest:r, p:"ich", subj:"Ich"})) : [];
+  const ess = (!TEAM && n >= 8) ? [{stem:"ess", rest:"gern Quark.", p:"ich", subj:"Ich"}] : [];
+  const others = shuffle(FRAMES.filter(f => !bookStems.has(f[0]))).slice(0, n - book.length - ess.length).map(f => {
+    const p = pick(["ich","du","er","er","ihr","sie"]); return {stem:f[0], rest:f[1], p, subj:subjFor(p, f[1])};
+  });
+  const mixed = shuffle([...others, ...ess]);
+  const rounds = [...book, ...mixed];
+  let i = 0, mistakes = 0;
+  round();
+  function round(){
+    const {stem, rest, p, subj} = rounds[i];
+    const end = P[p].e, who = WHO_NAME[subj] || "";
+    let wrong = 0, solved = false;
+    app.innerHTML = `<section class="screen"><div class="wrap">${head("Die Verb-Maschine", i, rounds.length)}
+      <div class="talk"><span id="tk">${wrapB(tukiSVG("happy",86),"bob")}</span><div class="bubble" id="say">Verwandle den Satz! Welche Endung passt zu ${chip(p)}${who ? ` (${who})` : ""}?</div></div>
+      <div class="machine" id="mach">
+        <div class="m-top"><div class="lamps"><i></i><i></i><i></i></div><span class="m-title">VERB-O-MAT</span><span class="spacer"></span><span class="m-dial">Verwandle in ${chip(p,"big")}</span></div>
+        <div class="m-row">
+          <div class="m-card m-in"><span class="m-label">Eingang ${chip("wir")}</span>Wir ${vf(stem,"en")} ${rest}</div>
+          <div class="m-core">${gearSVG()}${gearSVG("small","#9FD3E8",8,26)}</div>
+        </div>
+        <div class="belt"><div class="m-card m-out" id="mout"><span class="m-label">Ausgang</span>${subj} ${stem}<span class="slot" id="slot">?</span> ${rest}</div></div>
+      </div>
+      <div class="tiles">${ENDS.map(e=>`<button class="tile" data-e="${e}" aria-label="Endung ${e}">-${e}</button>`).join("")}</div>
+      <div class="row-actions"><button class="say" id="read" aria-label="Vorlesen">🔊</button></div>
+    </div></section>`;
+    wireBack(app);
+    const say = document.getElementById("say"), slot = document.getElementById("slot"), mach = document.getElementById("mach");
+    document.getElementById("read").onclick = () => speak(solved ? `${subj} ${stem}${end} ${rest}` : `Wir ${stem}en ${rest}`);
+    app.querySelectorAll(".tile").forEach(t => t.onclick = () => {
+      if(solved) return;
+      const e = t.dataset.e;
+      if(e === end){
+        solved = true; sfx.clank(); later(()=>sfx.good(), 350);
+        mach.classList.add("run"); steam(mach);
+        document.getElementById("tk").innerHTML = wrapB(tukiSVG("cheer",86),"jump");
+        app.querySelectorAll(".tile").forEach(x => { if(x !== t) x.classList.add("used"); });
+        later(() => { mach.classList.remove("run"); slot.className = "slot filled"; slot.textContent = end; document.getElementById("mout").classList.add("done"); }, 900);
+        say.innerHTML = `Richtig! ${explain(p, who)}`;
+        speak(`${subj} ${stem}${end} ${rest}`);
+        later(() => { i++; i < rounds.length ? round() : finish("m", mistakes, rounds.length, "Die Maschine läuft!", merkkasten()); }, 2900);
+      } else {
+        mistakes++; wrong++; sfx.bad(); t.classList.add("used","bad");
+        document.getElementById("tk").innerHTML = wrapB(tukiSVG("confused",86),"shake");
+        say.innerHTML = `„${subj} ${stem}${e} ${rest}“ klingt falsch.` + (wrong >= 2 ? ` Tipp: ${explain(p, who)}` : " Probier eine andere Endung!");
+      }
+    });
+  }
+  function steam(m){
+    if(reduced) return;
+    for(let k=0;k<6;k++){
+      const pf = document.createElement("i"); pf.className = "puff";
+      pf.style.left = (40 + Math.random()*50) + "%"; pf.style.top = "34%"; pf.style.setProperty("--px", (Math.random()*60-30) + "px");
+      pf.style.animationDelay = (k*.12) + "s"; m.appendChild(pf); setTimeout(()=>pf.remove(), 1800);
+    }
+  }
+}
+
+/* ================= 3: Wer spricht? ================= */
+function gWer(n){
+  const rounds = shuffle(WER_POOL).slice(0, n);
+  let i = 0, mistakes = 0;
+  round();
+  function round(){
+    const [stem, end] = rounds[i];
+    const fits = BOOK_W_FITS[end], form = stem + end;
+    const found = new Set();
+    let solved = false;
+    app.innerHTML = `<section class="screen"><div class="wrap">${head("Wer spricht?", i, rounds.length)}
+      <div class="talk">${wrapB(tukiSVG("happy",80),"bob")}<div class="bubble" id="say">Zu welchem Kind passt die Verbform? Schau auf die Endung!</div></div>
+      <div class="stage">
+        <div class="hang"><span class="wordcard enter">${vf(stem,end)}</span></div>
+        <div class="kids">${ORDER.map((p,j)=>`<button class="kid" data-p="${p}" aria-label="${P[p].l}">
+          <span class="bw-slot">${wrapB(personBuddy(p,86,"happy",j*.3),"bob",j*.2)}</span><span class="sign" style="--pc:${P[p].c}">${P[p].l}</span></button>`).join("")}</div>
+        <div class="floorline"></div>
+      </div>
+      <div class="row-actions"><button class="say" id="read" aria-label="Vorlesen">🔊</button></div>
+    </div></section>`;
+    wireBack(app);
+    const say = document.getElementById("say");
+    document.getElementById("read").onclick = () => speak(form);
+    app.querySelectorAll(".kid").forEach((k, j) => k.onclick = () => {
+      if(solved) return;
+      const p = k.dataset.p;
+      if(found.has(p)){ toast(`Dieses Kind hast du schon gefunden. Wer sagt noch „${form}“?`); return; }
+      if(fits.includes(p)){
+        found.add(p); sfx.good();
+        k.classList.add("yes");
+        k.querySelector(".bw-slot").innerHTML = wrapB(personBuddy(p,86,"cheer"),"jump");
+        k.insertAdjacentHTML("afterbegin", `<span class="kbub">${P[p].pr} ${vf(stem,end)}</span>`);
+        say.classList.remove("pulse"); void say.offsetWidth; say.classList.add("pulse");
+        if(found.size < fits.length){
+          say.innerHTML = `Richtig! <b>${P[p].pr} ${form}</b>. Aber Achtung: <b>Noch eine andere Person</b> sagt „${form}“. Wer noch? Tippe auf das zweite Kind! 🤔`;
+          speak(`Richtig! ${P[p].pr} ${form}. Aber Achtung: Noch eine andere Person sagt ${form}. Wer noch?`);
+          return;
+        }
+        solved = true;
+        let msg;
+        if(fits.length > 1){
+          msg = `Super, du hast beide gefunden: <b>${P[fits[0]].pr} ${form}</b> und <b>${P[fits[1]].pr} ${form}</b>.`;
+          msg += end === "et" ? ` Bei antworten kommt ein e dazu.` : ` Die Endung <mark>-${end}</mark> gibt es zweimal!`;
+        } else msg = `Richtig! <b>${P[p].pr} ${form}</b>. ${explain(p)}`;
+        say.innerHTML = msg;
+        speak(fits.map(q => `${P[q].pr} ${form}`).join(". "));
+        later(() => { i++; i < rounds.length ? round() :
+          finish("w", mistakes, rounds.length, "Du weißt, wer spricht!", `<div class="merk"><h3>Die Endungen</h3>${endList()}</div>`); }, fits.length > 1 ? 3600 : 2900);
+      } else {
+        mistakes++; sfx.bad();
+        const slot = k.querySelector(".bw-slot");
+        slot.innerHTML = wrapB(personBuddy(p,86,"confused"),"shake");
+        later(() => { if(!k.classList.contains("yes")) slot.innerHTML = wrapB(personBuddy(p,86,"happy",j*.3),"bob",j*.2); }, 1200);
+        say.innerHTML = found.size
+          ? `„${P[p].pr} ${form}“ passt nicht. Wer sagt noch „${form}“? Tipp: Schau, bei welcher anderen Person auch <mark>-${end}</mark> steht.`
+          : `„${P[p].pr} ${form}“ passt nicht. Schau auf die Endung <mark>-${end}</mark>!`;
+      }
+    });
+  }
+}
+
+/* ================= 4: Ballon-Jagd ================= */
+function gBallon(goal){
+  const PER = 3, cards = goal / PER;
+  const base = ["ich","du","er","wir","ihr"];
+  let targets = [];
+  while(targets.length < cards) targets.push(...shuffle(base));
+  targets = targets.slice(0, cards);
+  let ti = 0, inRound = 0;
+  app.innerHTML = `<section class="bscreen">
+    <div class="bhud">${backBtn}<div class="target" id="target"></div>
+      <span class="spacer"></span><span class="pill static">🎈 <b id="cnt">0</b> / ${goal}</span><span class="pill static">❌ <b id="miss">0</b></span></div>
+    <div class="sky" id="sky">
+      <div class="sunball"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+      <span class="bird" aria-hidden="true">🐦</span><span class="bird b2" aria-hidden="true">🐦</span>
+      <div class="hill"></div>
+      <div class="hab" id="hab">${tukiSVG("happy",86)}</div>
+      <div class="startcard" id="start"><div class="merk">${wrapB(tukiSVG("happy",90),"bob")}
+        <h3 style="text-align:center">Ballon-Jagd</h3>
+        <p>Oben steht eine <b>Personenkarte</b>. Tippe nur auf Ballons mit der passenden Verbform.</p>
+        <p>Nach ${PER} Treffern kommt eine neue Karte. Ziel: ${goal} Treffer.</p>
+        <div class="row-actions" style="justify-content:center"><button class="big" id="go">Los geht’s!</button></div></div></div>
+    </div></section>`;
+  wireBack(app);
+  const sky = document.getElementById("sky"), hab = document.getElementById("hab");
+  const colors = ["#FF5A5F","#3FA3E8","#FFB703","#9B5DE5","#2EC4B6","#FF7EB6","#F77F00"];
+  let balloons = [], running = false, paused = false, last = 0, spawnIn = 0, elapsed = 0, popped = 0, misses = 0, lastX = -999, raf;
+  showTarget(false);
+  document.getElementById("go").onclick = () => { ac(); document.getElementById("start").remove(); running = true; last = performance.now(); raf = requestAnimationFrame(loop); };
+  cleanup = () => { running = false; cancelAnimationFrame(raf); };
+
+  function showTarget(anim){
+    const p = targets[ti], el = document.getElementById("target");
+    el.style.setProperty("--tc", P[p].c);
+    el.innerHTML = `${personBuddy(p,72)}<span>Finde Formen für</span> ${chip(p,"big")} <span>Endung <mark>-${P[p].e}</mark></span><span class="pips" id="pips">${pips()}</span>`;
+    sky.style.borderColor = P[p].c;
+    sky.style.boxShadow = `inset 0 0 0 6px color-mix(in srgb, ${P[p].c} 40%, transparent)`;
+    if(anim){ el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
+  }
+  function pips(){ return Array.from({length:PER},(_,k)=>`<i class="pip ${k<inRound?"on":""}"></i>`).join(""); }
+  function newCard(){
+    const p = targets[ti];
+    paused = true;
+    balloons.forEach(x => { x.dead = true; x.el.classList.add("away"); setTimeout(()=>x.el.remove(), 550); });
+    balloons = [];
+    sfx.whoosh(); [392,523,659,784].forEach((f,i)=>tone(f,.2,"triangle",i*.12,.14));
+    const sw = document.createElement("div"); sw.className = "switch"; sw.style.setProperty("--tc", P[p].c);
+    sw.innerHTML = `<div class="sw-card"><div class="sw-top">Neue Karte!</div>${wrapB(personBuddy(p,130,"cheer"),"jump")}<div class="sw-who">${chip(p,"big")}</div><div class="sw-end">Jetzt suchst du Formen mit der Endung <mark>-${P[p].e}</mark></div></div>`;
+    sky.appendChild(sw);
+    speak(`Neue Karte: ${P[p].pr}! Jetzt suchst du Formen mit der Endung ${P[p].e}.`);
+    later(() => { sw.remove(); showTarget(true); paused = false; last = performance.now(); spawnIn = .4; }, 2700);
+  }
+  function spawn(){
+    const W = sky.clientWidth, H = sky.clientHeight, S = W < 520 ? 100 : 132;
+    const tEnd = P[targets[ti]].e;
+    const end = Math.random() < .45 ? tEnd : pick(ENDS.filter(e => e !== tEnd));
+    const word = pick(VERBS) + end;
+    let x, tries = 0;
+    do { x = 100 + Math.random() * Math.max(1, W - S - 110); tries++; } while(Math.abs(x - lastX) < S && tries < 6);
+    lastX = x;
+    const col = pick(colors), el = document.createElement("button");
+    el.className = "balloon"; el.style.width = S + "px"; el.setAttribute("aria-label", word);
+    el.innerHTML = `<svg viewBox="0 0 100 150"><path d="M50 118 q-6 14 4 22 q8 6 -2 10" stroke="#2A2346" stroke-width="2" fill="none"/>
+      <ellipse cx="50" cy="58" rx="45" ry="54" fill="${col}" stroke="#2A2346" stroke-width="3"/>
+      <path d="M44 111 l6 8 l6 -8z" fill="${col}" stroke="#2A2346" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="32" cy="32" rx="9" ry="15" fill="#fff" opacity=".45" transform="rotate(25 32 32)"/></svg>
+      <span class="bw" style="font-size:${word.length > 9 ? (S<110?13:17) : word.length > 7 ? (S<110?15:20) : (S<110?18:24)}px">${word}</span>`;
+    sky.appendChild(el);
+    const b = {el, x, y: H + 10, S, end, word, speed: 48 + Math.random()*26 + Math.min(35, elapsed*.7), ph: Math.random()*6, dead:false};
+    el.addEventListener("pointerdown", ev => { ev.preventDefault(); hit(b); });
+    el.addEventListener("keydown", ev => { if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); hit(b); } });
+    balloons.push(b);
+  }
+  function loop(t){
+    if(!running) return;
+    if(paused){ last = t; raf = requestAnimationFrame(loop); return; }
+    const dt = Math.min(.05, (t - last)/1000); last = t; elapsed += dt; spawnIn -= dt;
+    if(spawnIn <= 0){ spawn(); spawnIn = Math.max(.8, 1.4 - elapsed*.01); }
+    balloons.forEach(b => {
+      if(b.popping) return;
+      b.y -= b.speed * dt;
+      const sx = b.x + Math.sin(t/650 + b.ph) * 10, tr = `translate(${sx}px, ${b.y}px)`;
+      b.el.style.transform = tr; b.el.style.setProperty("--t", tr); b.cx = sx + b.S/2; b.cy = b.y + b.S*.55;
+      if(b.y < -b.S*1.6){ b.el.remove(); b.gone = true; }
+    });
+    balloons = balloons.filter(b => !b.gone);
+    raf = requestAnimationFrame(loop);
+  }
+  function burst(x, y, col){
+    for(let k=0;k<12;k++){
+      const s = document.createElement("i"); s.className = "spark";
+      const a = Math.PI*2*k/12, r = 40 + Math.random()*30;
+      s.style.left = x + "px"; s.style.top = y + "px"; s.style.background = k % 2 ? col : "#FFD43B";
+      s.style.setProperty("--dx", Math.cos(a)*r + "px"); s.style.setProperty("--dy", Math.sin(a)*r + "px");
+      sky.appendChild(s); setTimeout(()=>s.remove(), 650);
+    }
+    const p = document.createElement("span"); p.className = "plus"; p.textContent = "+1";
+    p.style.left = (x-16) + "px"; p.style.top = (y-20) + "px"; sky.appendChild(p); setTimeout(()=>p.remove(), 950);
+  }
+  function hit(b){
+    if(b.dead || !running || paused) return;
+    b.dead = true;
+    const tp = targets[ti];
+    if(b.end === P[tp].e){
+      b.popping = true; sfx.pop(); b.el.classList.add("pop");
+      burst(b.cx, b.cy, b.el.querySelector("ellipse").getAttribute("fill"));
+      setTimeout(()=>{ b.el.remove(); b.gone = true; }, 320);
+      hab.innerHTML = tukiSVG("cheer",86); bounce(hab, "jump"); hab.classList.add("cheer");
+      later(() => { hab.classList.remove("cheer","jump"); hab.innerHTML = tukiSVG("happy",86); }, 800);
+      popped++; inRound++; const pe = document.getElementById("pips"); if(pe) pe.innerHTML = pips();
+      document.getElementById("cnt").textContent = popped;
+      toast(`${P[tp].pr} ${b.word.slice(0, -b.end.length)}<mark>${b.end}</mark> ✔️`);
+      if(popped >= goal){ later(done, 450); return; }
+      if(inRound >= PER){
+        ti++; inRound = 0;
+        
+        newCard();
+        
+      }
+    } else {
+      misses++; sfx.bad(); b.el.classList.add("nope"); b.speed *= 1.8;
+      document.getElementById("miss").textContent = misses;
+      toast(`„${b.word}“ passt zu ${WHO[b.end]}.`);
+    }
+  }
+  function done(){
+    running = false; cancelAnimationFrame(raf);
+    finish("b", misses, goal, "Alle Karten geschafft!", `<div class="merk"><h3>Die Endungen</h3>${endList()}</div>`);
+  }
+}
+
+/* ================= 5: Verb-Hotel ================= */
+function gHotel(nFloors){
+  const ROOMS = ["ich","du","er","wir","ihr"];
+  const bookF = TEAM ? [] : ["such","hol","spring"];
+  const FLOORS = [...bookF, ...shuffle(VERBS.filter(v => !bookF.includes(v)))].slice(0, nFloors);
+  const OWN = shuffle(VERBS.filter(v => !FLOORS.includes(v))).slice(0, 6);
+  const TOTAL = FLOORS.length * 5 + 5;
+  let f = 0, mistakes = 0;
+  floor();
+
+  function hdr(){ return `<div class="ghead">${backBtn}<h2>Das Verb-Hotel</h2><span class="spacer"></span><span class="pill static">🏨 Stockwerk ${f+1} von ${FLOORS.length+1}</span></div>`; }
+  function building(stem, own){
+    return `<div class="hotel rise" id="hotel"><div class="h-roof"><span class="h-sign">HOTEL <b>${stem}en</b></span></div>
+      <div class="rooms">${ROOMS.map(p=>`<button class="room" data-p="${p}" style="--pc:${P[p].c}" aria-label="Zimmer ${P[p].l}">
+        <span class="win"><span class="peek">${personBuddy(p,54,"cheer")}</span></span>
+        <span class="frame"><span class="door"><span class="plate">${P[p].l}</span><span class="knob"></span></span></span>
+        <span class="nameplate">${own ? `${stem}<span class="slot">?</span>` : "…"}</span></button>`).join("")}</div>
+      <div class="h-ground"></div></div>`;
+  }
+  function checkInAnim(room, html){
+    room.classList.add("open"); sfx.door();
+    later(() => {
+      room.classList.remove("open"); room.classList.add("full");
+      const np = room.querySelector(".nameplate"); np.innerHTML = html; np.classList.add("fill");
+    }, 650);
+  }
+  function floor(){
+    const stem = FLOORS[f];
+    const guests = shuffle(ROOMS.map((p,idx) => ({id:idx, end:P[p].e})));
+    let sel = null, placed = 0, busy = false;
+    app.innerHTML = `<section class="screen"><div class="wrap">${hdr()}
+      <div class="talk"><span id="tk">${wrapB(tukiSVG("happy",84),"bob")}</span><div class="bubble" id="say">Tippe auf einen Gast in der Lobby. Dann tippe auf seine Tür.</div></div>
+      ${building(stem)}
+      <div class="lobby"><h3>🛎️ Lobby: Diese Gäste warten</h3>
+        <div class="guests">${guests.map(g=>`<button class="gcard" data-id="${g.id}" data-e="${g.end}"><span class="bag" aria-hidden="true">🧳</span>${stem}${g.end}</button>`).join("")}</div></div>
+    </div></section>`;
+    wireBack(app);
+    const say = document.getElementById("say");
+    app.querySelectorAll(".gcard").forEach(c => c.onclick = () => {
+      if(busy) return;
+      app.querySelectorAll(".gcard").forEach(x => x.classList.remove("sel"));
+      sel = c; c.classList.add("sel");
+      say.innerHTML = `Wohin gehört <b>${stem}${c.dataset.e}</b>? Schau auf die Endung <mark>-${c.dataset.e}</mark>.`;
+    });
+    app.querySelectorAll(".room").forEach(r => r.onclick = async () => {
+      if(busy) return;
+      const p = r.dataset.p;
+      if(r.classList.contains("full")){ toast("Dieses Zimmer ist schon belegt."); return; }
+      if(!sel){ toast("Tippe zuerst auf einen Gast in der Lobby."); bounce(document.getElementById("tk").firstElementChild, "jump"); return; }
+      const e = sel.dataset.e;
+      if(e === P[p].e){
+        busy = true;
+        const g = sel; sel = null; g.classList.remove("sel"); g.classList.add("gone");
+        r.classList.add("open"); sfx.door();
+        const ep = epoch;
+        await flyTo(g, r.querySelector(".frame"), g.innerHTML, "gcard", 700);
+        if(ep !== epoch) return;
+        g.remove(); sfx.good();
+        later(() => {
+          r.classList.remove("open"); r.classList.add("full");
+          const np = r.querySelector(".nameplate"); np.innerHTML = vf(stem, e); np.classList.add("fill");
+          busy = false;
+        }, 250);
+        say.innerHTML = `Richtig! <b>${P[p].pr} ${stem}${e}</b>. ${explain(p)}`;
+        speak(`${P[p].pr} ${stem}${e}`);
+        placed++;
+        if(placed === ROOMS.length){
+          busy = true;
+          later(() => {
+            document.getElementById("hotel").classList.add("lit"); sfx.win();
+            document.getElementById("tk").innerHTML = wrapB(tukiSVG("cheer",84),"jump");
+            say.innerHTML = `Stockwerk fertig! So verändert sich <b>${stem}en</b>: ${ROOMS.map(q=>`${P[q].pr} ${vf(stem,P[q].e)}`).join(", ")}.`;
+          }, 600);
+          later(() => { f++; f < FLOORS.length ? floor() : choose(); }, 3800);
+        }
+      } else {
+        mistakes++; sfx.bad();
+        r.classList.remove("bad"); void r.offsetWidth; r.classList.add("bad");
+        document.getElementById("tk").innerHTML = wrapB(tukiSVG("confused",84),"shake");
+        say.innerHTML = `„${P[p].pr} ${stem}${e}“ passt nicht. ${explain(p)}`;
+      }
+    });
+  }
+  function choose(){
+    app.innerHTML = `<section class="screen"><div class="wrap">${hdr()}
+      <div class="talk">${wrapB(tukiSVG("cheer",90),"bob")}<div class="bubble">Jetzt baust du <b>dein eigenes Stockwerk</b>! Such dir ein Verb aus.</div></div>
+      <div class="verbpick">${OWN.map(s=>`<button class="opt" data-s="${s}">${s}en</button>`).join("")}</div>
+    </div></section>`;
+    wireBack(app);
+    app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => own(b.dataset.s));
+  }
+  function own(stem){
+    let r = 0, busy = false;
+    app.innerHTML = `<section class="screen"><div class="wrap">${hdr()}
+      <div class="talk"><span id="tk">${wrapB(tukiSVG("happy",84),"bob")}</span><div class="bubble" id="say"></div></div>
+      ${building(stem, true)}
+      <div class="tiles">${ENDS.map(e=>`<button class="tile" data-e="${e}" aria-label="Endung ${e}">-${e}</button>`).join("")}</div>
+    </div></section>`;
+    wireBack(app);
+    const say = document.getElementById("say"), rooms = [...app.querySelectorAll(".room")];
+    function mark(){
+      rooms.forEach((x,k) => x.classList.toggle("now", k === r));
+      say.innerHTML = `Welche Endung braucht ${chip(ROOMS[r])}? ${P[ROOMS[r]].pr} ${stem}…`;
+      app.querySelectorAll(".tile").forEach(t => t.classList.remove("used","bad"));
+    }
+    mark();
+    rooms.forEach((x,k) => x.onclick = () => { if(k !== r) toast("Wir bauen Zimmer für Zimmer. Wähle eine Endung unten."); });
+    app.querySelectorAll(".tile").forEach(t => t.onclick = () => {
+      if(busy || r >= ROOMS.length) return;
+      const p = ROOMS[r], e = t.dataset.e;
+      if(e === P[p].e){
+        busy = true; sfx.good();
+        const room = rooms[r]; room.classList.remove("now");
+        checkInAnim(room, vf(stem, e));
+        speak(`${P[p].pr} ${stem}${e}`);
+        r++;
+        if(r < ROOMS.length) later(() => { busy = false; mark(); }, 900);
+        else {
+          later(() => {
+            document.getElementById("hotel").classList.add("lit");
+            document.getElementById("tk").innerHTML = wrapB(tukiSVG("cheer",84),"jump");
+            say.innerHTML = `Dein Stockwerk ist fertig: ${ROOMS.map(q=>`${P[q].pr} ${vf(stem,P[q].e)}`).join(", ")}.`;
+          }, 800);
+          later(() => finish("h", mistakes, TOTAL, "Das Hotel ist voll!", `<div class="merk"><h3>Dein Verb: ${stem}en</h3>${table(stem)}</div>`), 3200);
+        }
+      } else {
+        mistakes++; sfx.bad(); t.classList.add("used","bad");
+        rooms[r].classList.remove("bad"); void rooms[r].offsetWidth; rooms[r].classList.add("bad");
+        say.innerHTML = `„${P[p].pr} ${stem}${e}“ klingt falsch. ${explain(p)}`;
+      }
+    });
+  }
+}
+
+/* ================= Gruppen-Modus: zwei Spiele nebeneinander ================= */
+const TEAMS = [{id:1, name:"Gruppe A", c:"#2F80ED", dot:"🔵"}, {id:2, name:"Gruppe B", c:"#E5533D", dot:"🔴"}];
+function teamDoc(t, k, n){
+  const conf = JSON.stringify({id:t.id, name:t.name, c:t.c, k, n});
+  return SELF_HTML.replace("<head>", "<head><script>window.TEAM=" + conf + "<\/script>");
+}
+function groups(cat, n, teams){
+  teams = teams || shuffle(GNAMES).slice(0,2).map(g => ({emoji:g[0], name:g[1], members:[]}));
+  const lab = i => `${teams[i].emoji} ${teams[i].name}`;
+  const res = {};
+  app.innerHTML = `<section class="gscreen">
+    <div class="gtop">${backBtn}<h2>${cat.e} ${cat.t} · 2 Gruppen</h2><span class="spacer"></span>
+      <span class="pill static" id="gres">Los geht’s! 🏁</span><button class="pill" id="gnew">🔁 Neu starten</button></div>
+    <div class="gsplit">${TEAMS.map((t,i)=>`<div class="gpane" style="--gc:${t.c}"><div class="glabel">${lab(i)}${teams[i].members.length ? `<div class="gmem">${teams[i].members.join(" · ")}</div>` : ""}</div><iframe title="${teams[i].name}" data-t="${t.id}"></iframe></div>`).join("")}</div>
+  </section>`;
+  wireBack(app);
+  const load = () => { Object.keys(res).forEach(k => delete res[k]); show();
+    app.querySelectorAll(".gpane iframe").forEach(f => { f.srcdoc = teamDoc({...TEAMS[f.dataset.t - 1], name:lab(f.dataset.t - 1)}, cat.k, n); }); };
+  function show(){
+    const el = document.getElementById("gres"); if(!el) return;
+    const done = TEAMS.filter(t => res[t.id]).sort((a,b) => res[a.id].at - res[b.id].at);
+    if(!done.length){ el.textContent = "Los geht’s! 🏁"; return; }
+    el.innerHTML = done.map((t,i) => `${lab(t.id - 1)}: ${i === 0 ? "🥇 zuerst fertig" : "fertig"} ${"⭐".repeat(res[t.id].stars)}`).join(" &nbsp;·&nbsp; ");
+  }
+  const onMsg = e => {
+    const d = e.data; if(!d || !d.vvsTeam) return;
+    if(d.start) delete res[d.vvsTeam];
+    if(d.done){ res[d.vvsTeam] = {stars:d.stars, at:performance.now()}; sfx.win(); }
+    show();
+  };
+  window.addEventListener("message", onMsg);
+  cleanup = () => window.removeEventListener("message", onMsg);
+  document.getElementById("gnew").onclick = load;
+  load();
+}
+/* ================= Gruppen bilden: Namen + Zufalls-Maschine ================= */
+const KIDS_DEFAULT = ["Elena","Arthur","Pia","Theo","Nils","Laila","Finn","Jonah","Ben","Noah","Constantin","Palina",
+  "Alex","Alisa","Nuda","Matteo","Pepe","Karl","Zoey","Emilia","Nora","Mara","Tayler"];
+const GNAMES = [["🐉","Die Verb-Drachen"],["⚡","Die Endungs-Blitze"],["🐯","Die Tunwort-Tiger"],["🦉","Die Turbo-Eulen"],
+  ["🚀","Die Verb-Raketen"],["🦊","Die Schlau-Füchse"],["🐬","Die Sternen-Delfine"],["🥷","Die Wort-Ninjas"],
+  ["🦄","Die Glitzer-Einhörner"],["🦖","Die Dino-Profis"],["🐝","Die Fleiß-Bienen"],["🦁","Die Löwen-Bande"]];
+const lsGet = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const getKids = () => { const k = lsGet("vvs-kinder", null); return Array.isArray(k) && k.length ? k : KIDS_DEFAULT.slice(); };
+const absent = new Set();
+
+function setupGroups(cat, n){
+  let names = shuffle(GNAMES).slice(0, 2);
+  const last = lsGet("vvs-gruppen", null);
+  render();
+  function render(){
+    app.innerHTML = `<section class="screen"><div class="wrap">
+      <div class="ghead">${backBtn}<h2>⚔️ Duell: ${cat.t}</h2></div>
+      <div class="gsetup">
+        <h3>1. Eure Gruppen-Namen</h3>
+        <div class="gnames">${names.map((g,i)=>`<div class="gname" style="--gc:${TEAMS[i].c}"><span class="ge">${g[0]}</span><b>${g[1]}</b></div>`).join('<span class="vs">VS</span>')}</div>
+        <button class="pill" id="reroll">🎲 Andere Namen</button>
+        <h3>2. Wie werden die Gruppen gebildet?</h3>
+        <div class="gopts">
+          <button class="gopt" data-m="slot"><span class="go-i">🎰</span><b>Mit der Zufalls-Maschine</b><small>Die Maschine lost alle Kinder auf die 2 Gruppen.</small></button>
+          ${last ? `<button class="gopt" data-m="last"><span class="go-i">🔁</span><b>Gruppen vom letzten Mal</b><small>${last.map(t=>`${t.emoji} ${t.name} (${t.members.length})`).join(" · ")}</small></button>` : ""}
+          <button class="gopt" data-m="none"><span class="go-i">✋</span><b>Ohne Maschine</b><small>Ihr teilt die Klasse selbst auf und spielt sofort.</small></button>
+        </div>
+      </div></div></section>`;
+    wireBack(app);
+    document.getElementById("reroll").onclick = () => { names = shuffle(GNAMES).slice(0, 2); sfx.pop(); render(); };
+    app.querySelectorAll(".gopt").forEach(b => b.onclick = () => {
+      const m = b.dataset.m;
+      if(m === "slot") go(() => slotMachine(cat, n, names));
+      else if(m === "last") go(() => groups(cat, n, last));
+      else go(() => groups(cat, n, names.map(g => ({emoji:g[0], name:g[1], members:[]}))));
+    });
+  }
+}
+
+function slotMachine(cat, n, names){
+  const kids = getKids();
+  const teams = names.map(g => ({emoji:g[0], name:g[1], members:[]}));
+  let pool = null, spinning = false, auto = false;
+  app.innerHTML = `<section class="screen"><div class="wrap">
+    <div class="ghead">${backBtn}<h2>🎰 Gruppen-Maschine</h2><span class="spacer"></span><span class="pill static" id="left"></span></div>
+    <div class="present" id="present"><div><b>Wer ist heute da?</b> <span class="small" style="margin:0">Tippe ein Kind an, wenn es fehlt.</span></div>
+      <div class="kchips" id="kch"></div><button class="pill" id="edit">✏️ Namen bearbeiten</button></div>
+    <div class="slotm" id="sm">
+      <div class="sm-lights"><i></i><i></i><i></i></div>
+      <div class="sm-title">🎰 GRUPPEN · MASCHINE 🎰</div>
+      <div class="sm-win">${teams.map((t,i)=>`<div class="reel" style="--gc:${TEAMS[i].c}"><div class="reel-h">${t.emoji} ${t.name}</div><div class="reel-b" id="rb${i}"><span class="rn" id="rn${i}">?</span></div></div>`).join("")}</div>
+      <div class="sm-bar"><span class="sm-dots" id="smd"></span><span class="sm-slot"></span></div>
+      <button class="lever" id="lever" aria-label="Hebel ziehen"><span class="stick"></span><span class="ball"></span></button>
+    </div>
+    <div class="row-actions" style="justify-content:center"><button class="big" id="pull">🎰 Ziehen!</button><button class="big grpbtn" id="all">⚡ Alle auf einmal</button>
+      <button class="big hidden" id="play">▶ Los geht’s!</button><button class="pill hidden" id="again">🔁 Nochmal losen</button></div>
+    <div class="gboxes">${teams.map((t,i)=>`<div class="gbox" style="--gc:${TEAMS[i].c}"><div class="gbox-h"><span>${t.emoji} ${t.name}</span><span class="gcnt" id="gc${i}">0</span></div><div class="gmembers" id="gm${i}"></div></div>`).join("")}</div>
+  </div></section>`;
+  wireBack(app);
+  const sm = document.getElementById("sm"), lever = document.getElementById("lever");
+  const pullB = document.getElementById("pull"), allB = document.getElementById("all");
+  const here = () => kids.filter(k => !absent.has(k));
+  function chips(){
+    document.getElementById("kch").innerHTML = kids.map(k => `<button class="kchip ${absent.has(k)?"off":""}" data-k="${k}">${k}</button>`).join("");
+    document.querySelectorAll(".kchip").forEach(c => c.onclick = () => {
+      if(pool) return;
+      const k = c.dataset.k; absent.has(k) ? absent.delete(k) : absent.add(k); sfx.pop(); chips();
+    });
+    info();
+  }
+  function info(){
+    const total = here().length, left = pool ? pool.length : total;
+    document.getElementById("left").textContent = `👧👦 ${total} Kinder · noch ${left} im Topf`;
+    document.getElementById("smd").innerHTML = Array.from({length:5},(_,i)=>`<i class="${pool && i < Math.round((1 - left/Math.max(1,total))*5) ? "on" : ""}"></i>`).join("");
+  }
+  chips();
+  document.getElementById("edit").onclick = () => {
+    if(pool){ toast("Die Maschine läuft schon. Tippe auf „Nochmal losen“."); return; }
+    const o = overlay(`<h2>✏️ Namen der Klasse</h2><p class="small">Ein Name pro Zeile.</p>
+      <textarea id="kta" class="kta">${kids.join("\n")}</textarea>
+      <div class="row-actions" style="justify-content:center"><button class="big" data-a="ok">Speichern</button><button class="pill" data-a="reset">Original-Liste</button><button class="pill" data-a="x">Abbrechen</button></div>`);
+    o.querySelector('[data-a="ok"]').onclick = () => {
+      const list = o.querySelector("#kta").value.split(/[\n,;-]+/).map(x => x.trim()).filter(Boolean);
+      if(list.length < 2){ toast("Bitte mindestens 2 Namen eintragen."); return; }
+      lsSet("vvs-kinder", [...new Set(list)]); absent.clear(); o.remove(); go(() => slotMachine(cat, n, names));
+    };
+    o.querySelector('[data-a="reset"]').onclick = () => { lsSet("vvs-kinder", null); absent.clear(); o.remove(); go(() => slotMachine(cat, n, names)); };
+    o.querySelector('[data-a="x"]').onclick = () => o.remove();
+  };
+  function spin(i, name, dur, done){
+    const rn = document.getElementById("rn" + i), rb = document.getElementById("rb" + i), all = here();
+    rb.classList.add("spin"); rb.classList.remove("land");
+    const t0 = performance.now();
+    const step = () => {
+      const el = performance.now() - t0;
+      if(el >= dur){
+        rb.classList.remove("spin"); rn.textContent = name; retrigger(rb, "land");
+        tone(880, .12, "triangle", 0, .14); tone(1320, .15, "triangle", .08, .12);
+        teams[i].members.push(name);
+        document.getElementById("gm" + i).insertAdjacentHTML("beforeend", `<span class="mchip">${name}</span>`);
+        document.getElementById("gc" + i).textContent = teams[i].members.length;
+        done(); return;
+      }
+      rn.textContent = pick(all); tone(500 + Math.random()*200, .03, "square", 0, .04);
+      later(step, 45 + (el / dur) * 190);
+    };
+    step();
+  }
+  function pull(fast){
+    if(spinning) return;
+    if(!pool){ pool = shuffle(here()); if(pool.length < 2){ toast("Es sind zu wenige Kinder da."); pool = null; return; }
+      document.getElementById("present").classList.add("locked"); }
+    if(!pool.length) return;
+    spinning = true; sm.classList.add("run"); retrigger(lever, "pull"); sfx.whoosh();
+    pullB.disabled = allB.disabled = true;
+    const picks = [];
+    const a = teams[0].members.length, b = teams[1].members.length;
+    if(pool.length === 1){ picks[a <= b ? 0 : 1] = pool.pop(); }
+    else { picks[0] = pool.pop(); picks[1] = pool.pop(); }
+    info();
+    let open = picks.filter(Boolean).length;
+    const fin = () => { if(--open) return;
+      spinning = false; sm.classList.remove("run"); info();
+      if(!pool.length) return finished();
+      if(auto) later(() => pull(true), 350); else pullB.disabled = allB.disabled = false;
+    };
+    [0,1].forEach(i => { if(picks[i]) spin(i, picks[i], (fast ? 700 : 1600) + i * (fast ? 250 : 650), fin);
+      else document.getElementById("rn" + i).textContent = "–"; });
+  }
+  function finished(){
+    sfx.win(); confetti(); lsSet("vvs-gruppen", teams);
+    ["pull","all"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    ["play","again"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+    toast(`Fertig! ${teams[0].emoji} ${teams[0].members.length} Kinder · ${teams[1].emoji} ${teams[1].members.length} Kinder`);
+  }
+  pullB.onclick = () => { auto = false; pull(false); };
+  lever.onclick = () => { auto = false; pull(false); };
+  allB.onclick = () => { auto = true; pull(true); };
+  document.getElementById("play").onclick = () => go(() => groups(cat, n, teams));
+  document.getElementById("again").onclick = () => go(() => slotMachine(cat, n, names));
+}
+
+function startTeam(){
+  document.body.classList.add("team");
+  document.documentElement.style.setProperty("--team", TEAM.c);
+  const cat = CATS.find(c => c.k === TEAM.k), n = clampCnt(cat, TEAM.n);
+  try{ parent.postMessage({vvsTeam:TEAM.id, start:true}, "*"); }catch(e){}
+  go(() => cat.fn(n));
+}
+
+if(TEAM) startTeam();
+else { updateStars(); home(); }
+</script>
+</body>
+</html>
