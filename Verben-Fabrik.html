@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Verben-Fabrik – Verben bauen mit Roboter Robi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Bungee&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --wall1:#DDE8F3;--wall2:#BFD0E3;--rib:rgba(255,255,255,.55);--rib2:rgba(30,53,86,.06);--bggear:rgba(30,53,86,.08);
+  --smoke:#93A8C0;--glowc:rgba(255,214,110,.45);
+  --ink:#13233A;--ink2:#46597A;--card:#FFFFFF;--line:#B7C8DC;
+  --mus:#F4B41A;--mus-d:#A87400;--mus-l:#FFD566;
+  --navy:#1E3556;--navy-l:#2E4E7A;
+  --gen:#2F6DB5;--gen-d:#1B4A82;
+  --steel:#DCE8F4;--steel-d:#5F7FA3;--screen:#14273F;--cyan:#4FF0DD;
+  --coral:#EF4F4F;--go:#17734C;--go-d:#0E4F33;--check:#1FA463;
+  --end:#D21F1F;
+  --box:#D9A35E;--box-d:#9C6A2E;--tape:#EED3A4;
+  --s1:#D3E5FF;--b1:#3C78DC;--s3:#CDEFD6;--b3:#2B9A57;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --wall1:#14223A;--wall2:#0A1424;--rib:rgba(255,255,255,.035);--rib2:rgba(0,0,0,.25);--bggear:rgba(150,180,220,.07);
+    --smoke:#C9D6E6;--glowc:rgba(255,200,90,.22);
+    --ink:#EAF1FF;--ink2:#A9B9D6;--card:#1A2944;--line:#2F4569;
+    --navy:#0B1A2E;--navy-l:#5C86C2;
+    --steel:#C6D7EA;--steel-d:#58799D;
+    --end:#FF7A7A;
+    --s1:#1F3F73;--b1:#78A8FF;--s3:#1D4C33;--b3:#5ED08B;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:"Andika","Trebuchet MS","Verdana",system-ui,sans-serif;font-size:17px;line-height:1.35;
+  background-color:var(--wall2);
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 40px,var(--rib) 40px 43px,var(--rib2) 43px 46px),
+    linear-gradient(180deg,var(--wall1),var(--wall2));
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:4px solid var(--b1);outline-offset:3px}
+.sign-font{font-family:"Bungee","Arial Black","Trebuchet MS",sans-serif;font-weight:400}
+
+/* ---------- Fabrikhalle ---------- */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgg{position:absolute;fill:var(--bggear);animation:spin 70s linear infinite}
+.bgg.g1{width:560px;height:560px;left:-220px;top:28%}
+.bgg.g2{width:380px;height:380px;right:-150px;top:-120px;animation-duration:50s;animation-direction:reverse}
+.bgg.g3{width:280px;height:280px;right:8%;bottom:-140px;animation-duration:40s}
+.hang{position:absolute;top:0;width:2px;height:70px;background:var(--steel-d);opacity:.6}
+.hang::after{content:"";position:absolute;left:50%;top:66px;width:74px;height:30px;transform:translateX(-50%);background:var(--navy-l);border-radius:40px 40px 6px 6px}
+.hang::before{content:"";position:absolute;left:50%;top:92px;width:420px;height:520px;transform:translateX(-50%);
+  background:radial-gradient(ellipse 50% 60% at 50% 0%,var(--glowc),transparent 70%)}
+.hang.h1{left:24%}.hang.h2{left:72%}
+.pipeline{position:absolute;left:0;right:0;top:118px;height:16px;background:linear-gradient(180deg,#9FB2C8,#E3EBF4 45%,#8EA3BA);opacity:.35}
+
+.app{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:10px 14px 0;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+
+/* ---------- Kopfzeile ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.brand{display:flex;align-items:center;gap:8px;font-size:clamp(20px,3vw,34px);line-height:1;color:var(--ink)}
+.brand svg{width:1.15em;height:1.15em;flex:none;animation:spin 12s linear infinite}
+.tools{margin-left:auto;display:flex;gap:8px;order:2}
+.statrow{order:3;flex-basis:100%;display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:16px;white-space:nowrap}
+.pill b{font-size:20px}
+.pill.pop{animation:pop .5s}
+.meter{flex:1;min-width:60px;height:16px;border-radius:99px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--mus) 0 12px,var(--mus-l) 12px 24px);background-size:34px 34px;transition:width .7s;animation:stripes 1.2s linear infinite}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 20px;
+  border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:700;font-size:19px;
+  box-shadow:0 5px 0 var(--line);transition:transform .06s,box-shadow .06s;
+}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.go{background:var(--go);border-color:var(--go-d);color:#fff;box-shadow:0 5px 0 var(--go-d)}
+.btn.go:active{box-shadow:0 1px 0 var(--go-d)}
+.btn.big{min-height:66px;padding:12px 30px;font-size:clamp(20px,2.4vw,28px)}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.btn.quiet{background:transparent;border-color:transparent;box-shadow:none}
+.btn.warn{border-color:var(--coral);color:var(--coral)}
+
+/* ---------- Halle ---------- */
+.hall{flex:1;display:grid;grid-template-columns:1fr;gap:12px;align-content:start}
+.crew{position:relative;z-index:15;display:flex;align-items:center;gap:14px}
+.robo-box{position:relative;flex:none;width:clamp(84px,24vw,150px);order:-1}
+.robot{width:100%;height:auto;display:block;overflow:visible;animation:bob 3.2s ease-in-out infinite}
+.bubble{
+  flex:1;position:relative;background:var(--card);border:3px solid var(--navy-l);border-radius:20px;
+  padding:10px 14px;font-size:clamp(16px,2.1vw,26px);font-weight:700;line-height:1.3;min-height:70px;
+  display:flex;align-items:center;box-shadow:0 5px 0 rgba(20,40,70,.18);
+}
+.bubble p{margin:0}
+.bubble.pop{animation:bub .35s}
+.bubble::before,.bubble::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border-style:solid;border-color:transparent}
+.bubble::before{left:-17px;border-width:13px 17px 13px 0;border-right-color:var(--navy-l)}
+.bubble::after{left:-11px;border-width:10px 13px 10px 0;border-right-color:var(--card)}
+.work{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;width:100%;min-height:72px;padding-bottom:6px}
+.floor{
+  margin:8px -14px 0;height:54px;
+  background:
+    repeating-linear-gradient(-45deg,var(--mus) 0 14px,var(--navy) 14px 28px) top/100% 12px no-repeat,
+    linear-gradient(180deg,#8EA3BA,#6B7F97);
+}
+
+/* ---------- Roboter Robi ---------- */
+.r-body{fill:var(--steel);stroke:var(--steel-d);stroke-width:5}
+.r-dark{fill:var(--steel-d)}
+.r-line{stroke:var(--steel-d);stroke-width:6;stroke-linecap:round}
+.r-ant{fill:var(--coral);stroke:#9E2B2B;stroke-width:3}
+.r-screen{fill:var(--screen)}
+.r-eye{fill:var(--cyan)}
+.r-happy{fill:none;stroke:var(--cyan);stroke-width:7;stroke-linecap:round;display:none}
+.r-mouth{fill:var(--cyan);transform-box:fill-box;transform-origin:center}
+.r-cheek{fill:#FF8FA3;opacity:.75}
+.r-armline{fill:none;stroke:var(--steel-d);stroke-width:12;stroke-linecap:round}
+.r-panel{fill:var(--navy);stroke:var(--steel-d);stroke-width:3}
+.r-l1{fill:#5DE08B}.r-l2{fill:var(--mus)}.r-l3{fill:var(--coral)}
+.r-wheel{fill:var(--steel);stroke:var(--navy);stroke-width:3}
+.r-eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.robot.talking .r-mouth{animation:talk .2s infinite alternate}
+.robot.talking .r-ant{animation:lamp .4s infinite alternate}
+.r-arm-r{transform-box:view-box;transform-origin:166px 192px}
+.robot.happy .r-eyes{display:none}
+.robot.happy .r-happy{display:inline}
+.robot.happy .r-arm-r{animation:wave .45s 4 alternate}
+.r-v{font:400 30px Bungee,"Arial Black",sans-serif;fill:#FFD566;text-anchor:middle}
+
+/* ---------- Paket ---------- */
+.pkg{
+  position:absolute;left:50%;bottom:14%;width:54%;aspect-ratio:1/.86;transform:translateX(-50%);z-index:30;
+  background:linear-gradient(180deg,var(--box),var(--box-d));border:3px solid var(--box-d);border-radius:8px;
+  display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2);
+}
+.pkg::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%);background:var(--tape);opacity:.9}
+.pkg .lbl{position:relative;z-index:1;background:#fff;border-radius:8px;padding:4px 6px;border:2px solid var(--box-d);line-height:1;display:grid;place-items:center}
+.pkg .lbl{font-weight:700;font-size:clamp(13px,1.5vw,22px);color:#13233A;padding:4px 8px}
+.pkg.drop{animation:pkgIn .5s both}
+
+.emo{display:inline-block;line-height:1}
+.emo .ech{font-style:normal}
+.emo img{display:none;width:1.2em;height:1.2em;object-fit:contain}
+.emo.hasimg img{display:block}
+.emo.hasimg .ech{display:none}
+
+/* ---------- Zufallsgenerator ---------- */
+.station{width:100%;display:flex;flex-direction:column;align-items:center}
+.station.enter{animation:enter .45s both}
+.slot{
+  position:relative;width:min(100%,clamp(320px,36vw,560px));
+  background:linear-gradient(180deg,#3E82CF 0%,var(--gen) 40%,var(--gen-d) 100%);
+  border-radius:38px 38px 24px 24px;padding:14px 18px 22px;border:4px solid #12345D;
+  box-shadow:0 10px 0 #12345D,inset 0 5px 0 rgba(255,255,255,.25),inset 0 -8px 0 rgba(0,0,0,.15);
+}
+.marquee{background:var(--navy);border-radius:18px;padding:8px 12px 10px;text-align:center;border:4px solid var(--mus)}
+.sign{color:var(--mus-l);font-size:clamp(14px,2.2vw,24px);letter-spacing:.03em;line-height:1.1}
+.bulbs{display:flex;justify-content:space-between;margin-top:7px}
+.bulbs i{width:11px;height:11px;border-radius:50%;background:#6E5A1D;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3)}
+.slot.spinning .bulbs i{animation:chase .9s infinite;animation-delay:calc(var(--k) * 70ms)}
+.slot.win .bulbs i{background:var(--mus-l);box-shadow:0 0 8px var(--mus-l)}
+.slot-face{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.reel-win{
+  position:relative;width:min(100%,clamp(220px,24vw,340px));height:clamp(140px,24vh,280px);
+  background:#FFF8E6;border-radius:20px;border:7px solid var(--navy);overflow:hidden;
+  box-shadow:0 0 0 4px var(--mus),inset 0 10px 18px rgba(0,0,0,.25);
+}
+.slot.win .reel-win{box-shadow:0 0 0 4px var(--mus),0 0 30px 8px var(--mus-l),inset 0 10px 18px rgba(0,0,0,.2)}
+.reel-win.flash::after{content:"";position:absolute;inset:0;background:#fff;z-index:4;animation:flash .45s forwards}
+.reel{position:absolute;inset:0}
+.cell{position:absolute;left:0;right:0;top:0;height:var(--H,120px);display:grid;place-items:center;will-change:transform}
+.cell .emo{font-size:calc(var(--H,120px) * .66)}
+.rw{font-weight:700;color:#13233A;white-space:nowrap;line-height:1}
+.cell.hit>*{animation:hit .55s both}
+.reel.blur .cell{filter:blur(2.5px)}
+.glass{position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 28%,transparent 72%,rgba(0,0,0,.32)),
+             linear-gradient(115deg,rgba(255,255,255,.45) 0 14%,transparent 14% 100%)}
+.ptr{position:absolute;top:50%;width:0;height:0;border-style:solid;transform:translateY(-50%);z-index:3}
+.ptr.l{left:0;border-width:14px 0 14px 18px;border-color:transparent transparent transparent var(--coral)}
+.ptr.r{right:0;border-width:14px 18px 14px 0;border-color:transparent var(--coral) transparent transparent}
+.wtag{background:var(--card);color:var(--ink);border:4px solid var(--mus);border-radius:99px;padding:4px 18px;font-weight:700;font-size:clamp(18px,2.2vw,26px);animation:pop .5s both}
+.wtag b{font-size:1.45em}
+.stop{
+  width:clamp(92px,11vw,140px);aspect-ratio:1;border-radius:50%;border:6px solid #7A1010;
+  background:radial-gradient(circle at 35% 30%,#FF9A9A,#E42A2A 55%,#A51212);
+  color:#fff;font-size:clamp(18px,2vw,26px);text-shadow:0 2px 0 rgba(0,0,0,.35);
+  box-shadow:0 9px 0 #5E0A0A,0 0 0 7px var(--mus);transition:transform .06s,box-shadow .06s;flex:none;
+}
+.stop:active:not(:disabled){transform:translateY(6px);box-shadow:0 3px 0 #5E0A0A,0 0 0 7px var(--mus)}
+.stop:disabled{filter:grayscale(.85) brightness(.9);opacity:.7}
+.slot.spinning .stop{animation:throb 1.1s infinite}
+.lever{position:absolute;right:-22px;top:34%;width:26px;height:120px;transform-origin:50% 100%}
+.lever::before{content:"";position:absolute;left:9px;top:18px;width:9px;bottom:0;border-radius:5px;background:linear-gradient(90deg,#8FA3BA,#E1E9F2,#8FA3BA)}
+.lever::after{content:"";position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A9A,#D42020);border:3px solid #7A1010}
+.lever.pull{animation:pull .6s}
+
+/* ---------- Verben-Maschine + Formen-Tafel ---------- */
+.werk{width:100%;display:grid;gap:16px;justify-items:center;align-items:center}
+.mach{width:min(100%,380px)}
+.machine{width:100%;height:auto;display:block;overflow:visible}
+.mach.working .machine{animation:shake .13s infinite}
+.m-hop{transform-box:fill-box;transform-origin:50% 100%}
+.gulp .m-hop{animation:gulp .5s}
+.m-gear{fill:#B4C6DA;stroke:#5F7FA3;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.m-gear2{fill:#F2C94C;stroke:#A87400;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.m-gear3{fill:#EF7A5B;stroke:#A33A22;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.mach.working .m-gear{animation:spin 1.1s linear infinite}
+.mach.working .m-gear2{animation:spin .75s linear infinite reverse}
+.mach.working .m-gear3{animation:spin .55s linear infinite}
+.m-text{fill:var(--cyan);font-family:"Bungee","Arial Black",sans-serif;font-size:32px;text-anchor:middle;filter:drop-shadow(0 0 4px rgba(79,240,221,.7))}
+.m-tiny{fill:var(--cyan);opacity:.65;font-family:"Bungee","Arial Black",sans-serif;font-size:9px}
+.m-plate{fill:#FFD566;font-family:"Bungee","Arial Black",sans-serif;font-size:15px;text-anchor:middle}
+.m-needle{stroke:var(--coral);stroke-width:4;stroke-linecap:round;transform-box:view-box;transform-origin:272px 200px;transform:rotate(-50deg)}
+.mach.working .m-needle{animation:needle .4s infinite alternate}
+.m-lamp{stroke:#1E3556;stroke-width:3;animation:idle 2.6s infinite}
+.mach.working .m-lamp{animation:lamp .25s infinite alternate}
+.beacon{fill:#FF8A3D;opacity:.55}
+.mach.working .beacon{animation:lamp .3s infinite alternate}
+.smoke circle{fill:var(--smoke);opacity:0;animation:steam 3.6s infinite}
+.smoke circle:nth-child(2){animation-delay:1.2s}.smoke circle:nth-child(3){animation-delay:2.4s}
+.mach.working .smoke circle{animation-duration:1.1s}
+
+.board{width:min(100%,820px);background:var(--card);border:4px solid var(--navy-l);border-radius:24px;padding:10px 16px 16px;box-shadow:0 8px 0 rgba(20,40,70,.2)}
+.gf{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px;padding-bottom:8px;border-bottom:3px solid var(--line)}
+.gf .gl{font-size:clamp(15px,1.6vw,20px);font-weight:700;color:var(--ink2)}
+.gf .gw{font-size:clamp(30px,3.6vw,52px);font-weight:700;line-height:1}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 20px}
+.bhead{text-align:center;font-size:clamp(14px,1.5vw,19px);color:var(--ink2);padding:0 0 4px}
+.bhead small{font-family:"Andika",sans-serif;font-weight:700;font-size:.85em}
+.frow{display:flex;align-items:center;gap:.3em;min-height:1.75em;font-size:clamp(24px,2.5vw,46px);padding:.12em .2em;margin:.08em 0;border-radius:14px;transition:background .3s,box-shadow .3s}
+.frow.ask{background:rgba(244,180,26,.2);box-shadow:inset 0 0 0 3px var(--mus)}
+.pro{flex:none;min-width:3.4em;text-align:center;font-weight:700;line-height:1.15;border-radius:12px;padding:.05em .25em;
+  background:var(--bgc);border:3px solid var(--b);box-shadow:0 4px 0 var(--b);color:var(--ink)}
+.c1 .pro{--b:var(--b1);--bgc:var(--s1)}
+.c2 .pro{--b:var(--b3);--bgc:var(--s3)}
+.pro .sm{font-size:.72em}
+.pro .viele{display:block;font-size:.42em;line-height:1;color:var(--ink2);margin-top:-.1em}
+.pro.empty .viele{color:transparent}
+.pro.empty{background:transparent;border:3px dashed var(--line);box-shadow:none;color:transparent}
+.pro.in{animation:drop .6s both}
+.vf{flex:1;min-width:0;display:flex}
+.hole{display:inline-block;width:2.6em;height:1.15em;border-bottom:4px dashed var(--line)}
+.vb{display:inline-block;white-space:nowrap;font-weight:700;line-height:1.15;animation:drop .6s both}
+.end{color:var(--end);text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em}
+.chg{background:#FFE36E;color:#13233A;border-radius:.15em;padding:0 .03em;box-shadow:0 0 0 .05em #E0B400}
+.board.fin .end{display:inline-block;animation:glow .7s 3 alternate}
+.endsum{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:3px dashed var(--line);font-weight:700;font-size:clamp(17px,1.8vw,24px);animation:pop .5s both}
+.endsum .ec{border:3px solid var(--end);color:var(--end);background:var(--card);border-radius:10px;padding:0 10px;font-size:1.15em}
+.endsum .note{flex-basis:100%;text-align:center;color:var(--ink2)}
+.endsum .note .chg{padding:0 .2em}
+
+/* ---------- Formen-Kanone ---------- */
+.lcol{display:flex;flex-direction:column;align-items:center;width:100%;gap:4px}
+.barrel{display:none}
+body.kan .barrel{display:inline}
+.barrel{transform-box:view-box;transform-origin:334px 262px}
+.barrel.fire{animation:recoil .28s}
+.puffc{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center}
+.barrel.fire .puffc{animation:puffc .45s}
+@keyframes recoil{0%{transform:none}30%{transform:translateY(-9px) scaleY(.9)}100%{transform:none}}
+@keyframes puffc{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
+.rcol{width:100%;display:flex;flex-direction:column;align-items:center;gap:22px}
+.crate{position:relative;width:min(100%,820px);margin-top:6px;padding:22px 12px 12px;min-height:90px;border-radius:12px;
+  background:repeating-linear-gradient(0deg,#C0843F 0 36px,#9C6230 36px 39px);border:6px solid #6B4122;
+  box-shadow:0 8px 0 #4A2C16,inset 0 8px 14px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;align-content:center}
+.crate::before{content:"Formen-Kiste";position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font:400 clamp(12px,1.3vw,16px) Bungee,"Arial Black",sans-serif;color:#FFD566;background:#1E3556;border:3px solid #F4B41A;border-radius:10px;padding:1px 12px}
+.crate::after{content:"";position:absolute;inset:auto 8px 6px 8px;height:0;border-top:3px dashed rgba(0,0,0,.18)}
+.crate.wig{animation:wig .4s}
+.ktile{position:relative;z-index:1;font:700 clamp(22px,2.2vw,36px) "Andika","Trebuchet MS",sans-serif;background:#FFF8E6;color:#13233A;
+  border:3px solid #C98C00;border-radius:12px;padding:2px 14px 4px;box-shadow:0 5px 0 #A87400;transition:transform .15s,background .15s,box-shadow .15s}
+.ktile.sel{transform:translateY(-7px) scale(1.08);background:#FFD566;box-shadow:0 0 0 5px #fff,0 12px 0 #A87400}
+.ktile.wait{opacity:0}
+.ktile.gone{display:none}
+.ktile.wig{animation:wig .4s}
+.ktile.bad{background:#FFC9C9;border-color:#D21F1F}
+.kslot{display:inline-block;width:3.2em;height:1.15em;border:3px dashed var(--line);border-radius:10px}
+.board.picking .frow.k.empty{cursor:pointer;animation:rowpulse 1.2s infinite}
+.board.picking .frow.k.empty .kslot{border-color:var(--b1);background:rgba(60,120,220,.08)}
+@keyframes rowpulse{50%{background:rgba(60,120,220,.13)}}
+.frow.k.wig{animation:wig .4s}
+.kw{display:inline-flex;font-weight:700;line-height:1.15}
+.kw.in{animation:pop .45s both}
+.kl{border:0;background:none;margin:0;padding:0 .015em;font:inherit;font-weight:700;color:inherit;line-height:1.15;border-radius:6px;cursor:default}
+.frow.mark{background:rgba(239,79,79,.1);box-shadow:inset 0 0 0 3px var(--coral)}
+.frow.mark .kl{cursor:pointer;border-bottom:.08em dotted var(--coral);border-radius:0;padding:0 .01em}
+.frow.mark .kl:hover{background:rgba(239,79,79,.2)}
+.kl.chg{background:#FFE36E!important;color:#13233A}
+.kl.end{color:var(--end);text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em}
+.kw.wig{animation:wig .4s}
+.frow.k.ok{background:rgba(31,164,99,.12);box-shadow:inset 0 0 0 2px rgba(31,164,99,.45)}
+.fly{position:fixed;z-index:80;pointer-events:none;margin:0}
+.spark{position:fixed;z-index:75;pointer-events:none;font-size:26px;animation:fly .9s ease-out forwards}
+.lvsel{display:inline-flex;border:4px solid var(--navy-l);border-radius:18px;overflow:hidden;background:var(--card)}
+.lvsel button{border:0;background:transparent;padding:8px 16px;font-weight:700;font-size:18px;min-height:52px}
+.lvsel button small{display:block;font-size:13px;color:var(--ink2)}
+.lvsel button.on{background:var(--navy-l);color:#fff}
+.lvsel button.on small{color:#DCE8F4}
+@keyframes wig{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- Fragen-Quiz ---------- */
+.quiz{width:min(100%,900px);background:var(--card);border:4px solid var(--navy-l);border-radius:24px;padding:12px 16px 18px;box-shadow:0 8px 0 rgba(20,40,70,.2);text-align:center}
+.qz-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-weight:700;color:var(--ink2);font-size:clamp(15px,1.6vw,20px)}
+.qz-dots{display:flex;gap:6px}
+.qz-dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.qz-dots i.ok{background:var(--check)}.qz-dots i.now{background:var(--mus);box-shadow:0 0 0 3px var(--mus-l)}
+.qz-q{font-size:clamp(20px,2.4vw,30px);font-weight:700;margin:12px 0 6px}
+.qz-word{display:inline-block;font-size:clamp(40px,5.5vw,76px);font-weight:700;line-height:1.15;background:#FFF8E6;color:#13233A;border:4px solid var(--mus);border-radius:20px;padding:4px 26px;margin:6px 0 4px;animation:pop .5s both}
+.qz-word .gap{display:inline-block;min-width:1.6em;border-bottom:5px dashed var(--coral);color:var(--coral)}
+.qz-ctx{font-size:clamp(34px,4.6vw,60px);line-height:1.1}
+.qz-ctx small{display:block;font-size:clamp(16px,1.8vw,22px);font-weight:700;color:var(--ink2)}
+.qz-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.qz-opt{min-width:7em;min-height:64px;font-size:clamp(22px,2.6vw,34px);font-weight:700;border-radius:18px;border:4px solid var(--b,var(--line));background:var(--bgc,var(--card));box-shadow:0 5px 0 var(--b,var(--line));padding:6px 16px;color:var(--ink);line-height:1.1}
+.qz-opt.sg{--b:var(--b1);--bgc:var(--s1)}.qz-opt.pl{--b:var(--b3);--bgc:var(--s3)}
+.qz-opt small{display:block;font-size:.5em;color:var(--ink2)}
+.qz-opt.ok{background:var(--check);border-color:var(--go-d);color:#fff;box-shadow:0 5px 0 var(--go-d)}
+.qz-opt.ok small,.qz-opt.ok .end{color:#fff}
+.qz-opt.bad{background:#FFC9C9;border-color:var(--end);animation:wig .4s}
+.qz-opt.dim{opacity:.35}
+.qz-fb{min-height:1.6em;margin-top:12px;font-size:clamp(18px,2vw,26px);font-weight:700}
+.qz-fb.good{color:var(--check)}.qz-fb.no{color:var(--end)}
+.qz-end{font-size:clamp(26px,3vw,40px);font-weight:700;padding:14px 0}
+/* ---------- Kartenwand ---------- */
+.cardwall{width:min(100%,1100px);background:var(--card);border:4px solid var(--navy-l);border-radius:24px;padding:12px 16px 18px;box-shadow:0 8px 0 rgba(20,40,70,.2)}
+.cw-head{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:clamp(18px,2vw,28px);color:var(--ink)}
+.cw-head .cnt{font-family:"Andika",sans-serif;font-weight:700;font-size:.8em;background:var(--wall1);border-radius:99px;padding:2px 14px;color:var(--ink2)}
+.cw-head .cnt b{color:var(--check);font-size:1.2em}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(110px,10.5vw,150px),1fr));gap:12px 10px}
+.vcard{position:relative;display:grid;place-items:center;min-height:clamp(50px,6vh,68px);padding:6px 4px;border-radius:14px;
+  background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:clamp(16px,1.55vw,24px);text-align:center;transition:background .4s,border-color .4s}
+.vcard.done{border-color:var(--check);box-shadow:0 4px 0 var(--check);background:rgba(31,164,99,.14);color:var(--ink2)}
+.vcard.new{animation:cardpop .7s .2s both}
+.vcard.new .check{animation:pop .45s .55s both}
+.vcard .check{width:30px;height:30px;top:-10px;right:-10px}
+.vcard .check svg{width:16px;height:16px}
+@keyframes cardpop{0%{transform:scale(1)}40%{transform:scale(1.18);box-shadow:0 0 0 8px rgba(31,164,99,.35)}100%{transform:scale(1)}}
+
+/* ---------- Übersicht (Blatt zum Abschreiben / Drucken) ---------- */
+.ov-bg{position:fixed;inset:0;z-index:55;background:rgba(8,14,26,.65);overflow:auto;padding:14px}
+.ov{max-width:1180px;margin:0 auto}
+.ov-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px;background:var(--card);border-radius:18px;padding:8px 12px;border:3px solid var(--line)}
+.ov-bar h2{margin:0;font-size:22px;flex:1;min-width:120px}
+.seg{display:inline-flex;border:3px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:8px 12px;font-weight:700;font-size:16px;min-height:44px}
+.seg button.on{background:var(--navy-l);color:#fff}
+.paper{background:#fff;color:#13233A;border-radius:10px;padding:22px 24px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pp-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;border-bottom:3px solid #13233A;padding-bottom:8px;margin-bottom:10px}
+.pp-h h1{margin:0;font-size:30px}
+.pp-h span{font-weight:700;color:#46597A;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;font-weight:700;color:#46597A;margin-bottom:16px}
+.legend .op{font-size:15px}
+.legend .end{font-size:17px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:18px}
+.ocard{border:3px solid #B7C8DC;border-radius:14px;padding:8px 12px 10px;break-inside:avoid;page-break-inside:avoid}
+.ocard .oh{font-weight:700;font-size:26px;text-align:center;border-bottom:2px dashed #B7C8DC;padding-bottom:4px;margin-bottom:6px}
+.ocard .oh small{display:block;font-size:13px;color:#46597A;font-weight:700}
+.og{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+.og .ch{font-size:13px;font-weight:700;color:#46597A;text-align:center;padding:0 0 2px}
+.og .oc{display:flex;align-items:center;gap:8px;padding:4px 6px;font-size:22px;font-weight:700;min-height:1.7em;min-width:0}
+.og .oc.r{border-left:2px dashed #B7C8DC;padding-left:12px}
+.og .oc .op{flex:none;min-width:3.3em;text-align:center}
+.og .oc .of{white-space:nowrap}
+@media (max-width:520px){
+  .ogrid{grid-template-columns:1fr}
+  .og{grid-template-columns:1fr}
+  .og .oc.r{border-left:0;padding-left:6px;order:1}
+  .og .ch{display:none}
+}
+.op{display:inline-block;border-radius:8px;padding:0 8px;font-weight:700;border:2px solid}
+.op.sg{background:#D3E5FF;border-color:#3C78DC;color:#13233A}
+.op.pl{background:#CDEFD6;border-color:#2B9A57;color:#13233A}
+.paper .end{color:#D21F1F}
+.paper .chg{background:#FFE36E;color:#13233A}
+.pp-empty{text-align:center;font-size:22px;font-weight:700;color:#46597A;padding:40px 10px}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important}
+  body>*:not(#ovBg){display:none!important}
+  .ov-bg{position:static;background:none;padding:0;overflow:visible}
+  .ov-bar{display:none!important}
+  .ov{max-width:none}
+  .paper{box-shadow:none;padding:0;border-radius:0}
+  .ogrid{grid-template-columns:1fr;gap:8px}
+  .og .oc{font-size:16pt}
+  .ocard .oh{font-size:17pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ---------- Startklappe ---------- */
+.gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,var(--wall1),var(--wall2));overflow:auto}
+.gate-in{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;max-width:660px}
+.gate-sign{
+  background:var(--navy);border:6px solid var(--mus);border-radius:24px;padding:18px 26px;color:var(--mus-l);
+  font-size:clamp(30px,7vw,64px);line-height:1;box-shadow:0 10px 0 #0A1626;
+}
+.gate-sign small{display:block;font-family:"Andika",sans-serif;font-weight:700;font-size:clamp(16px,2.6vw,22px);color:#fff;margin-top:10px}
+.stripes{width:100%;height:16px;border-radius:8px;background:repeating-linear-gradient(-45deg,var(--mus) 0 14px,var(--navy) 14px 28px)}
+.modes2{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.modecard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px 14px;border-radius:22px;border:4px solid;
+  background:var(--card);font-weight:700;transition:transform .08s}
+.modecard:active{transform:translateY(4px)}
+.modecard.easy{border-color:var(--mus);box-shadow:0 7px 0 var(--mus-d)}
+.modecard.pro2{border-color:var(--b1);box-shadow:0 7px 0 #1B4A82}
+.mc-ico{font-size:54px;line-height:1.1}
+.modecard b{font-size:22px}
+.modecard small{font-size:15px;color:var(--ink2);line-height:1.3}
+.mc-info{font-size:14px;margin-top:6px;background:var(--wall1);border-radius:99px;padding:3px 12px}
+@media (max-width:440px){.modes2{grid-template-columns:1fr}.mc-ico{font-size:44px}}
+
+/* ---------- Verbenliste ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(8,14,26,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{
+  width:100%;max-width:980px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,var(--wall1),var(--wall2));
+  border:3px solid var(--line);border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));
+}
+.sheet-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sheet-h h2{margin:0;font-size:24px;flex:1}
+.ls-stats{display:flex;gap:10px;margin-bottom:10px}
+.bigstat{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px}
+.bigstat b{font-family:"Bungee","Arial Black",sans-serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1}
+.bigstat span{font-weight:700;font-size:18px}
+.bigstat.ok{border-color:var(--check)}
+.bigstat.ok b{color:var(--check)}
+.ls-meter{height:18px;margin-bottom:14px}
+.check{
+  position:absolute;top:-8px;right:-8px;width:34px;height:34px;border-radius:50%;background:var(--check);
+  border:3px solid #fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:pop .4s both;
+}
+.check svg{width:18px;height:18px}
+
+.burst{position:fixed;left:50%;top:40%;z-index:70;pointer-events:none}
+.burst span{position:absolute;font-size:28px;opacity:0;animation:fly 1.2s ease-out var(--dl) forwards}
+
+/* ---------- Handy / schmal ---------- */
+@media (max-width:859px){
+  .crew{position:sticky;top:env(safe-area-inset-top,0px);margin:0 -14px;padding:8px 14px 10px;
+    background:linear-gradient(180deg,var(--wall1) 75%,transparent);}
+  .hang{display:none}
+  .slot-face{display:grid;grid-template-columns:1fr auto;grid-template-areas:"reel stop" "tag tag";align-items:center;gap:12px 14px;width:100%}
+  .reel-win{grid-area:reel;width:100%;height:clamp(120px,22vh,180px)}
+  .stop{grid-area:stop}
+  .wtag{grid-area:tag;justify-self:center}
+  .lever{right:-18px;height:96px}
+  .mach{width:min(100%,300px)}
+}
+@media (max-width:620px){
+  .cols{grid-template-columns:1fr}
+  .tools .txt,.pill .lbl{display:none}
+  .pill{font-size:14px;padding:4px 10px}.pill b{font-size:17px}
+}
+/* ---------- Tafel, Laptop ---------- */
+@media (min-width:860px){
+  .statrow{order:2;flex:1 1 auto;flex-basis:auto;max-width:640px}
+  .tools{order:3}
+  .hall{grid-template-columns:minmax(260px,28%) 1fr;align-items:center}
+  .crew{flex-direction:column;gap:22px;align-self:center}
+  .robo-box{order:0;width:clamp(170px,19vw,300px)}
+  .bubble{width:100%;min-height:110px}
+  .bubble::before,.bubble::after{top:auto;left:50%;transform:translateX(-50%)}
+  .bubble::before{bottom:-19px;border-width:19px 15px 0 15px;border-color:var(--navy-l) transparent transparent transparent}
+  .bubble::after{bottom:-13px;border-width:14px 11px 0 11px;border-color:var(--card) transparent transparent transparent}
+}
+@media (min-width:1200px){
+  .werk{grid-template-columns:minmax(260px,1fr) minmax(0,2fr);align-items:start}
+  .mach{width:100%;max-width:420px}
+  .board{width:100%}
+  .rcol .crate{width:100%}
+}
+
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes bub{0%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(1)}to{transform:scaleY(2.8)}}
+@keyframes lamp{from{opacity:.35}to{opacity:1}}
+@keyframes idle{0%,100%{opacity:.45}50%{opacity:.9}}
+@keyframes wave{from{transform:rotate(0)}to{transform:rotate(-18deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes chase{0%,100%{background:#6E5A1D;box-shadow:none}50%{background:var(--mus-l);box-shadow:0 0 10px var(--mus-l)}}
+@keyframes throb{0%,100%{box-shadow:0 9px 0 #5E0A0A,0 0 0 7px var(--mus)}50%{box-shadow:0 9px 0 #5E0A0A,0 0 0 13px var(--mus-l)}}
+@keyframes pull{0%{transform:rotate(0)}45%{transform:rotate(38deg) scaleY(.85)}100%{transform:rotate(0)}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gulp{0%,100%{transform:scale(1)}40%{transform:scale(1.12,.86)}70%{transform:scale(.95,1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes needle{from{transform:rotate(-50deg)}to{transform:rotate(60deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(0) scale(.5)}30%{opacity:.75}100%{opacity:0;transform:translateY(-34px) scale(1.5)}}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+@keyframes drop{0%{transform:translateY(-60px) scale(.55);opacity:0}55%{transform:translateY(6px) scale(1.05,.92);opacity:1}75%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes glow{from{transform:scale(1)}to{transform:scale(1.25);text-shadow:0 0 12px rgba(239,79,79,.6)}}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+@keyframes hit{0%{transform:scale(.8)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes stripes{to{background-position:34px 0}}
+@keyframes pkgIn{from{transform:translateX(-50%) translateY(30px) scale(.5);opacity:0}to{transform:translateX(-50%);opacity:1}}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<noscript>Die Verben-Fabrik braucht JavaScript.</noscript>
+
+<div class="scene" aria-hidden="true">
+  <div class="pipeline"></div>
+  <div class="hang h1"></div><div class="hang h2"></div>
+  <svg class="bgg g1" viewBox="-100 -100 200 200"><path class="gpath"/></svg>
+  <svg class="bgg g2" viewBox="-100 -100 200 200"><path class="gpath"/></svg>
+  <svg class="bgg g3" viewBox="-100 -100 200 200"><path class="gpath"/></svg>
+</div>
+
+<div class="app">
+  <header class="top">
+    <div class="brand sign-font">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path id="logoGear" fill="#F4B41A" stroke="#A87400" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#1E3556"/></svg>
+      <span id="brandTxt">Verben-Fabrik</span>
+    </div>
+    <div class="tools">
+      <button class="btn sm" data-act="switchGame" id="bGame">🎯 <span class="txt">Kanone</span></button>
+      <button class="btn sm" data-act="level" id="bLevel" aria-label="Schwierigkeit wechseln">⭐ <span class="txt">Leicht</span></button>
+      <button class="btn sm" data-act="list" aria-label="Verbenliste">📋 <span class="txt">Verbenliste</span></button>
+      <button class="btn sm" data-act="overview" aria-label="Übersicht">📄 <span class="txt">Übersicht</span></button>
+      <button class="btn sm" data-act="sound" id="bSound" aria-pressed="true" aria-label="Ton an oder aus">🔊</button>
+    </div>
+    <div class="statrow">
+      <span class="pill" id="pDone">✅ <b id="nDone">0</b> <span class="lbl">geschafft</span></span>
+      <span class="pill" id="pLeft">📦 <b id="nLeft">0</b> <span class="lbl">übrig</span></span>
+      <div class="meter" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="meter"><i id="meterFill"></i></div>
+    </div>
+  </header>
+
+  <main class="hall">
+    <aside class="crew">
+      <div class="bubble" id="bubble" role="status" aria-live="polite"><p id="sayText">Hallo, ich bin Robi!</p></div>
+      <div class="robo-box">
+        <svg class="robot" id="robot" viewBox="0 0 220 300" aria-hidden="true">
+          <line x1="110" y1="44" x2="110" y2="20" class="r-line"/>
+          <circle cx="110" cy="15" r="10" class="r-ant"/>
+          <rect x="22" y="80" width="22" height="46" rx="9" class="r-dark"/>
+          <rect x="176" y="80" width="22" height="46" rx="9" class="r-dark"/>
+          <rect x="38" y="42" width="144" height="118" rx="32" class="r-body"/>
+          <rect x="56" y="60" width="108" height="80" rx="20" class="r-screen"/>
+          <g class="r-eyes"><rect x="78" y="78" width="18" height="26" rx="9" class="r-eye"/><rect x="124" y="78" width="18" height="26" rx="9" class="r-eye"/></g>
+          <path class="r-happy" d="M78 96 Q87 80 96 96 M124 96 Q133 80 142 96"/>
+          <rect x="96" y="116" width="28" height="8" rx="4" class="r-mouth"/>
+          <circle cx="70" cy="120" r="6" class="r-cheek"/><circle cx="150" cy="120" r="6" class="r-cheek"/>
+          <rect x="96" y="158" width="28" height="14" rx="4" class="r-dark"/>
+          <g><path d="M56 194 Q24 214 32 250" class="r-armline"/><circle cx="32" cy="254" r="13" class="r-dark"/></g>
+          <g class="r-arm-r"><path d="M164 194 Q198 176 198 140" class="r-armline"/><circle cx="198" cy="134" r="13" class="r-dark"/></g>
+          <rect x="50" y="168" width="120" height="96" rx="26" class="r-body"/>
+          <rect x="72" y="186" width="76" height="54" rx="12" class="r-panel"/>
+          <text x="110" y="226" class="r-v">V</text>
+          <rect x="56" y="262" width="108" height="32" rx="16" class="r-dark"/>
+          <circle cx="78" cy="278" r="9" class="r-wheel"/><circle cx="110" cy="278" r="9" class="r-wheel"/><circle cx="142" cy="278" r="9" class="r-wheel"/>
+        </svg>
+        <div class="pkg" id="pkg" hidden><span class="lbl" id="pkgLbl"></span></div>
+      </div>
+    </aside>
+
+    <section class="work">
+      <div class="station" id="gen">
+        <div class="slot" id="slot">
+          <div class="marquee">
+            <div class="sign sign-font">Verben-Generator</div>
+            <div class="bulbs" id="bulbs"></div>
+          </div>
+          <div class="slot-face">
+            <div class="reel-win" id="reelWin">
+              <div class="reel" id="reel"></div>
+              <div class="glass"></div>
+              <i class="ptr l"></i><i class="ptr r"></i>
+            </div>
+            <div class="wtag" id="wtag" hidden></div>
+            <button class="stop sign-font" id="btnStop" data-act="stop" disabled>Stopp</button>
+          </div>
+          <div class="lever" id="lever" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="station" id="werkSt" hidden>
+        <div class="werk">
+          <div class="lcol">
+          <div class="mach" id="machWrap">
+            <svg class="machine" id="machine" viewBox="-10 -24 420 304" aria-hidden="true">
+              <defs>
+                <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD24D"/><stop offset="1" stop-color="#E9A90F"/></linearGradient>
+                <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset="1" stop-color="#F2BC2E"/></linearGradient>
+                <radialGradient id="glassG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#2E5C8F"/><stop offset="1" stop-color="#0B1A30"/></radialGradient>
+                <linearGradient id="steelG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F93AA"/><stop offset=".45" stop-color="#E6EEF6"/><stop offset="1" stop-color="#8EA3BA"/></linearGradient>
+                <radialGradient id="ringG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#EEF3F8"/><stop offset="1" stop-color="#8197B0"/></radialGradient>
+                <pattern id="hz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="#1E3556"/><rect x="7" width="7" height="14" fill="#F4B41A"/></pattern>
+                <clipPath id="winClip"><circle cx="120" cy="172" r="58"/></clipPath>
+              </defs>
+              <g class="smoke"><circle cx="58" cy="2" r="10"/><circle cx="66" cy="-8" r="13"/><circle cx="52" cy="-14" r="15"/></g>
+              <rect x="42" y="18" width="34" height="64" fill="url(#steelG)" stroke="#5F7FA3" stroke-width="3"/>
+              <rect x="36" y="11" width="46" height="12" rx="3" fill="#5F7FA3"/>
+              <rect x="42" y="40" width="34" height="8" fill="url(#hz)"/>
+              <rect x="330" y="50" width="22" height="28" rx="4" fill="#5F7FA3"/>
+              <path d="M327 52 Q341 18 355 52 Z" class="beacon" stroke="#B34B0E" stroke-width="2"/>
+              <path id="hopper" class="m-hop" d="M136 6 H264 L236 70 H164 Z" fill="url(#hg)" stroke="#A87400" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="136" y="2" width="128" height="12" rx="3" fill="url(#hz)" stroke="#A87400" stroke-width="3"/>
+              <rect x="158" y="66" width="84" height="14" rx="4" fill="#1E3556"/>
+              <path d="M20 110 Q20 78 52 78 H348 Q380 78 380 110 V280 H20 Z" fill="url(#mg)"/>
+              <path d="M30 114 Q30 88 56 88 H344 Q370 88 370 114" fill="none" stroke="#FFE69A" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+              <circle cx="120" cy="172" r="74" fill="url(#ringG)" stroke="#4E6684" stroke-width="4"/>
+              <g id="bolts" fill="#5F7FA3"></g>
+              <circle cx="120" cy="172" r="58" fill="url(#glassG)" stroke="#0B1A30" stroke-width="4"/>
+              <g clip-path="url(#winClip)">
+                <path id="gearA" class="m-gear"/><circle cx="96" cy="190" r="10" fill="#1E3556"/>
+                <path id="gearB" class="m-gear2"/><circle cx="152" cy="146" r="7" fill="#1E3556"/>
+                <path id="gearC" class="m-gear3"/><circle cx="158" cy="206" r="5" fill="#1E3556"/>
+              </g>
+              <path d="M78 146 A50 50 0 0 1 116 122" stroke="rgba(255,255,255,.55)" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <rect x="236" y="100" width="128" height="62" rx="12" fill="#0B1626" stroke="#2E4E7A" stroke-width="4"/>
+              <text x="248" y="117" class="m-tiny" id="mLab">PERSON</text>
+              <text x="300" y="150" class="m-text" id="mDisp">?</text>
+              <circle cx="272" cy="204" r="25" fill="#FFF8E6" stroke="#1E3556" stroke-width="4"/>
+              <line x1="272" y1="204" x2="272" y2="186" class="m-needle" style="transform-origin:272px 204px"/>
+              <circle cx="272" cy="204" r="4" fill="#1E3556"/>
+              <circle cx="318" cy="192" r="9" class="m-lamp" fill="#5DE08B"/>
+              <circle cx="342" cy="192" r="9" class="m-lamp" fill="#F4B41A" style="animation-delay:.4s"/>
+              <circle cx="330" cy="214" r="9" class="m-lamp" fill="#EF4F4F" style="animation-delay:.8s"/>
+              <g class="barrel" id="barrel">
+                <rect x="312" y="262" width="44" height="40" rx="6" fill="#5F7FA3" stroke="#1E3556" stroke-width="3"/>
+                <rect x="318" y="268" width="8" height="28" rx="3" fill="#E6EEF6" opacity=".6"/>
+                <rect x="304" y="298" width="60" height="14" rx="5" fill="#1E3556" id="nozzle"/>
+                <circle class="puffc" cx="334" cy="318" r="12"/>
+              </g>
+              <rect x="96" y="250" width="208" height="26" rx="7" fill="#1E3556"/>
+              <text x="200" y="269" class="m-plate" id="mPlate">Verben-Maschine</text>
+            </svg>
+          </div>
+          </div>
+          <div class="rcol">
+            <div class="board" id="board"></div>
+            <div class="crate" id="crate" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="station" id="quizSt" hidden>
+        <div class="quiz" id="quiz"></div>
+      </div>
+
+      <div class="station" id="cardSt" hidden>
+        <div class="cardwall">
+          <div class="cw-head sign-font">Unsere Verben <span class="cnt" id="cwCount"></span></div>
+          <div class="cgrid" id="cgrid"></div>
+        </div>
+      </div>
+
+      <div class="controls" id="controls"></div>
+    </section>
+  </main>
+  <div class="floor" aria-hidden="true"></div>
+</div>
+
+<div class="gate" id="gate">
+  <div class="gate-in">
+    <div class="gate-sign sign-font">Verben-Fabrik<small>Wählt ein Spiel</small></div>
+    <div class="stripes"></div>
+    <div class="lvsel" role="group" aria-label="Schwierigkeit">
+      <button data-act="gLvl" data-l="easy" id="gE">⭐ Leicht <small>38 Verben</small></button>
+      <button data-act="gLvl" data-l="pro" id="gP">🚀 Profi <small>alle 50 · auch du läufst</small></button>
+    </div>
+    <div class="modes2">
+      <button class="modecard easy" data-act="startFab">
+        <span class="mc-ico" aria-hidden="true">🏭</span><b>Formen-Maschine</b>
+        <small>Robi zeigt die Person –<br>ihr sagt die Form</small>
+        <span class="mc-info" id="giFab"></span>
+      </button>
+      <button class="modecard pro2" data-act="startKan">
+        <span class="mc-ico" aria-hidden="true">🎯</span><b>Formen-Kanone</b>
+        <small>Formen sortieren<br>und Endungen finden</small>
+        <span class="mc-info" id="giKan"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="listBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Verbenliste">
+    <div class="sheet-h"><h2>Verbenliste</h2>
+      <button class="btn sm warn" data-act="reset" id="bReset">↺ Neu anfangen</button>
+      <button class="btn sm" data-act="closeList">Schließen</button></div>
+    <div class="ls-stats">
+      <div class="bigstat ok"><b id="lsDone">0</b><span>geschafft</span></div>
+      <div class="bigstat"><b id="lsLeft">0</b><span>übrig</span></div>
+    </div>
+    <div class="meter ls-meter"><i id="lsMeter"></i></div>
+    <div class="cgrid" id="wgrid"></div>
+  </div>
+</div>
+<div class="ov-bg" id="ovBg" hidden>
+  <div class="ov" role="dialog" aria-modal="true" aria-label="Übersicht">
+    <div class="ov-bar">
+      <h2>📄 Übersicht</h2>
+      <div class="seg"><button data-act="ovToday" id="bOvT">Heute geübt</button><button data-act="ovAll" id="bOvA">Alle geschafften</button></div>
+      <button class="btn sm" data-act="print">🖨️ Drucken / PDF</button>
+      <button class="btn sm" data-act="closeOv">Schließen</button>
+    </div>
+    <div class="paper" id="paper"></div>
+  </div>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const mod=(a,n)=>((a%n)+n)%n;
+
+/* ---------- Die 50 Verben ----------
+   Regelmäßig: [Grundform, Bild]
+   Mit Vokalwechsel (Profi): [Grundform, Bild, 'ich du er wir ihr sie', [alt, neu]]
+   In den Formen: | trennt die Endung ab, [ ] markiert den geänderten Selbstlaut. */
+const RAW=[
+  ['spielen','🎲'],['lachen','😂'],['weinen','😢'],['malen','🎨'],['kochen','🍳'],
+  ['backen','🧁'],['tanzen','💃'],['singen','🎤'],['trinken','🥤'],['hören','🎧'],
+  ['lernen','📚'],['rechnen','🧮'],['bauen','🧱'],['kaufen','🛒'],['suchen','🔍'],
+  ['klettern','🧗'],['springen','🦘'],['schwimmen','🏊'],['turnen','🤸'],['winken','👋'],
+  ['klatschen','👏'],['denken','🤔'],['träumen','💭'],['fragen','🙋'],['rufen','📢'],
+  ['gehen','🚶'],['fliegen','✈️'],['wohnen','🏠'],['putzen','🧹'],['duschen','🚿'],
+  ['baden','🛁'],['schenken','🎁'],['basteln','✂️'],['wandern','🥾'],['reiten','🏇'],
+  ['schreiben','✍️'],['zählen','🔢'],['lächeln','😊'],
+  ['lesen','📖','les|e l[ie]s|t l[ie]s|t les|en les|t les|en',['e','ie']],
+  ['essen','🍝','ess|e [i]ss|t [i]ss|t ess|en ess|t ess|en',['e','i']],
+  ['schlafen','😴','schlaf|e schl[ä]f|st schl[ä]f|t schlaf|en schlaf|t schlaf|en',['a','ä']],
+  ['laufen','🏃','lauf|e l[äu]f|st l[äu]f|t lauf|en lauf|t lauf|en',['au','äu']],
+  ['fahren','🚗','fahr|e f[ä]hr|st f[ä]hr|t fahr|en fahr|t fahr|en',['a','ä']],
+  ['sehen','👀','seh|e s[ie]h|st s[ie]h|t seh|en seh|t seh|en',['e','ie']],
+  ['sprechen','🗣️','sprech|e spr[i]ch|st spr[i]ch|t sprech|en sprech|t sprech|en',['e','i']],
+  ['helfen','🤝','helf|e h[i]lf|st h[i]lf|t helf|en helf|t helf|en',['e','i']],
+  ['waschen','🧼','wasch|e w[ä]sch|st w[ä]sch|t wasch|en wasch|t wasch|en',['a','ä']],
+  ['fangen','🧤','fang|e f[ä]ng|st f[ä]ng|t fang|en fang|t fang|en',['a','ä']],
+  ['tragen','🎒','trag|e tr[ä]g|st tr[ä]g|t trag|en trag|t trag|en',['a','ä']],
+  ['werfen','🏀','werf|e w[i]rf|st w[i]rf|t werf|en werf|t werf|en',['e','i']]
+];
+/* Regelmäßige Formen bauen */
+function conj(inf){
+  if(/eln$/.test(inf)){const st=inf.slice(0,-1);return[st.slice(0,-2)+'l|e',st+'|st',st+'|t',st+'|n',st+'|t',st+'|n'];}
+  if(/ern$/.test(inf)){const st=inf.slice(0,-1);return[st+'|e',st+'|st',st+'|t',st+'|n',st+'|t',st+'|n'];}
+  const st=inf.slice(0,-2);
+  const e=/([td]|chn|ffn|gn|tm)$/.test(st), s=/(s|ß|z|x)$/.test(st);
+  return[st+'|e',st+'|'+(e?'est':s?'t':'st'),st+'|'+(e?'et':'t'),st+'|en',st+'|'+(e?'et':'t'),st+'|en'];
+}
+const WORDS=RAW.map(([inf,pic,f,chg])=>({id:inf,inf:inf,pic:pic,irr:!!f,chg:chg||null,forms:f?f.split(' '):conj(inf)}));
+const TOTAL=WORDS.length;
+const VALID=new Set(WORDS.map(w=>w.id));
+const plain=f=>f.replace(/[\[\]|]/g,'');
+const formHTML=f=>{const p=f.split('|');return `${esc(p[0]).replace(/\[([^\]]+)\]/g,'<mark class="chg">$1</mark>')}<span class="end">${esc(p[1]||'')}</span>`;};
+const ending=f=>f.split('|')[1]||'';
+
+/* Personen */
+const PRO=[
+  {h:'ich',s:'ich',d:'ich'},
+  {h:'du',s:'du',d:'du'},
+  {h:'<span class="sm">er/sie/es</span>',s:'er, sie, es',d:'er/sie/es',b:'er / sie / es'},
+  {h:'wir',s:'wir',d:'wir'},
+  {h:'ihr',s:'ihr',d:'ihr'},
+  {h:'sie<span class="viele">viele</span>',s:'sie',d:'sie',b:'sie (viele)'}
+];
+
+const deSort=a=>a.slice().sort((x,y)=>x.inf.localeCompare(y.inf,'de'));
+
+/* ---------- Speichern ---------- */
+const LS='verbenfabrik.v1';
+const local=(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){return{};}})();
+const done1=new Set((Array.isArray(local.done)?local.done:[]).filter(id=>VALID.has(id)));
+const done2=new Set((Array.isArray(local.done2)?local.done2:[]).filter(id=>VALID.has(id)));
+let game=local.game==='kan'?'kan':'fab';
+const D=()=>game==='kan'?done2:done1;
+const dstr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const today={d:dstr(),ids:(local.today&&local.today.d===dstr()&&Array.isArray(local.today.ids)?local.today.ids:[]).filter(id=>VALID.has(id))};
+let sound=local.sound!==false;
+let level=local.level==='pro'?'pro':'easy';
+let dbRef=null;
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({done:[...done1],done2:[...done2],game:game,sound:sound,level:level,today:today}));}catch(e){}}
+const pool=()=>level==='pro'?WORDS:WORDS.filter(w=>!w.irr);
+const remaining=()=>pool().filter(w=>!D().has(w.id));
+function mergeIn(list,set){let a=0;(Array.isArray(list)?list:[]).forEach(id=>{if(VALID.has(id)&&!set.has(id)){set.add(id);a++;}});return a;}
+const dbBody=()=>({done:[...done1],done2:[...done2],updated:Date.now()});
+function addToday(id){if(today.d!==dstr()){today.d=dstr();today.ids=[];}if(today.ids.indexOf(id)<0)today.ids.push(id);}
+async function pushDb(){
+  if(!dbRef)return;
+  try{await dbRef.set(dbBody());}catch(e){}
+}
+function persist(){saveLocal();pushDb();}
+async function initDb(){
+  try{
+    if(!window.claude||typeof window.claude.use!=='function')return;
+    const res=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    const db=res[0],user=res[1];if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    dbRef=db.doc('data/users/'+uid+'/verbenfabrik');
+    const snap=await dbRef.get();const d=snap.exists?snap.data():null;
+    if(d&&(mergeIn(d.done,done1)+mergeIn(d.done2,done2))){saveLocal();updateStats(false);if(phase==='spin')buildSeq();}
+    await dbRef.set(dbBody());
+  }catch(e){dbRef=null;}
+}
+
+/* ---------- Robis Stimme ---------- */
+const TTS={
+  ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),
+  voice:null,n:0,t:0,
+  init(){
+    if(!this.ok)return;
+    const pick=()=>{const v=speechSynthesis.getVoices()||[];this.voice=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null;};
+    pick();
+    try{speechSynthesis.addEventListener('voiceschanged',pick);}catch(e){speechSynthesis.onvoiceschanged=pick;}
+  },
+  speak(text){
+    const id=++this.n,robot=$('#robot');
+    robot.classList.add('talking');clearTimeout(this.t);
+    const end=()=>{if(id!==this.n)return;clearTimeout(this.t);robot.classList.remove('talking');};
+    if(!this.ok||!sound){this.t=setTimeout(end,Math.min(4500,700+text.length*40));return;}
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='de-DE';if(this.voice)u.voice=this.voice;
+      u.rate=.9;u.pitch=1.2;u.onend=end;u.onerror=end;
+      speechSynthesis.speak(u);
+      this.t=setTimeout(end,3000+text.length*90);
+    }catch(e){end();}
+  },
+  stop(){this.n++;clearTimeout(this.t);$('#robot').classList.remove('talking');if(this.ok){try{speechSynthesis.cancel();}catch(e){}}}
+};
+TTS.init();
+
+/* ---------- Anzeige ---------- */
+let phase='gate',cur=null,busy=false;
+function robo(bubble,speech){
+  const b=$('#bubble');$('#sayText').textContent=bubble;
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  TTS.speak(speech||bubble);
+}
+function controls(html){
+  const c=$('#controls');c.innerHTML=html||'';
+  if(html){const r=c.getBoundingClientRect();if(r.bottom>window.innerHeight)c.scrollIntoView({behavior:RM()?'auto':'smooth',block:'end'});}
+}
+function happy(){const r=$('#robot');r.classList.remove('happy');void r.offsetWidth;r.classList.add('happy');setTimeout(()=>r.classList.remove('happy'),2600);}
+function updateStats(pop){
+  const P=pool(),n=P.filter(w=>D().has(w.id)).length,T=P.length;
+  $('#nDone').textContent=n;$('#nLeft').textContent=T-n;
+  $('#meterFill').style.width=(n/T*100)+'%';
+  $('#meter').setAttribute('aria-valuenow',n);$('#meter').setAttribute('aria-valuemax',T);
+  $('#bLevel').innerHTML=level==='pro'?'🚀 <span class="txt">Profi</span>':'⭐ <span class="txt">Leicht</span>';
+  if(pop)['#pDone','#pLeft'].forEach(s=>{const e=$(s);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');});
+}
+function burst(){
+  if(RM())return;
+  const b=$('#burst'),em=['⭐','✨','🎉','🔩'];
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span');s.textContent=em[i%em.length];
+    const a=Math.random()*Math.PI*2,d=100+Math.random()*200;
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',(Math.sin(a)*d-70)+'px');
+    s.style.setProperty('--dl',Math.floor(Math.random()*150)+'ms');
+    b.appendChild(s);setTimeout(()=>s.remove(),1500);
+  }
+}
+function showStation(id){
+  ['gen','werkSt','quizSt','cardSt'].forEach(k=>{
+    const el=$('#'+k),on=k===id;
+    if(on&&el.hidden){el.hidden=false;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');}
+    else if(!on)el.hidden=true;
+  });
+}
+
+/* ---------- Zahnräder ---------- */
+function gear(cx,cy,r,teeth){
+  const ri=r*0.76,step=Math.PI*2/teeth,pts=[];
+  for(let i=0;i<teeth;i++){const a=i*step;pts.push([a-step*.27,ri],[a-step*.14,r],[a+step*.14,r],[a+step*.27,ri]);}
+  return 'M'+pts.map(p=>(cx+p[1]*Math.cos(p[0])).toFixed(1)+' '+(cy+p[1]*Math.sin(p[0])).toFixed(1)).join(' L')+' Z';
+}
+$('#gearA').setAttribute('d',gear(96,190,46,12));
+$('#gearB').setAttribute('d',gear(152,146,30,9));
+$('#gearC').setAttribute('d',gear(158,206,20,8));
+$('#logoGear').setAttribute('d',gear(20,20,17,9));
+$$('.gpath').forEach(p=>{p.setAttribute('d',gear(0,0,96,14)+' M0 -34 A34 34 0 1 0 0.1 -34 Z');p.setAttribute('fill-rule','evenodd');});
+$('#bolts').innerHTML=Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2;return `<circle cx="${(120+66*Math.cos(a)).toFixed(1)}" cy="${(172+66*Math.sin(a)).toFixed(1)}" r="3.6"/>`;}).join('');
+$('#bulbs').innerHTML=Array.from({length:12},(_,k)=>`<i style="--k:${k}"></i>`).join('');
+
+/* ---------- Zufallsgenerator ---------- */
+const reel={cells:[],seq:[],pos:0,v:.0105,mode:'idle',H:120,W:150,raf:0,p0:0,pT:0,t0:0,D:0,last:0,onStop:null};
+function wordCell(w){
+  const fs=Math.min(reel.H*.4,((reel.RW||220)-34)/(w.inf.length*.6));
+  return `<span class="rw" style="font-size:${Math.round(fs)}px">${esc(w.inf)}</span>`;
+}
+(function(){const el=$('#reel');for(let k=0;k<5;k++){const c=document.createElement('div');c.className='cell';el.appendChild(c);reel.cells.push(c);}})();
+function measure(){
+  reel.RW=$('#reelWin').clientWidth||220;
+  reel.W=$('#reelWin').clientHeight||150;
+  reel.H=Math.round(reel.W*.8);
+  $('#reel').style.setProperty('--H',reel.H+'px');
+  drawReel(true);
+}
+function buildSeq(){
+  const rem=remaining();let s=shuffle(rem);
+  while(s.length&&s.length<8)s=s.concat(shuffle(rem));
+  reel.seq=s;drawReel(true);
+}
+function drawReel(force){
+  const off=(reel.W-reel.H)/2;
+  if(reel.mode==='still'||!reel.seq.length){
+    reel.cells.forEach((c,k)=>{c._i=null;c.innerHTML=k===2?`<span class="emo">${reel.seq.length?'❓':'🏆'}</span>`:'';c.style.transform=`translateY(${(k-2)*reel.H+off}px)`;});
+    return;
+  }
+  const base=Math.floor(reel.pos),frac=reel.pos-base,n=reel.seq.length;
+  reel.cells.forEach((c,k)=>{
+    const idx=base-(k-2);
+    if(force||c._i!==idx){c._i=idx;c.innerHTML=wordCell(reel.seq[mod(idx,n)]);}
+    c.style.transform=`translateY(${(k-2+frac)*reel.H+off}px)`;
+  });
+}
+function loop(t){
+  const dt=reel.last?Math.min(50,t-reel.last):16;reel.last=t;
+  const r=$('#reel');
+  if(reel.mode==='spin'){reel.pos+=reel.v*dt;}
+  else if(reel.mode==='stop'){
+    const x=Math.min(1,(t-reel.t0)/reel.D),e=1-Math.pow(1-x,3);
+    reel.pos=reel.p0+(reel.pT-reel.p0)*e;
+    if(x>=1){
+      reel.pos=reel.pT;reel.mode='idle';r.classList.remove('blur');drawReel(true);reel.raf=0;
+      const cb=reel.onStop;reel.onStop=null;if(cb)cb();return;
+    }
+  }else{reel.raf=0;return;}
+  r.classList.toggle('blur',reel.mode==='spin');
+  drawReel(false);
+  reel.raf=requestAnimationFrame(loop);
+}
+function startSpin(){
+  reel.cells.forEach(c=>c.classList.remove('hit'));
+  buildSeq();
+  if(RM()){reel.mode='still';drawReel(true);return;}
+  reel.mode='spin';reel.last=0;
+  if(!reel.raf)reel.raf=requestAnimationFrame(loop);
+}
+function stopSpin(cb){
+  const rem=remaining();if(!rem.length)return;
+  if(reel.mode==='still'||RM()){
+    const target=rem[Math.floor(Math.random()*rem.length)];
+    if(!reel.seq.some(w=>w.id===target.id))buildSeq();
+    reel.mode='idle';reel.pos=reel.seq.findIndex(w=>w.id===target.id);drawReel(true);
+    cb(target);return;
+  }
+  const n=reel.seq.length;
+  let j=Math.ceil(reel.pos),guard=0;
+  while(D().has(reel.seq[mod(j,n)].id)&&guard<n){j++;guard++;}
+  if(guard>=n){buildSeq();j=Math.ceil(reel.pos);}
+  const target=reel.seq[mod(j,reel.seq.length)];
+  reel.p0=reel.pos;reel.pT=j;reel.t0=performance.now();reel.D=200;
+  reel.mode='stop';reel.onStop=()=>cb(target);
+  if(!reel.raf)reel.raf=requestAnimationFrame(loop);
+}
+window.addEventListener('resize',()=>{if(!$('#gen').hidden)measure();});
+
+/* ---------- Ablauf ---------- */
+function goSpin(first){
+  phase='spin';cur=null;busy=false;
+  showStation('gen');
+  const slot=$('#slot');slot.classList.remove('win');
+  $('#wtag').hidden=true;
+  measure();
+  if(!remaining().length){finale();return;}
+  slot.classList.add('spinning');
+  startSpin();
+  $('#btnStop').disabled=false;
+  controls('');
+  if(first){
+    const left=remaining().length;
+    if(game==='kan')robo(left<pool().length
+      ?`Willkommen zurück bei meiner Formen-Kanone! Noch ${left} Verben warten. Drückt auf STOPP!`
+      :'Hallo, ich bin Robi! Das ist meine Formen-Kanone. Sie schießt Verbformen in eine Kiste, und ihr sortiert sie! Drückt auf STOPP!');
+    else robo(left<pool().length
+      ?`Hallo, ich bin Robi! Willkommen zurück in der Verben-Fabrik. Noch ${left} Verben warten. Drückt auf STOPP!`
+      :'Hallo, ich bin Robi! In meiner Verben-Fabrik bauen wir alle Formen von einem Verb. Drückt auf STOPP!');
+  }else robo('Der Verben-Generator dreht sich. Drückt auf STOPP!');
+}
+function onStop(){
+  if(phase!=='spin')return;
+  phase='stopping';$('#btnStop').disabled=true;
+  $('#slot').classList.remove('spinning');
+  stopSpin(w=>{cur={w:w,i:0};reveal();});
+}
+function reveal(){
+  phase='reveal';
+  $('#slot').classList.add('win');
+  const win=$('#reelWin');win.classList.remove('flash');void win.offsetWidth;win.classList.add('flash');
+  const c=reel.cells[2];c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');
+  const tag=$('#wtag');tag.innerHTML='✨ Das ist die Grundform';tag.hidden=false;
+  if(game==='kan'){
+    robo(`Unser Verb heißt „${cur.w.inf}“. Drückt auf Feuer! Dann schießt meine Kanone alle Formen in die Kiste.`,
+         `Unser Verb heißt: ${cur.w.inf}. Drückt auf Feuer! Dann schießt meine Kanone alle Formen in die Kiste.`);
+    controls(`<button class="btn" data-act="hear">🔊 Verb hören</button>
+      <button class="btn go big" data-act="written">Feuer! 🎯</button>`);
+    return;
+  }
+  robo(`Unser Verb heißt „${cur.w.inf}“. Das ist die Grundform. Schreibt sie auf! Dann drückt auf Fertig.`,
+       `Unser Verb heißt: ${cur.w.inf}. Das ist die Grundform. Schreibt sie auf! Dann drückt auf Fertig.`);
+  controls(`<button class="btn" data-act="hear">🔊 Verb hören</button>
+    <button class="btn go big" data-act="written">Fertig ✓</button>`);
+}
+function flyToHopper(p){
+  const a=p.getBoundingClientRect(),b=$('#hopper').getBoundingClientRect();
+  const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height*.4)-(a.top+a.height/2);
+  if(RM()||!p.animate)return Promise.resolve();
+  const anim=p.animate([
+    {transform:'translateX(-50%) translate(0px,0px) scale(1) rotate(0deg)',opacity:1},
+    {transform:`translateX(-50%) translate(${dx*.55}px,${dy*.55-90}px) scale(.85) rotate(-14deg)`,opacity:1,offset:.55},
+    {transform:`translateX(-50%) translate(${dx}px,${dy}px) scale(.3) rotate(10deg)`,opacity:.15}
+  ],{duration:1150,easing:'ease-in-out',fill:'forwards'});
+  return anim.finished.then(()=>anim.cancel()).catch(()=>{});
+}
+function setDisp(t){
+  const d=$('#mDisp');d.textContent=t;
+  d.style.fontSize=t.length>6?'17px':t.length>3?'26px':'32px';
+}
+function buildBoard(w){
+  const row=game==='kan'
+    ?i=>`<div class="frow k empty" id="r${i}" data-act="kRow" data-i="${i}"><span class="pro" id="p${i}">${PRO[i].h}</span><span class="vf" id="v${i}"><span class="kslot"></span></span></div>`
+    :i=>`<div class="frow" id="r${i}"><span class="pro empty" id="p${i}">${PRO[i].h}</span><span class="vf" id="v${i}"><span class="hole"></span></span></div>`;
+  $('#board').className='board';
+  $('#board').innerHTML=`<div class="gf"><span class="gl">Grundform:</span><span class="gw">${esc(w.inf)}</span></div>
+    <div class="cols">
+      <div class="c1"><div class="bhead sign-font">Einzahl <small>(eine Person)</small></div>${[0,1,2].map(row).join('')}</div>
+      <div class="c2"><div class="bhead sign-font">Mehrzahl <small>(viele)</small></div>${[3,4,5].map(row).join('')}</div>
+    </div><div id="endsum"></div>`;
+}
+async function packIt(){
+  if(phase!=='reveal'||busy)return;
+  busy=true;phase='pack';controls('');
+  const me=cur;
+  robo(game==='kan'?'Achtung, ich lade meine Kanone!':'Jetzt bin ich dran! Ich packe das Verb in ein Paket und stecke es in meine Maschine.');
+  showStation('werkSt');setDisp(game==='kan'?'0':'?');buildBoard(cur.w);
+  $('#crate').hidden=game!=='kan';$('#crate').innerHTML='';
+  window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});
+  const p=$('#pkg');$('#pkgLbl').textContent=cur.w.inf;
+  p.hidden=false;p.classList.remove('drop');void p.offsetWidth;p.classList.add('drop');
+  await sleep(1700);if(cur!==me)return;
+  p.classList.remove('drop');
+  await flyToHopper(p);
+  p.hidden=true;
+  const mw=$('#machWrap'),mac=$('#machine');
+  mac.classList.remove('gulp');void mac.getBoundingClientRect();mac.classList.add('gulp');
+  mw.classList.add('working');
+  await sleep(900);
+  mw.classList.remove('working');
+  if(cur!==me)return;
+  busy=false;
+  if(game==='kan')kanShoot();else askPro(0);
+}
+/* Schritt 1: die Person erscheint */
+function askPro(i){
+  phase='pro';cur.i=i;
+  $$('.frow').forEach((r,k)=>r.classList.toggle('ask',k===i));
+  const p=$('#p'+i);p.classList.remove('empty');p.classList.add('in');
+  setDisp(PRO[i].d);
+  const b=PRO[i].b||PRO[i].d;
+  if(i===0)robo(`Die erste Person ist „ich“. Wie heißt das Verb mit „ich“? Sagt es laut!`,`Die erste Person ist: ich. Wie heißt das Verb mit ich? Sagt es laut!`);
+  else robo(`Jetzt: „${b}“. Wie heißt die Form?`,`Jetzt: ${PRO[i].s}${i===5?', viele':''}. Wie heißt die Form?`);
+  controls(`<button class="btn quiet sm" data-act="hear">🔊 Verb hören</button>
+    <button class="btn go big" data-act="next">Weiter ▶</button>`);
+}
+/* Schritt 2: die passende Verbform erscheint */
+async function showForm(){
+  if(busy)return;
+  busy=true;controls('');
+  const me=cur,i=cur.i,w=cur.w,f=w.forms[i];
+  const mw=$('#machWrap');mw.classList.add('working');
+  await sleep(RM()?0:650);
+  mw.classList.remove('working');
+  if(cur!==me)return;
+  $('#v'+i).innerHTML=`<span class="vb">${formHTML(f)}</span>`;
+  const b=PRO[i].b||PRO[i].d,fp=plain(f);
+  let addB='',addS='';
+  if(w.irr&&i===1){addB=` Achtung: Aus „${w.chg[0]}“ wird „${w.chg[1]}“!`;addS=` Achtung! Aus ${w.chg[0]} wird ${w.chg[1]}!`;}
+  robo(`${b} ${fp}!${addB}`,`${PRO[i].s} ${fp}!${addS}`);
+  phase='form';busy=false;
+  if(i===5){done1.add(w.id);addToday(w.id);persist();}
+  controls(`<button class="btn go big" data-act="next">Weiter ▶</button>`);
+}
+function next(){
+  if(busy||!cur)return;
+  if(phase==='pro'){showForm();return;}
+  if(phase==='form'){
+    if(cur.i<5)askPro(cur.i+1);else wordDone();
+  }
+}
+function wordDone(){
+  phase='done';
+  const w=cur.w;
+  $$('.frow').forEach(r=>r.classList.remove('ask'));
+  $('#board').classList.add('fin');
+  $('#crate').hidden=true;
+  let note='';
+  if(w.irr)note=`<span class="note">Achtung bei <b>du</b> und <b>er/sie/es</b>: aus „${esc(w.chg[0])}“ wird „<mark class="chg">${esc(w.chg[1])}</mark>“.</span>`;
+  $('#endsum').innerHTML=`<div class="endsum">Endungen: ${w.forms.map(f=>`<span class="ec">-${esc(ending(f))}</span>`).join('')}${note}</div>`;
+  updateStats(true);happy();burst();
+  $('#board').classList.remove('picking');
+  robo(game==='kan'
+    ?'Volltreffer! Alle Formen sind richtig sortiert und alle Endungen gefunden. Jetzt habe ich Fragen für euch: Drückt auf Fragen!'
+    :'Super! Alle Formen sind fertig. Seht ihr die roten Endungen? Jetzt habe ich Fragen für euch: Drückt auf Fragen!');
+  controls(`<button class="btn big" data-act="quiz">❓ Fragen</button><button class="btn go big" data-act="cards">Weiter ▶</button>`);
+}
+/* ================= Formen-Kanone ================= */
+const SFX={ctx:null,play(type){
+  if(!sound)return;
+  try{
+    this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const c=this.ctx,t=c.currentTime;
+    const P={pew:[[760,170,.17,'square',.05]],ok:[[523,523,.1,'triangle',.13],[784,784,.16,'triangle',.13]],
+      bad:[[200,120,.25,'sawtooth',.06]],end:[[659,659,.1,'triangle',.12],[988,988,.1,'triangle',.12],[1319,1319,.22,'triangle',.12]]}[type];
+    P.forEach((q,k)=>{
+      const o=c.createOscillator(),g=c.createGain(),t0=t+k*.1;
+      o.type=q[3];o.frequency.setValueAtTime(q[0],t0);o.frequency.exponentialRampToValueAtTime(q[1],t0+q[2]);
+      g.gain.setValueAtTime(q[4],t0);g.gain.exponentialRampToValueAtTime(.001,t0+q[2]);
+      o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+q[2]+.03);
+    });
+  }catch(e){}
+}};
+function chars(f){const out=[];let b=false,e=false;for(const c of f){if(c==='['){b=true;continue;}if(c===']'){b=false;continue;}if(c==='|'){e=true;continue;}out.push({c:c,chg:b,end:e});}return out;}
+const K={tiles:[],sel:null,mark:null,filled:[],cnt:0,first:true};
+function wiggle(el){if(!el)return;el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig');}
+function sparks(el,n){
+  if(RM()||!el)return;
+  const r=el.getBoundingClientRect(),em=['⭐','✨','💥'];
+  for(let k=0;k<(n||8);k++){
+    const s=document.createElement('span');s.className='spark';s.textContent=em[k%3];
+    s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';
+    const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-20+'px');s.style.setProperty('--dl','0ms');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+async function kanShoot(){
+  const me=cur,w=cur.w;
+  phase='k-shoot';busy=true;
+  K.tiles=shuffle(w.forms.map(f=>({t:plain(f),used:false})));K.sel=null;K.mark=null;K.filled=[0,0,0,0,0,0];K.cnt=0;
+  const cr=$('#crate');
+  cr.innerHTML=K.tiles.map((t,i)=>`<button class="ktile wait" data-act="kTile" data-i="${i}" id="kt${i}">${esc(t.t)}</button>`).join('');
+  robo('Drei, zwei, eins … Feuer!');
+  await sleep(500);if(cur!==me)return;
+  const bar=$('#barrel');
+  for(let i=0;i<K.tiles.length;i++){
+    const el=$('#kt'+i);
+    bar.classList.remove('fire');void bar.getBoundingClientRect();bar.classList.add('fire');
+    SFX.play('pew');setDisp(String(i+1));
+    el.classList.remove('wait');
+    if(!RM()&&el.animate){
+      const a=$('#nozzle').getBoundingClientRect(),b=el.getBoundingClientRect();
+      const dx=(a.left+a.width/2)-(b.left+b.width/2),dy=(a.top+a.height)-(b.top+b.height/2);
+      const rot=(Math.random()*2-1)*200;
+      el.animate([
+        {transform:`translate(${dx}px,${dy}px) scale(.25) rotate(0deg)`,opacity:0},
+        {transform:`translate(${dx*.85}px,${dy*.85}px) scale(.5) rotate(${rot*.2}deg)`,opacity:1,offset:.12},
+        {transform:`translate(${dx*.4}px,${dy*.4-140}px) scale(1.15) rotate(${rot*.7}deg)`,offset:.55},
+        {transform:'translate(0,-10px) scale(1.05) rotate(0deg)',offset:.85},
+        {transform:'none'}
+      ],{duration:820,easing:'cubic-bezier(.25,.6,.35,1)'});
+    }
+    await sleep(RM()?0:300);if(cur!==me)return;
+  }
+  await sleep(RM()?0:700);if(cur!==me)return;
+  busy=false;phase='k-sort';
+  $('#board').classList.add('picking');
+  setDisp('6');
+  robo('Alle Formen sind in der Kiste! Tippt auf eine Form und dann auf die passende Person.');
+  controls(`<button class="btn quiet sm" data-act="hear">🔊 Verb hören</button>`);
+}
+function kTile(el){
+  if(phase!=='k-sort'||busy)return;
+  if(K.mark!==null){robo('Zuerst die Endung! Tippt auf den ersten Buchstaben der Endung.');wiggle($('#r'+K.mark));return;}
+  const i=+el.dataset.i;
+  $$('.ktile').forEach(t=>t.classList.remove('sel','bad'));
+  if(K.sel===i){K.sel=null;return;}
+  K.sel=i;el.classList.add('sel');
+  TTS.speak(K.tiles[i].t);
+  $('#sayText').textContent=`„${K.tiles[i].t}“: Zu welcher Person passt das?`;
+}
+async function flyTo(src,dst){
+  if(RM()||!src.animate)return;
+  const a=src.getBoundingClientRect(),b=dst.getBoundingClientRect();
+  const c=src.cloneNode(true);c.classList.remove('sel');c.classList.add('fly');c.removeAttribute('id');c.removeAttribute('data-act');
+  c.style.left=a.left+'px';c.style.top=a.top+'px';c.style.width=a.width+'px';
+  document.body.appendChild(c);
+  const dx=b.left-a.left,dy=(b.top+b.height/2)-(a.top+a.height/2);
+  const an=c.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(1.15) rotate(-8deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.9)`}],
+    {duration:520,easing:'ease-in-out',fill:'forwards'});
+  await an.finished.catch(()=>{});c.remove();
+}
+async function kRow(el){
+  if(phase!=='k-sort'||busy)return;
+  const i=+el.dataset.i;
+  if(K.filled[i]||K.mark===i)return;
+  if(K.mark!==null){robo('Zuerst die Endung! Tippt auf den ersten Buchstaben der Endung.');wiggle($('#r'+K.mark));return;}
+  if(K.sel===null){robo('Tippt zuerst auf eine Form in der Kiste!');wiggle($('#crate'));return;}
+  const tile=K.tiles[K.sel],tEl=$('#kt'+K.sel),f=cur.w.forms[i],b=PRO[i].b||PRO[i].d;
+  if(tile.t!==plain(f)){
+    SFX.play('bad');tEl.classList.add('bad');wiggle(el);wiggle(tEl);
+    robo(`Hmm, „${tile.t}“ passt nicht zu „${b}“. Probiert es nochmal!`,`Hmm. ${tile.t} passt nicht zu ${PRO[i].s}. Probiert es nochmal!`);
+    setTimeout(()=>tEl.classList.remove('bad'),700);
+    return;
+  }
+  busy=true;
+  const me=cur;
+  tEl.classList.remove('sel');
+  await flyTo(tEl,$('#v'+i));
+  if(cur!==me)return;
+  tile.used=true;tEl.classList.add('gone');K.sel=null;K.filled[i]=1;
+  setDisp(String(K.tiles.filter(t=>!t.used).length));
+  $('#v'+i).innerHTML=`<span class="kw in">${chars(f).map((c,k)=>`<button class="kl${c.chg?' chg':''}" data-act="kLet" data-k="${k}" tabindex="-1">${esc(c.c)}</button>`).join('')}</span>`;
+  el.classList.remove('empty');el.classList.add('mark');
+  K.mark=i;busy=false;
+  SFX.play('ok');
+  let extra='';
+  if(cur.w.irr&&(i===1||i===2))extra=` Seht ihr? Aus „${cur.w.chg[0]}“ wird „${cur.w.chg[1]}“.`;
+  const ask=K.first?' Jetzt tippt auf den ersten Buchstaben der Endung!':' Wo ist die Endung?';
+  robo(`Richtig! ${b} ${tile.t}.${extra}${ask}`,`Richtig! ${PRO[i].s} ${tile.t}.${ask}`);
+}
+function kLet(el){
+  if(phase!=='k-sort'||busy||K.mark===null)return;
+  const row=el.closest('.frow');if(!row||row.id!=='r'+K.mark)return;
+  const i=K.mark,f=cur.w.forms[i],ch=chars(f),k=+el.dataset.k;
+  const suf=ch.slice(k).map(c=>c.c).join(''),end=ending(f);
+  const ok=suf===end||((end==='est'||end==='et')&&suf===end.slice(1))||(i===1&&end==='t'&&suf==='st');
+  if(!ok){
+    SFX.play('bad');wiggle(el.parentNode);
+    if(suf.length>end.length)robo('Fast! Die Endung ist kürzer. Tippt weiter rechts!');
+    else robo('Fast! Die Endung ist länger. Tippt weiter links!');
+    return;
+  }
+  const btns=$$('.kl',row);
+  btns.forEach((b,j)=>{if(j>=k)b.classList.add('end');b.disabled=true;});
+  row.classList.remove('mark');row.classList.add('ok');
+  K.mark=null;K.cnt++;K.first=false;
+  SFX.play('end');sparks(el,8);
+  if(K.cnt<6){
+    robo(`Super! Die Endung ist „-${suf}“. Weiter geht's: Tippt auf die nächste Form!`,`Super! Die Endung ist: ${suf.split('').join(' ')}. Weiter geht's!`);
+    return;
+  }
+  const w=cur.w;
+  done2.add(w.id);addToday(w.id);persist();
+  setTimeout(()=>{if(cur&&cur.w===w)wordDone();},600);
+}
+
+/* ================= Fragen-Quiz zum gerade gebauten Verb ================= */
+const QP=[ /* Personen-Knöpfe */
+  {l:'ich',c:'sg'},{l:'du',c:'sg'},{l:'er / sie / es',c:'sg',s:'eine Person'},
+  {l:'wir',c:'pl'},{l:'ihr',c:'pl'},{l:'sie',c:'pl',s:'viele'}];
+const FITQ=i=>[[0],[1],[2,4],[3,5],[2,4],[3,5]][i]; /* gleiche Formen: er/ihr und wir/sie */
+const ONE=[['👧','Lena'],['👩','Mama'],['👵','Oma'],['👩‍🏫','Die Lehrerin'],['👧','Mia'],['👧','Meine Schwester']]; /* nur weiblich: sie = eine */
+const MANY=[['👧👦🧒','Die Kinder'],['👵👴','Oma und Opa'],['👫','Lena und Tim'],['👧👧','Die Mädchen'],['🐶🐶','Die Hunde']];
+const Q={list:[],i:0,ok:0,tries:0,solved:false};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function sameForm(w,a,b){return plain(w.forms[a])===plain(w.forms[b]);}
+function buildQuiz(w){
+  const L=[];
+  /* 1) Welche Person passt zu dieser Form? (3 Fragen, ohne doppelte Formen) */
+  shuffle([0,1,2,3,4,5]).filter((i,k,a)=>a.findIndex(j=>sameForm(w,i,j))===k).slice(0,3)
+    .forEach(i=>L.push({t:'who',i:i}));
+  /* 2) Welche Endung fehlt? (2 Fragen) */
+  shuffle([0,1,2,3,4,5]).slice(0,2).forEach(i=>L.push({t:'end',i:i}));
+  /* 3) sie = eine Person oder viele? */
+  L.push({t:'ctx',many:Math.random()<.5});
+  L.push({t:'ctx',many:!L[L.length-1].many});
+  return shuffle(L.slice(0,5)).concat(L.slice(5));
+}
+function startQuiz(){
+  if((phase!=='done'&&phase!=='cards')||!cur)return;
+  phase='quiz';Q.list=buildQuiz(cur.w);Q.i=0;Q.ok=0;
+  showStation('quizSt');window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});
+  controls('');qRound();
+}
+function qHead(){
+  return `<div class="qz-head"><span>❓ Fragen zu „${esc(cur.w.inf)}“</span><span class="qz-dots">${Q.list.map((_,k)=>`<i class="${k<Q.i?(Q.list[k].ok?'ok':''):k===Q.i?'now':''}"></i>`).join('')}</span><span>Frage ${Q.i+1} von ${Q.list.length}</span></div>`;
+}
+function qRound(){
+  const w=cur.w,q=Q.list[Q.i];Q.tries=0;Q.solved=false;q.found=[];
+  let html='',opts='',say='',bub='';
+  if(q.t==='who'){
+    const f=w.forms[q.i];
+    html=`<div class="qz-q">Welche Person passt zu dieser Form?</div><div class="qz-word">${formHTML(f)}</div>`;
+    opts=QP.map((p,k)=>`<button class="qz-opt ${p.c}" data-act="qAns" data-k="${k}">${p.l}${p.s?`<small>${p.s}</small>`:''}</button>`).join('');
+    bub=`„${plain(f)}“: Welche Person passt dazu? Schaut auf die rote Endung!`;say=`${plain(f)}. Welche Person passt dazu?`;
+  }else if(q.t==='end'){
+    const f=w.forms[q.i],st=f.split('|')[0];
+    html=`<div class="qz-q">Welche Endung fehlt?</div><div class="qz-word"><span class="op ${q.i<3?'sg':'pl'}" style="font-size:.6em;vertical-align:middle">${QP[q.i].l}${q.i===5?' (viele)':''}</span> ${esc(st).replace(/\[([^\]]+)\]/g,'<mark class="chg">$1</mark>')}<span class="gap">?</span></div>`;
+    const ends=[...new Set(['e','st','t','en',ending(f)])];
+    opts=shuffle(ends).map(e=>`<button class="qz-opt" data-act="qAns" data-e="${esc(e)}">-<span class="end">${esc(e)}</span></button>`).join('');
+    bub=`${QP[q.i].l} ${plain(st)} … Welche Endung fehlt?`;say=`${QP[q.i].l.replace(/ \/ /g,', ')}. Welche Endung fehlt?`;
+  }else{
+    const c=q.many?pick(MANY):pick(ONE),i=q.many?5:2;q.c=c;
+    html=`<div class="qz-q">Achtung, <b>sie</b>! Ist das <b>eine</b> Person oder sind es <b>viele</b>?</div>
+      <div class="qz-ctx">${c[0]}<small>${esc(c[1])} → <b>sie</b> …</small></div>`;
+    const a=w.forms[2],b=w.forms[5];
+    opts=shuffle([[a,0],[b,1]]).map(([f,m])=>`<button class="qz-opt ${m?'pl':'sg'}" data-act="qAns" data-m="${m}">sie ${formHTML(f)}<small>${m?'viele':'eine Person'}</small></button>`).join('');
+    bub=`${c[1]}. Heißt es: sie ${plain(a)} oder sie ${plain(b)}?`;say=bub;
+  }
+  $('#quiz').innerHTML=qHead()+html+`<div class="qz-opts">${opts}</div><div class="qz-fb" id="qfb"></div>`;
+  robo(bub,say);
+}
+function qAns(el){
+  if(phase!=='quiz'||Q.solved)return;
+  const w=cur.w,q=Q.list[Q.i],fb=$('#qfb');let good=false,msg='',sp='';
+  if(q.t==='who'){
+    const k=+el.dataset.k,fits=FITQ(q.i).filter(j=>sameForm(w,j,q.i)||j===q.i);
+    good=fits.includes(k);
+    const fp=plain(w.forms[q.i]);
+    q.found=q.found||[];
+    if(good&&q.found.includes(k))return; /* schon gefunden */
+    if(good){
+      q.found.push(k);el.classList.add('ok');
+      if(q.found.length<fits.length){ /* es passt noch eine Person: selbst suchen lassen */
+        const pm=`Richtig! ${QP[k].l}${k===5?' (viele)':''} ${fp}. Aber Achtung: „${fp}“ passt noch zu einer anderen Person. Findet ihr sie?`;
+        fb.className='qz-fb good';fb.textContent='✅ '+pm;SFX.play('ok');sparks(el,6);
+        robo(pm,`Richtig! ${QP[k].l.replace(/ \/ /g,', ')} ${fp}. Aber ${fp} passt noch zu einer anderen Person. Findet ihr sie?`);
+        return;
+      }
+      $$('.qz-opt').forEach(b=>{const j=+b.dataset.k;if(!fits.includes(j))b.classList.add('dim');});
+      msg=fits.length>1?`Super, beide gefunden! „${fp}“ passt zu ${fits.map(j=>QP[j].l+(j===5?' (viele)':'')).join(' und zu ')}.`:`Richtig! ${QP[k].l} ${fp}.`;
+      sp=fits.length>1?`Super, beide gefunden! ${fp} passt zu ${fits.map(j=>QP[j].l.replace(/ \/ /g,', ')).join(' und zu ')}.`:`Richtig! ${QP[k].l} ${fp}.`;
+    }else{msg=`„${QP[k].l} ${fp}“? Das klingt komisch. Schaut auf die Endung -${ending(w.forms[q.i])}!`;sp=`${QP[k].l} ${fp}? Das klingt komisch. Probiert es nochmal!`;}
+  }else if(q.t==='end'){
+    const e=el.dataset.e,f=w.forms[q.i];good=e===ending(f);
+    if(good){el.classList.add('ok');$$('.qz-opt').forEach(b=>{if(b!==el)b.classList.add('dim');});
+      const g=$('.qz-word .gap');g.innerHTML=`<span class="end">${esc(e)}</span>`;g.style.borderBottom='0';
+      msg=`Richtig! ${QP[q.i].l} ${plain(f)}. Die Endung ist -${e}.`;sp=`Richtig! ${QP[q.i].l.replace(/ \/ /g,', ')} ${plain(f)}.`;}
+    else{msg=`${QP[q.i].l} ${plain(f.split('|')[0])}${e}? Das klingt komisch. Sprecht es leise!`;sp=`Das klingt komisch. Probiert es nochmal!`;}
+  }else{
+    const m=el.dataset.m==='1';good=m===q.many;
+    const f=plain(w.forms[q.many?5:2]);
+    if(good){el.classList.add('ok');$$('.qz-opt').forEach(b=>{if(b!==el)b.classList.add('dim');});
+      msg=q.many?`Richtig! ${q.c[1]} sind viele. Also: sie ${f}.`:`Richtig! ${q.c[1]} ist eine Person. Also: sie ${f}.`;sp=msg;}
+    else msg=q.many?`Schaut genau: ${q.c[1]} sind viele! Dann heißt es anders.`:`Schaut genau: ${q.c[1]} ist nur eine Person!`,sp=msg;
+  }
+  if(good){
+    Q.solved=true;q.ok=Q.tries===0;if(q.ok)Q.ok++;
+    fb.className='qz-fb good';fb.textContent='✅ '+msg;SFX.play('ok');sparks(el,8);robo(msg,sp);
+    controls(`<button class="btn go big" data-act="qNext">${Q.i<Q.list.length-1?'Nächste Frage ▶':'Fertig ▶'}</button>`);
+  }else{
+    Q.tries++;SFX.play('bad');el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),600);
+    fb.className='qz-fb no';fb.textContent=msg;robo(msg,sp);
+  }
+}
+function qNext(){
+  if(phase!=='quiz'||!Q.solved)return;
+  Q.i++;
+  if(Q.i<Q.list.length){qRound();controls('');return;}
+  const n=Q.list.length;
+  $('#quiz').innerHTML=qHead().replace(/Frage \d+ von/,'Fertig:')+`<div class="qz-end">🎉 ${Q.ok} von ${n} Fragen gleich richtig!</div>`;
+  happy();burst();SFX.play('end');
+  robo(Q.ok===n?'Wow! Alle Fragen beim ersten Mal richtig. Ihr seid Verben-Profis!':`Super gemacht! ${Q.ok} von ${n} Fragen waren gleich richtig.`);
+  phase='done';
+  controls(`<button class="btn" data-act="quiz">🔁 Nochmal Fragen</button><button class="btn go big" data-act="cards">Weiter ▶</button>`);
+}
+
+/* Kartenwand: alle Verben, fertige mit Häkchen */
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 L10 18 L20 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function cardsHTML(newId){
+  return deSort(pool()).map(w=>D().has(w.id)
+    ?`<div class="vcard done${w.id===newId?' new':''}">${esc(w.inf)}<span class="check" aria-label="geschafft">${CHECK}</span></div>`
+    :`<div class="vcard">${esc(w.inf)}</div>`).join('');
+}
+function renderWall(newId){
+  const P=pool(),n=P.filter(w=>D().has(w.id)).length;
+  $('#cwCount').innerHTML=`<b>${n}</b> von ${P.length} geschafft`;
+  $('#cgrid').innerHTML=cardsHTML(newId);
+}
+function showCards(){
+  if(phase!=='done'||!cur)return;
+  const w=cur.w;phase='cards';
+  showStation('cardSt');renderWall(w.id);
+  window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});
+  const left=remaining().length;
+  if(!left){setTimeout(()=>{if(phase==='cards')finale();},1400);return;}
+  robo(`„${w.inf}“ ist abgehakt! Noch ${left} ${left===1?'Verb':'Verben'}.`,
+       `${w.inf} ist abgehakt! Noch ${left} ${left===1?'Verb':'Verben'}.`);
+  controls(`<button class="btn" data-act="overview">📄 Übersicht</button><button class="btn big" data-act="quiz">❓ Fragen</button><button class="btn go big" data-act="again">Nächstes Verb ▶</button>`);
+}
+function finale(){
+  phase='finale';cur=null;
+  showStation('cardSt');renderWall(null);
+  happy();burst();
+  const T=pool().length;
+  robo(`Wow! Ihr habt alle ${T} Verben gebaut. Meine Verben-Fabrik ist leer. Danke, dass ihr mir so toll geholfen habt!`);
+  controls(`<button class="btn big" data-act="overview">📄 Übersicht</button>`+(level==='easy'?`<button class="btn go big" data-act="level">🚀 Profi-Verben</button>`:''));
+}
+
+/* ---------- Verbenliste ---------- */
+function openList(){
+  const P=pool(),n=P.filter(w=>D().has(w.id)).length;
+  $('#lsDone').textContent=n;$('#lsLeft').textContent=P.length-n;
+  $('#lsMeter').style.width=(n/P.length*100)+'%';
+  $('#wgrid').innerHTML=cardsHTML(null);
+  resetArm=false;$('#bReset').textContent='↺ Neu anfangen';
+  $('#listBg').hidden=false;
+}
+function closeList(){$('#listBg').hidden=true;}
+let resetArm=false;
+function doReset(){
+  if(!resetArm){resetArm=true;$('#bReset').textContent='Wirklich alles löschen? Nochmal tippen';return;}
+  resetArm=false;D().clear();today.ids=[];persist();updateStats(true);closeList();
+  if(phase!=='gate')goSpin(true);
+}
+
+/* ---------- Übersicht ---------- */
+const OVP=['ich','du','er/sie/es','wir','ihr','sie'];
+let ovMode='today';
+function fmtDate(){return new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function renderOv(){
+  $('#bOvT').classList.toggle('on',ovMode==='today');
+  $('#bOvA').classList.toggle('on',ovMode==='all');
+  const list=ovMode==='today'
+    ?today.ids.map(id=>WORDS.find(w=>w.id===id)).filter(Boolean)
+    :deSort(WORDS.filter(w=>done1.has(w.id)||done2.has(w.id)));
+  const title=ovMode==='today'?'Verben, die wir heute geübt haben':'Alle Verben, die wir geschafft haben';
+  const cell=(w,i)=>`<div class="oc${i>=3?' r':''}"><span class="op ${i<3?'sg':'pl'}">${OVP[i]}</span><span class="of">${formHTML(w.forms[i])}</span></div>`;
+  const card=w=>`<div class="ocard"><div class="oh">${esc(w.inf)}<small>Grundform</small></div><div class="og"><div class="ch">Einzahl</div><div class="ch">Mehrzahl</div>${[0,1,2].map(i=>cell(w,i)+cell(w,i+3)).join('')}</div></div>`;
+  $('#paper').innerHTML=`<div class="pp-h"><h1>${title}</h1><span>${esc(fmtDate())} · ${list.length} ${list.length===1?'Verb':'Verben'}</span></div>
+    <div class="legend"><span><span class="op sg">ich</span> <span class="op sg">du</span> <span class="op sg">er/sie/es</span> = Einzahl</span>
+      <span><span class="op pl">wir</span> <span class="op pl">ihr</span> <span class="op pl">sie</span> = Mehrzahl</span>
+      <span><span class="end">rot</span> = Endung</span>${list.some(w=>w.irr)?'<span><mark class="chg">gelb</mark> = Selbstlaut ändert sich</span>':''}</div>
+    ${list.length?`<div class="ogrid">${list.map(card).join('')}</div>`
+      :`<div class="pp-empty">${ovMode==='today'?'Heute haben wir noch kein Verb fertig gebaut.':'Noch kein Verb geschafft.'}</div>`}`;
+}
+function openOv(){
+  closeList();
+  ovMode=today.ids.length||!(done1.size+done2.size)?'today':'all';
+  renderOv();$('#ovBg').hidden=false;$('#ovBg').scrollTop=0;
+}
+function closeOv(){$('#ovBg').hidden=true;}
+
+/* ---------- Spiel und Schwierigkeit ---------- */
+function applyGame(){
+  const k=game==='kan';
+  document.body.classList.toggle('kan',k);
+  $('#bGame').innerHTML=k?'🏭 <span class="txt">Maschine</span>':'🎯 <span class="txt">Kanone</span>';
+  $('#bGame').setAttribute('aria-label',k?'Zur Formen-Maschine wechseln':'Zur Formen-Kanone wechseln');
+  $('#brandTxt').textContent=k?'Formen-Kanone':'Verben-Fabrik';
+  $('#mPlate').textContent=k?'Formen-Kanone':'Verben-Maschine';
+  $('#mLab').textContent=k?'IN DER KISTE':'PERSON';
+  $('#machine').setAttribute('viewBox',k?'-10 -24 420 346':'-10 -24 420 304');
+  $('#crate').hidden=true;
+}
+function setGame(g){game=g;applyGame();setLevel(level);}
+function setLevel(l,start){
+  TTS.stop();cur=null;busy=false;K.mark=null;K.sel=null;
+  $('#board').classList.remove('picking');
+  level=l;saveLocal();updateStats(false);
+  $('#pkg').hidden=true;$('#machWrap').classList.remove('working');
+  window.scrollTo(0,0);
+  goSpin(true);
+}
+
+/* ---------- Klicks ---------- */
+const A={
+  startFab(){$('#gate').hidden=true;setGame('fab');},
+  startKan(){$('#gate').hidden=true;setGame('kan');},
+  gLvl(el){level=el.dataset.l;saveLocal();gateInfo();updateStats(false);},
+  switchGame(){if(phase==='gate')return;closeList();closeOv();setGame(game==='kan'?'fab':'kan');},
+  kTile:kTile,kRow:kRow,kLet:kLet,
+  level(){if(phase==='gate')return;closeList();setLevel(level==='pro'?'easy':'pro');},
+  stop:onStop,
+  hear(){if(cur)TTS.speak(cur.w.inf);},
+  written:packIt,
+  next:next,
+  again(){
+    if(phase!=='cards')return;
+    const lv=$('#lever');lv.classList.remove('pull');void lv.offsetWidth;lv.classList.add('pull');
+    goSpin(false);
+    window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});
+  },
+  cards:showCards,
+  quiz:startQuiz,qAns:qAns,qNext:qNext,
+  list:openList,
+  closeList:closeList,
+  reset:doReset,
+  overview:openOv,
+  closeOv:closeOv,
+  ovToday(){ovMode='today';renderOv();},
+  ovAll(){ovMode='all';renderOv();},
+  print(){try{window.print();}catch(e){}},
+  sound(){
+    sound=!sound;saveLocal();
+    const b=$('#bSound');b.textContent=sound?'🔊':'🔇';b.setAttribute('aria-pressed',String(sound));
+    if(!sound)TTS.stop();
+  }
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(el&&!el.disabled&&A[el.dataset.act]){A[el.dataset.act](el);return;}
+  if(e.target.id==='listBg')closeList();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeList();closeOv();}
+  if((e.key==='ArrowRight'||e.key===' ')&&$('#listBg').hidden&&$('#ovBg').hidden&&$('#gate').hidden&&!(e.target.closest&&e.target.closest('button'))){
+    if(phase==='pro'||phase==='form'){e.preventDefault();next();}
+  }
+});
+
+/* ---------- Start ---------- */
+$('#bSound').textContent=sound?'🔊':'🔇';
+$('#bSound').setAttribute('aria-pressed',String(sound));
+function gateInfo(){
+  const P=pool();
+  $('#giFab').textContent=`${P.filter(w=>done1.has(w.id)).length} von ${P.length} geschafft`;
+  $('#giKan').textContent=`${P.filter(w=>done2.has(w.id)).length} von ${P.length} geschafft`;
+  $('#gE').classList.toggle('on',level==='easy');$('#gP').classList.toggle('on',level==='pro');
+}
+applyGame();
+updateStats(false);
+gateInfo();
+measure();
+initDb().then(()=>{if(phase==='gate')gateInfo();});
+window.__VERBEN=WORDS;
+})();
+</script>
+</body>
+</html>
