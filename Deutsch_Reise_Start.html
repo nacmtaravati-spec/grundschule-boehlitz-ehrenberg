@@ -35,6 +35,14 @@ a.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .tile.zu{background:#9C98B3!important;box-shadow:0 7px 0 #6E6A88;border-color:#6E6A88;cursor:not-allowed}
 .tile.zu .e{filter:grayscale(1);opacity:.55}
 .tile.zu .tag{font-size:1.1rem}
+.tile.w3{cursor:pointer;background:linear-gradient(160deg,#F2A91B,#C97A00);font:inherit}
+.tile.w3.zu{background:#9C98B3!important;color:#fff}
+.tile.w3.open{background:linear-gradient(160deg,#7C4DFF,#2A2346)}
+.codebox{font:700 2.4rem ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.18em;width:7.2em;text-align:center;border:4px solid var(--ink);border-radius:16px;padding:.2em}
+.bigkey{font-size:5rem;line-height:1;margin:.1em 0}
+table.ueb{border-collapse:collapse;width:100%;font-size:1.05rem}
+table.ueb th,table.ueb td{padding:.35em .5em;border-bottom:2px dashed #ccc;text-align:center}
+table.ueb td.c{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.08em}
 .gear{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fff8;border:2px solid #2A234666;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;opacity:.6}
 .set{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:20px;box-shadow:0 7px 0 var(--ink);max-width:620px;margin:0 auto}
 .set h2{margin:.1em 0 .4em;text-align:center}
@@ -115,11 +123,16 @@ async function pushRow(k, daten){
   if(!r.ok) throw new Error("HTTP " + r.status);
 }
 const FKEY = "dr-freigabe";
+/* Schlüssel zur 3. Welt: Verb-Reisen schreibt den Code (PROG.key) in dieselbe Zeile; die Startseite vergleicht damit die Eingabe */
+const normCode = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+function localKey(){ const pr = lsGet("vws-prog"); return pr && pr.key && lsGet("vws-kind") === kind ? pr.key : ""; }
+let SCHL = localKey();
 let FREI = lsGet(FKEY);                          /* zuletzt bekannte Einstellung auf diesem iPad */
 function istFrei(datei){ return FREI && FREI.frei ? FREI.frei.includes(datei) : STANDARD_FREI.includes(datei); }
 async function ladeFreigabe(k){
   try{
     const d = await pullRow(k);
+    if(k === kind && d.key) SCHL = d.key;
     if(d.freigabe && Array.isArray(d.freigabe.frei)){ FREI = d.freigabe; lsSet(FKEY, FREI); return true; }
   }catch(e){}
   return false;
@@ -135,6 +148,45 @@ function showPick(){
   app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { kind = +b.dataset.n; lsSet(KEY, kind); start(); });
 }
 
+const w3Offen = () => { const k = SCHL || localKey(); return !!k && lsGet("dr-w3-" + kind) === k; };
+function welt3Tile(){
+  const k = SCHL || localKey();
+  if(!k) return `<div class="tile zu w3" id="w3" role="button" tabindex="0"><div class="e">🔑</div><b>3. Welt</b><span class="tag">🔒 Schlüssel nötig</span></div>`;
+  if(w3Offen()) return `<div class="tile w3 open" id="w3" role="button" tabindex="0"><div class="e">🚪</div><b>3. Welt</b><span>Die Tür ist offen!</span></div>`;
+  return `<div class="tile w3" id="w3" role="button" tabindex="0"><div class="e">🔑</div><b>3. Welt</b><span>Du hast einen Schlüssel! Tippe hier.</span></div>`;
+}
+function showW3(){
+  const k = SCHL || localKey();
+  if(!k){
+    app.innerHTML = `<h1>🔑 3. Welt</h1><div class="pick"><div class="bigkey">🔒</div><h2>Die Tür ist noch zu</h2>
+      <p style="font-size:1.25rem;line-height:1.5">Du brauchst den <b>goldenen Schlüssel</b>.<br>Den bekommst du in <b>Verb-Reisen</b>, wenn du <b>alle 20 Planeten</b> und <b>alle 20 Stationen unter Wasser</b> geschafft hast.<br>Was dahinter wartet? Das ist ein Geheimnis! 🤫</p>
+      <div class="btnrow"><button id="back">Zurück</button></div></div>`;
+    document.getElementById("back").onclick = showHome; return;
+  }
+  if(w3Offen()){
+    app.innerHTML = `<h1>🌟 3. Welt</h1><div class="pick"><div class="bigkey">🚪✨</div><h2>Die Tür geht auf!</h2>
+      <p style="font-size:1.25rem;line-height:1.5">Das war der richtige Code. Du gehörst zu den Ersten, die den Schlüssel haben!<br>Die <b>3. Welt</b> ist noch geheim. Tuki baut sie gerade für dich.<br><b>Bald geht es los!</b></p>
+      <div class="btnrow"><button id="back">Zurück</button></div></div>`;
+    document.getElementById("back").onclick = showHome; return;
+  }
+  app.innerHTML = `<h1>🔑 3. Welt</h1><div class="pick"><div class="bigkey">🔑</div><h2>Gib deinen Schlüssel-Code ein</h2>
+    <p style="font-size:1.1rem">Du hast ihn in dein Hausaufgabenheft geschrieben.</p>
+    <input class="codebox" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123">
+    <p class="msg" id="cmsg"></p>
+    <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="ok">Öffnen</button></div></div>`;
+  const inp = document.getElementById("code"); inp.focus();
+  const go = async () => {
+    const m = document.getElementById("cmsg");
+    if(normCode(inp.value) === normCode(k)){
+      lsSet("dr-w3-" + kind, k);
+      showW3();
+      try{ const d = await pullRow(kind); d.welt3 = {offen:true, ts:Date.now()}; await pushRow(kind, d); }catch(e){}   /* nur für die Übersicht der Lehrkraft */
+    } else { m.style.color = "#B3261E"; m.textContent = "Das ist nicht dein Code. Schau noch einmal in dein Heft!"; inp.value = ""; inp.focus(); }
+  };
+  document.getElementById("ok").onclick = go; inp.onkeydown = e => { if(e.key === "Enter") go(); };
+  document.getElementById("back").onclick = showHome;
+}
+
 function showHome(){
   const name = lsGet("vws-name-" + kind);   /* nur wenn dieses iPad den Namen schon kennt */
   const tiles = SPIELE.map(s => {
@@ -145,11 +197,12 @@ function showHome(){
   app.innerHTML = `<h1>🌍 Deutsch-Reise</h1>
     <p class="hello">${name ? `Hallo ${esc(name)}! ` : "Hallo! "}Du bist <span class="nr">Nr. ${kind}</span></p>
     <p class="sub">Wähle dein Spiel.</p>
-    <div class="grid">${tiles}</div>
+    <div class="grid">${tiles}${welt3Tile()}</div>
     <button class="change" id="chg">Das ist nicht meine Nummer</button>
     <button class="gear" id="gear" aria-label="Einstellungen für Lehrkräfte">⚙️</button>`;
   document.getElementById("chg").onclick = showPick;
   document.getElementById("gear").onclick = showPin;
+  const w3 = document.getElementById("w3"); w3.onclick = showW3; w3.onkeydown = e => { if(e.key === "Enter" || e.key === " ") showW3(); };
 }
 
 /* ---------- Einstellungen für die Lehrkraft ---------- */
@@ -174,7 +227,9 @@ async function showSettings(){
       ${SPIELE.filter(s => s.datei && !s.bald).map(s => `<div class="srow"><span class="e2">${s.emoji}</span><b>${esc(s.titel)}</b>
         <button class="sw ${frei.includes(s.datei) ? "on" : "off"}" data-d="${esc(s.datei)}">${frei.includes(s.datei) ? "✅ Frei" : "🔒 Gesperrt"}</button></div>`).join("")}
       <p class="msg" id="smsg">${msg}</p>
+      <div class="btnrow"><button class="alt" id="ueb">🔑 Fortschritt und Schlüssel aller Kinder</button></div>
       <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="save">Speichern für alle Kinder</button></div></div>`;
+    document.getElementById("ueb").onclick = showUeb;
     app.querySelectorAll(".sw").forEach(b => b.onclick = () => {
       const d = b.dataset.d; frei = frei.includes(d) ? frei.filter(x => x !== d) : [...frei, d]; draw();
     });
@@ -182,6 +237,21 @@ async function showSettings(){
     document.getElementById("save").onclick = () => speichern(frei);
   };
   draw();
+}
+async function showUeb(){
+  app.innerHTML = `<h1>🔑 Übersicht</h1><div class="set"><h2>Fortschritt und Schlüssel</h2><p class="msg" id="umsg">Wird geladen … 0 / 24</p></div>`;
+  const rows = [];
+  const zaehl = o => Object.values(o || {}).filter(Boolean).length;
+  for(let k = 1; k <= 24; k++){
+    document.getElementById("umsg").textContent = `Wird geladen … ${k} / 24`;
+    try{ const d = await pullRow(k); rows.push({k, sp:zaehl(d.done), me:zaehl(d.seaDone), key:d.key || "", w3:!!(d.welt3 && d.welt3.offen), ok:true}); }
+    catch(e){ rows.push({k, ok:false}); }
+  }
+  app.innerHTML = `<h1>🔑 Übersicht</h1><div class="set" style="max-width:760px"><h2>Fortschritt und Schlüssel</h2>
+    <table class="ueb"><tr><th>Nr.</th><th>🚀 Weltall</th><th>🤿 Meer</th><th>🔑 Code</th><th>🚪 offen</th></tr>
+    ${rows.map(r => r.ok ? `<tr><td><b>${r.k}</b></td><td>${r.sp}/20</td><td>${r.me}/20</td><td class="c">${esc(r.key) || "–"}</td><td>${r.w3 ? "✅" : ""}</td></tr>` : `<tr><td><b>${r.k}</b></td><td colspan="4">⚠️ nicht geladen</td></tr>`).join("")}</table>
+    <div class="btnrow"><button class="alt" id="back">Zurück</button></div></div>`;
+  document.getElementById("back").onclick = showSettings;
 }
 async function speichern(frei){
   const m = document.getElementById("smsg"), btn = document.getElementById("save");
@@ -200,7 +270,8 @@ async function speichern(frei){
 async function start(){
   if(!kind){ showPick(); return; }
   showHome();                                  /* sofort mit der zuletzt bekannten Einstellung */
-  if(await ladeFreigabe(kind) && document.getElementById("chg")) showHome();   /* dann mit der aktuellen Einstellung */
+  await ladeFreigabe(kind);
+  if(document.getElementById("chg")) showHome();   /* dann mit der aktuellen Einstellung und dem Schlüssel aus dem Online-Speicher */
 }
 start();
 </script>

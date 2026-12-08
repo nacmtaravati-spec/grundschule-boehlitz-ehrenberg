@@ -352,54 +352,53 @@ body.kan .barrel{display:inline}
 .vcard .check svg{width:16px;height:16px}
 @keyframes cardpop{0%{transform:scale(1)}40%{transform:scale(1.18);box-shadow:0 0 0 8px rgba(31,164,99,.35)}100%{transform:scale(1)}}
 
-/* ---------- Übersicht (Blatt zum Abschreiben / Drucken) ---------- */
-.ov-bg{position:fixed;inset:0;z-index:55;background:rgba(8,14,26,.65);overflow:auto;padding:14px}
-.ov{max-width:1180px;margin:0 auto}
-.ov-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px;background:var(--card);border-radius:18px;padding:8px 12px;border:3px solid var(--line)}
+/* ---------- Übersicht (A4-Seiten zum Blättern, Abschreiben, Drucken und als PDF) ---------- */
+.ov-bg{position:fixed;inset:0;z-index:55;background:#3A4252;display:flex;flex-direction:column;overflow:hidden}
+.ov{display:flex;flex-direction:column;height:100%;width:100%}
+.ov-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 10px 0;background:var(--card);border-radius:18px;padding:8px 12px;border:3px solid var(--line)}
 .ov-bar h2{margin:0;font-size:22px;flex:1;min-width:120px}
 .seg{display:inline-flex;border:3px solid var(--line);border-radius:14px;overflow:hidden}
 .seg button{border:0;background:var(--card);padding:8px 12px;font-weight:700;font-size:16px;min-height:44px}
 .seg button.on{background:var(--navy-l);color:#fff}
-.paper{background:#fff;color:#13233A;border-radius:10px;padding:22px 24px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ov-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 0 40px}
+.pages-wrap{margin:0 auto}
+.pages{width:210mm;transform-origin:top left}
+.page{position:relative;width:210mm;height:297mm;box-sizing:border-box;padding:13mm 13mm 0;background:#fff;color:#13233A;box-shadow:0 8px 26px rgba(0,0,0,.45);margin:0 0 22px;overflow:hidden}
+.pbody{height:calc(297mm - 13mm - 15mm);overflow:hidden}
+.pfoot{position:absolute;left:0;right:0;bottom:6mm;text-align:center;font-size:13px;font-weight:700;color:#7A8BA6}
 .pp-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;border-bottom:3px solid #13233A;padding-bottom:8px;margin-bottom:10px}
-.pp-h h1{margin:0;font-size:30px}
-.pp-h span{font-weight:700;color:#46597A;font-size:17px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;font-weight:700;color:#46597A;margin-bottom:16px}
-.legend .op{font-size:15px}
-.legend .end{font-size:17px}
-.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:18px}
-.ocard{border:3px solid #B7C8DC;border-radius:14px;padding:8px 12px 10px;break-inside:avoid;page-break-inside:avoid}
-.ocard .oh{font-weight:700;font-size:26px;text-align:center;border-bottom:2px dashed #B7C8DC;padding-bottom:4px;margin-bottom:6px}
-.ocard .oh small{display:block;font-size:13px;color:#46597A;font-weight:700}
+.pp-h h1{margin:0;font-size:28px}
+.pp-h span{font-weight:700;color:#46597A;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:700;color:#46597A;margin-bottom:14px}
+.legend .op{font-size:14px}
+.legend .end{font-size:16px}
+.ocard{border:3px solid #B7C8DC;border-radius:14px;padding:6px 12px 8px;margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+.ocard .oh{font-weight:700;font-size:25px;text-align:center;border-bottom:2px dashed #B7C8DC;padding-bottom:3px;margin-bottom:4px}
+.ocard .oh small{display:block;font-size:12px;color:#46597A;font-weight:700}
 .og{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
-.og .ch{font-size:13px;font-weight:700;color:#46597A;text-align:center;padding:0 0 2px}
-.og .oc{display:flex;align-items:center;gap:8px;padding:4px 6px;font-size:22px;font-weight:700;min-height:1.7em;min-width:0}
+.og .ch{font-size:12px;font-weight:700;color:#46597A;text-align:center;padding:0 0 2px}
+.og .oc{display:flex;align-items:center;gap:8px;padding:3px 6px;font-size:21px;font-weight:700;min-height:1.6em;min-width:0}
 .og .oc.r{border-left:2px dashed #B7C8DC;padding-left:12px}
 .og .oc .op{flex:none;min-width:3.3em;text-align:center}
 .og .oc .of{white-space:nowrap}
-@media (max-width:520px){
-  .ogrid{grid-template-columns:1fr}
-  .og{grid-template-columns:1fr}
-  .og .oc.r{border-left:0;padding-left:6px;order:1}
-  .og .ch{display:none}
-}
 .op{display:inline-block;border-radius:8px;padding:0 8px;font-weight:700;border:2px solid}
 .op.sg{background:#D3E5FF;border-color:#3C78DC;color:#13233A}
 .op.pl{background:#CDEFD6;border-color:#2B9A57;color:#13233A}
-.paper .end{color:#D21F1F}
-.paper .chg{background:#FFE36E;color:#13233A}
-.pp-empty{text-align:center;font-size:22px;font-weight:700;color:#46597A;padding:40px 10px}
+.page .end{color:#D21F1F}
+.page .chg{background:#FFE36E;color:#13233A}
+.pp-empty{text-align:center;font-size:22px;font-weight:700;color:#46597A;padding:60px 10px}
 @media print{
-  @page{size:A4;margin:12mm}
-  body{background:#fff!important}
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
   body>*:not(#ovBg){display:none!important}
-  .ov-bg{position:static;background:none;padding:0;overflow:visible}
+  .ov-bg{position:static!important;display:block!important;background:none;overflow:visible}
+  .ov{display:block;height:auto}
   .ov-bar{display:none!important}
-  .ov{max-width:none}
-  .paper{box-shadow:none;padding:0;border-radius:0}
-  .ogrid{grid-template-columns:1fr;gap:8px}
-  .og .oc{font-size:16pt}
-  .ocard .oh{font-size:17pt}
+  .ov-scroll{display:block;overflow:visible;padding:0}
+  .pages-wrap{width:auto!important;height:auto!important}
+  .pages{transform:none!important;width:auto}
+  .page{box-shadow:none;margin:0;height:296.4mm;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
@@ -711,10 +710,11 @@ body.kan .barrel{display:inline}
     <div class="ov-bar">
       <h2>📄 Übersicht</h2>
       <div class="seg"><button data-act="ovToday" id="bOvT">Heute geübt</button><button data-act="ovAll" id="bOvA">Alle geschafften</button></div>
-      <button class="btn sm" data-act="print">🖨️ Drucken / PDF</button>
+      <button class="btn sm" data-act="print">🖨️ Drucken</button>
+      <button class="btn sm" data-act="pdf" id="bPdf">📥 PDF speichern</button>
       <button class="btn sm" data-act="closeOv">Schließen</button>
     </div>
-    <div class="paper" id="paper"></div>
+    <div class="ov-scroll" id="ovScroll"><div class="pages-wrap" id="pagesWrap"><div class="pages" id="pages"></div></div></div>
   </div>
 </div>
 <div class="burst" id="burst" aria-hidden="true"></div>
@@ -764,7 +764,9 @@ function conj(inf){
   if(/ern$/.test(inf)){const st=inf.slice(0,-1);return[st+'|e',st+'|st',st+'|t',st+'|n',st+'|t',st+'|n'];}
   const st=inf.slice(0,-2);
   const e=/([td]|chn|ffn|gn|tm)$/.test(st), s=/(s|ß|z|x)$/.test(st);
-  return[st+'|e',st+'|'+(e?'est':s?'t':'st'),st+'|'+(e?'et':'t'),st+'|en',st+'|'+(e?'et':'t'),st+'|en'];
+  /* Stamm auf d/t/chn/ffn/gn/tm: das e gehört zum Stamm, die Endung ist nur -st / -t (rechne|st, rechne|t) */
+  const se=e?st+'e':st;
+  return[st+'|e',se+'|'+(s&&!e?'t':'st'),se+'|t',st+'|en',se+'|t',st+'|en'];
 }
 const WORDS=RAW.map(([inf,pic,f,chg])=>({id:inf,inf:inf,pic:pic,irr:!!f,chg:chg||null,forms:f?f.split(' '):conj(inf)}));
 const TOTAL=WORDS.length;
@@ -1013,13 +1015,13 @@ function reveal(){
   if(game==='kan'){
     robo(`Unser Verb heißt „${cur.w.inf}“. Drückt auf Feuer! Dann schießt meine Kanone alle Formen in die Kiste.`,
          `Unser Verb heißt: ${cur.w.inf}. Drückt auf Feuer! Dann schießt meine Kanone alle Formen in die Kiste.`);
-    controls(`<button class="btn" data-act="hear">🔊 Verb hören</button>
+    controls(`<button class="btn" data-act="hear">🔊 Verb hören</button><button class="btn" data-act="respin">🔄 Nochmal drehen</button>
       <button class="btn go big" data-act="written">Feuer! 🎯</button>`);
     return;
   }
   robo(`Unser Verb heißt „${cur.w.inf}“. Das ist die Grundform. Schreibt sie auf! Dann drückt auf Fertig.`,
        `Unser Verb heißt: ${cur.w.inf}. Das ist die Grundform. Schreibt sie auf! Dann drückt auf Fertig.`);
-  controls(`<button class="btn" data-act="hear">🔊 Verb hören</button>
+  controls(`<button class="btn" data-act="hear">🔊 Verb hören</button><button class="btn" data-act="respin">🔄 Nochmal drehen</button>
     <button class="btn go big" data-act="written">Fertig ✓</button>`);
 }
 function flyToHopper(p){
@@ -1244,7 +1246,7 @@ function kLet(el){
   const row=el.closest('.frow');if(!row||row.id!=='r'+K.mark)return;
   const i=K.mark,f=cur.w.forms[i],ch=chars(f),k=+el.dataset.k;
   const suf=ch.slice(k).map(c=>c.c).join(''),end=ending(f);
-  const ok=suf===end||((end==='est'||end==='et')&&suf===end.slice(1))||(i===1&&end==='t'&&suf==='st');
+  const ok=suf===end||(i===1&&end==='t'&&suf==='st');
   if(!ok){
     SFX.play('bad');wiggle(el.parentNode);
     if(suf.length>end.length)robo('Fast! Die Endung ist kürzer. Tippt weiter rechts!');
@@ -1429,26 +1431,155 @@ function doReset(){
 const OVP=['ich','du','er/sie/es','wir','ihr','sie'];
 let ovMode='today';
 function fmtDate(){return new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function ovList(){
+  return ovMode==='today'
+    ?today.ids.map(id=>WORDS.find(w=>w.id===id)).filter(Boolean)
+    :deSort(WORDS.filter(w=>done1.has(w.id)||done2.has(w.id)));
+}
+function ovTitle(){return ovMode==='today'?'Verben, die wir heute geübt haben':'Alle Verben, die wir geschafft haben';}
 function renderOv(){
   $('#bOvT').classList.toggle('on',ovMode==='today');
   $('#bOvA').classList.toggle('on',ovMode==='all');
-  const list=ovMode==='today'
-    ?today.ids.map(id=>WORDS.find(w=>w.id===id)).filter(Boolean)
-    :deSort(WORDS.filter(w=>done1.has(w.id)||done2.has(w.id)));
-  const title=ovMode==='today'?'Verben, die wir heute geübt haben':'Alle Verben, die wir geschafft haben';
+  const list=ovList(),title=ovTitle();
   const cell=(w,i)=>`<div class="oc${i>=3?' r':''}"><span class="op ${i<3?'sg':'pl'}">${OVP[i]}</span><span class="of">${formHTML(w.forms[i])}</span></div>`;
   const card=w=>`<div class="ocard"><div class="oh">${esc(w.inf)}<small>Grundform</small></div><div class="og"><div class="ch">Einzahl</div><div class="ch">Mehrzahl</div>${[0,1,2].map(i=>cell(w,i)+cell(w,i+3)).join('')}</div></div>`;
-  $('#paper').innerHTML=`<div class="pp-h"><h1>${title}</h1><span>${esc(fmtDate())} · ${list.length} ${list.length===1?'Verb':'Verben'}</span></div>
+  const head=`<div class="pp-h"><h1>${title}</h1><span>${esc(fmtDate())} · ${list.length} ${list.length===1?'Verb':'Verben'}</span></div>
     <div class="legend"><span><span class="op sg">ich</span> <span class="op sg">du</span> <span class="op sg">er/sie/es</span> = Einzahl</span>
       <span><span class="op pl">wir</span> <span class="op pl">ihr</span> <span class="op pl">sie</span> = Mehrzahl</span>
-      <span><span class="end">rot</span> = Endung</span>${list.some(w=>w.irr)?'<span><mark class="chg">gelb</mark> = Selbstlaut ändert sich</span>':''}</div>
-    ${list.length?`<div class="ogrid">${list.map(card).join('')}</div>`
-      :`<div class="pp-empty">${ovMode==='today'?'Heute haben wir noch kein Verb fertig gebaut.':'Noch kein Verb geschafft.'}</div>`}`;
+      <span><span class="end">rot</span> = Endung</span>${list.some(w=>w.irr)?'<span><mark class="chg">gelb</mark> = Selbstlaut ändert sich</span>':''}</div>`;
+  const pages=$('#pages');pages.innerHTML='';
+  const mk=()=>{const pg=document.createElement('div');pg.className='page';pg.innerHTML='<div class="pbody"></div><div class="pfoot"></div>';pages.appendChild(pg);return pg;};
+  let pg=mk(),body=$('.pbody',pg);
+  body.insertAdjacentHTML('beforeend',head);
+  if(!list.length)body.insertAdjacentHTML('beforeend',`<div class="pp-empty">${ovMode==='today'?'Heute haben wir noch kein Verb fertig gebaut.':'Noch kein Verb geschafft.'}</div>`);
+  list.forEach(w=>{
+    const t=document.createElement('div');t.innerHTML=card(w);const el=t.firstChild;
+    body.appendChild(el);
+    if(body.scrollHeight>body.clientHeight+1&&body.children.length>1){          /* passt nicht mehr auf die Seite: neue Seite */
+      body.removeChild(el);pg=mk();body=$('.pbody',pg);body.appendChild(el);
+    }
+  });
+  const all=$$('.page',pages);
+  all.forEach((p,i)=>{$('.pfoot',p).textContent='Seite '+(i+1)+' von '+all.length;});
+  fitPages();
 }
+/* Die Seiten sind immer A4 groß und werden nur kleiner gezeigt, wenn der Bildschirm schmal ist */
+function fitPages(){
+  const sc=$('#ovScroll'),pages=$('#pages'),wrap=$('#pagesWrap');if(!sc||!pages||$('#ovBg').hidden)return;
+  const w=pages.offsetWidth,avail=sc.clientWidth-16,k=Math.min(1,avail/w);
+  pages.style.transform=k<1?`scale(${k})`:'none';
+  wrap.style.width=(w*k)+'px';wrap.style.height=(pages.offsetHeight*k)+'px';
+}
+window.addEventListener('resize',fitPages);
 function openOv(){
   closeList();
   ovMode=today.ids.length||!(done1.size+done2.size)?'today':'all';
-  renderOv();$('#ovBg').hidden=false;$('#ovBg').scrollTop=0;
+  $('#ovBg').hidden=false;renderOv();$('#ovScroll').scrollTop=0;
+}
+
+/* ---------- PDF direkt erzeugen (funktioniert auch dort, wo "Drucken" gesperrt ist) ---------- */
+function buildPDF(list,title,dateStr){
+  const W=595.28,H=841.89,M=40,CW=W-2*M,BOT=H-44;
+  const cv=document.createElement('canvas').getContext('2d');
+  const tw=(t,sz,bold)=>{cv.font=(bold?'bold ':'')+'1000px Arial, Helvetica, sans-serif';return cv.measureText(t).width/1000*sz;};
+  const WIN={'„':0x84,'“':0x93,'”':0x94,'–':0x96,'—':0x97,'‘':0x91,'’':0x92,'•':0x95,'€':0x80};
+  const enc=t=>{let o='';for(const c of String(t)){const n=c.codePointAt(0);const b=WIN[c]||(n<256?n:63);const ch=String.fromCharCode(b);o+=(ch==='('||ch===')'||ch==='\\')?'\\'+ch:ch;}return o;};
+  const f2=n=>(Math.round(n*100)/100).toString();
+  const col=h=>[0,2,4].map(i=>f2(parseInt(h.substr(i,2),16)/255)).join(' ');
+  const pages=[];let c=null,y=0,first=true;
+  const newPage=()=>{c=[];pages.push(c);y=M;};
+  /* Zeichenbefehle; y wird von oben gemessen */
+  const fillR=(x,yy,w,h,fill)=>c.push(`${col(fill)} rg ${f2(x)} ${f2(H-yy-h)} ${f2(w)} ${f2(h)} re f`);
+  const rr=(x,yy,w,h,r,fill,stroke,lw)=>{
+    const k=.5523*r,X=x,Y=H-yy-h;
+    const p=[`${f2(X+r)} ${f2(Y)} m`,`${f2(X+w-r)} ${f2(Y)} l`,`${f2(X+w-r+k)} ${f2(Y)} ${f2(X+w)} ${f2(Y+r-k)} ${f2(X+w)} ${f2(Y+r)} c`,
+      `${f2(X+w)} ${f2(Y+h-r)} l`,`${f2(X+w)} ${f2(Y+h-r+k)} ${f2(X+w-r+k)} ${f2(Y+h)} ${f2(X+w-r)} ${f2(Y+h)} c`,
+      `${f2(X+r)} ${f2(Y+h)} l`,`${f2(X+r-k)} ${f2(Y+h)} ${f2(X)} ${f2(Y+h-r+k)} ${f2(X)} ${f2(Y+h-r)} c`,
+      `${f2(X)} ${f2(Y+r)} l`,`${f2(X)} ${f2(Y+r-k)} ${f2(X+r-k)} ${f2(Y)} ${f2(X+r)} ${f2(Y)} c h`].join(' ');
+    c.push(`${fill?col(fill)+' rg ':''}${stroke?col(stroke)+' RG '+f2(lw||1)+' w ':''}${p} ${fill&&stroke?'B':fill?'f':'S'}`);
+  };
+  const line=(x1,y1,x2,y2,color,lw,dash)=>c.push(`${col(color)} RG ${f2(lw)} w ${dash?'[3 3] 0 d':'[] 0 d'} ${f2(x1)} ${f2(H-y1)} m ${f2(x2)} ${f2(H-y2)} l S [] 0 d`);
+  const text=(t,x,base,sz,bold,color)=>c.push(`BT /F${bold?2:1} ${f2(sz)} Tf ${col(color)} rg ${f2(x)} ${f2(H-base)} Td (${enc(t)}) Tj ET`);
+  const ctext=(t,cx,base,sz,bold,color)=>text(t,cx-tw(t,sz,bold)/2,base,sz,bold,color);
+  const PILL={sg:['D3E5FF','3C78DC'],pl:['CDEFD6','2B9A57']};
+  const pill=(t,x,top,sz,kind)=>{const w=tw(t,sz,true)+12,h=sz+7;rr(x,top,w,h,5,PILL[kind][0],PILL[kind][1],1.2);text(t,x+6,top+sz+1.5,sz,true,'13233A');return w;};
+  /* Form in Teile: Stamm, gelber Selbstlaut, rote Endung */
+  const parts=f=>{const [a,e]=f.split('|');const out=[];a.split(/(\[[^\]]+\])/).forEach(sg=>{if(!sg)return;if(sg[0]==='[')out.push([sg.slice(1,-1),'chg']);else out.push([sg,'stem']);});if(e)out.push([e,'end']);return out;};
+  const form=(f,x,base,sz)=>{let cx=x;parts(f).forEach(([t,k])=>{const w=tw(t,sz,true);
+      if(k==='chg')fillR(cx-.5,base-sz*.86,w+1,sz*1.05,'FFE36E');
+      text(t,cx,base,sz,true,k==='end'?'D21F1F':'13233A');
+      if(k==='end')line(cx,base+1.8,cx+w,base+1.8,'D21F1F',1);
+      cx+=w;});return cx-x;};
+  const CARD=138,GAP=10,ROW=24;
+  const OVPp=OVP;
+  newPage();
+  /* Kopf */
+  text(title,M,y+19,19,true,'13233A');
+  const sub=dateStr+' · '+list.length+' '+(list.length===1?'Verb':'Verben');
+  text(sub,W-M-tw(sub,10.5,true),y+19,10.5,true,'46597A');
+  line(M,y+27,W-M,y+27,'13233A',2);y+=40;
+  /* Legende */
+  let lx=M,ly=y;const adv=(w)=>{lx+=w+14;};
+  const need=w=>{if(lx+w>W-M){lx=M;ly+=22;}};
+  const grp=(names,kind,label)=>{
+    const ws=names.map(n=>tw(n,10,true)+12),total=ws.reduce((a,b)=>a+b+5,0)+tw(label,10.5,true)+4;
+    need(total);let x=lx;names.forEach((n,i)=>{pill(n,x,ly,10,kind);x+=ws[i]+5;});
+    text(label,x,ly+12,10.5,true,'46597A');lx+=total;adv(0);};
+  grp(['ich','du','er/sie/es'],'sg','= Einzahl');
+  grp(['wir','ihr','sie'],'pl','= Mehrzahl');
+  need(78);text('rot',lx,ly+12,10.5,true,'D21F1F');line(lx,ly+14,lx+tw('rot',10.5,true),ly+14,'D21F1F',1);text('= Endung',lx+tw('rot ',10.5,true),ly+12,10.5,true,'46597A');lx+=80;
+  if(list.some(w=>w.irr)){need(150);const gw=tw('gelb',10.5,true);fillR(lx-1,ly+1,gw+2,13,'FFE36E');text('gelb',lx,ly+12,10.5,true,'13233A');text('= Selbstlaut ändert sich',lx+gw+4,ly+12,10.5,true,'46597A');}
+  y=ly+34;
+  if(!list.length){ctext(ovMode==='today'?'Heute haben wir noch kein Verb fertig gebaut.':'Noch kein Verb geschafft.',W/2,y+80,15,true,'46597A');}
+  list.forEach(w=>{
+    if(y+CARD>BOT){newPage();y=M;}
+    rr(M,y,CW,CARD,9,null,'B7C8DC',2);
+    ctext(w.inf,W/2,y+25,19,true,'13233A');
+    ctext('Grundform',W/2,y+36,8,true,'46597A');
+    line(M+12,y+42,W-M-12,y+42,'B7C8DC',1,true);
+    const half=CW/2;
+    ctext('Einzahl',M+half/2,y+55,9,true,'46597A');ctext('Mehrzahl',M+half+half/2,y+55,9,true,'46597A');
+    line(M+half,y+48,M+half,y+CARD-8,'B7C8DC',1,true);
+    for(let i=0;i<3;i++){
+      const ry=y+60+i*ROW;
+      [i,i+3].forEach((k,col2)=>{const x0=M+col2*half+(col2?14:12);
+        const pw=pill(OVPp[k],x0,ry+2,11,k<3?'sg':'pl');
+        form(w.forms[k],x0+Math.max(pw,56)+8,ry+17,15);});
+    }
+    y+=CARD+GAP;
+  });
+  pages.forEach((p,i)=>{c=p;ctext('Seite '+(i+1)+' von '+pages.length,W/2,H-22,9,true,'7A8BA6');});
+  /* PDF-Datei zusammensetzen (nur Latin-1, daher stimmen Zeichen- und Byte-Zahl) */
+  const objs=[];const add=t=>{objs.push(t);return objs.length;};
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add('');                                   /* 2: Pages, wird unten gefüllt */
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids=[];
+  pages.forEach(p=>{
+    const body=p.join('\n');
+    const cid=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
+    const pid=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`);
+    kids.push(pid+' 0 R');
+  });
+  objs[1]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  let out='%PDF-1.4\n',off=[];
+  objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+  const xr=out.length;
+  out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u8=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u8[i]=out.charCodeAt(i)&255;
+  return u8;
+}
+function savePDF(){
+  const b=$('#bPdf');
+  try{
+    const bytes=buildPDF(ovList(),ovTitle(),fmtDate());
+    const blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='Verben-Uebersicht-'+(ovMode==='today'?'heute':'alle')+'.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    b.textContent='✅ PDF erstellt';setTimeout(()=>{b.textContent='📥 PDF speichern';},2500);
+  }catch(e){b.textContent='⚠️ Hat nicht geklappt';setTimeout(()=>{b.textContent='📥 PDF speichern';},3000);}
 }
 function closeOv(){$('#ovBg').hidden=true;}
 
@@ -1492,6 +1623,7 @@ const A={
     goSpin(false);
     window.scrollTo({top:0,behavior:RM()?'auto':'smooth'});
   },
+  respin(){if(phase==='reveal'&&!busy){TTS.stop();goSpin(false);}},
   cards:showCards,
   quiz:startQuiz,qAns:qAns,qNext:qNext,
   list:openList,
@@ -1502,6 +1634,7 @@ const A={
   ovToday(){ovMode='today';renderOv();},
   ovAll(){ovMode='all';renderOv();},
   print(){try{window.print();}catch(e){}},
+  pdf:savePDF,
   sound(){
     sound=!sound;saveLocal();
     const b=$('#bSound');b.textContent=sound?'🔊':'🔇';b.setAttribute('aria-pressed',String(sound));
