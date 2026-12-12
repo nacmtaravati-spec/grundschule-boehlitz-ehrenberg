@@ -242,11 +242,12 @@ function prisma(){
 // 3) Regentropfen
 let himmelAnsicht=false;
 function tropfen(){
+  autoStopp();
   leeren();takt=420;
   knoepfe.innerHTML='';
   knopf('Ein Tropfen ganz groß',()=>{himmelAnsicht=false;tropfen();},!himmelAnsicht);
   knopf('Regenbogen am Himmel',()=>{himmelAnsicht=true;tropfen();},himmelAnsicht);
-  pause();
+  if(!himmelAnsicht)pause();
   if(!himmelAnsicht){
     const c=[960,320],R=230,b=0.86,y=c[1]-b*R;
     el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'url(#himmel)'},szeneG);
@@ -282,41 +283,193 @@ function tropfen(){
     txt(560,640,'zu deinen Augen ↙',26,'#14213d',szeneG);
     erkl.textContent='1: Das Licht fährt in den Tropfen und knickt ab. 2: Hinten im Tropfen spiegelt es sich. 3: Beim Hinausfahren knickt es noch einmal ab. Jetzt sind die Farben getrennt!';
     hinweis.textContent='(Die Farben sind hier extra weit auseinander gezeichnet.)';
-  }else{
-    el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'url(#himmel)'},szeneG);
-    el('ellipse',{cx:1100,cy:40,rx:520,ry:110,fill:'#56627d'},szeneG);
-    el('ellipse',{cx:700,cy:30,rx:380,ry:90,fill:'#626e88'},szeneG);
-    for(let k=0;k<90;k++){const x=300+Math.random()*1300,y=90+Math.random()*480;el('line',{x1:x,y1:y,x2:x-8,y2:y+26,stroke:'#e8f2ff','stroke-width':2.5,opacity:.6},szeneG);}
-    const M=[800,790];
-    const bogen=el('g',{},szeneG);
-    FARBEN.forEach((f,i)=>{const r=560-i*11;el('path',{d:`M${M[0]-r},${M[1]} A${r},${r} 0 0 1 ${M[0]+r},${M[1]}`,fill:'none',stroke:f.c,'stroke-width':12,opacity:.85},bogen);});
-    el('rect',{x:-500,y:600,width:2600,height:400,fill:'#6fae4f'},szeneG);
-    el('rect',{x:-500,y:600,width:2600,height:10,fill:'#5c9a40'},szeneG);
-    // Kind von hinten
-    const K=[800,690];
-    el('rect',{x:K[0]-16,y:K[1]-10,width:13,height:46,rx:5,fill:'#2b4c7e'},szeneG);
-    el('rect',{x:K[0]+3,y:K[1]-10,width:13,height:46,rx:5,fill:'#2b4c7e'},szeneG);
-    el('rect',{x:K[0]-26,y:K[1]-66,width:52,height:62,rx:16,fill:'#ffcc1f'},szeneG);
-    el('circle',{cx:K[0],cy:K[1]-88,r:26,fill:'#6b3e1d'},szeneG);
-    const auge=[K[0],K[1]-92];
-    const a=Math.PI*0.75;
-    const rot=[M[0]+560*Math.cos(a),M[1]-560*Math.sin(a)],vio=[M[0]+505*Math.cos(a),M[1]-505*Math.sin(a)];
-    [[rot,0],[vio,5]].forEach(([p,i])=>{
-      el('line',{x1:p[0],y1:p[1],x2:auge[0],y2:auge[1],stroke:FARBEN[i].c,'stroke-width':5,opacity:.9,'stroke-dasharray':'14 8'},szeneG);
-      el('circle',{cx:p[0],cy:p[1],r:13,fill:'#bfe6ff',stroke:'#2f6fd6','stroke-width':4},oberG);
-      const w=weg([p,auge],0);wege.push({i,weg:w,chance:1});
-    });
-    txt(rot[0]-20,rot[1]-26,'Von hier kommt Rot',24,'#14213d',oberG,'end');
-    txt(vio[0]-20,vio[1]+42,'Von hier kommt Violett',24,'#14213d',oberG,'end');
-    // Sonne im Rücken
-    el('rect',{x:20,y:618,width:420,height:88,rx:16,fill:'#fffdf5',stroke:'#ffc928','stroke-width':4},oberG);
-    el('circle',{cx:70,cy:662,r:26,fill:'#ffd21f',stroke:'#ff9f1c','stroke-width':4},oberG);
-    txt(110,654,'Die Sonne ist hinter dir.',24,'#14213d',oberG,'start');
-    txt(110,686,'Vor dir regnet es.',24,'#14213d',oberG,'start');
-    txt(860,700,'Du',28,'#14213d',oberG,'start');
-    erkl.textContent='Die Sonne muss hinter dir sein, und vor dir muss es regnen. Jeder Tropfen schickt dir nur eine Farbe. Von höheren Tropfen kommt Rot, von tieferen Tropfen kommt Violett. Darum ist Rot immer außen und Violett innen.';
-    hinweis.textContent='';
+  }else{ himmelAnimation(); }
+}
+
+// Weg durch einen Tropfen (Licht von links, waagerecht)
+function tropfenPfad(c,R,laenge){
+  const b=0.86,y=c[1]-b*R,P1=[c[0]-Math.sqrt(R*R-(b*R)**2),y];
+  return FARBEN.map((f,i)=>{
+    const n=1.318+i*0.0085;
+    const d1=brich([1,0],norm([P1[0]-c[0],P1[1]-c[1]]),1,n);
+    const t1=-2*((P1[0]-c[0])*d1[0]+(P1[1]-c[1])*d1[1]);
+    const P2=[P1[0]+d1[0]*t1,P1[1]+d1[1]*t1];
+    const d2=spiegle(d1,norm([P2[0]-c[0],P2[1]-c[1]]));
+    const t2=-2*((P2[0]-c[0])*d2[0]+(P2[1]-c[1])*d2[1]);
+    const P3=[P2[0]+d2[0]*t2,P2[1]+d2[1]*t2];
+    const n3=norm([P3[0]-c[0],P3[1]-c[1]]);
+    const d3=brich(d2,[-n3[0],-n3[1]],n,1);
+    return {P1,P2,P3,Z:[P3[0]+d3[0]*laenge,P3[1]+d3[1]*laenge]};
+  });
+}
+
+// ---------- Regenbogen am Himmel: Animation in Schritten ----------
+let hSchritt=0,hAuto=null;
+function autoStopp(){if(hAuto){clearInterval(hAuto);hAuto=null;}}
+function himmelAnimation(){
+  autoStopp();
+  takt=520;
+  const BODEN=600,SONNE=[150,300],AUGE=[556,474],DX=1160;
+  const lagen=[];
+  const G=()=>{const g=el('g',{opacity:0,style:'transition:opacity .9s'},szeneG);lagen.push(g);return g;};
+  const innenDefs=el('defs',{},szeneG);
+  const hg=el('linearGradient',{id:'himmel2',x1:0,y1:0,x2:1,y2:0},innenDefs);
+  el('stop',{offset:'0','stop-color':'#a9dcff'},hg);el('stop',{offset:'.45','stop-color':'#c4e3f7'},hg);el('stop',{offset:'.75','stop-color':'#8f9bb3'},hg);el('stop',{offset:'1','stop-color':'#7a879f'},hg);
+  el('clipPath',{id:'regenclip'},innenDefs).appendChild(el('rect',{x:860,y:95,width:800,height:BODEN-95}));
+
+  // Hintergrund (immer da)
+  el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'url(#himmel2)'},szeneG);
+  el('path',{d:`M-500,${BODEN} Q300,${BODEN-40} 800,${BODEN} T2100,${BODEN} V1300 H-500 Z`,fill:'#7cc35a'},szeneG);
+  el('rect',{x:-500,y:BODEN+20,width:2600,height:800,fill:'#6db84e'},szeneG);
+
+  // Sonne
+  const sonneG=G();
+  el('circle',{cx:SONNE[0],cy:SONNE[1],r:170,fill:'url(#glow)'},sonneG);
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;el('line',{x1:SONNE[0]+Math.cos(a)*64,y1:SONNE[1]+Math.sin(a)*64,x2:SONNE[0]+Math.cos(a)*88,y2:SONNE[1]+Math.sin(a)*88,stroke:'#ffb300','stroke-width':8,'stroke-linecap':'round'},sonneG);}
+  el('circle',{cx:SONNE[0],cy:SONNE[1],r:52,fill:'#ffd21f',stroke:'#ff9f1c','stroke-width':6},sonneG);
+  txt(SONNE[0],SONNE[1]+130,'Sonne',30,'#14213d',sonneG);
+
+  // Kind (von der Seite, schaut nach rechts)
+  const kindG=G();const kx=540;
+  el('rect',{x:kx-14,y:BODEN-62,width:12,height:62,rx:5,fill:'#2b4c7e'},kindG);
+  el('rect',{x:kx+2,y:BODEN-62,width:12,height:62,rx:5,fill:'#2b4c7e'},kindG);
+  el('ellipse',{cx:kx+4,cy:BODEN-2,rx:16,ry:6,fill:'#24324f'},kindG);
+  el('rect',{x:kx-22,y:BODEN-122,width:44,height:66,rx:16,fill:'#ffcc1f'},kindG);
+  el('rect',{x:kx-4,y:BODEN-114,width:12,height:46,rx:6,fill:'#f0b800',transform:`rotate(-20 ${kx+2} ${BODEN-114})`},kindG);
+  el('circle',{cx:kx+2,cy:AUGE[1]+4,r:28,fill:'#f1c27d'},kindG);
+  el('path',{d:`M${kx-28},${AUGE[1]+8} C${kx-34},${AUGE[1]-34} ${kx+30},${AUGE[1]-40} ${kx+28},${AUGE[1]-10} C${kx+12},${AUGE[1]-20} ${kx-6},${AUGE[1]-14} ${kx-28},${AUGE[1]+8} Z`,fill:'#6b3e1d'},kindG);
+  el('circle',{cx:AUGE[0],cy:AUGE[1],r:4,fill:'#14213d'},kindG);
+  el('path',{d:`M${kx+18},${AUGE[1]+18} q6,4 10,-2`,fill:'none',stroke:'#14213d','stroke-width':3,'stroke-linecap':'round'},kindG);
+  txt(kx,BODEN+50,'Du',30,'#14213d',kindG);
+  const hinterG=G();
+  el('path',{d:`M${SONNE[0]+90},${SONNE[1]+70} Q${kx-200},${BODEN-40} ${kx-50},${BODEN-80}`,fill:'none',stroke:'#ff7a2f','stroke-width':6,'stroke-dasharray':'14 10','marker-end':'url(#pfeil)'},hinterG);
+  const pf=el('marker',{id:'pfeil',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},innenDefs);
+  el('path',{d:'M0,0 L10,5 L0,10 Z',fill:'#ff7a2f'},pf);
+  txt(SONNE[0]+170,SONNE[1]+250,'Die Sonne ist hinter dir',26,'#ff7a2f',hinterG,'start');
+
+  // Wolken und Regen
+  const wolkeG=G();
+  [[1050,90,260,70],[1330,70,300,80],[1520,110,220,70],[900,120,170,50]].forEach(([x,y,rx,ry])=>el('ellipse',{cx:x,cy:y,rx,ry,fill:'#5d6982'},wolkeG));
+  const regenG=G();
+  const rg=el('g',{'clip-path':'url(#regenclip)'},regenG);const rr=el('g',{},rg);
+  for(let k=0;k<110;k++){const x=880+Math.random()*740,y=100+Math.random()*500;
+    [0,-500].forEach(o=>el('line',{x1:x,y1:y+o,x2:x-6,y2:y+o+24,stroke:'#eaf4ff','stroke-width':3,opacity:.75,'stroke-linecap':'round'},rr));}
+  el('animateTransform',{attributeName:'transform',type:'translate',from:'0 0',to:'0 500',dur:'1.4s',repeatCount:'indefinite'},rr);
+  txt(1250,BODEN+50,'Hier regnet es',30,'#14213d',regenG);
+
+  // Tropfen, die den Regenbogen machen (Rot oben, Violett unten; Abstand extra groß)
+  const winkel=FARBEN.map((f,i)=>22-i*1.7);
+  const tropfen=winkel.map(w=>[DX,AUGE[1]-(DX-AUGE[0])*Math.tan(w*Math.PI/180)]);
+  const tropfenG=G();
+  tropfen.forEach(p=>{el('circle',{cx:p[0],cy:p[1],r:11,fill:'#cfeaff',stroke:'#fff','stroke-width':3},tropfenG);});
+
+  // Sonnenlicht zu den Tropfen
+  const strahlG=G();
+  tropfen.forEach(p=>el('line',{x1:SONNE[0]+40,y1:SONNE[1],x2:p[0],y2:p[1],stroke:'#fffbe0','stroke-width':6,opacity:.75,'stroke-linecap':'round'},strahlG));
+  txt(800,170,'Das Sonnenlicht ist weiß',26,'#14213d',strahlG);
+
+  // Lupe: so sieht es im Tropfen aus
+  const lupeG=G();const LC=[1400,440],LR=118;
+  const mitte=tropfen[2];
+  el('line',{x1:mitte[0]+12,y1:mitte[1]+8,x2:LC[0]-LR*.6,y2:LC[1]-LR*.8,stroke:'#14213d','stroke-width':4,'stroke-dasharray':'8 8'},lupeG);
+  el('circle',{cx:LC[0],cy:LC[1],r:LR+16,fill:'#fffdf5',stroke:'#14213d','stroke-width':6},lupeG);
+  el('circle',{cx:LC[0],cy:LC[1],r:LR,fill:'#bfe6ff',stroke:'#5fb8f5','stroke-width':5},lupeG);
+  const mp=tropfenPfad(LC,LR,90);
+  el('line',{x1:LC[0]-LR-40,y1:mp[0].P1[1],x2:mp[0].P1[0],y2:mp[0].P1[1],stroke:'#fff','stroke-width':10,'stroke-linecap':'round'},lupeG);
+  mp.forEach((p,i)=>el('polyline',{points:[p.P1,p.P2,p.P3,p.Z].map(q=>q.join(',')).join(' '),fill:'none',stroke:FARBEN[i].c,'stroke-width':4,opacity:.85},lupeG));
+  txt(LC[0],LC[1]+LR+52,'So sieht es im Tropfen aus',24,'#14213d',lupeG);
+
+  // Farben zurück zu den Augen
+  const augeG=G();
+  tropfen.forEach((p,i)=>el('line',{x1:p[0],y1:p[1],x2:AUGE[0]+6,y2:AUGE[1],stroke:FARBEN[i].c,'stroke-width':5,opacity:.9},augeG));
+  const fan=(k,zeichen)=>{const p=tropfen[k],base=Math.atan2(AUGE[1]-p[1],AUGE[0]-p[0]);
+    FARBEN.forEach((f,i)=>{if(i===k)return;const a=base+zeichen*Math.abs(i-k)*0.035;
+      el('line',{x1:p[0],y1:p[1],x2:p[0]+Math.cos(a)*700,y2:p[1]+Math.sin(a)*700,stroke:f.c,'stroke-width':3,opacity:.45,'stroke-dasharray':'10 8'},augeG);});};
+  fan(0,1);fan(5,-1);
+  const augeTextG=G();
+  txt(DX+30,tropfen[0][1]-14,'Rot kommt zu dir',24,'#14213d',augeTextG,'start');
+  txt(DX+30,tropfen[5][1]+36,'Violett kommt zu dir',24,'#14213d',augeTextG,'start');
+  txt(920,BODEN-30,'Die anderen Farben fliegen an dir vorbei.',22,'#14213d',augeTextG);
+
+  // Viele Tropfen: alle auf der gleichen Linie schicken dieselbe Farbe
+  const vieleG=G();
+  FARBEN.forEach((f,i)=>{const w=winkel[i]*Math.PI/180;
+    for(let d=380;d<=1080;d+=34){const x=AUGE[0]+d*Math.cos(w),y=AUGE[1]-d*Math.sin(w);if(x<880||y<140||x>1560)continue;
+      el('circle',{cx:x,cy:y,r:6,fill:f.c,stroke:'#fff','stroke-width':1.5},vieleG);}});
+  txt(1250,BODEN-30,'Ganz viele Tropfen leuchten bunt',24,'#14213d',vieleG);
+
+  // Ansicht von vorn: so sieht es für dich aus
+  const vornG=G();
+  el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'url(#himmel)'},vornG);
+  [[1100,60,520,100],[600,50,420,90],[200,80,300,70]].forEach(([x,y,rx,ry])=>el('ellipse',{cx:x,cy:y,rx,ry,fill:'#5d6982'},vornG));
+  const vr=el('g',{},vornG);
+  for(let k=0;k<120;k++){const x=Math.random()*1600,y=120+Math.random()*480;[0,-500].forEach(o=>el('line',{x1:x,y1:y+o,x2:x-6,y2:y+o+24,stroke:'#eaf4ff','stroke-width':3,opacity:.55,'stroke-linecap':'round'},vr));}
+  el('animateTransform',{attributeName:'transform',type:'translate',from:'0 0',to:'0 500',dur:'1.4s',repeatCount:'indefinite'},vr);
+  const M=[800,780];
+  FARBEN.forEach((f,i)=>{const r=600-i*16;el('path',{d:`M${M[0]-r},${M[1]} A${r},${r} 0 0 1 ${M[0]+r},${M[1]}`,fill:'none',stroke:f.c,'stroke-width':18,opacity:.8,filter:'url(#weich2)'},vornG);});
+  el('rect',{x:-500,y:BODEN,width:2600,height:800,fill:'#6fae4f'},vornG);
+  const K=[800,700];
+  el('rect',{x:K[0]-16,y:K[1]-12,width:13,height:48,rx:5,fill:'#2b4c7e'},vornG);
+  el('rect',{x:K[0]+3,y:K[1]-12,width:13,height:48,rx:5,fill:'#2b4c7e'},vornG);
+  el('rect',{x:K[0]-26,y:K[1]-70,width:52,height:64,rx:16,fill:'#ffcc1f'},vornG);
+  el('circle',{cx:K[0],cy:K[1]-92,r:27,fill:'#6b3e1d'},vornG);
+  txt(K[0]+50,K[1]+10,'Du',28,'#14213d',vornG,'start');
+  el('rect',{x:20,y:BODEN+14,width:440,height:90,rx:16,fill:'#fffdf5',stroke:'#ffc928','stroke-width':4},vornG);
+  el('circle',{cx:70,cy:BODEN+59,r:26,fill:'#ffd21f',stroke:'#ff9f1c','stroke-width':4},vornG);
+  txt(110,BODEN+51,'Die Sonne ist hinter dir.',24,'#14213d',vornG,'start');
+  txt(110,BODEN+83,'Rot ist außen, Violett innen.',24,'#14213d',vornG,'start');
+
+  // Text-Schild oben
+  const schild=el('g',{},oberG);
+  el('rect',{x:20,y:16,width:1000,height:64,rx:18,fill:'#fffdf5',stroke:'#ff7a2f','stroke-width':4,opacity:.96},schild);
+  const schildNr=el('circle',{cx:56,cy:48,r:22,fill:'#ff7a2f'},schild);
+  const nrTxt=txt(56,57,'1',26,'#fff',schild);
+  const schildTxt=txt(92,58,'',28,'#14213d',schild,'start');
+
+  // Wege der Lichtflitzer
+  const lichtWege=()=>{const out=[];[0,5].forEach(k=>FARBEN.forEach((f,i)=>{const w=weg([[SONNE[0]+40,SONNE[1]],tropfen[k]],1);w.spurBreite=4;out.push({i,weg:w,chance:.5});}));return out;};
+  const lupeWege=()=>mp.map((p,i)=>{const w=weg([[LC[0]-LR-40,p.P1[1]],p.P1,p.P2,p.P3,p.Z],1);w.spurBreite=3;return {i,weg:w,chance:1};});
+  const augeWege=()=>tropfen.map((p,i)=>({i,weg:weg([p,[AUGE[0]+6,AUGE[1]]],0),chance:1}));
+
+  const SCHRITTE=[
+    {t:'Hier bist du. Die Sonne ist hinter dir.',z:[sonneG,kindG,hinterG],w:()=>[]},
+    {t:'Vor dir regnet es.',z:[sonneG,kindG,wolkeG,regenG],w:()=>[]},
+    {t:'Das weiße Sonnenlicht fährt zu den Regentropfen.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG],w:lichtWege},
+    {t:'Im Tropfen werden die Farben getrennt.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG,lupeG],w:lupeWege},
+    {t:'Jeder Tropfen schickt dir nur eine Farbe.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,augeG,augeTextG],w:augeWege},
+    {t:'Ganz viele Tropfen machen zusammen den Regenbogen.',z:[sonneG,kindG,wolkeG,regenG,vieleG,augeG],w:augeWege},
+    {t:'So sieht es für dich aus: ein Regenbogen!',z:[vornG],w:()=>[]}
+  ];
+  const ERKL=[
+    'Wenn du einen Regenbogen sehen willst, muss die Sonne hinter dir sein.',
+    'Vor dir müssen ganz viele Regentropfen in der Luft sein.',
+    'Das Sonnenlicht sieht weiß aus. Aber darin fahren alle Farben zusammen.',
+    'Das Licht knickt in den Tropfen, spiegelt sich hinten und knickt beim Hinausfahren noch einmal. Jetzt fahren die Farben auseinander.',
+    'Aus dem oberen Tropfen kommt Rot genau zu deinen Augen, aus dem unteren Tropfen kommt Violett. Die anderen Farben fliegen an dir vorbei.',
+    'Alle Tropfen auf der roten Linie schicken dir Rot, alle auf der violetten Linie schicken dir Violett. So entsteht ein bunter Streifen.',
+    'Darum ist Rot immer außen und Violett innen. Dreh dich um: Dann siehst du die Sonne, aber keinen Regenbogen.'
+  ];
+  function zeige(n){
+    hSchritt=Math.max(0,Math.min(SCHRITTE.length-1,n));
+    const s=SCHRITTE[hSchritt];
+    lagen.forEach(g=>g.setAttribute('opacity',s.z.includes(g)?1:0));
+    flitzer.forEach(f=>f.el.remove());flitzer=[];wege=s.w();
+    schildTxt.textContent=s.t;nrTxt.textContent=hSchritt+1;
+    erkl.textContent=ERKL[hSchritt];
+    zurueck.disabled=hSchritt===0;weiter.disabled=hSchritt===SCHRITTE.length-1;
+    stand.textContent=`Schritt ${hSchritt+1} von ${SCHRITTE.length}`;
   }
+  const zurueck=knopf('◀ Zurück',()=>{autoStopp();spiel.textContent='▶ Abspielen';zeige(hSchritt-1);});
+  const stand=document.createElement('span');stand.style.fontSize='clamp(13px,1.2vw,18px)';knoepfe.appendChild(stand);
+  const weiter=knopf('Weiter ▶',()=>{autoStopp();spiel.textContent='▶ Abspielen';zeige(hSchritt+1);});
+  const spiel=knopf('▶ Abspielen',()=>{
+    if(hAuto){autoStopp();spiel.textContent='▶ Abspielen';return;}
+    if(hSchritt===SCHRITTE.length-1)zeige(0);
+    spiel.textContent='Stopp';
+    hAuto=setInterval(()=>{if(hSchritt>=SCHRITTE.length-1){autoStopp();spiel.textContent='▶ Abspielen';return;}zeige(hSchritt+1);},6500);
+  });
+  hinweis.textContent='(Die Farben sind hier extra weit auseinander gezeichnet.)';
+  zeige(0);
 }
 
 // 4) CD
@@ -356,7 +509,7 @@ function cd(){
 // ---------- Navigation ----------
 const STATIONEN=[['1 Weißes Licht',weissesLicht],['2 Prisma',prisma],['3 Regentropfen',tropfen],['4 CD',cd]];
 const nav=document.getElementById('stationen');
-STATIONEN.forEach(([t,fn],k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('an'));b.classList.add('an');if(k!==0)flitzerG.style.display='';fn();};nav.appendChild(b);});
+STATIONEN.forEach(([t,fn],k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('an'));b.classList.add('an');autoStopp();if(k!==0){flitzerG.style.display='';FARBEN.forEach(f=>f.an=true);}fn();};nav.appendChild(b);});
 nav.querySelector('button').click();
 requestAnimationFrame(schritt);
 }
