@@ -140,6 +140,7 @@ function auto(farbe){
   return g;
 }
 function welle(){
+  if(wege.kette){wege.kette.forEach(k=>{const i=k.n%6;k.n++;flitzer.push({i,w:k.weg,s:0,el:auto(FARBEN[i].c)});});return;}
   // wege: Liste von {farbe-Index, weg, chance}
   const gruppen={};wege.forEach(w=>{(gruppen[w.i]=gruppen[w.i]||[]).push(w);});
   Object.keys(gruppen).forEach(i=>{
@@ -157,7 +158,7 @@ function schritt(now){
       if(f.s>=f.w.L[f.w.L.length-1]){f.el.remove();return false;}
       const p=lage(f.w,f.s);
       // im gemeinsamen weißen Strahl fahren die Farben nebeneinander
-      let off=(f.i-2.5)*(f.w.spurBreite||6);
+      let off=(f.i-2.5)*(f.w.spurBreite??6);
       if(f.s>f.w.sTeil)off*=Math.max(0,1-(f.s-f.w.sTeil)/50);
       const ox=-Math.sin(p.w)*off,oy=Math.cos(p.w)*off;
       f.el.setAttribute('transform',`translate(${(p.x+ox).toFixed(1)},${(p.y+oy).toFixed(1)}) rotate(${(p.w*180/Math.PI).toFixed(1)}) scale(.85)`);
@@ -495,7 +496,7 @@ function himmelAnimation(){
   const schildTxt=txt(92,58,'',28,'#14213d',schild,'start');
 
   // Wege der Lichtflitzer
-  const lichtWege=()=>{const out=[];[0,5].forEach(k=>FARBEN.forEach((f,i)=>{const w=weg([[SONNE[0]+40,SONNE[1]],tropfen[k]],1);w.spurBreite=4;out.push({i,weg:w,chance:.5});}));return out;};
+  const lichtWege=()=>{const out=[];out.kette=tropfen.map((p,k)=>{const w=weg([[SONNE[0]+40,SONNE[1]],p],0);w.spurBreite=0;return {weg:w,n:k};});return out;};
   const lupeWege=()=>mp.map((p,i)=>{const w=weg([[LC[0]-LR-40,p.P1[1]],p.P1,p.P2,p.P3,p.Z],1);w.spurBreite=3;return {i,weg:w,chance:1};});
   const augeInnenWege=()=>quellen.map((q,i)=>({i,weg:weg([q,P,treffer[i]],0),chance:1}));
   const augeWege=()=>tropfen.map((p,i)=>({i,weg:weg([p,[AUGE[0]+6,AUGE[1]]],0),chance:1}));
@@ -503,7 +504,7 @@ function himmelAnimation(){
   const SCHRITTE=[
     {t:'Hier bist du. Die Sonne ist hinter dir.',z:[sonneG,kindG,hinterG],w:()=>[]},
     {t:'Vor dir regnet es.',z:[sonneG,kindG,wolkeG,regenG],w:()=>[]},
-    {t:'Das weiße Sonnenlicht fährt zu den Regentropfen.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG],w:lichtWege},
+    {t:'Das weiße Sonnenlicht fährt zu den Regentropfen.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG],w:lichtWege,takt:240},
     {t:'Im Tropfen werden die Farben getrennt.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG,lupeG],w:lupeWege},
     {t:'Jeder Tropfen schickt dir eine andere Farbe.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,augeG,augeTextG],w:augeWege},
     {t:'Ganz viele Tropfen machen zusammen den Regenbogen.',z:[sonneG,kindG,wolkeG,regenG,vieleG,augeG],w:augeWege},
@@ -530,7 +531,7 @@ function himmelAnimation(){
     hSchritt=Math.max(0,Math.min(SCHRITTE.length-1,n));
     const s=SCHRITTE[hSchritt];
     lagen.forEach(g=>g.setAttribute('opacity',s.z.includes(g)?1:0));
-    flitzer.forEach(f=>f.el.remove());flitzer=[];wege=s.w();
+    flitzer.forEach(f=>f.el.remove());flitzer=[];wege=s.w();takt=s.takt||520;
     schildTxt.textContent=s.t;nrTxt.textContent=hSchritt+1;
     erkl.textContent=ERKL[hSchritt];
     zurueck.disabled=hSchritt===0;weiter.disabled=hSchritt===SCHRITTE.length-1;
