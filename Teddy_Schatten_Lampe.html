@@ -22,13 +22,13 @@ body{background:#fff7df;color:var(--ink);font:600 18px/1.3 Fredoka,"Trebuchet MS
 </head>
 <body>
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;background:#fff7df;border-bottom:6px solid var(--accent)}
-h1{margin:0;font-size:clamp(24px,3vw,44px);font-weight:700;line-height:1.05}
-.tag{font-size:clamp(20px,2.4vw,34px);font-weight:700;padding:6px 20px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
-.leiste{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:8px 24px;background:#fffdf5;border-bottom:4px solid var(--line)}
-.chip{font-size:clamp(17px,1.7vw,26px);padding:4px 16px;border-radius:14px;background:#fff7df;white-space:nowrap}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 20px;background:#fff7df;border-bottom:4px solid var(--accent)}
+h1{margin:0;font-size:clamp(20px,2.1vw,32px);font-weight:700;line-height:1.05}
+.tag{font-size:clamp(16px,1.6vw,24px);font-weight:700;padding:4px 16px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+.leiste{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 20px;background:#fffdf5;border-bottom:3px solid var(--line)}
+.chip{font-size:clamp(14px,1.2vw,19px);padding:2px 12px;border-radius:14px;background:#fff7df;white-space:nowrap}
 .chip b{color:var(--accent)}
-.linie{display:inline-block;width:34px;height:0;border-top:6px solid var(--accent);vertical-align:middle;margin-right:6px}
+.linie{display:inline-block;width:26px;height:0;border-top:5px solid var(--accent);vertical-align:middle;margin-right:6px}
 </style>
 <header>
   <h1>Wie groß ist der Schatten vom Teddy?</h1>
@@ -47,23 +47,23 @@ h1{margin:0;font-size:clamp(24px,3vw,44px);font-weight:700;line-height:1.05}
 #teddy{cursor:grab}
 </style>
 <main class="buehne" id="buehne">
-  <svg id="szene" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid meet" aria-label="Taschenlampe, Teddy auf dem Tisch und Wand mit Schatten"></svg>
+  <svg id="szene" viewBox="45 25 1550 750" preserveAspectRatio="xMidYMid meet" aria-label="Taschenlampe, Teddy auf dem Tisch und Wand mit Schatten"></svg>
 </main>
 
 <style>
-footer{background:#fff7df;padding:10px 24px 14px;display:grid;gap:10px}
-.regler{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;font-size:clamp(18px,1.8vw,26px)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;border-radius:999px;background:linear-gradient(90deg,#ffe26b,#ffb86b 50%,#9aa6c8);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#d9a066 0 35%,#b9773a 36% 100%);border:5px solid #5a3a1a;cursor:grab}
-input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;background:#b9773a;border:5px solid #5a3a1a;cursor:grab}
+footer{background:#fff7df;padding:6px 20px 8px;display:grid;gap:6px}
+.regler{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-size:clamp(14px,1.2vw,18px)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:999px;background:linear-gradient(90deg,#ffe26b,#ffb86b 50%,#9aa6c8);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#d9a066 0 35%,#b9773a 36% 100%);border:4px solid #5a3a1a;cursor:grab}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:#b9773a;border:5px solid #5a3a1a;cursor:grab}
 input[type=range]:focus-visible{box-shadow:0 0 0 4px var(--ink)}
-.knoepfe{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-button{font:700 clamp(18px,1.8vw,26px) Fredoka,system-ui,sans-serif;min-height:56px;padding:6px 26px;border-radius:18px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink)}
-button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:700 clamp(14px,1.25vw,19px) Fredoka,system-ui,sans-serif;min-height:42px;padding:3px 18px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 button.an{background:var(--line)}
 #play{background:var(--accent);color:#fff}
-.merke{text-align:center;font-size:clamp(16px,1.6vw,24px)}
+.merke{text-align:center;font-size:clamp(13px,1.15vw,17px)}
 </style>
 <footer>
   <div class="regler">
