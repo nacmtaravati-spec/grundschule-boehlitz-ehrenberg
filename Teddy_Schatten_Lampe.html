@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teddy und Schatten – Wie groß wird der Schatten?</title>
-<meta name="claude:search" content="Interaktive Tafel-Übung für die Grundschule: Ein Teddy steht zwischen Lampe und Wand und lässt sich mit der Hand oder einem Schieberegler verschieben. Je näher der Teddy an der Lampe steht, desto größer und unschärfer wird sein Schatten an der Wand. Lichtstrahlen und eine Teddy-Messleiste zeigen, warum.">
+<meta name="claude:search" content="Interaktive Tafel-Übung für die Grundschule: Ein Teddy steht zwischen Taschenlampe und Wand und lässt sich mit der Hand oder einem Schieberegler verschieben. Je näher der Teddy an der Taschenlampe steht, desto größer und unschärfer wird sein Schatten an der Wand. Eine orange Linie zeigt die echte Größe vom Teddy: Der Schatten ist immer größer, ganz nah an der Wand fast gleich groß.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: fröhlich, klar, für 7-Jährige an der Tafel
-   IDEA: ein Teddy wandert zwischen Lampe und Wand – sein Schatten wächst und schrumpft
-   PICTURE: dunkler Raum, helle Lampe links, Teddy auf dem Tisch, große helle Wand rechts mit Schatten
+   IDEA: ein Teddy wandert zwischen Taschenlampe und Wand – sein Schatten wächst und schrumpft, wird aber nie kleiner als der Teddy
+   PICTURE: dunkler Raum, Taschenlampe links, Teddy auf dem Tisch, große helle Wand rechts mit Schatten und oranger Teddy-Linie
    COLOUR and TYPE: dunkelblauer Raum, gelbes Licht, brauner Teddy, Fredoka
    LAYOUT: ganze Tafel ohne Scrollen: Kopfzeile, Infoleiste, Bühne, Regler + Knöpfe */
 :root{--ink:#14213d;--card:#fffdf5;--line:#ffc928;--accent:#ff7a2f}
@@ -28,16 +28,17 @@ h1{margin:0;font-size:clamp(24px,3vw,44px);font-weight:700;line-height:1.05}
 .leiste{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:8px 24px;background:#fffdf5;border-bottom:4px solid var(--line)}
 .chip{font-size:clamp(17px,1.7vw,26px);padding:4px 16px;border-radius:14px;background:#fff7df;white-space:nowrap}
 .chip b{color:var(--accent)}
+.linie{display:inline-block;width:34px;height:0;border-top:6px solid var(--accent);vertical-align:middle;margin-right:6px}
 </style>
 <header>
   <h1>Wie groß ist der Schatten vom Teddy?</h1>
-  <div class="tag" id="tag">Zieh den Teddy!</div>
+  <div class="tag">Zieh den Teddy!</div>
 </header>
 <div class="leiste">
   <span class="chip">Der Teddy steht: <b id="ort">in der Mitte</b></span>
-  <span class="chip">Der Schatten ist: <b id="gross">groß</b></span>
-  <span class="chip">Schatten-Rand: <b id="rand">scharf</b></span>
-  <span class="chip">Schatten-Höhe: ca. <b id="mal">2</b> Teddys</span>
+  <span class="chip">Der Schatten ist: <b id="gross">größer als der Teddy</b></span>
+  <span class="chip">Rand: <b id="rand">scharf</b></span>
+  <span class="chip"><span class="linie"></span>so groß ist der echte Teddy</span>
 </div>
 
 <style>
@@ -46,7 +47,7 @@ h1{margin:0;font-size:clamp(24px,3vw,44px);font-weight:700;line-height:1.05}
 #teddy{cursor:grab}
 </style>
 <main class="buehne" id="buehne">
-  <svg id="szene" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid meet" aria-label="Lampe, Teddy auf dem Tisch und Wand mit Schatten"></svg>
+  <svg id="szene" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid meet" aria-label="Taschenlampe, Teddy auf dem Tisch und Wand mit Schatten"></svg>
 </main>
 
 <style>
@@ -66,18 +67,18 @@ button.an{background:var(--line)}
 </style>
 <footer>
   <div class="regler">
-    <span>Nah an der Lampe</span>
+    <span>Nah an der Taschenlampe</span>
     <input type="range" id="u" min="0" max="1000" value="400" aria-label="Teddy verschieben">
-    <span>Weit weg von der Lampe</span>
+    <span>Nah an der Wand</span>
   </div>
   <div class="knoepfe">
-    <button data-u="0" id="bNah">Nah an der Lampe</button>
+    <button data-u="0" id="bNah">Nah an der Taschenlampe</button>
     <button data-u="500" id="bMitte">In der Mitte</button>
-    <button data-u="1000" id="bWeit">Weit weg (nah an der Wand)</button>
+    <button data-u="1000" id="bWeit">Nah an der Wand</button>
     <button id="play">▶ Hin und her</button>
     <button id="strahl" class="an">Lichtstrahlen: an</button>
   </div>
-  <div class="merke">Merke: Je näher der Teddy an der Lampe, desto größer ist sein Schatten. Je weiter weg, desto kleiner.</div>
+  <div class="merke">Merke: Je näher der Teddy an der Taschenlampe, desto größer ist sein Schatten. Nah an der Wand ist er fast so groß wie der Teddy – aber nie kleiner.</div>
 </footer>
 
 <script>
@@ -86,13 +87,17 @@ const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('szene');
 const slider=document.getElementById('u');
 
-const TABLE=700;        // Tischkante (Füße vom Teddy)
-const LX=150;           // Lampe (x)
-const WX=1100;          // Wand (x), hier treffen die Strahlen
-const D=WX-LX;          // Abstand Lampe – Wand
-const DMIN=280, DMAX=760; // kleinster / größter Abstand Lampe – Teddy
-const TH=170;           // Höhe vom Teddy
-const SX=1340;          // Mitte vom Schatten auf der Wand
+const TABLE=700;          // Tischkante (Füße vom Teddy)
+const H0=40;              // Höhe der Taschenlampen-Mitte über dem Tisch
+const LY=TABLE-H0;        // y der Lichtquelle
+const LX=250;             // Glas der Taschenlampe (x)
+const WX=1130;            // Wand (x)
+const WW=450;             // Breite der Wand
+const D=WX-LX;            // Abstand Lampe – Wand
+const DMIN=250;           // Teddy ganz nah an der Lampe
+const DMAX=D-75;          // Teddy fast an der Wand
+const TH=170;             // Höhe vom Teddy
+const SX=WX+WW/2;         // Mitte vom Schatten auf der Wand
 
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 
@@ -122,81 +127,82 @@ function teddyForm(g,schatten){
 // ---------- Szene ----------
 const defs=el('defs',{},svg);
 const glow=el('radialGradient',{id:'glow'},defs);
-el('stop',{offset:'0','stop-color':'#fff6b0','stop-opacity':.95},glow);
+el('stop',{offset:'0','stop-color':'#fff6b0','stop-opacity':.9},glow);
 el('stop',{offset:'1','stop-color':'#fff6b0','stop-opacity':0},glow);
 const clip=el('clipPath',{id:'wandclip'},defs);
-el('rect',{x:WX,y:40,width:480,height:TABLE-40},clip);
-const blurF=el('filter',{id:'blur',filterUnits:'userSpaceOnUse',x:WX-20,y:20,width:520,height:TABLE},defs);
+el('rect',{x:WX,y:40,width:WW,height:TABLE-40},clip);
+const blurF=el('filter',{id:'blur',filterUnits:'userSpaceOnUse',x:WX-20,y:0,width:WW+40,height:TABLE+200},defs);
 const blur=el('feGaussianBlur',{stdDeviation:2},blurF);
+// orange Umrisslinie (so groß ist der echte Teddy)
+const uF=el('filter',{id:'umriss',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);
+el('feMorphology',{in:'SourceAlpha',operator:'dilate',radius:4,result:'dick'},uF);
+el('feComposite',{in:'dick',in2:'SourceAlpha',operator:'out',result:'rand'},uF);
+el('feFlood',{'flood-color':'#ff7a2f'},uF);
+el('feComposite',{in2:'rand',operator:'in'},uF);
 
 // Tisch
 el('rect',{x:-2000,y:TABLE,width:5600,height:1500,fill:'#8a5a2b'},svg);
 el('rect',{x:-2000,y:TABLE,width:5600,height:12,fill:'#b27a40'},svg);
-// Wand (aufgeklappt, so sehen wir den Schatten von vorn)
-el('rect',{x:WX,y:40,width:480,height:TABLE-40,fill:'#ffeeb8'},svg);
-el('rect',{x:WX,y:40,width:480,height:TABLE-40,fill:'none',stroke:'#c9a24a','stroke-width':6},svg);
-el('text',{x:SX,y:78,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#9a7420','font-family':'Fredoka,Trebuchet MS,sans-serif'},svg).textContent='Wand';
+// Wand
+el('rect',{x:WX,y:40,width:WW,height:TABLE-40,fill:'#ffeeb8'},svg);
+el('text',{x:SX,y:82,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#9a7420','font-family':'Fredoka,Trebuchet MS,sans-serif'},svg).textContent='Wand';
 
 // Lichtkegel und Schattenraum
-const kegel=el('polygon',{fill:'#ffe066',opacity:.33},svg);
+const kegel=el('polygon',{fill:'#ffe066',opacity:.3},svg);
 const raum=el('polygon',{fill:'#0b1230',opacity:.5},svg);
 const strahlG=el('g',{},svg);
-const ray=el('line',{stroke:'#ffd21f','stroke-width':4,'stroke-dasharray':'12 10','stroke-linecap':'round'},strahlG);
-const punkt=el('circle',{r:11,fill:'#ff7a2f',stroke:'#fff','stroke-width':4},strahlG);
+const rayO=el('line',{stroke:'#ffd21f','stroke-width':4,'stroke-dasharray':'12 10','stroke-linecap':'round'},strahlG);
+const punkt=el('circle',{r:11,fill:'#ffd21f',stroke:'#fff','stroke-width':4},strahlG);
 
-// Schatten an der Wand (Maßstab um die Füße)
+// Schatten an der Wand
 const clipG=el('g',{'clip-path':'url(#wandclip)'},svg);
 const blurG=el('g',{filter:'url(#blur)'},clipG);
 const schattenG=el('g',{},blurG);
 teddyForm(schattenG,true);
+// echte Teddy-Größe als orange Linie
+const umrissG=el('g',{filter:'url(#umriss)',transform:`translate(${SX},${TABLE})`},clipG);
+teddyForm(umrissG,true);
+el('rect',{x:WX,y:40,width:WW,height:TABLE-40,fill:'none',stroke:'#c9a24a','stroke-width':6},svg);
 
-// Teddy-Messleiste an der Wand
-const leiste=el('g',{},svg);
-const mx=WX+440;
-el('line',{x1:mx,y1:TABLE,x2:mx,y2:TABLE-3*TH-50,stroke:'#9a7420','stroke-width':4},leiste);
-for(let k=0;k<=3;k++){
-  el('line',{x1:mx-14,y1:TABLE-k*TH,x2:mx+14,y2:TABLE-k*TH,stroke:'#9a7420','stroke-width':4},leiste);
-  if(k)el('text',{x:mx+20,y:TABLE-k*TH+9,'font-size':26,'font-weight':700,fill:'#9a7420','font-family':'Fredoka,Trebuchet MS,sans-serif'},leiste).textContent=k;
-}
-const hoeheLinie=el('line',{x1:WX,x2:WX+480,stroke:'#ff7a2f','stroke-width':4,'stroke-dasharray':'10 8'},svg);
-
-// Lampe (Mitte der Lampe auf Tischhöhe)
-el('circle',{cx:LX,cy:TABLE,r:150,fill:'url(#glow)'},svg);
-el('rect',{x:LX-28,y:TABLE-6,width:56,height:14,rx:5,fill:'#555e7a'},svg);
-el('path',{d:`M${LX-38},${TABLE} A38,38 0 0 1 ${LX+38},${TABLE} Z`,fill:'#fff6a8',stroke:'#ffb300','stroke-width':6},svg);
-el('text',{x:LX,y:TABLE+52,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#fff','font-family':'Fredoka,Trebuchet MS,sans-serif'},svg).textContent='Lampe';
+// Taschenlampe (liegt auf einem Holzklotz, Licht kommt aus dem Glas bei LX)
+const lampe=el('g',{},svg);
+el('circle',{cx:LX,cy:LY,r:140,fill:'url(#glow)'},lampe);
+el('rect',{x:LX-150,y:LY+26,width:110,height:TABLE-LY-26,rx:4,fill:'#c98a4a',stroke:'#8a5a2b','stroke-width':3},lampe);
+el('rect',{x:LX-190,y:LY-26,width:130,height:52,rx:14,fill:'#2f6fd6',stroke:'#14213d','stroke-width':4},lampe);
+el('rect',{x:LX-150,y:LY-34,width:26,height:12,rx:4,fill:'#ff7a2f',stroke:'#14213d','stroke-width':3},lampe);
+el('rect',{x:LX-182,y:LY-12,width:60,height:6,rx:3,fill:'#5b8ff0'},lampe);
+el('path',{d:`M${LX-62},${LY-26} L${LX-8},${LY-44} L${LX-8},${LY+44} L${LX-62},${LY+26} Z`,fill:'#2f6fd6',stroke:'#14213d','stroke-width':4,'stroke-linejoin':'round'},lampe);
+el('rect',{x:LX-10,y:LY-46,width:14,height:92,rx:5,fill:'#fff6a8',stroke:'#ffb300','stroke-width':4},lampe);
+el('text',{x:LX-100,y:TABLE+52,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#fff','font-family':'Fredoka,Trebuchet MS,sans-serif'},svg).textContent='Taschenlampe';
 
 // Teddy
 const teddyG=el('g',{id:'teddy'},svg);
-const hinweis=el('text',{x:0,y:50,'text-anchor':'middle','font-size':26,'font-weight':700,fill:'#fff','font-family':'Fredoka,Trebuchet MS,sans-serif'},teddyG);
-hinweis.textContent='◀ zieh mich ▶';
 const teddyBild=el('g',{},teddyG);
 teddyForm(teddyBild,false);
-el('rect',{x:-70,y:-205,width:140,height:215,fill:'transparent'},teddyG); // große Greiffläche
+el('text',{x:0,y:50,'text-anchor':'middle','font-size':26,'font-weight':700,fill:'#fff','font-family':'Fredoka,Trebuchet MS,sans-serif'},teddyG).textContent='◀ zieh mich ▶';
+el('rect',{x:-70,y:-185,width:140,height:250,fill:'transparent'},teddyG); // große Greiffläche
 
 // ---------- Zeichnen ----------
+// Punktlicht: Schatten wird um die Lampenhöhe herum vergrößert, Faktor s = D/d (immer > 1)
 function zeichne(){
   const u=slider.value/1000;
   const d=DMIN+(DMAX-DMIN)*u;           // Abstand Lampe – Teddy
   const tx=LX+d;
   const s=D/d;                           // Vergrößerung des Schattens
-  const H=TH*s;                          // Schattenhöhe an der Wand
-  const sd=0.5+1.6*(D-d)/d;              // Unschärfe: näher an der Lampe = unschärfer
+  const top=LY-(TH-H0)*s;                // Oberkante vom Schatten an der Wand
+  const sd=0.4+1.4*(D-d)/d;              // Unschärfe: näher an der Lampe = unschärfer
 
   teddyG.setAttribute('transform',`translate(${tx},${TABLE})`);
-  kegel.setAttribute('points',`${LX},${TABLE} ${WX},${TABLE-H} ${WX},${TABLE}`);
-  raum.setAttribute('points',`${tx},${TABLE-TH} ${WX},${TABLE-H} ${WX},${TABLE} ${tx},${TABLE}`);
-  ray.setAttribute('x1',LX);ray.setAttribute('y1',TABLE);ray.setAttribute('x2',WX);ray.setAttribute('y2',TABLE-H);
-  punkt.setAttribute('cx',WX);punkt.setAttribute('cy',TABLE-H);
-  schattenG.setAttribute('transform',`translate(${SX},${TABLE}) scale(${s})`);
+  kegel.setAttribute('points',`${LX},${LY} ${WX},${top} ${WX},${TABLE} ${LX},${TABLE-6}`);
+  raum.setAttribute('points',`${tx},${TABLE-TH} ${WX},${top} ${WX},${TABLE} ${tx},${TABLE}`);
+  rayO.setAttribute('x1',LX);rayO.setAttribute('y1',LY);rayO.setAttribute('x2',WX);rayO.setAttribute('y2',top);
+  punkt.setAttribute('cx',WX);punkt.setAttribute('cy',top);
+  schattenG.setAttribute('transform',`translate(${SX},${LY}) scale(${s}) translate(0,${H0})`);
   blur.setAttribute('stdDeviation',sd.toFixed(2));
-  hoeheLinie.setAttribute('y1',TABLE-H);hoeheLinie.setAttribute('y2',TABLE-H);
 
-  document.getElementById('ort').textContent=d<420?'nah an der Lampe':d<620?'in der Mitte':'weit weg von der Lampe';
-  document.getElementById('gross').textContent=s>2.8?'riesig':s>2?'groß':s>1.5?'mittel':'klein';
-  document.getElementById('rand').textContent=sd>3?'unscharf':sd>1.8?'etwas unscharf':'scharf';
-  const mal=Math.round(s*2)/2;
-  document.getElementById('mal').textContent=(Math.floor(mal)||'')+(mal%1?' ½':'');
+  document.getElementById('ort').textContent=d<430?'nah an der Taschenlampe':d<660?'in der Mitte':'nah an der Wand';
+  document.getElementById('gross').textContent=s>2.6?'viel größer als der Teddy':s>1.7?'größer als der Teddy':s>1.2?'etwas größer als der Teddy':'fast so groß wie der Teddy';
+  document.getElementById('rand').textContent=sd>3?'unscharf':sd>1.5?'etwas unscharf':'scharf';
 
   [['bNah',0],['bMitte',500],['bWeit',1000]].forEach(([id,v])=>document.getElementById(id).classList.toggle('an',Math.abs(slider.value-v)<60));
 }
@@ -218,7 +224,6 @@ playBtn.addEventListener('click',()=>{
   if(anim){stopp();return;}
   playBtn.textContent='⏸ Anhalten';
   const t0=performance.now(),start=+slider.value;
-  // Start dort, wo der Teddy gerade steht, dann sanft hin und her
   const ph0=Math.asin(Math.max(-1,Math.min(1,(start-500)/500)));
   const schritt=now=>{
     const ph=ph0+(now-t0)/1000*1.1;
@@ -231,9 +236,7 @@ playBtn.addEventListener('click',()=>{
 const sBtn=document.getElementById('strahl');
 sBtn.addEventListener('click',()=>{
   const an=strahlG.style.display==='none';
-  strahlG.style.display=an?'':'none';
-  kegel.style.display=an?'':'none';
-  raum.style.display=an?'':'none';
+  [strahlG,kegel,raum].forEach(e=>e.style.display=an?'':'none');
   sBtn.classList.toggle('an',an);
   sBtn.textContent='Lichtstrahlen: '+(an?'an':'aus');
 });
