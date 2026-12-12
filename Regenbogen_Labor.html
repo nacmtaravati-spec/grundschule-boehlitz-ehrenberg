@@ -366,7 +366,8 @@ function himmelAnimation(){
 
   // Sonnenlicht zu den Tropfen
   const strahlG=G();
-  tropfen.forEach(p=>el('line',{x1:SONNE[0]+40,y1:SONNE[1],x2:p[0],y2:p[1],stroke:'#fffbe0','stroke-width':6,opacity:.75,'stroke-linecap':'round'},strahlG));
+  tropfen.forEach(p=>el('line',{x1:SONNE[0]+40,y1:SONNE[1],x2:p[0],y2:p[1],stroke:'#ffd21f','stroke-width':26,opacity:.35,'stroke-linecap':'round'},strahlG));
+  tropfen.forEach(p=>el('line',{x1:SONNE[0]+40,y1:SONNE[1],x2:p[0],y2:p[1],stroke:'#ffffff','stroke-width':12,opacity:1,'stroke-linecap':'round'},strahlG));
   txt(800,170,'Das Sonnenlicht ist weiß',26,'#14213d',strahlG);
 
   // Lupe: so sieht es im Tropfen aus
