@@ -387,8 +387,9 @@ function himmelAnimation(){
       el('line',{x1:p[0],y1:p[1],x2:p[0]+Math.cos(a)*700,y2:p[1]+Math.sin(a)*700,stroke:f.c,'stroke-width':3,opacity:.45,'stroke-dasharray':'10 8'},augeG);});};
   fan(0,1);fan(5,-1);
   const augeTextG=G();
-  txt(DX+30,tropfen[0][1]-14,'Rot kommt zu dir',24,'#14213d',augeTextG,'start');
-  txt(DX+30,tropfen[5][1]+36,'Violett kommt zu dir',24,'#14213d',augeTextG,'start');
+  tropfen.forEach((p,i)=>{const t=txt(p[0]+22,p[1]+8,FARBEN[i].n,22,FARBEN[i].c,augeTextG,'start');t.setAttribute('stroke','#fff');t.setAttribute('stroke-width',5);t.setAttribute('paint-order','stroke');});
+  txt(DX+130,tropfen[2][1]+12,'← jede Farbe aus',22,'#14213d',augeTextG,'start');
+  txt(DX+130,tropfen[2][1]+40,'einem anderen Tropfen',22,'#14213d',augeTextG,'start');
   txt(920,BODEN-30,'Die anderen Farben fliegen an dir vorbei.',22,'#14213d',augeTextG);
 
   // Viele Tropfen: alle auf der gleichen Linie schicken dieselbe Farbe
@@ -436,7 +437,7 @@ function himmelAnimation(){
     {t:'Vor dir regnet es.',z:[sonneG,kindG,wolkeG,regenG],w:()=>[]},
     {t:'Das weiße Sonnenlicht fährt zu den Regentropfen.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG],w:lichtWege},
     {t:'Im Tropfen werden die Farben getrennt.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG,lupeG],w:lupeWege},
-    {t:'Jeder Tropfen schickt dir nur eine Farbe.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,augeG,augeTextG],w:augeWege},
+    {t:'Jeder Tropfen schickt dir eine andere Farbe.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,augeG,augeTextG],w:augeWege},
     {t:'Ganz viele Tropfen machen zusammen den Regenbogen.',z:[sonneG,kindG,wolkeG,regenG,vieleG,augeG],w:augeWege},
     {t:'So sieht es für dich aus: ein Regenbogen!',z:[vornG],w:()=>[]}
   ];
@@ -445,8 +446,8 @@ function himmelAnimation(){
     'Vor dir müssen ganz viele Regentropfen in der Luft sein.',
     'Das Sonnenlicht sieht weiß aus. Aber darin fahren alle Farben zusammen.',
     'Das Licht knickt in den Tropfen, spiegelt sich hinten und knickt beim Hinausfahren noch einmal. Jetzt fahren die Farben auseinander.',
-    'Aus dem oberen Tropfen kommt Rot genau zu deinen Augen, aus dem unteren Tropfen kommt Violett. Die anderen Farben fliegen an dir vorbei.',
-    'Alle Tropfen auf der roten Linie schicken dir Rot, alle auf der violetten Linie schicken dir Violett. So entsteht ein bunter Streifen.',
+    'Aus jedem Tropfen kommt nur eine Farbe genau zu deinen Augen: oben Rot, dann Orange, Gelb, Grün, Blau und unten Violett. So kommen alle 6 Farben zu dir. Die anderen Farben fliegen an dir vorbei.',
+    'Alle Tropfen auf der roten Linie schicken dir Rot, alle auf der gelben Linie Gelb – und so weiter. So siehst du alle 6 Farben: den Regenbogen.',
     'Darum ist Rot immer außen und Violett innen. Dreh dich um: Dann siehst du die Sonne, aber keinen Regenbogen.'
   ];
   function zeige(n){
