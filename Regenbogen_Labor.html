@@ -420,6 +420,73 @@ function himmelAnimation(){
   txt(110,BODEN+51,'Die Sonne ist hinter dir.',24,'#14213d',vornG,'start');
   txt(110,BODEN+83,'Rot ist außen, Violett innen.',24,'#14213d',vornG,'start');
 
+  // ---------- Auge ganz groß ----------
+  const zoomG=G();
+  el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'#eaf4fb'},zoomG);
+  const E=[860,400],ER=230,P=[E[0]+ER-6,400];
+  const quellen=FARBEN.map((f,i)=>[1470,240+i*60]);
+  txt(1420,200,'Licht vom Regenbogen',24,'#14213d',zoomG);
+  quellen.forEach((q,i)=>el('circle',{cx:q[0],cy:q[1],r:15,fill:FARBEN[i].c,stroke:'#fff','stroke-width':3},zoomG));
+  const aussenG=el('g',{},zoomG);
+  quellen.forEach((q,i)=>el('line',{x1:q[0],y1:q[1],x2:P[0],y2:P[1],stroke:FARBEN[i].c,'stroke-width':5,opacity:.85},aussenG));
+  el('circle',{cx:E[0],cy:E[1],r:ER,fill:'#ffffff',stroke:'#c9ccd6','stroke-width':8},zoomG);
+  const bogenPkt=a=>[E[0]+ER*Math.cos(a*Math.PI/180),E[1]+ER*Math.sin(a*Math.PI/180)];
+  const n1=bogenPkt(125),n2=bogenPkt(235);
+  el('path',{d:`M${n1[0]},${n1[1]} A${ER},${ER} 0 0 1 ${n2[0]},${n2[1]}`,fill:'none',stroke:'#f4a6b6','stroke-width':16},zoomG);
+  el('path',{d:`M${P[0]-2},${P[1]-110} Q${P[0]+48},${P[1]} ${P[0]-2},${P[1]+110}`,fill:'#dff1ff',opacity:.7,stroke:'#9fd4f2','stroke-width':4},zoomG);
+  el('rect',{x:P[0]-9,y:P[1]-100,width:16,height:82,rx:6,fill:'#3f7fd6'},zoomG);
+  el('rect',{x:P[0]-9,y:P[1]+18,width:16,height:82,rx:6,fill:'#3f7fd6'},zoomG);
+  el('ellipse',{cx:P[0]-36,cy:P[1],rx:20,ry:68,fill:'#e8f6ff',stroke:'#9fd4f2','stroke-width':4},zoomG);
+  txt(P[0]+60,P[1]-130,'Pupille',24,'#14213d',zoomG,'start');
+  txt(P[0]+60,P[1]-104,'(das schwarze Loch)',20,'#14213d',zoomG,'start');
+  el('line',{x1:P[0]+56,y1:P[1]-118,x2:P[0]+6,y2:P[1]-6,stroke:'#14213d','stroke-width':3},zoomG);
+  txt(P[0]-36,P[1]+130,'Linse',22,'#14213d',zoomG);
+  txt(E[0]-ER+34,E[1]-ER+10,'Netzhaut',24,'#d0506d',zoomG,'start');
+  txt(E[0],E[1]+ER+50,'Dein Auge (ganz groß gezeichnet)',24,'#14213d',zoomG);
+  // Licht im Auge
+  const innenG=el('g',{opacity:0,style:'transition:opacity .9s'},zoomG);lagen.push(innenG);
+  const treffer=quellen.map(q=>{const d=norm([P[0]-q[0],P[1]-q[1]]),f=[P[0]-E[0],P[1]-E[1]],b=f[0]*d[0]+f[1]*d[1],c=f[0]*f[0]+f[1]*f[1]-ER*ER,t=-b+Math.sqrt(b*b-c);return [P[0]+d[0]*(t-8),P[1]+d[1]*(t-8)];});
+  treffer.forEach((h,i)=>{el('line',{x1:P[0],y1:P[1],x2:h[0],y2:h[1],stroke:FARBEN[i].c,'stroke-width':4,opacity:.8},innenG);el('circle',{cx:h[0],cy:h[1],r:13,fill:FARBEN[i].c,stroke:'#fff','stroke-width':3},innenG);});
+  txt(E[0],128,'Das Bild steht im Auge auf dem Kopf: Rot unten, Violett oben!',26,'#d0506d',innenG);
+  // Sehnerv und Gehirn
+  const hirnG=el('g',{opacity:0,style:'transition:opacity .9s'},zoomG);lagen.push(hirnG);
+  const nervD=`M${E[0]-ER},${E[1]} C${E[0]-ER-90},${E[1]} ${E[0]-ER-150},${E[1]+80} 400,${E[1]+50}`;
+  el('path',{d:nervD,fill:'none',stroke:'#f4c27a','stroke-width':18,'stroke-linecap':'round'},hirnG);
+  for(let k=0;k<4;k++){const c=el('circle',{r:9,fill:'#ff7a2f'},hirnG);el('animateMotion',{path:nervD,dur:'1.6s',begin:(k*0.4)+'s',repeatCount:'indefinite'},c);}
+  txt(E[0]-ER-110,E[1]+120,'Sehnerv',22,'#14213d',hirnG);
+  const hb=[250,430];
+  el('ellipse',{cx:hb[0],cy:hb[1],rx:160,ry:115,fill:'#f6b3c3',stroke:'#d97a93','stroke-width':6},hirnG);
+  ['M140,400 q30,-40 60,0 t60,0 t60,0','M130,450 q30,-40 60,0 t60,0 t60,0 t40,0','M170,500 q30,-30 60,0 t60,0'].forEach(d=>el('path',{d,fill:'none',stroke:'#d97a93','stroke-width':5,'stroke-linecap':'round'},hirnG));
+  txt(hb[0],hb[1]+150,'Gehirn',26,'#14213d',hirnG);
+  el('rect',{x:90,y:170,width:330,height:96,rx:24,fill:'#fff',stroke:'#14213d','stroke-width':4},hirnG);
+  el('path',{d:'M230,266 L250,300 L270,266',fill:'#fff',stroke:'#14213d','stroke-width':4,'stroke-linejoin':'round'},hirnG);
+  el('rect',{x:226,y:262,width:48,height:8,fill:'#fff'},hirnG);
+  txt(255,205,'Ein Regenbogen!',30,'#14213d',hirnG);
+  FARBEN.forEach((f,i)=>{const r=44-i*5;el('path',{d:`M${255-r},252 A${r},${r} 0 0 1 ${255+r},252`,fill:'none',stroke:f.c,'stroke-width':5},hirnG);});
+
+  // ---------- Warum ein Bogen? ----------
+  const kreisG=G();
+  el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'#eaf4fb'},kreisG);
+  const panel=(x,titel)=>{el('rect',{x,y:105,width:700,height:560,rx:24,fill:'#9fd3ff',stroke:'#14213d','stroke-width':5},kreisG);txt(x+350,650,titel,30,'#14213d',kreisG);};
+  el('clipPath',{id:'pl'},innenDefs).appendChild(el('rect',{x:60,y:105,width:700,height:560,rx:24}));
+  panel(60,'');
+  const lg=el('g',{'clip-path':'url(#pl)'},kreisG);
+  const LM=[410,470];
+  FARBEN.forEach((f,i)=>{const r=230-i*12;el('circle',{cx:LM[0],cy:LM[1],r,fill:'none',stroke:f.c,'stroke-width':13,opacity:.9},lg);});
+  el('rect',{x:60,y:LM[1],width:700,height:300,fill:'#6fae4f'},lg);
+  el('path',{d:`M${LM[0]-230},${LM[1]} A230,230 0 0 0 ${LM[0]+230},${LM[1]}`,fill:'none',stroke:'#fff','stroke-width':5,'stroke-dasharray':'14 10'},lg);
+  txt(LM[0],LM[1]+110,'Den Rest versteckt der Boden',24,'#fff',lg);
+  el('rect',{x:LM[0]-10,y:LM[1]+16,width:20,height:34,rx:6,fill:'#ffcc1f'},lg);el('circle',{cx:LM[0],cy:LM[1]+8,r:11,fill:'#6b3e1d'},lg);
+  txt(410,160,'Auf der Erde: ein Bogen',30,'#14213d',kreisG);
+  panel(840,'');
+  const RM=[1190,385];
+  FARBEN.forEach((f,i)=>{const r=175-i*12;el('circle',{cx:RM[0],cy:RM[1],r,fill:'none',stroke:f.c,'stroke-width':13,opacity:.9},kreisG);});
+  txt(1190,160,'Aus dem Flugzeug: ein ganzer Kreis',30,'#14213d',kreisG);
+  const fl=el('g',{transform:'translate(1440,230) rotate(-8)'},kreisG);
+  el('ellipse',{cx:0,cy:0,rx:60,ry:14,fill:'#fff',stroke:'#14213d','stroke-width':3},fl);
+  el('path',{d:'M-10,-6 L-34,-40 L-18,-40 L12,-6 Z M-10,6 L-34,40 L-18,40 L12,6 Z M-48,-4 L-62,-24 L-54,-24 L-40,-4 Z',fill:'#cfd6e6',stroke:'#14213d','stroke-width':3},fl);
+  txt(1190,612,'Ganz selten zu sehen!',24,'#14213d',kreisG);
+
   // Text-Schild oben
   const schild=el('g',{},oberG);
   el('rect',{x:20,y:16,width:1000,height:64,rx:18,fill:'#fffdf5',stroke:'#ff7a2f','stroke-width':4,opacity:.96},schild);
@@ -430,6 +497,7 @@ function himmelAnimation(){
   // Wege der Lichtflitzer
   const lichtWege=()=>{const out=[];[0,5].forEach(k=>FARBEN.forEach((f,i)=>{const w=weg([[SONNE[0]+40,SONNE[1]],tropfen[k]],1);w.spurBreite=4;out.push({i,weg:w,chance:.5});}));return out;};
   const lupeWege=()=>mp.map((p,i)=>{const w=weg([[LC[0]-LR-40,p.P1[1]],p.P1,p.P2,p.P3,p.Z],1);w.spurBreite=3;return {i,weg:w,chance:1};});
+  const augeInnenWege=()=>quellen.map((q,i)=>({i,weg:weg([q,P,treffer[i]],0),chance:1}));
   const augeWege=()=>tropfen.map((p,i)=>({i,weg:weg([p,[AUGE[0]+6,AUGE[1]]],0),chance:1}));
 
   const SCHRITTE=[
@@ -439,7 +507,11 @@ function himmelAnimation(){
     {t:'Im Tropfen werden die Farben getrennt.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,strahlG,lupeG],w:lupeWege},
     {t:'Jeder Tropfen schickt dir eine andere Farbe.',z:[sonneG,kindG,wolkeG,regenG,tropfenG,augeG,augeTextG],w:augeWege},
     {t:'Ganz viele Tropfen machen zusammen den Regenbogen.',z:[sonneG,kindG,wolkeG,regenG,vieleG,augeG],w:augeWege},
-    {t:'So sieht es für dich aus: ein Regenbogen!',z:[vornG],w:()=>[]}
+    {t:'Die Farben fliegen in dein Auge.',z:[zoomG],w:augeInnenWege},
+    {t:'Hinten im Auge kommen die Farben an.',z:[zoomG,innenG],w:augeInnenWege},
+    {t:'Dein Auge schickt eine Nachricht an dein Gehirn.',z:[zoomG,innenG,hirnG],w:()=>[]},
+    {t:'So sieht es für dich aus: ein Regenbogen!',z:[vornG],w:()=>[]},
+    {t:'Eigentlich ist der Regenbogen ein Kreis!',z:[kreisG],w:()=>[]}
   ];
   const ERKL=[
     'Wenn du einen Regenbogen sehen willst, muss die Sonne hinter dir sein.',
@@ -448,7 +520,11 @@ function himmelAnimation(){
     'Das Licht knickt in den Tropfen, spiegelt sich hinten und knickt beim Hinausfahren noch einmal. Jetzt fahren die Farben auseinander.',
     'Aus jedem Tropfen kommt nur eine Farbe genau zu deinen Augen: oben Rot, dann Orange, Gelb, Grün, Blau und unten Violett. So kommen alle 6 Farben zu dir. Die anderen Farben fliegen an dir vorbei.',
     'Alle Tropfen auf der roten Linie schicken dir Rot, alle auf der gelben Linie Gelb – und so weiter. So siehst du alle 6 Farben: den Regenbogen.',
-    'Darum ist Rot immer außen und Violett innen. Dreh dich um: Dann siehst du die Sonne, aber keinen Regenbogen.'
+    'Vorne im Auge ist ein kleines schwarzes Loch: die Pupille. Durch die Pupille fliegt das bunte Licht in dein Auge.',
+    'Hinten im Auge ist die Netzhaut. Dort kommen die Farben an. Das Bild steht im Auge auf dem Kopf: Rot ist unten, Violett oben.',
+    'Die Netzhaut schickt eine Nachricht durch den Sehnerv an dein Gehirn. Das Gehirn dreht das Bild richtig herum und sagt: Ein Regenbogen!',
+    'Jetzt siehst du den Regenbogen: Rot ist außen, Violett innen. Dreh dich um: Dann siehst du die Sonne, aber keinen Regenbogen.',
+    'Auf der Erde versteckt der Boden den unteren Teil. Darum sehen wir einen Bogen. Aus dem Flugzeug sieht man manchmal den ganzen Kreis. Und: Jeder Mensch sieht seinen eigenen Regenbogen.'
   ];
   function zeige(n){
     hSchritt=Math.max(0,Math.min(SCHRITTE.length-1,n));
