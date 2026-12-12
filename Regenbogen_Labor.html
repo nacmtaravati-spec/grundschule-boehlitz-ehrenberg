@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regenbogen-Labor – Weißes Licht hat viele Farben</title>
+<meta name="claude:search" content="Interaktives Regenbogen-Labor für die Grundschul-Tafel: Bunte Lichtflitzer zeigen, dass weißes Licht aus vielen Farben besteht. Vier Stationen: weißes Licht mit Farben wegnehmen, Prisma, Regentropfen mit Regenbogen am Himmel und CD. Die Farben fahren auseinander und erscheinen an der Wand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, klar, für 7-Jährige an der Tafel
+   IDEA: im weißen Licht fahren bunte Lichtflitzer – Glas, Tropfen und CD lassen sie auseinanderfahren
+   PICTURE: dunkler Raum oder Regenhimmel, Taschenlampe, Lichtstrahl aus kleinen bunten Autos, Wand mit Farben
+   COLOUR and TYPE: dunkelblau, Regenbogenfarben, Fredoka
+   LAYOUT: ganze Tafel ohne Scrollen: Kopf, Stationen, Bühne groß, kleine Bedienleiste unten */
+:root{--ink:#14213d;--line:#ffc928;--accent:#ff7a2f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#fff7df;color:var(--ink);font:600 16px/1.3 Fredoka,"Trebuchet MS",system-ui,sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 20px;border-bottom:4px solid var(--accent)}
+h1{margin:0;font-size:clamp(20px,2.1vw,32px);line-height:1.05}
+.bunt{display:flex;height:14px;width:clamp(90px,10vw,160px);border-radius:8px;overflow:hidden}
+.bunt i{flex:1}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 20px;background:#fffdf5;border-bottom:3px solid var(--line)}
+nav span{font-size:clamp(13px,1.15vw,17px);margin-right:4px}
+button{font:700 clamp(13px,1.2vw,18px) Fredoka,system-ui,sans-serif;min-height:40px;padding:3px 14px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+button.an{background:var(--line)}
+</style>
+<header>
+  <h1>Regenbogen-Labor: Im weißen Licht stecken viele Farben</h1>
+  <div class="bunt" aria-hidden="true"><i style="background:#e53935"></i><i style="background:#fb8c00"></i><i style="background:#fdd835"></i><i style="background:#43a047"></i><i style="background:#1e88e5"></i><i style="background:#8e24aa"></i></div>
+</header>
+<nav id="stationen" aria-label="Station wählen"><span>Station:</span></nav>
+
+<style>
+.buehne{position:relative;overflow:hidden;background:#1f2a52}
+.buehne svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+<main class="buehne"><svg id="szene" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid meet" aria-label="Lichtversuch"></svg></main>
+
+<style>
+footer{padding:6px 20px 8px;display:grid;gap:5px}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.farbe{display:inline-flex;align-items:center;gap:6px}
+.farbe i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid var(--ink)}
+.farbe.aus{opacity:.45;text-decoration:line-through}
+.erkl{text-align:center;font-size:clamp(13px,1.2vw,18px);min-height:24px}
+.merke{text-align:center;font-size:clamp(12px,1.05vw,16px)}
+.klein{font-size:clamp(11px,.95vw,14px);opacity:.75}
+</style>
+<footer>
+  <div class="zeile" id="knoepfe"></div>
+  <div class="erkl" id="erkl"></div>
+  <div class="merke">Merke: Weißes Licht besteht aus vielen Farben. Glas, Wassertropfen und die CD können die Farben trennen. <span class="klein" id="hinweis"></span></div>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('szene');
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const FONT='Fredoka,Trebuchet MS,sans-serif';
+function txt(x,y,t,size,fill,parent,anchor='middle',weight=700){const e=el('text',{x,y,'text-anchor':anchor,'font-size':size,'font-weight':weight,fill,'font-family':FONT},parent);e.textContent=t;return e;}
+
+const FARBEN=[
+  {n:'Rot',c:'#e53935',rgb:[229,57,53]},{n:'Orange',c:'#fb8c00',rgb:[251,140,0]},{n:'Gelb',c:'#fdd835',rgb:[253,216,53]},
+  {n:'Grün',c:'#43a047',rgb:[67,160,71]},{n:'Blau',c:'#1e88e5',rgb:[30,136,229]},{n:'Violett',c:'#8e24aa',rgb:[142,36,170]}];
+FARBEN.forEach(f=>f.an=true);
+
+// ---------- Mathe ----------
+const norm=([x,y])=>{const l=Math.hypot(x,y);return [x/l,y/l];};
+function brich([dx,dy],[nx,ny],n1,n2){ // Normale zeigt zur Seite, von der das Licht kommt
+  const c=-(dx*nx+dy*ny),r=n1/n2,k=1-r*r*(1-c*c);
+  if(k<0)return [dx-2*(dx*nx+dy*ny)*nx,dy-2*(dx*nx+dy*ny)*ny];
+  const f=r*c-Math.sqrt(k);return [r*dx+f*nx,r*dy+f*ny];
+}
+function spiegle([dx,dy],[nx,ny]){const p=dx*nx+dy*ny;return [dx-2*p*nx,dy-2*p*ny];}
+function schnitt(P,d,A,B){const ex=B[0]-A[0],ey=B[1]-A[1],den=d[0]*ey-d[1]*ex,t=((A[0]-P[0])*ey-(A[1]-P[1])*ex)/den;return [P[0]+d[0]*t,P[1]+d[1]*t];}
+function bisX(P,d,x){const t=(x-P[0])/d[0];return [x,P[1]+d[1]*t];}
+function weg(pts,teil){ // teil = Anzahl gemeinsamer Abschnitte (weißer Strahl)
+  const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  return {pts,L,teil:teil||0,sTeil:L[teil||0]};
+}
+function lage(w,s){
+  let i=1;while(i<w.L.length-1&&w.L[i]<s)i++;
+  const a=w.pts[i-1],b=w.pts[i],f=(s-w.L[i-1])/(w.L[i]-w.L[i-1]);
+  return {x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,w:Math.atan2(b[1]-a[1],b[0]-a[0])};
+}
+
+// ---------- Bausteine ----------
+function taschenlampe(x,y,grad,parent){
+  const g=el('g',{transform:`translate(${x},${y}) rotate(${grad})`},parent);
+  el('circle',{cx:0,cy:0,r:120,fill:'url(#glow)'},g);
+  el('rect',{x:-190,y:-26,width:130,height:52,rx:14,fill:'#2f6fd6',stroke:'#14213d','stroke-width':4},g);
+  el('rect',{x:-150,y:-34,width:26,height:12,rx:4,fill:'#ff7a2f',stroke:'#14213d','stroke-width':3},g);
+  el('path',{d:'M-62,-26 L-8,-44 L-8,44 L-62,26 Z',fill:'#2f6fd6',stroke:'#14213d','stroke-width':4,'stroke-linejoin':'round'},g);
+  el('rect',{x:-10,y:-46,width:14,height:92,rx:5,fill:'#fff6a8',stroke:'#ffb300','stroke-width':4},g);
+  return g;
+}
+function wandTafel(x,y,w,h,parent){
+  el('rect',{x,y,width:w,height:h,rx:6,fill:'#3a4170',stroke:'#c9a24a','stroke-width':6},parent);
+  txt(x+w/2,y+38,'Wand',28,'#e8d79a',parent);
+}
+function fleck(cx,cy,r,farbe,parent){
+  el('circle',{cx,cy,r:r*1.5,fill:farbe,opacity:.25,filter:'url(#weich)'},parent);
+  el('circle',{cx,cy,r,fill:farbe,filter:'url(#weich2)'},parent);
+}
+function band(x,y,w,h,farbe,parent){el('rect',{x,y:y-h/2,width:w,height:h,rx:h/2,fill:farbe,filter:'url(#weich2)'},parent);}
+
+// ---------- feste Teile ----------
+const defs=el('defs',{},svg);
+const glow=el('radialGradient',{id:'glow'},defs);
+el('stop',{offset:'0','stop-color':'#fff6b0','stop-opacity':.9},glow);
+el('stop',{offset:'1','stop-color':'#fff6b0','stop-opacity':0},glow);
+el('feGaussianBlur',{stdDeviation:14},el('filter',{id:'weich',x:'-60%',y:'-60%',width:'220%',height:'220%'},defs));
+el('feGaussianBlur',{stdDeviation:3},el('filter',{id:'weich2',x:'-30%',y:'-60%',width:'160%',height:'220%'},defs));
+const himmel=el('linearGradient',{id:'himmel',x1:0,y1:0,x2:0,y2:1},defs);
+el('stop',{offset:'0','stop-color':'#6f7f9f'},himmel);el('stop',{offset:'1','stop-color':'#c7d3e3'},himmel);
+const cdglanz=el('linearGradient',{id:'cd',x1:0,y1:0,x2:1,y2:0},defs);
+['#e0e0e0','#ffd6e0','#d6f0ff','#e8ffd6','#fff2c2','#e0e0e0'].forEach((c,i)=>el('stop',{offset:i/5,'stop-color':c},cdglanz));
+
+const szeneG=el('g',{},svg);
+const flitzerG=el('g',{},svg);
+const oberG=el('g',{},svg);
+
+// ---------- Lichtflitzer ----------
+let wege=[],flitzer=[],laeuft=true,zuletzt=0,takt=420,lupe=true,spur=true;
+function auto(farbe){
+  const g=el('g',{},flitzerG);
+  el('rect',{x:-12,y:-6,width:24,height:11,rx:4,fill:farbe,stroke:'#14213d','stroke-width':2},g);
+  el('rect',{x:-4,y:-10,width:11,height:6,rx:2,fill:farbe,stroke:'#14213d','stroke-width':2},g);
+  el('circle',{cx:-6,cy:6,r:3,fill:'#14213d'},g);el('circle',{cx:6,cy:6,r:3,fill:'#14213d'},g);
+  return g;
+}
+function welle(){
+  // wege: Liste von {farbe-Index, weg, chance}
+  const gruppen={};wege.forEach(w=>{(gruppen[w.i]=gruppen[w.i]||[]).push(w);});
+  Object.keys(gruppen).forEach(i=>{
+    if(!FARBEN[i].an)return;
+    const liste=gruppen[i];let w=liste[0];
+    if(liste.length>1){let r=Math.random(),acc=0;for(const x of liste){acc+=x.chance;if(r<=acc){w=x;break;}}}
+    flitzer.push({i:+i,w:w.weg,s:0,el:auto(FARBEN[i].c)});
+  });
+}
+function schritt(now){
+  if(laeuft){
+    if(now-zuletzt>takt){zuletzt=now;welle();}
+    flitzer=flitzer.filter(f=>{
+      f.s+=4.2;
+      if(f.s>=f.w.L[f.w.L.length-1]){f.el.remove();return false;}
+      const p=lage(f.w,f.s);
+      // im gemeinsamen weißen Strahl fahren die Farben nebeneinander
+      let off=(f.i-2.5)*(f.w.spurBreite||6);
+      if(f.s>f.w.sTeil)off*=Math.max(0,1-(f.s-f.w.sTeil)/50);
+      const ox=-Math.sin(p.w)*off,oy=Math.cos(p.w)*off;
+      f.el.setAttribute('transform',`translate(${(p.x+ox).toFixed(1)},${(p.y+oy).toFixed(1)}) rotate(${(p.w*180/Math.PI).toFixed(1)}) scale(.85)`);
+      return true;
+    });
+  }
+  requestAnimationFrame(schritt);
+}
+function leeren(){flitzer.forEach(f=>f.el.remove());flitzer=[];wege=[];szeneG.innerHTML='';oberG.innerHTML='';}
+
+// ---------- Stationen ----------
+const knoepfe=document.getElementById('knoepfe'),erkl=document.getElementById('erkl'),hinweis=document.getElementById('hinweis');
+function knopf(t,fn,an){const b=document.createElement('button');b.textContent=t;b.onclick=fn;if(an)b.classList.add('an');knoepfe.appendChild(b);return b;}
+const pause=()=>{const b=knopf(laeuft?'Anhalten':'▶ Weiter',()=>{laeuft=!laeuft;b.textContent=laeuft?'Anhalten':'▶ Weiter';});};
+
+// 1) Weißes Licht
+function weissesLicht(){
+  leeren();const y=360,F=[236,y],Wx=1240;
+  takt=320;
+  wandTafel(Wx,60,320,600,szeneG);
+  const strahl=el('rect',{x:F[0],y:y-34,width:Wx-F[0],height:68,fill:'#ffffff'},szeneG);
+  taschenlampe(F[0],y,0,szeneG);
+  FARBEN.forEach((f,i)=>{const w=weg([F,[Wx,y]],1);w.spurBreite=11;wege.push({i,weg:w,chance:1});});
+  // Mischfarbe an der Wand
+  const sum=[0,0,0],all=[0,0,0];FARBEN.forEach(f=>f.rgb.forEach((v,k)=>{all[k]+=v;if(f.an)sum[k]+=v;}));
+  const anz=FARBEN.filter(f=>f.an).length;
+  let farbe='#1b2040';
+  if(anz){const r=sum.map((v,k)=>v/all[k]),m=Math.max(...r);farbe='rgb('+r.map(v=>Math.round(v/m*255)).join(',')+')';}
+  strahl.setAttribute('fill',anz?farbe:'none');
+  strahl.setAttribute('opacity',lupe?.16:.95);
+  flitzerG.style.display=lupe?'':'none';
+  if(anz)fleck(Wx+160,y,110,farbe,szeneG);
+  const fehlt=FARBEN.filter(f=>!f.an).map(f=>f.n);
+  txt(Wx+160,y+170,anz===6?'Alle Farben zusammen:':anz?'Es fehlt: '+fehlt.join(', '):'Kein Licht',26,'#fff',szeneG);
+  txt(Wx+160,y+204,anz===6?'Weiß!':anz?'Nicht mehr weiß!':'',30,'#ffc928',szeneG);
+  if(lupe)txt(700,y-90,'Im weißen Licht fahren alle Farben zusammen!',30,'#fff',szeneG);
+  else txt(700,y-90,'Das Licht sieht weiß aus.',30,'#fff',szeneG);
+
+  knoepfe.innerHTML='';
+  knopf(lupe?'🔍 Lupe aus':'🔍 Genau hinschauen',()=>{lupe=!lupe;weissesLicht();},lupe);
+  FARBEN.forEach(f=>{const b=knopf('',()=>{f.an=!f.an;weissesLicht();});b.className='farbe'+(f.an?'':' aus');b.innerHTML=`<i style="background:${f.c}"></i>${f.n}`;});
+  pause();
+  erkl.textContent='Das Licht sieht weiß aus. Aber darin fahren Lichtflitzer in allen Farben zusammen. Alle Farben zusammen sehen für uns weiß aus. Nimm eine Farbe weg: Dann ist das Licht nicht mehr weiß!';
+  hinweis.textContent='';
+}
+
+// 2) Prisma
+let prismaDa=true;
+function prisma(){
+  leeren();takt=380;
+  const A=[700,250],B=[590,440],C=[810,440],E=[645,345],S=[224,505],Wx=1300;
+  const d0=norm([E[0]-S[0],E[1]-S[1]]);
+  wandTafel(Wx,40,280,640,szeneG);
+  if(prismaDa){
+    const nL=norm([-(B[1]-A[1]),B[0]-A[0]]),nR=norm([C[1]-A[1],-(C[0]-A[0])]);
+    el('line',{x1:S[0],y1:S[1],x2:E[0],y2:E[1],stroke:'#fff', 'stroke-width':18,opacity:.25,'stroke-linecap':'round'},szeneG);
+    FARBEN.forEach((f,i)=>{
+      const n=1.50+i*0.02;
+      const d1=brich(d0,nL,1,n),X=schnitt(E,d1,A,C),d2=brich(d1,[-nR[0],-nR[1]],n,1),Z=bisX(X,d2,Wx);
+      el('polyline',{points:[E,X,Z].map(p=>p.join(',')).join(' '),fill:'none',stroke:f.c,'stroke-width':6,opacity:.55},szeneG);
+      const w=weg([S,E,X,Z],1);w.spurBreite=4;wege.push({i,weg:w,chance:1});
+      band(Wx+20,Z[1],240,20,f.c,oberG);
+      if(i===0)txt(Wx+140,Z[1]-40,'Die Farben sind getrennt!',22,'#fff',oberG);
+    });
+    el('polygon',{points:[A,B,C].map(p=>p.join(',')).join(' '),fill:'#cfeeff',opacity:.35,stroke:'#bfe6ff','stroke-width':5,'stroke-linejoin':'round'},szeneG);
+    txt(700,500,'Prisma (Glas)',28,'#fff',szeneG);
+  }else{
+    const Z=bisX(S,d0,Wx);
+    el('line',{x1:S[0],y1:S[1],x2:Z[0],y2:Z[1],stroke:'#fff','stroke-width':18,opacity:.25,'stroke-linecap':'round'},szeneG);
+    FARBEN.forEach((f,i)=>{const w=weg([S,Z],1);w.spurBreite=4;wege.push({i,weg:w,chance:1});});
+    fleck(Wx+140,Z[1]+40,60,'#ffffff',oberG);
+    txt(Wx+140,Z[1]+150,'Weiß',28,'#fff',oberG);
+  }
+  taschenlampe(S[0],S[1],Math.atan2(d0[1],d0[0])*180/Math.PI,szeneG);
+  knoepfe.innerHTML='';
+  knopf(prismaDa?'Prisma wegnehmen':'Prisma hinstellen',()=>{prismaDa=!prismaDa;prisma();},prismaDa);
+  pause();
+  erkl.textContent=prismaDa?'Das Prisma ist ein Stück Glas. Beim Hineinfahren und beim Hinausfahren knickt das Licht ab. Jede Farbe knickt ein bisschen anders: Rot am wenigsten, Violett am meisten. So fahren die Farben auseinander.':'Ohne Prisma fahren alle Farben zusammen geradeaus. An der Wand sehen wir weißes Licht.';
+  hinweis.textContent=prismaDa?'(Die Farben sind hier extra weit auseinander gezeichnet.)':'';
+}
+
+// 3) Regentropfen
+let himmelAnsicht=false;
+function tropfen(){
+  leeren();takt=420;
+  knoepfe.innerHTML='';
+  knopf('Ein Tropfen ganz groß',()=>{himmelAnsicht=false;tropfen();},!himmelAnsicht);
+  knopf('Regenbogen am Himmel',()=>{himmelAnsicht=true;tropfen();},himmelAnsicht);
+  pause();
+  if(!himmelAnsicht){
+    const c=[960,320],R=230,b=0.86,y=c[1]-b*R;
+    el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'url(#himmel)'},szeneG);
+    // Sonne links
+    el('circle',{cx:70,cy:y,r:120,fill:'url(#glow)'},szeneG);
+    el('circle',{cx:70,cy:y,r:44,fill:'#ffd21f',stroke:'#ff9f1c','stroke-width':5},szeneG);
+    txt(70,y+80,'Sonne',24,'#14213d',szeneG);
+    txt(70,y+106,'(hinter dir)',20,'#14213d',szeneG);
+    el('circle',{cx:c[0],cy:c[1],r:R,fill:'#bfe6ff',opacity:.55,stroke:'#5fb8f5','stroke-width':6},szeneG);
+    el('ellipse',{cx:c[0]-90,cy:c[1]-110,rx:40,ry:22,fill:'#fff',opacity:.6,transform:`rotate(-35 ${c[0]-90} ${c[1]-110})`},szeneG);
+    txt(c[0]+R+20,c[1]+150,'Regentropfen',26,'#14213d',szeneG,'start');txt(c[0]+R+20,c[1]+182,'(ganz groß)',22,'#14213d',szeneG,'start');
+    const S=[130,y],P1=[c[0]-Math.sqrt(R*R-(b*R)**2),y];
+    el('line',{x1:S[0],y1:S[1],x2:P1[0],y2:P1[1],stroke:'#fff','stroke-width':16,opacity:.6,'stroke-linecap':'round'},szeneG);
+    let P2m,P3m;
+    FARBEN.forEach((f,i)=>{
+      const n=1.318+i*0.0085;
+      const n1=norm([P1[0]-c[0],P1[1]-c[1]]);
+      const d1=brich([1,0],n1,1,n);
+      const t1=-2*((P1[0]-c[0])*d1[0]+(P1[1]-c[1])*d1[1]);
+      const P2=[P1[0]+d1[0]*t1,P1[1]+d1[1]*t1];
+      const d2=spiegle(d1,norm([P2[0]-c[0],P2[1]-c[1]]));
+      const t2=-2*((P2[0]-c[0])*d2[0]+(P2[1]-c[1])*d2[1]);
+      const P3=[P2[0]+d2[0]*t2,P2[1]+d2[1]*t2];
+      const n3=norm([P3[0]-c[0],P3[1]-c[1]]);
+      const d3=brich(d2,[-n3[0],-n3[1]],n,1);
+      const Z=[P3[0]+d3[0]*520,P3[1]+d3[1]*520];
+      el('polyline',{points:[P1,P2,P3,Z].map(p=>p.join(',')).join(' '),fill:'none',stroke:f.c,'stroke-width':5,opacity:.7},szeneG);
+      const w=weg([S,P1,P2,P3,Z],1);w.spurBreite=4;wege.push({i,weg:w,chance:1});
+      if(i===2){P2m=P2;P3m=P3;}
+    });
+    const marke=(p,n,dx,dy)=>{el('circle',{cx:p[0]+dx,cy:p[1]+dy,r:22,fill:'#ff7a2f',stroke:'#fff','stroke-width':4},oberG);txt(p[0]+dx,p[1]+dy+9,n,26,'#fff',oberG);};
+    marke(P1,'1',-30,-34);marke(P2m,'2',38,0);marke(P3m,'3',-36,22);
+    txt(560,640,'zu deinen Augen ↙',26,'#14213d',szeneG);
+    erkl.textContent='1: Das Licht fährt in den Tropfen und knickt ab. 2: Hinten im Tropfen spiegelt es sich. 3: Beim Hinausfahren knickt es noch einmal ab. Jetzt sind die Farben getrennt!';
+    hinweis.textContent='(Die Farben sind hier extra weit auseinander gezeichnet.)';
+  }else{
+    el('rect',{x:-500,y:-500,width:2600,height:1800,fill:'url(#himmel)'},szeneG);
+    el('ellipse',{cx:1100,cy:40,rx:520,ry:110,fill:'#56627d'},szeneG);
+    el('ellipse',{cx:700,cy:30,rx:380,ry:90,fill:'#626e88'},szeneG);
+    for(let k=0;k<90;k++){const x=300+Math.random()*1300,y=90+Math.random()*480;el('line',{x1:x,y1:y,x2:x-8,y2:y+26,stroke:'#e8f2ff','stroke-width':2.5,opacity:.6},szeneG);}
+    const M=[800,790];
+    const bogen=el('g',{},szeneG);
+    FARBEN.forEach((f,i)=>{const r=560-i*11;el('path',{d:`M${M[0]-r},${M[1]} A${r},${r} 0 0 1 ${M[0]+r},${M[1]}`,fill:'none',stroke:f.c,'stroke-width':12,opacity:.85},bogen);});
+    el('rect',{x:-500,y:600,width:2600,height:400,fill:'#6fae4f'},szeneG);
+    el('rect',{x:-500,y:600,width:2600,height:10,fill:'#5c9a40'},szeneG);
+    // Kind von hinten
+    const K=[800,690];
+    el('rect',{x:K[0]-16,y:K[1]-10,width:13,height:46,rx:5,fill:'#2b4c7e'},szeneG);
+    el('rect',{x:K[0]+3,y:K[1]-10,width:13,height:46,rx:5,fill:'#2b4c7e'},szeneG);
+    el('rect',{x:K[0]-26,y:K[1]-66,width:52,height:62,rx:16,fill:'#ffcc1f'},szeneG);
+    el('circle',{cx:K[0],cy:K[1]-88,r:26,fill:'#6b3e1d'},szeneG);
+    const auge=[K[0],K[1]-92];
+    const a=Math.PI*0.75;
+    const rot=[M[0]+560*Math.cos(a),M[1]-560*Math.sin(a)],vio=[M[0]+505*Math.cos(a),M[1]-505*Math.sin(a)];
+    [[rot,0],[vio,5]].forEach(([p,i])=>{
+      el('line',{x1:p[0],y1:p[1],x2:auge[0],y2:auge[1],stroke:FARBEN[i].c,'stroke-width':5,opacity:.9,'stroke-dasharray':'14 8'},szeneG);
+      el('circle',{cx:p[0],cy:p[1],r:13,fill:'#bfe6ff',stroke:'#2f6fd6','stroke-width':4},oberG);
+      const w=weg([p,auge],0);wege.push({i,weg:w,chance:1});
+    });
+    txt(rot[0]-20,rot[1]-26,'Von hier kommt Rot',24,'#14213d',oberG,'end');
+    txt(vio[0]-20,vio[1]+42,'Von hier kommt Violett',24,'#14213d',oberG,'end');
+    // Sonne im Rücken
+    el('rect',{x:20,y:618,width:420,height:88,rx:16,fill:'#fffdf5',stroke:'#ffc928','stroke-width':4},oberG);
+    el('circle',{cx:70,cy:662,r:26,fill:'#ffd21f',stroke:'#ff9f1c','stroke-width':4},oberG);
+    txt(110,654,'Die Sonne ist hinter dir.',24,'#14213d',oberG,'start');
+    txt(110,686,'Vor dir regnet es.',24,'#14213d',oberG,'start');
+    txt(860,700,'Du',28,'#14213d',oberG,'start');
+    erkl.textContent='Die Sonne muss hinter dir sein, und vor dir muss es regnen. Jeder Tropfen schickt dir nur eine Farbe. Von höheren Tropfen kommt Rot, von tieferen Tropfen kommt Violett. Darum ist Rot immer außen und Violett innen.';
+    hinweis.textContent='';
+  }
+}
+
+// 4) CD
+function cd(){
+  leeren();takt=380;
+  const F=[250,270],P=[700,580],Wx=1250;
+  el('rect',{x:-500,y:P[1],width:2600,height:400,fill:'#8a5a2b'},szeneG);
+  el('rect',{x:-500,y:P[1],width:2600,height:12,fill:'#b27a40'},szeneG);
+  wandTafel(Wx,40,320,P[1]-40,szeneG);
+  const d=norm([P[0]-F[0],P[1]-F[1]]);
+  el('line',{x1:F[0],y1:F[1],x2:P[0],y2:P[1],stroke:'#fff','stroke-width':18,opacity:.25,'stroke-linecap':'round'},szeneG);
+  const winkel=Math.atan2(d[1],d[0]); // Spiegelung am Tisch: gleich steil, aber nach oben
+  const Zw=bisX(P,[Math.cos(winkel),-Math.sin(winkel)],Wx);
+  el('line',{x1:P[0],y1:P[1],x2:Zw[0],y2:Zw[1],stroke:'#fff','stroke-width':12,opacity:.35},szeneG);
+  fleck(Wx+160,Zw[1],34,'#ffffff',oberG);
+  txt(Wx+160,Zw[1]-50,'weiß (wie ein Spiegel)',22,'#fff',oberG);
+  const grad=-winkel*180/Math.PI;
+  FARBEN.forEach((f,i)=>{
+    const a=(13+i*2.2)*Math.PI/180;
+    const dz=[Math.cos(a),-Math.sin(a)],Z=bisX(P,dz,Wx);
+    el('line',{x1:P[0],y1:P[1],x2:Z[0],y2:Z[1],stroke:f.c,'stroke-width':6,opacity:.6},szeneG);
+    band(Wx+40,Z[1],240,22,f.c,oberG);
+    const ww=weg([F,P,Zw],1);ww.spurBreite=4;
+    const wf=weg([F,P,Z],1);wf.spurBreite=4;
+    wege.push({i,weg:ww,chance:.4},{i,weg:wf,chance:.6});
+  });
+  el('ellipse',{cx:P[0],cy:P[1],rx:150,ry:30,fill:'url(#cd)',stroke:'#9aa0b5','stroke-width':3},szeneG);
+  el('ellipse',{cx:P[0],cy:P[1],rx:22,ry:5,fill:'#8a5a2b'},szeneG);
+  txt(P[0],P[1]+80,'CD',30,'#fff',szeneG);
+  taschenlampe(F[0],F[1],Math.atan2(d[1],d[0])*180/Math.PI,szeneG);
+  txt(Wx+160,P[1]-20,'ein kleiner Regenbogen',22,'#fff',oberG);
+  knoepfe.innerHTML='';pause();
+  erkl.textContent='Auf der CD sind ganz viele winzig feine Rillen. Ein Teil vom Licht wird wie von einem Spiegel zurückgeworfen: Das bleibt weiß. Die feinen Rillen schicken jede Farbe in eine andere Richtung. So entsteht ein kleiner Regenbogen an der Wand.';
+  hinweis.textContent='';
+}
+
+// ---------- Navigation ----------
+const STATIONEN=[['1 Weißes Licht',weissesLicht],['2 Prisma',prisma],['3 Regentropfen',tropfen],['4 CD',cd]];
+const nav=document.getElementById('stationen');
+STATIONEN.forEach(([t,fn],k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('an'));b.classList.add('an');if(k!==0)flitzerG.style.display='';fn();};nav.appendChild(b);});
+nav.querySelector('button').click();
+requestAnimationFrame(schritt);
+}
+</script>
+</body>
+</html>
