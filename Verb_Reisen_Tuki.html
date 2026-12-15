@@ -3917,8 +3917,8 @@ function gDomino(n){
   }
   function draw(){
     const H = hand();
-    app.innerHTML = vscr("Kometen-Domino", placed, n, `Welcher Stein ist <b>richtig</b>? Erst kommt die <b>Person</b>, dann das <b>Verb</b>. Tippe den Stein, bei dem beides zusammenpasst!`,
-      `<div class="chain">${chain.slice(-3).join("")}</div><div class="hand">${H.map((t,k) => `<button class="dtile" data-k="${k}">${stoneHTML(t.q, t.st, t.e)}</button>`).join("")}</div>`);
+    app.innerHTML = vscr("Kometen-Domino", placed, n, `Welcher Stein ist <b>richtig</b>? Erst kommt die <b>Person</b>, dann das <b>Verb</b>. Es ist nur <b>ein</b> Stein richtig. Tippe ihn an!`,
+      `<div class="hand">${H.map((t,k) => `<button class="dtile" data-k="${k}">${stoneHTML(t.q, t.st, t.e)}</button>`).join("")}</div>`);
     wireBack(app);
     app.querySelectorAll(".hand .dtile").forEach(b => b.onclick = () => {
       const t = H[+b.dataset.k];
