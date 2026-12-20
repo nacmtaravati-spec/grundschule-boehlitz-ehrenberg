@@ -352,7 +352,7 @@ let ra=0;$('resetAll').onclick=()=>{const b=$('resetAll');if(!ra){ra=1;b.textCon
 function show(v){S.view=v;save();$('home').classList.toggle('hide',v!=='home');$('game').classList.toggle('show',v==='game');$('bm').classList.remove('show');
   if(v==='game'){fitStage();layout(true)}else renderHome()}
 addEventListener('resize',()=>{rsz();if(S&&S.view==='home')buildHomeLights();if(S&&S.view==='game')fitStage()});
-function start(d){buildLights();S=(d&&d.names)?d:(load()||fresh());if(!S.lc){S.lc=1;S.lb=1;S.N=4;S.labels=DEF_LABELS.slice()}if(!S.fx){S.fx=1;const f=fixedAn(S.names);if(f)S.an=f}fix();save();rsz();requestAnimationFrame(frame);show(S.view==='game'?'game':'home')}
+function start(d){buildLights();S=(d&&d.names)?d:(load()||fresh());if(!S.lc){S.lc=1;S.lb=1;S.N=4;S.labels=DEF_LABELS.slice()}if(!S.fx){S.fx=1;const f=fixedAn(S.names);if(f)S.an=f}fix();save();rsz();requestAnimationFrame(frame);show('home')}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 </script>
 </body>
