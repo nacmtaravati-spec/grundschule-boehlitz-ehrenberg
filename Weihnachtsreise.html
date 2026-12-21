@@ -156,6 +156,14 @@ img.fl{object-fit:contain}
 @keyframes glow{from{opacity:.45;box-shadow:0 0 2px currentColor}to{opacity:1;box-shadow:0 0 12px 3px currentColor}}
 .hud,.sthead{padding-top:1.9rem!important}
 .t{padding-top:2rem}
+/* ---------- Deko-Figuren ---------- */
+.peek{position:fixed;left:50%;bottom:0;width:min(46vw,230px);z-index:35;pointer-events:none;transform:translate(-50%,105%);animation:peek 22s ease-in-out infinite 6s}
+@keyframes peek{0%,78%,100%{transform:translate(-50%,105%)}84%,92%{transform:translate(-50%,8%)}88%{transform:translate(-50%,14%) rotate(-3deg)}}
+.orn{position:fixed;top:22px;width:clamp(48px,7vw,78px);z-index:4;pointer-events:none;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}
+.orn.m{top:118px}.orn.l{left:12px}.orn.r{right:12px;animation-delay:-1.6s}
+@keyframes swing{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+.dancer{position:absolute;right:-.4rem;bottom:-.4rem;width:clamp(70px,14vw,120px);animation:dance 1s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-14px)}}
 /* ---------- Animationen ---------- */
 .card .q,.card>h2{padding-left:2.7rem;padding-right:2.7rem}
 .card .opts .q{padding:0}
@@ -228,6 +236,7 @@ img.fl{object-fit:contain}
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="app"></div>
+<img class="peek" src="weihnacht/img/deko_peek.webp" alt="" onerror="this.remove()">
 <canvas id="fx"></canvas>
 <script>
 "use strict";
@@ -713,7 +722,7 @@ function askPin(cb, msg){
 }
 function showPick(){
   const names = NAMES.slice().sort((a, b) => a.localeCompare(b, "de"));
-  app.innerHTML = `<div class="pick"><h1>🎄 Wer bist du?</h1><div style="font-size:1.2rem">Tippe auf deinen Namen.</div><div class="tiles">${names.map((n, i) => `<button class="tile" data-n="${n}" style="animation-delay:${i * 40}ms">${im(`t_${KIDS[n]}.webp`, "", "🐾")}${n}</button>`).join("")}</div></div>`;
+  app.innerHTML = `${im("deko_anhaenger.webp", "orn l", "")}${im("deko_anhaenger.webp", "orn r", "")}<div class="pick"><h1>🎄 Wer bist du?</h1><div style="font-size:1.2rem">Tippe auf deinen Namen.</div><div class="tiles">${names.map((n, i) => `<button class="tile" data-n="${n}" style="animation-delay:${i * 40}ms">${im(`t_${KIDS[n]}.webp`, "", "🐾")}${n}</button>`).join("")}</div></div>`;
   app.querySelectorAll(".tile").forEach(b => b.onclick = () => {
     const n = b.dataset.n; sfx("click");
     const o = document.createElement("div"); o.className = "ov";
@@ -729,7 +738,7 @@ function showMap(){
   document.querySelectorAll(".ov").forEach(o => o.remove());
   speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel();
   const done = doneCount(), cur = curIdx(), g = groupOf(P.name);
-  app.innerHTML = `<div class="mapbg">${Array.from({length:22}, () => `<span class="tw" style="left:${rnd(100)}%;top:${rnd(38)}%;font-size:${8 + rnd(14)}px;animation-delay:${(Math.random() * 2.4).toFixed(2)}s">✦</span>`).join("")}</div>${calm() ? "" : `<div class="sleigh">${im("s07.webp", "", "🛷")}<span>🦌🦌</span></div>`}<div class="map" id="map"><div class="hud"><div class="me">${im(`t_${KIDS[P.name] || "fuchs"}.webp`, "", "🐾")}<span>${esc(P.name)}</span></div>${g ? `<span class="gbadge" style="--c:${g.c}">${GICO[g.k] || "⭐"} ${esc(g.n)}</span>` : ""}<span class="pts">${im(`d${giftLevel()}.webp`, "", "🎁").replace("<img", '<img style="width:28px;height:28px;vertical-align:middle"')} ${P.pts}</span>${muteBtn()}<div class="pbar"><i style="width:${done / NUMST * 100}%"></i></div></div><div class="trail" id="trail"></div><div class="mapfoot"><button id="reset">Ich bin nicht ${esc(P.name)}</button></div></div>`;
+  app.innerHTML = `<div class="mapbg">${Array.from({length:22}, () => `<span class="tw" style="left:${rnd(100)}%;top:${rnd(38)}%;font-size:${8 + rnd(14)}px;animation-delay:${(Math.random() * 2.4).toFixed(2)}s">✦</span>`).join("")}</div>${calm() ? "" : `<div class="sleigh">${im("s07.webp", "", "🛷")}<span>🦌🦌</span></div>`}${im("deko_anhaenger.webp", "orn r m", "")}<div class="map" id="map"><div class="hud"><div class="me">${im(`t_${KIDS[P.name] || "fuchs"}.webp`, "", "🐾")}<span>${esc(P.name)}</span></div>${g ? `<span class="gbadge" style="--c:${g.c}">${GICO[g.k] || "⭐"} ${esc(g.n)}</span>` : ""}<span class="pts">${im(`d${giftLevel()}.webp`, "", "🎁").replace("<img", '<img style="width:28px;height:28px;vertical-align:middle"')} ${P.pts}</span>${muteBtn()}<div class="pbar"><i style="width:${done / NUMST * 100}%"></i></div></div><div class="trail" id="trail"></div><div class="mapfoot"><button id="reset">Ich bin nicht ${esc(P.name)}</button></div></div>`;
   bindCommon();
   $("#reset").onclick = () => askPin(() => { P = {name:null, st:{}, pts:0, ts:Date.now()}; save(true); showPick(); }, "Dann beginnt alles von vorn.");
   drawTrail();
@@ -1016,7 +1025,7 @@ function finishStation(){
   const old = P.st[si]; if(old === undefined || h > old) P.st[si] = h;
   save(true);
   const gain = calcPts() - before, all = doneCount() === NUMST;
-  app.innerHTML = `<div class="st" style="background-image:${bgUrl(s.bg)}"><div class="sthead"><div class="ti">${si + 1}. ${esc(s.n)}</div>${muteBtn()}</div><div class="stbody"><div class="card endc">${im(pick(["santa1","santa3","santa6","santa2"]) + ".webp", "santa-end", "")}<h2>Geschafft! 🎉</h2><div class="stars">${"❤️".repeat(h)}</div>${s.key ? `<p style="color:#1f2340;font-weight:700;margin:.2rem 0">🔑 Dein Schlüssel: <span style="color:#b3122b">${s.key}</span></p>` : ""}<div class="pt">${gain > 0 ? "+" + gain + " Punkte" : "Du hast die Station nochmal geschafft."}</div><div class="giftbox"><div class="rays"></div>${im(`d${giftLevel()}.webp`, "gift g" + giftLevel(), "🎁")}</div><p style="color:#1f2340;font-size:1.2rem;margin:.2rem 0 1rem">Du hast jetzt <b>${P.pts} Punkte</b>.</p><button class="big-btn" id="to">${all && si === NUMST - 1 ? "🏆 Ins Ziel!" : "Weiter ▶"}</button></div></div></div>`;
+  app.innerHTML = `<div class="st" style="background-image:${bgUrl(s.bg)}"><div class="sthead"><div class="ti">${si + 1}. ${esc(s.n)}</div>${muteBtn()}</div><div class="stbody"><div class="card endc">${im(pick(["santa1","santa3","santa6","santa2"]) + ".webp", "santa-end", "")}${im(pick(["deko_rentier","deko_elf","deko_schneemann"]) + ".webp", "dancer", "")}<h2>Geschafft! 🎉</h2><div class="stars">${"❤️".repeat(h)}</div>${s.key ? `<p style="color:#1f2340;font-weight:700;margin:.2rem 0">🔑 Dein Schlüssel: <span style="color:#b3122b">${s.key}</span></p>` : ""}<div class="pt">${gain > 0 ? "+" + gain + " Punkte" : "Du hast die Station nochmal geschafft."}</div><div class="giftbox"><div class="rays"></div>${im(`d${giftLevel()}.webp`, "gift g" + giftLevel(), "🎁")}</div><p style="color:#1f2340;font-size:1.2rem;margin:.2rem 0 1rem">Du hast jetzt <b>${P.pts} Punkte</b>.</p><button class="big-btn" id="to">${all && si === NUMST - 1 ? "🏆 Ins Ziel!" : "Weiter ▶"}</button></div></div></div>`;
   bindCommon(); sfx("win"); confetti();
   $("#to").onclick = () => { if(old === undefined) WALK = si; all && si === NUMST - 1 ? showWin() : showMap(); };
 }
