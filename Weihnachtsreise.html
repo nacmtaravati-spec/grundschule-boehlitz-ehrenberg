@@ -345,6 +345,8 @@ const BP = [ /* [Rest, Buchstabe, Emoji] */
   ["insel","P","🖌️"],["aket","P","📦"],["apier","P","📄"],["lätzchen","P","🍪"],["uppe","P","🪆"],["erlen","P","⚪"],["unsch","P","🍹"],["elzmütze","P","🧢"],
   ["rief","B","✉️"],["aum","B","🌲"],["all","B","⚽"],["är","B","🐻"],["rot","B","🍞"],["uch","B","📖"],["ild","B","🖼️"],["ett","B","🛏️"],["lume","B","🌸"],["onbon","B","🍬"],["irne","B","🍐"],["esuch","B","🚪"],["ackofen","B","🔥"]
 ];
+const OFENW = [["P","inguin","🐧"],["P","izza","🍕"],["P","ilz","🍄"],["P","alme","🌴"],["P","apagei","🦜"],["P","aket","📦"],["P","insel","🖌️"],["P","uppe","🪆"],
+  ["B","är","🐻"],["B","all","⚽"],["B","aum","🌳"],["B","rot","🍞"],["B","uch","📖"],["B","ett","🛏️"],["B","lume","🌸"],["B","irne","🍐"],["B","anane","🍌"],["B","rief","✉️"]];
 const GK = [
   ["eschenk","G","🎁"],["locke","G","🔔"],["las","G","🥛"],["ans","G","🦆"],["old","G","🥇"],["ast","G","🙋"],
   ["erze","K","🕯️"],["ind","K","🧒"],["eks","K","🍪"],["uchen","K","🍰"],["akao","K","☕"],["arte","K","💌"],["atze","K","🐱"],["iste","K","📦"],["amin","K","🔥"],["ugel","K","🎄"],["ranz","K","🌿"]
@@ -511,6 +513,9 @@ const G = {
   whTier(){ return {t:"wh", mode:"market", ico:"🦌", need:5, q:"Auf dem Markt verstecken sich Wörter. Tippe nur die <b>Tiere</b> an!", good:NOM.Tiere, bad:NOM.Dinge.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whDing(){ return {t:"wh", mode:"market", ico:"🎁", need:5, q:"Jetzt suchen wir <b>Dinge</b>! Tippe nur die Dinge an.", good:NOM.Dinge, bad:NOM.Tiere.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whMensch(){ return {t:"wh", mode:"market", ico:"🧑", need:5, q:"Wer ist auf dem Markt? Tippe nur die <b>Menschen</b> an!", good:NOM.Menschen, bad:NOM.Tiere.concat(NOM.Dinge, NOM.Pflanzen), sig:Math.random()}; },
+  laden(){ return {t:"laden", q:"🛷 Belade den <b>Schlitten</b>! Zieh nur die <b>Nomen</b> in den Schlitten.<small>Nomen sind Wörter für Menschen, Tiere, Pflanzen und Dinge.</small>", items:shuffle([].concat(sample(NOUNS_ALL.filter(w => w.length < 11), 6).map(w => ({w, ok:1})), sample(VERBS, 3).map(w => ({w, ok:0})), sample(ADJ, 2).map(w => ({w, ok:0})))), sig:Math.random()}; },
+  ofen(){ return {t:"ofen", q:"👩‍🍳 Wichtel-<b>Bäckerei</b>! Tippe ein Bild an und hör genau hin: <b>B</b> oder <b>P</b>?<small>Zieh das Plätzchen in den richtigen Ofen. Bei P spürst du Luft an der Hand.</small>", items:shuffle(["B","P"].flatMap(l => sample(OFENW.filter(x => x[0] === l), 4).map(([l, rest, e]) => ({l, rest, e})))), sig:Math.random()}; },
+  repa(){ const ws = sample(GK, 8); return {t:"repa", q:"🔧 Wichtel-<b>Werkstatt</b>! In 4 Wörtern ist <b>G</b> oder <b>K</b> falsch. Schau das Bild an und lies das Wort.<small>Tippe nur die <b>falschen</b> Wörter an. Dann repariert sie der Wichtel.</small>", items:shuffle(ws.map(([rest, l, e], i) => ({rest, l, e, bad:i < 4 ? 1 : 0}))), sig:Math.random()}; },
   rad(){ const nouns = shuffle([].concat(...["der","die","das"].map(a => sample(ARTW.filter(x => x[0] === a), 3)))).slice(0, 8); return {t:"rad", q:"🎡 Weihnachts-<b>Glücksrad</b>! Dreh das Rad. Welcher <b>Artikel</b> passt: der, die oder das?", nouns, sig:Math.random()}; },
   rub(){ return {t:"rub", q:"🪟 <b>Eisfenster</b>! Rubble das Eis weg. Ist das Wort ein <b>Nomen</b> oder ein <b>Verb</b>?", items:shuffle([].concat(sample(NOUNS_ALL, 3).map(w => [w, "N"]), sample(VERBS, 3).map(w => [w, "V"]))), sig:Math.random()}; },
   sack(){ const mk = (list, a, b) => list.map(x => ({e:x[2], rest:x[0], c:x[1], a, b})); return {t:"sack", q:"🎅 <b>Nikolaus-Säcke</b>! Zieh das Päckchen in den Sack mit dem richtigen Buchstaben.", items:shuffle([].concat(mk(sample(BP, 4), "B", "P"), mk(sample(GK, 4), "G", "K"))), sig:Math.random()}; },
@@ -601,15 +606,15 @@ const MERK = {
 };
 /* plan: [Erzeuger, ...] wird reihum benutzt; n = Aufgaben (bei 8 als Standard) */
 const ST = [
-  {n:"Das kleine Geschenk",e:"🎁",bg:"c2.webp",plan:["whN", "nomen@fish*3", "ana"],merk:MERK.nomen,hi:"Hallo! Ich bin Wichtel Wuschel. Hier geht es um <b>Nomen</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Das kleine Geschenk",e:"🎁",bg:"c2.webp",plan:["laden", "nomen@fish*3", "ana"],merk:MERK.nomen,hi:"Hallo! Ich bin Wichtel Wuschel. Hier geht es um <b>Nomen</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Schneemann Frosti",e:"⛄",bg:"c1.webp",plan:["verb@snow*3", "whV", "who"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Lebkuchenhaus",e:"🏠",bg:"c2.webp",plan:["artikel@band*3", "memBild", "artikel@chimney*2"],merk:MERK.artikel,hi:"Hier geht es um <b>Artikel</b>: der, die oder das? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Tannenbaum",e:"🎄",bg:"c1.webp",plan:["verbform@tree*3", "wer@dark*2", "rakForm"],merk:MERK.form,hi:"Hier geht es um die richtige <b>Verbform</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Rentier-Stall",e:"🦌",bg:"c2.webp",plan:["memEM", "fabEM", "mehrzahl@maze*2"],merk:MERK.em,hi:"Hier geht es um <b>Einzahl</b> und <b>Mehrzahl</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
-  {n:"Backstube",e:"🍪",bg:"c3.webp",plan:["bp@cookie*3", "whP", "errBPl"],merk:MERK.bp,hi:"Hier geht es um <b>B</b> oder <b>P</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Backstube",e:"🍪",bg:"c3.webp",plan:["bp@cookie*3", "ofen", "errBPl"],merk:MERK.bp,hi:"Hier geht es um <b>B</b> oder <b>P</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Der Schlitten",e:"🛷",bg:"c4.webp",plan:["errG", "markBig", "satzRichtig@post*2"],merk:MERK.gross,hi:"Hier geht es um <b>Großschreibung</b>: Satzanfang und Nomen. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Wichtel-Werkstatt",e:"🔨",bg:"c1.webp",plan:["verbform@race*3", "detektiv", "fabNV"],merk:MERK.form,hi:"Hier geht es um <b>Verbformen</b> und Detektiv-Fälle. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
-  {n:"Zuckerstangen-Tor",e:"🍭",bg:"c3.webp",plan:["gk@maze*3", "whK", "gk@sock*2"],merk:MERK.gk,hi:"Hier geht es um <b>G</b> oder <b>K</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Zuckerstangen-Tor",e:"🍭",bg:"c3.webp",plan:["gk@maze*3", "repa", "gk@sock*2"],merk:MERK.gk,hi:"Hier geht es um <b>G</b> oder <b>K</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Sternen-Hügel",e:"⭐",bg:"c3.webp",plan:["spst@star*3", "rueck@dark*2", "spst@tree*2"],merk:MERK.spst,hi:"Hier geht es um <b>Sp</b> oder <b>St</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Wunschzettel-Post",e:"📮",bg:"c4.webp",plan:["pkt*2", "satzVoll@post*2", "snake"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b> für den Wunschzettel. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Weihnachts-Glocken",e:"🔔",bg:"c4.webp",plan:["markNd", "nomen@bell*3", "catchN"],merk:MERK.nomen,hi:"Hier geht es um <b>Nomen</b> in Texten. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
@@ -1615,6 +1620,27 @@ body:has(.st) .peek{display:none}
 .rk{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:0;font-family:inherit;color:#fff;min-width:130px}
 .rke{font-size:3.6rem;display:inline-block;rotate:-45deg}.rkw{background:#fff;color:#1f2340;border-radius:12px;padding:.4rem .9rem;font-size:1.45rem;font-weight:800;border:4px solid #ffd23f}
 .funke{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none}
+
+.ladsc,.ofsc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem .8rem;border-radius:22px;overflow:hidden;min-height:390px}
+.ladsc{background:linear-gradient(#14205a,#33539a 55%,#eef6ff 56%)}
+.ladw,.blech{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;max-width:860px}
+.lw,.pb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative}
+.lw{background:#fffdf2;color:var(--ink);border:4px solid #e0353b;border-radius:14px;padding:.45rem 1rem;font-weight:700;font-size:1.45rem;box-shadow:0 5px 0 #0003}
+.sel{outline:5px solid #ffd23f;outline-offset:2px}.weg{visibility:hidden}
+.ladsl{background:none;position:relative;display:flex;flex-direction:column;align-items:center;padding:0;min-width:260px}.ladsl img{height:150px;width:auto;pointer-events:none}
+.ladg{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;max-width:430px;min-height:2.2rem}.ladg b{background:#1f7a4d;color:#fff;border-radius:8px;padding:.1rem .5rem;font-size:1.05rem;animation:pop .3s}
+.ladsl.ab{transition:transform 2.2s ease-in;transform:translate(120%,-260px) rotate(-12deg)}
+.ofsc{background:linear-gradient(#7a4a2a,#4b2a16)}
+.blech{background:linear-gradient(#cfd5dd,#9aa3af);border:5px solid #7b8490;border-radius:18px;padding:.7rem}
+.pb{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7d79c,#d9a256 70%,#b47a33);box-shadow:inset 0 -5px 0 #a8692a;font-size:2.7rem;line-height:1;padding:0}
+.hoer{background:#fffdf2;color:var(--ink);border-radius:14px;padding:.3rem 1.3rem;font-size:1.7rem;min-height:2.9rem}.hoer b{color:#e0353b}
+.oefen{display:flex;gap:1.2rem;justify-content:center;width:100%}
+.of{position:relative;flex:1;max-width:330px;min-height:150px;border-radius:26px 26px 10px 10px;background:repeating-linear-gradient(0deg,#a5472f 0 20px,#8f3a25 20px 24px);border:5px solid #5b2314;color:#fff;display:flex;flex-direction:column;align-items:center;padding:.4rem}
+.of>b{font-size:2.9rem;line-height:1.15;text-shadow:0 3px 0 #0006}.glut{font-size:1.9rem;line-height:1.1}.of.heiss .glut{animation:pop .5s}
+.fertig{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:center}.fertig i{font-style:normal;background:#fff3cf;color:var(--ink);border-radius:8px;padding:0 .5rem;font-size:1.05rem;font-weight:700}
+.resc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;padding:1rem;border-radius:22px;background:linear-gradient(#3a5f4a,#20392c)}@media(max-width:640px){.resc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc{background:#fffdf2;color:var(--ink);border:4px solid #d9b36a;border-radius:18px;padding:.7rem .3rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:transform .3s}
+.re{font-size:3rem;line-height:1.15}.rw2{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700}.rw2 b{color:#1a7f3c}.rc.heil{background:#dff7e4;border-color:#1fa84f}.rc.dreh{animation:repdreh .6s}@keyframes repdreh{50%{transform:rotateY(90deg)}}
 </style>
 <script>
 "use strict";
@@ -2304,10 +2330,63 @@ function gFeuer(t, card, done){
   show();
 }
 
-const GNAME = {rad:"🎡 Glücksrad", rub:"🪟 Eisfenster rubbeln", sack:"🎅 Nikolaus-Säcke", zug:"🚂 Weihnachts-Zug", feuer:"🎆 Feuerwerk", pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
+/* ===== Ziehen (oder antippen, dann Ziel antippen) ===== */
+function dragTo(card, sel, targets, onDrop, onPick){
+  let picked = null;
+  const choose = b => { card.querySelectorAll(sel + ".sel").forEach(x => x.classList.remove("sel")); picked = b; if(b) b.classList.add("sel"); };
+  card.querySelectorAll(sel).forEach(b => {
+    let st = null;
+    b.addEventListener("pointerdown", e => { if(S.lock || b.dataset.done) return; st = [e.clientX, e.clientY]; try{ b.setPointerCapture(e.pointerId); }catch(_){} choose(b); if(onPick) onPick(b); });
+    b.addEventListener("pointermove", e => { if(st){ b.style.transform = `translate(${e.clientX - st[0]}px, ${e.clientY - st[1]}px) scale(1.08)`; b.style.zIndex = 20; } });
+    const end = e => { if(!st) return; st = null; b.style.transform = ""; b.style.zIndex = "";
+      if(e.type !== "pointerup") return;
+      const hit = targets.find(x => { const r = x.getBoundingClientRect(); return e.clientX > r.left - 15 && e.clientX < r.right + 15 && e.clientY > r.top - 15 && e.clientY < r.bottom + 15; });
+      if(hit && !S.lock){ choose(null); onDrop(b, hit); } };
+    b.addEventListener("pointerup", end); b.addEventListener("pointercancel", end);
+  });
+  targets.forEach(x => x.addEventListener("click", () => { if(picked && !S.lock && !picked.dataset.done){ const b = picked; choose(null); onDrop(b, x); } }));
+}
+
+function gLaden(t, card, done){
+  const need = t.items.filter(x => x.ok).length;
+  const F = finShell(t, card, `<div class="scene ladsc"><div class="ladw">${t.items.map((x, k) => `<button class="lw" data-k="${k}" data-ok="${x.ok}">${esc(x.w)}</button>`).join("")}</div><button class="ladsl" id="lsl" aria-label="Schlitten"><span class="ladg" id="lg"></span>${im("s07.webp", "", "🛷")}</button></div>`, need);
+  const sl = card.querySelector("#lsl"), lg = card.querySelector("#lg"); let got = 0;
+  dragTo(card, ".lw", [sl], b => {
+    const x = t.items[b.dataset.k];
+    if(!x.ok) return miss(b);
+    b.dataset.done = 1; b.classList.add("weg"); sfx("ok"); speak(x.w); lg.insertAdjacentHTML("beforeend", `<b>${esc(x.w)}</b>`); F.count(++got);
+    if(got === need){ setTimeout(() => sl.classList.add("ab"), 700); F.end(done, 3200); }
+  });
+}
+
+function gOfen(t, card, done){
+  const F = finShell(t, card, `<div class="scene ofsc"><div class="blech">${t.items.map((x, k) => `<button class="pb" data-k="${k}" data-l="${x.l}">${x.e}</button>`).join("")}</div><div class="hoer" id="hw">👂 Tippe ein Bild an!</div><div class="oefen">${["B", "P"].map(l => `<button class="of" data-l="${l}"><b>${l}</b><span class="glut">🔥</span><span class="fertig"></span></button>`).join("")}</div></div>`, t.items.length);
+  const hw = card.querySelector("#hw"); let got = 0;
+  dragTo(card, ".pb", [...card.querySelectorAll(".of")], (b, o) => {
+    const x = t.items[b.dataset.k];
+    if(o.dataset.l !== x.l) return miss(b);
+    b.dataset.done = 1; b.classList.add("weg"); sfx("ok"); hw.innerHTML = `${x.e} <b>${x.l}</b>${x.rest}`; o.querySelector(".fertig").insertAdjacentHTML("beforeend", `<i>${x.l}${x.rest}</i>`);
+    o.classList.remove("heiss"); void o.offsetWidth; o.classList.add("heiss"); F.count(++got); if(got === t.items.length) F.end(done, 2600);
+  }, b => { const x = t.items[b.dataset.k]; hw.innerHTML = `${x.e} <b>_</b>${x.rest}`; speak(x.l + x.rest); });
+}
+
+function gRepa(t, card, done){
+  const need = t.items.filter(x => x.bad).length, wr = x => x.bad ? (x.l === "G" ? "K" : "G") : x.l;
+  const F = finShell(t, card, `<div class="scene resc">${t.items.map((x, k) => `<button class="rc" data-k="${k}" data-ok="${x.bad}"><span class="re">${x.e}</span><span class="rw2">${wr(x)}${x.rest}</span></button>`).join("")}</div>`, need);
+  let got = 0;
+  card.querySelectorAll(".rc").forEach(b => b.onclick = () => {
+    if(S.lock || b.dataset.done) return; const x = t.items[b.dataset.k];
+    if(!x.bad){ praise(`„${x.l}${x.rest}“ ist schon richtig.`); return miss(b); }
+    b.dataset.done = 1; sfx("ok"); b.classList.add("dreh");
+    setTimeout(() => { b.querySelector(".rw2").innerHTML = `<b>${x.l}</b>${x.rest}`; b.classList.add("heil"); speak(x.l + x.rest); }, 300);
+    praise("🔨 Repariert!"); F.count(++got); if(got === need) F.end(done, 2600);
+  });
+}
+
+const GNAME = {laden:"🛷 Schlitten beladen", ofen:"👩‍🍳 Wichtel-Bäckerei", repa:"🔧 Wichtel-Werkstatt", rad:"🎡 Glücksrad", rub:"🪟 Eisfenster rubbeln", sack:"🎅 Nikolaus-Säcke", zug:"🚂 Weihnachts-Zug", feuer:"🎆 Feuerwerk", pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
 const WHNAME = {fall:"🌠 Sternschnuppen", up:"❄️ Schneeballschlacht", market:"🏮 Markt-Suche", "catch":"🛷 Geschenke-Fänger"};
 const gameName = t => t.t === "wh" ? WHNAME[t.mode] : t.t === "m" && t.dark ? "🔦 Text im Dunkeln" : t.lupe ? "🔍 Detektiv-Lupe" : GNAME[t.t] || "Neues Spiel";
-const GAMES = {rad:gRad, rub:gRub, sack:gSack, zug:gZug, feuer:gFeuer, pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
+const GAMES = {laden:gLaden, ofen:gOfen, repa:gRepa, rad:gRad, rub:gRub, sack:gSack, zug:gZug, feuer:gFeuer, pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
 </script>
 </body>
 </html>
