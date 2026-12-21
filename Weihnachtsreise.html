@@ -799,7 +799,7 @@ const veraltet = x => !!x && (x.ts || 0) < Math.max(GRP.reset || 0, todayStr() >
 
 /* ================= Start ================= */
 const ALLOPEN = () => QS.get("test") === PIN;   /* Test-Link: alle Stationen offen */
-const isOpen = () => QS.get("test") === PIN || OPEN_DAYS.includes(todayStr()) || !!CFG().open;
+const isOpen = () => QS.get("test") === PIN || OPEN_DAYS.includes(todayStr()) || todayStr() === "2026-12-21" /* Vorabend */ || !!CFG().open;
 function normGrp(){
   GRP.gruppen = (GRP.gruppen || []).map((g, i) => ({n:g.n || ("Gruppe " + (i + 1)), c:g.c || DEF_PAL[i % DEF_PAL.length].c, k:g.k || "stern"}));
   if(!GRP.gruppen.length) GRP = defaultGroups();
