@@ -352,11 +352,20 @@ const SPST = [
 ];
 /* Wort-Sätze: * = Nomen, # = Verb */
 const TEXTS = [
+  "Lena* und Ben* backen# Plätzchen*. Oma* holt# die Schüssel* aus dem Schrank*. Ben* rührt# den Teig*. Lena* formt# kleine Sterne*. Bald duften# die Plätzchen* in der Küche*. Die Kinder* naschen# ein Plätzchen*.",
+  "Im Wald* liegt# viel Schnee*. Die Kinder* bauen# einen Schneemann*. Mia* rollt# eine große Kugel*. Tim* sucht# eine Karotte* für die Nase*. Der Schneemann* bekommt# eine Mütze* und einen Schal*. Alle Kinder* lachen#.",
+  "Der Weihnachtsmann* wohnt# am Nordpol*. Dort arbeiten# viele Wichtel*. Sie bauen# Spielzeug* und packen# Geschenke*. Die Rentiere* warten# im Stall*. Am Abend* fliegt# der Schlitten* über die Stadt*.",
+  "Wir schmücken# den Tannenbaum*. Papa* bringt# eine Lichterkette*. Mama* holt# rote Kugeln*. Ich setze# den Stern* auf die Spitze*. Die Katze* spielt# mit einer Kugel*. Dann singen# wir ein Lied*.",
+  "Auf dem Markt* duftet# es nach Zimt*. Opa* kauft# heiße Maronen*. Die Kinder* fahren# Karussell*. Ein Mann* verkauft# Kerzen* und Sterne*. Lena* trinkt# einen Kakao*. Die Glocken* läuten# laut.",
+  "Tim* schreibt# einen Wunschzettel*. Er wünscht# sich einen Schlitten*. Seine Schwester* malt# ein Bild* dazu. Mama* bringt# den Brief* zur Post*. Der Postbote* schickt# ihn zum Nordpol*.",
+  "Das Rentier* Rudi* frisst# Heu* im Stall*. Seine Nase* leuchtet# rot. Der Weihnachtsmann* streichelt# sein Fell*. Rudi* zieht# den Schlitten* durch die Nacht*. Die Sterne* funkeln# am Himmel*.",
+  "Am Kamin* hängen# bunte Strümpfe*. Der Nikolaus* füllt# sie mit Nüssen* und Äpfeln*. Die Kinder* schlafen# tief. Am Morgen* finden# sie die Geschenke*. Alle freuen# sich sehr."
+];
+const SHORT = [
   "Der Weihnachtsmann* fährt# mit dem Schlitten*.","Die Wichtel* backen# leckere Plätzchen*.","Oma* singt# ein Lied*.","Im Wald* steht# eine große Tanne*.",
   "Die Kinder* schmücken# den Baum* mit Kugeln*.","Das Rentier* zieht# den Schlitten* durch den Schnee*.","Papa* kauft# ein Geschenk* für Mama*.",
-  "Der Schneemann* trägt# einen roten Schal*.","Die Glocken* läuten# laut.","Wir singen# Lieder* und essen# Kekse*.","Die Kinder* malen# ein Bild* für Opa*.",
-  "Der Engel* leuchtet# hell.","Die Eule* sitzt# auf dem Zweig*.","Mama* backt# Kuchen* und Papa* kocht# Tee*.","Ich wünsche# mir ein Buch*.",
-  "Der Wichtel* tanzt# und singt#.","Der Stern* leuchtet# über dem Haus*.","Wir hängen# Sterne* ans Fenster*."
+  "Der Schneemann* trägt# einen roten Schal*.","Wir singen# Lieder* und essen# Kekse*.","Die Kinder* malen# ein Bild* für Opa*.",
+  "Mama* backt# Kuchen* und Papa* kocht# Tee*.","Der Stern* leuchtet# über dem Haus*.","Wir hängen# Sterne* ans Fenster*.","Der Wichtel* holt# den Sack* mit Geschenken*."
 ];
 const SENT = [
   "Der Weihnachtsmann* bringt die Geschenke*.","Lena* schmückt den Tannenbaum*.","Das Rentier* zieht den Schlitten*.","Wir singen ein Lied*.",
@@ -400,28 +409,21 @@ const ENDS = ["e","st","t","en"], FITS = {e:["ich"], st:["du"], t:["er","ihr"], 
 
 /* Fehlertexte: {falsch|richtig} */
 const ERRG = [
-  "{am|Am} Abend backt Oma {plätzchen|Plätzchen}. {die|Die} Kinder helfen ihr. Der {ofen|Ofen} ist heiß.",
-  "Der {weihnachtsmann|Weihnachtsmann} packt den Sack. {er|Er} bringt viele {geschenke|Geschenke}. Die Rentiere warten schon.",
-  "{wir|Wir} schmücken den {baum|Baum}. Mia hängt rote {kugeln|Kugeln} auf. Papa holt die {lichterkette|Lichterkette}.",
-  "Im Wald liegt viel {schnee|Schnee}. {die|Die} Kinder bauen einen {schneemann|Schneemann}. Er bekommt eine Mütze.",
-  "{tim|Tim} schreibt einen {wunschzettel|Wunschzettel}. Er wünscht sich einen {schlitten|Schlitten}. {dann|Dann} bringt er den Brief zur Post.",
-  "Die {glocken|Glocken} läuten laut. {alle|Alle} Leute gehen auf den {markt|Markt}. Dort gibt es heißen Kakao.",
-  "Am Fenster steht eine {kerze|Kerze}. {sie|Sie} leuchtet hell. Draußen fliegt eine {eule|Eule} vorbei.",
-  "{der|Der} Wichtel arbeitet in der {werkstatt|Werkstatt}. Er baut ein {pferd|Pferd} aus Holz. {es|Es} ist für Lena.",
-  "Lena und {ben|Ben} gehen rodeln. {der|Der} Hügel ist steil. Der {schlitten|Schlitten} ist sehr schnell.",
-  "{im|Im} Stall schläft das {rentier|Rentier}. Es hat eine rote {nase|Nase}. {morgen|Morgen} fliegt es los."
+  "{am|Am} Abend backt Oma {plätzchen|Plätzchen}. {die|Die} Kinder helfen ihr. Ben holt die {schüssel|Schüssel}. Lena rührt den Teig. Bald duftet die ganze {küche|Küche}.",
+  "Im Wald liegt viel {schnee|Schnee}. {die|Die} Kinder bauen einen Schneemann. Mia rollt eine große {kugel|Kugel}. {tim|Tim} sucht eine Karotte. Der Schneemann bekommt einen roten {schal|Schal}.",
+  "Der {weihnachtsmann|Weihnachtsmann} wohnt am Nordpol. {dort|Dort} arbeiten viele Wichtel. Sie bauen {spielzeug|Spielzeug}. Die {rentiere|Rentiere} warten im Stall. {am|Am} Abend fliegt der Schlitten los.",
+  "{wir|Wir} schmücken den Tannenbaum. Papa bringt die {lichterkette|Lichterkette}. Mama holt rote Kugeln. Ich setze den {stern|Stern} auf die Spitze. {dann|Dann} singen wir ein {lied|Lied}.",
+  "Tim schreibt einen {wunschzettel|Wunschzettel}. {er|Er} wünscht sich einen Schlitten. Seine {schwester|Schwester} malt ein Bild dazu. {mama|Mama} bringt den Brief zur {post|Post}.",
+  "Auf dem {markt|Markt} läuten die Glocken. Opa kauft heiße {maronen|Maronen}. {die|Die} Kinder trinken {kakao|Kakao}. Ein Mann verkauft {kerzen|Kerzen} und Sterne.",
+  "{im|Im} Stall schläft das {rentier|Rentier}. Es hat eine rote {nase|Nase}. {der|Der} Weihnachtsmann streichelt sein Fell. {morgen|Morgen} fliegt es durch die {nacht|Nacht}."
 ];
 const ERRBP = [
-  "Oma backt {Blätzchen|Plätzchen}. Sie braucht {Bapier|Papier} für das Blech. Das {Prot|Brot} ist schon fertig.",
-  "Die {Gerze|Kerze} brennt hell. Wir essen {Gekse|Kekse}. Unter dem Baum liegt ein {Keschenk|Geschenk}.",
-  "Wir {schpielen|spielen} im Schnee. Der {Schtern|Stern} leuchtet. Mein {Schtiefel|Stiefel} ist nass.",
-  "Im {Paum|Baum} sitzt ein Vogel. Er frisst eine {Pirne|Birne}. Dann {fliekt|fliegt} er weg.",
-  "Mama kocht {Gakao|Kakao}. Die {Gatze|Katze} schläft am {Gamin|Kamin}.",
-  "Wir basteln {Schpielzeug|Spielzeug}. Opa hat viel {Schpaß|Spaß}. Die {Schtunde|Stunde} vergeht schnell.",
-  "Ich schreibe einen {Prief|Brief}. Ich wünsche mir einen {Pall|Ball} und ein {Puch|Buch}.",
-  "Wir essen {Schpekulatius|Spekulatius}. Er schmeckt {kut|gut}. Dann {schpielen|spielen} wir draußen.",
-  "Ben malt mit dem {Binsel|Pinsel}. Er malt eine {Gugel|Kugel} und einen {Schtern|Stern}.",
-  "Das {Baket|Paket} ist schwer. Darin ist eine {Buppe|Puppe}. Pia {schpringt|springt} vor Freude."
+  "Oma backt {Blätzchen|Plätzchen}. Sie legt {Bapier|Papier} auf das Blech. Ben holt die {Putter|Butter}. Lena {schtreut|streut} Zucker darauf. Bald sind die {Gekse|Kekse} fertig.",
+  "Wir {schpielen|spielen} im Schnee. Ben wirft einen {Schneepall|Schneeball}. Mein {Schtiefel|Stiefel} ist nass. Am Himmel leuchtet ein {Schtern|Stern}. Dann trinken wir {Gakao|Kakao}.",
+  "Ich schreibe einen {Prief|Brief}. Ich wünsche mir einen {Pall|Ball} und ein {Puch|Buch}. Meine Schwester will eine {Buppe|Puppe}. Wir bringen den Brief zur {Bost|Post}.",
+  "Unter dem {Paum|Baum} liegt ein {Baket|Paket}. Darin ist eine {Gugel|Kugel} aus Glas. Die {Gatze|Katze} will damit {schpielen|spielen}.",
+  "Am {Gamin|Kamin} ist es warm. Opa liest ein {Puch|Buch} vor. Wir essen {Schpekulatius|Spekulatius}. Er schmeckt {kut|gut}. Die {Gerze|Kerze} brennt hell.",
+  "Der Wichtel malt mit dem {Binsel|Pinsel}. Er malt ein {Bferd|Pferd} und einen {Schtern|Stern}. Das Bild ist ein {Keschenk|Geschenk} für den Weihnachtsmann. Er hat viel {Schpaß|Spaß}."
 ];
 const parseErr = s => s.split(" ").map(tok => { const m = tok.match(/^\{([^|]+)\|([^}]+)\}(.*)$/); return m ? {w:m[1], r:m[2], p:m[3]} : {w:tok, r:null, p:""}; });
 
@@ -476,8 +478,8 @@ const G = {
     const c = mk((t, i) => (t.c === "N" && i > 0 ? t.w.charAt(0).toLowerCase() + t.w.slice(1) : t.w) + t.p);
     return mkC("Wie ist der Satz <b>richtig</b> geschrieben?", right, sample([a, b, c].filter(x => x !== right), 2), {small:true, say:"Wie ist der Satz richtig geschrieben?"}); },
   satzVoll(){ const s = pick(SATZV); return mkC("Welcher Satz ist <b>vollständig</b>?", s[0], [s[1], s[2]], {small:true, say:"Welcher Satz ist vollständig?"}); },
-  markN(){ return {t:"m", kind:"N", q:"Lies den Text. Tippe alle <b>Nomen</b> an. <span class='sym'>▲</span><small>Nomen sind Wörter für Menschen, Tiere, Pflanzen und Dinge.</small>", words:parseTok(sample(TEXTS, 2).join(" "))}; },
-  markV(){ return {t:"m", kind:"V", q:"Lies den Text. Tippe alle <b>Verben</b> an. <span class='sym' style='color:#e5243b'>●</span><small>Verben sagen, was jemand tut.</small>", words:parseTok(sample(TEXTS, 2).join(" "))}; },
+  markN(){ return {t:"m", kind:"N", q:"Lies den Text. Tippe alle <b>Nomen</b> an. <span class='sym'>▲</span><small>Nomen sind Wörter für Menschen, Tiere, Pflanzen und Dinge.</small>", words:parseTok(pick(TEXTS))}; },
+  markV(){ return {t:"m", kind:"V", q:"Lies den Text. Tippe alle <b>Verben</b> an. <span class='sym' style='color:#e5243b'>●</span><small>Verben sagen, was jemand tut.</small>", words:parseTok(pick(TEXTS))}; },
   code(){ const [w, emo] = pick(CODEW), letters = [...new Set(w)];
     const dec = sample("ABDFGHILMOPRTU".split("").filter(c => !letters.includes(c)), 2), syms = sample(SYMS, letters.length + 2);
     const legend = letters.concat(dec).map((l, i) => [syms[i], l]);
@@ -498,7 +500,7 @@ const G = {
   markBig(){ const w = parseTok(pick(SENT)); w.forEach((t, i) => { t.c = (i === 0 || t.c === "N") ? "B" : ""; t.low = true; });
     return {t:"m", kind:"B", q:"Tippe alle Wörter, die man <b>groß</b> schreibt.<small>Das erste Wort im Satz und alle Nomen.</small>", words:w}; },
   snake(){ const s = pick(SENT.concat(["Wir backen Kekse und singen Lieder.","Die Kerze brennt im Fenster.","Der Weihnachtsmann hat viele Geschenke.","Das Kind schreibt einen Wunschzettel."])).replace(/[*#]/g, "");
-    const words = s.replace(/[.!?]$/, "").split(" "); return {t:"s", words, text:s}; },
+    const words = s.replace(/[.!?]$/, "").split(" "); return {t:"sn", words, text:s, sig:s}; },
   fix(){ const f = pick(FIX); return {t:"f", words:f[0], i:f[1], opts:shuffle([f[2], f[3], f[4]]), right:f[2]}; },
   /* Mini-Spiele mit vielen Zielen */
   whN(){ return {t:"wh", mode:"fall", ico:"⭐", need:5, q:"Sternschnuppen! Tippe nur die Sterne mit <b>Nomen</b> an.<small>Nomen sind Wörter für Menschen, Tiere, Pflanzen und Dinge.</small>", good:NOUNS_ALL, bad:VERBS.concat(ADJ), sig:Math.random()}; },
@@ -506,9 +508,43 @@ const G = {
   whTier(){ return {t:"wh", mode:"market", ico:"🦌", need:5, q:"Auf dem Markt verstecken sich Wörter. Tippe nur die <b>Tiere</b> an!", good:NOM.Tiere, bad:NOM.Dinge.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whDing(){ return {t:"wh", mode:"market", ico:"🎁", need:5, q:"Jetzt suchen wir <b>Dinge</b>! Tippe nur die Dinge an.", good:NOM.Dinge, bad:NOM.Tiere.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whMensch(){ return {t:"wh", mode:"market", ico:"🧑", need:5, q:"Wer ist auf dem Markt? Tippe nur die <b>Menschen</b> an!", good:NOM.Menschen, bad:NOM.Tiere.concat(NOM.Dinge, NOM.Pflanzen), sig:Math.random()}; },
+  memBild(){ return {t:"mem", q:"🍪 Bilder-Memory: Finde das <b>Bild</b> und das passende <b>Nomen</b> mit Artikel!", say:"Finde immer das Bild und das passende Nomen.", pairs:sample(BILD, 6).map(([e, w]) => [e, w]), sig:Math.random()}; },
+  whP(){ return {t:"wh", mode:"fall", ico:"🍪", need:5, q:"Sternschnuppen! Tippe nur die Wörter mit <b>P</b> am Anfang an.<small>Sprich leise mit: Bei P spürst du Luft an der Hand.</small>", good:BP.filter(x => x[1] === "P").map(x => "P" + x[0]), bad:BP.filter(x => x[1] === "B").map(x => "B" + x[0]), sig:Math.random()}; },
+  whK(){ return {t:"wh", mode:"up", ico:"🍭", need:5, q:"Die Wichtel verstecken sich! Triff nur die Wörter mit <b>K</b> am Anfang.", good:GK.filter(x => x[1] === "K").map(x => "K" + x[0]), bad:GK.filter(x => x[1] === "G").map(x => "G" + x[0]), sig:Math.random()}; },
+  whSt(){ return {t:"wh", mode:"fall", ico:"⭐", need:5, q:"Sternschnuppen! Tippe nur die Wörter mit <b>St</b> am Anfang an.", good:SPST.filter(x => x[1] === "St").map(x => "St" + x[0]), bad:SPST.filter(x => x[1] === "Sp").map(x => "Sp" + x[0]), sig:Math.random()}; },
+  catchN(){ return {t:"wh", mode:"catch", ico:"🎁", need:5, q:"🛷 Geschenke-Fänger! Fang mit dem Schlitten nur die <b>Nomen</b>.<small>Zieh den Schlitten mit dem Finger hin und her.</small>", good:NOUNS_ALL, bad:VERBS.concat(ADJ), sig:Math.random()}; },
+  catchV(){ return {t:"wh", mode:"catch", ico:"🎁", need:5, q:"🛷 Geschenke-Fänger! Fang mit dem Schlitten nur die <b>Verben</b>.<small>Zieh den Schlitten mit dem Finger hin und her.</small>", good:VERBS, bad:ADJ.concat(sample(NOUNS_ALL, 10)), sig:Math.random()}; },
+  markNd(){ return Object.assign(G.markN(), {dark:1, q:"🔦 Der Text liegt im Dunkeln! Leuchte mit dem Finger und tippe alle <b>Nomen</b> an. <span class='sym'>▲</span>"}); },
+  markVd(){ return Object.assign(G.markV(), {dark:1, q:"🕯️ Nur die Kerze macht Licht! Leuchte mit dem Finger und tippe alle <b>Verben</b> an. <span class='sym' style='color:#e5243b'>●</span>"}); },
+  ana(){ const [w, e] = pick(ANA); return {t:"ana", word:w, emo:e, sig:w}; },
+  lock(){ const ss = sample(SHORT, 3).map(parseTok), kinds = shuffle(["N", "V", "N"]);
+    return {t:"lock", rows:ss.map((tk, i) => ({text:tk.map(x => x.w + x.p).join(" "), kind:kinds[i], n:tk.filter(x => x.c === kinds[i]).length})), sig:Math.random()}; },
+  who(){ const vs = shuffle(VERBS), v1 = vs[0], v2 = vs.find(v => v[0] !== v1[0]) || vs[1];
+    const n1 = shuffle(NOUNS_ALL).find(n => n[0].toLowerCase() === v1[0]) || pick(NOUNS_ALL), n2 = pick(NOUNS_ALL.filter(n => n !== n1));
+    const items = shuffle([{w:v1, thief:true}, {w:v2}, {w:n1}, {w:n2}]), names = sample(DNAMES, 4);
+    return {t:"who", items:items.map((x, i) => Object.assign(x, {name:names[i], img:"wichtel" + (i + 1 + rnd(2)) + ".webp"})), letter:v1[0].toUpperCase(), sig:v1}; },
+  fabNV(){ const items = shuffle(sample(NOUNS_ALL, 4).map(w => ({w, c:"N"})).concat(sample(VERBS, 4).map(w => ({w, c:"V"}))));
+    return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert Wörter! Ist es ein <b>Nomen</b> oder ein <b>Verb</b>?", cats:[{k:"N", lab:"Nomen ▲"}, {k:"V", lab:"Verben ●"}], items, sig:Math.random()}; },
+  fabArt(){ return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> packt Geschenke! Welcher <b>Artikel</b> passt?", cats:[{k:"der", lab:"der"}, {k:"die", lab:"die"}, {k:"das", lab:"das"}], items:sample(ARTW, 8).map(([a, w]) => ({w, c:a})), sig:Math.random()}; },
+  fabEM(){ return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert: <b>Einzahl</b> oder <b>Mehrzahl</b>?", cats:[{k:"E", lab:"Einzahl 1"}, {k:"M", lab:"Mehrzahl 🎁🎁"}], items:sample(PL, 8).map(p => Math.random() < .5 ? {w:p[0] + " " + p[1], c:"E"} : {w:"die " + p[2], c:"M"}), sig:Math.random()}; },
+  fabNom4(){ const cats = Object.keys(NOM); return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert Nomen: Mensch, Tier, Pflanze oder Ding?", cats:cats.map(k => ({k, lab:k})), items:shuffle([].concat(...cats.map(k => sample(NOM[k], 2).map(w => ({w, c:k}))))), sig:Math.random()}; },
+  fabBP(){ return {t:"fab", q:"🏭 Die <b>Plätzchen-Fabrik</b>! Welcher Buchstabe fehlt: <b>B</b> oder <b>P</b>?", cats:[{k:"B", lab:"B"}, {k:"P", lab:"P"}], items:sample(BP, 8).map(x => ({w:x[2] + " _" + x[0], c:x[1]})), sig:Math.random()}; },
+  fabGK(){ return {t:"fab", q:"🏭 Die <b>Zuckerstangen-Fabrik</b>! Welcher Buchstabe fehlt: <b>G</b> oder <b>K</b>?", cats:[{k:"G", lab:"G"}, {k:"K", lab:"K"}], items:sample(GK, 8).map(x => ({w:x[2] + " _" + x[0], c:x[1]})), sig:Math.random()}; },
+  fabSpSt(){ return {t:"fab", q:"🏭 Die <b>Sternen-Fabrik</b>! <b>Sp</b> oder <b>St</b>?", cats:[{k:"Sp", lab:"Sp"}, {k:"St", lab:"St"}], items:sample(SPST, 8).map(x => ({w:x[2] + " __" + x[0], c:x[1]})), sig:Math.random()}; },
+  rakV(){ return {t:"rak", rounds:Array.from({length:5}, () => G.verb()), sig:Math.random()}; },
+  rakN(){ return {t:"rak", rounds:Array.from({length:5}, () => G.nomen()), sig:Math.random()}; },
+  rakForm(){ return {t:"rak", rounds:Array.from({length:5}, () => G.verbform()), sig:Math.random()}; },
+  rakMZ(){ return {t:"rak", rounds:Array.from({length:5}, () => G.mehrzahl()), sig:Math.random()}; },
+  rakArt(){ return {t:"rak", rounds:Array.from({length:5}, () => G.artikelEin()), sig:Math.random()}; },
+  errGl(){ return Object.assign(G.errG(), {lupe:1, q:"🔍 Detektiv-Wichtel sucht <b>Fehler</b>! Schieb die Lupe über den Text. Tippe die Wörter an, die <b>falsch klein</b> geschrieben sind."}); },
+  errBPl(){ return Object.assign(G.errBP(), {lupe:1, q:"🔍 Detektiv-Wichtel sucht <b>Fehler</b>! Schieb die Lupe über den Brief: B/P, G/K oder Sp/St falsch?"}); },
+  markVl(){ return Object.assign(G.markV(), {lupe:1, q:"🔍 Detektiv-Wichtel sucht <b>Verben</b>! Schieb die Lupe über den Text und tippe alle Verben an. <span class='sym' style='color:#e5243b'>●</span>"}); },
+  markNl(){ return Object.assign(G.markN(), {lupe:1, q:"🔍 Detektiv-Wichtel sucht <b>Nomen</b>! Schieb die Lupe über den Text und tippe alle Nomen an. <span class='sym'>▲</span>"}); },
   memEM(){ return {t:"mem", q:"🍪 Plätzchen-Memory: Finde die Paare! <b>Einzahl</b> und <b>Mehrzahl</b> gehören zusammen.", pairs:sample(PL, 6).map(p => [p[0] + " " + p[1], "die " + p[2]]), sig:Math.random()}; },
   bau(){ const s = pick(BAU); return {t:"bau", toks:s.replace(/\.$/, "").split(" ").concat(["."]), sig:s}; }
 };
+const BILD = [["🕯️","die Kerze"],["⭐","der Stern"],["🎁","das Geschenk"],["🦌","das Rentier"],["⛄","der Schneemann"],["🔔","die Glocke"],["🧦","der Strumpf"],["🍪","der Keks"],["🎄","der Tannenbaum"],["🛷","der Schlitten"],["🧣","der Schal"],["🧤","der Handschuh"],["🍎","der Apfel"],["🐻","der Bär"],["🎅","der Weihnachtsmann"],["👼","der Engel"],["🐑","das Schaf"],["🦉","die Eule"],["🐭","die Maus"],["🥜","die Nuss"]];
+const ANA = [["KERZE","🕯️"],["STERN","⭐"],["GLOCKE","🔔"],["SCHLITTEN","🛷"],["GESCHENK","🎁"],["RENTIER","🦌"],["ENGEL","👼"],["KEKS","🍪"],["SCHAL","🧣"],["TANNE","🎄"],["NUSS","🥜"],["APFEL","🍎"],["WICHTEL","🧝"],["SCHNEE","❄️"],["KUGEL","🔴"],["STIEFEL","🥾"]];
 const BAU = ["Der Weihnachtsmann bringt viele Geschenke.","Das Rentier zieht den Schlitten.","Oma backt leckere Plätzchen.","Wir schmücken den Tannenbaum.","Die Kerze brennt hell.",
   "Der Schneemann trägt eine Mütze.","Ich wünsche mir einen Schlitten.","Die Wichtel packen Geschenke ein.","Die Kinder singen ein Lied.","Papa kauft eine Lichterkette.","Der Stern leuchtet am Himmel.","Ich male ein Bild für Mama."];
 /* Lücken-Geschichten: {richtig|falsch|falsch} */
@@ -553,31 +589,31 @@ const MERK = {
 };
 /* plan: [Erzeuger, ...] wird reihum benutzt; n = Aufgaben (bei 8 als Standard) */
 const ST = [
-  {n:"Das kleine Geschenk",e:"🎁",bg:"c2.webp",n0:3,fix:1,plan:["whN"],merk:MERK.nomen,hi:"Hallo! Ich bin Wichtel Wuschel. Heute Nacht fallen <b>Sternschnuppen</b>! Auf manchen stehen <b>Nomen</b>. Fang sie schnell!"},
-  {n:"Schneemann Frosti",e:"⛄",bg:"c1.webp",n0:8,skin:"snow",plan:["verb"],merk:MERK.verb,hi:"Brrr! Frosti ist noch gar nicht fertig. Jede richtige Schneekugel mit einem <b>Verb</b> baut ihn weiter. Bau Frosti!"},
-  {n:"Lebkuchenhaus",e:"🏠",bg:"c2.webp",n0:8,skin:"band",plan:["artikel"],merk:MERK.artikel,hi:"Im Lebkuchenhaus fahren Geschenke auf dem <b>Förderband</b>! Wirf jedes Geschenk in den Sack mit dem richtigen <b>Artikel</b>: der, die oder das."},
-  {n:"Tannenbaum",e:"🎄",bg:"c1.webp",n0:8,skin:"tree",plan:["verbform"],merk:MERK.form,hi:"Der Tannenbaum ist noch leer! Häng die Kugel mit der richtigen <b>Verbform</b> auf. Am Ende glitzert der ganze Baum."},
-  {n:"Rentier-Stall",e:"🦌",bg:"c2.webp",n0:3,fix:1,plan:["memEM"],merk:MERK.em,hi:"Die Rentiere spielen <b>Plätzchen-Memory</b>! Finde immer die <b>Einzahl</b> und die passende <b>Mehrzahl</b>."},
-  {n:"Backstube",e:"🍪",bg:"c3.webp",n0:8,skin:"cookie",plan:["bp"],merk:MERK.bp,hi:"Die Plätzchen sind fertig! Auf jedem steht ein Buchstabe. Tippe das Plätzchen mit dem richtigen Buchstaben: <b>B</b> oder <b>P</b>?"},
-  {n:"Der Schlitten",e:"🛷",bg:"c4.webp",n0:4,plan:["errG","markBig"],merk:MERK.gross,hi:"Der Schlitten ist beladen – aber in den Briefen sind Fehler! Lies die Texte. Welche Wörter schreibt man <b>groß</b>?"},
-  {n:"Wichtel-Werkstatt",e:"🔨",bg:"c1.webp",n0:8,skin:"dark",plan:["wer","verbform","detektiv","verbform"],merk:MERK.form,hi:"Oh nein, in der Werkstatt ist das <b>Licht</b> aus! Nimm die Taschenlampe 🔦 und such die richtige <b>Verbform</b>. Und hilf mir als <b>Detektiv</b>!"},
-  {n:"Zuckerstangen-Tor",e:"🍭",bg:"c3.webp",n0:8,skin:"maze",plan:["gk"],merk:MERK.gk,hi:"Hinter dem Tor ist ein <b>Zuckerstangen-Labyrinth</b>. Nur das richtige Schild zeigt den Weg: <b>G</b> oder <b>K</b>?"},
-  {n:"Sternen-Hügel",e:"⭐",bg:"c3.webp",n0:8,skin:"star",plan:["spst"],merk:MERK.spst,hi:"Am Himmel funkeln die Sterne! Tippe den Stern, der ins Wort passt: <b>Sp</b> oder <b>St</b>?"},
-  {n:"Wunschzettel-Post",e:"📮",bg:"c4.webp",n0:6,plan:["bau","satzVoll@post"],merk:MERK.satz,hi:"Die Post für den Weihnachtsmann! <b>Bau die Sätze</b> für den Wunschzettel und steck nur den <b>vollständigen</b> Brief in den Briefkasten."},
-  {n:"Weihnachts-Glocken",e:"🔔",bg:"c4.webp",n0:4,plan:["markN"],merk:MERK.nomen,hi:"Bimmel, bimmel! Lies die Weihnachts-Texte und tippe alle <b>Nomen</b> an. ▲"},
-  {n:"Adventskranz",e:"🕯️",bg:"c4.webp",n0:4,plan:["markV"],merk:MERK.verb,hi:"Vier Kerzen brennen. Lies die Texte und tippe alle <b>Verben</b> an. ●"},
-  {n:"Weihnachtsmarkt",e:"🏮",bg:"c2.webp",n0:3,fix:1,plan:["whTier","whDing","whMensch"],merk:MERK.nomen,hi:"Auf dem Weihnachtsmarkt schauen Wörter aus den Buden! Sei schnell: Finde <b>Tiere</b>, <b>Dinge</b> und <b>Menschen</b>."},
-  {n:"Eisteich",e:"⛸️",bg:"c5.webp",n0:6,plan:["mehrzahl@fish","snake","mehrzahl@fish"],merk:MERK.em,hi:"Am Eisteich wird <b>geangelt</b>! Fang den Fisch mit der richtigen <b>Mehrzahl</b>. Und auf dem Eis sind Wörter zusammengerutscht!"},
-  {n:"Nikolaus-Stiefel",e:"🧦",bg:"c2.webp",n0:8,skin:"chimney",plan:["artikelEin","artikel"],merk:MERK.artikel,hi:"Der Schlitten fliegt über die Dächer! Lass das Geschenk in den richtigen <b>Schornstein</b> fallen: ein oder eine? der, die oder das?"},
-  {n:"Mistel-Brücke",e:"🌉",bg:"c2.webp",n0:8,skin:"bridge",plan:["em1","mehrzahl"],merk:MERK.em,hi:"Die Brücke über den Fluss ist kaputt! Jede richtige Antwort ist ein neues <b>Brett</b>. Bau die Brücke!"},
-  {n:"Sternen-Fernrohr",e:"🔭",bg:"c5.webp",n0:4,fix:1,plan:["code","R1","code","R2"],merk:MERK.raetsel,hi:"Durch das Fernrohr sehe ich geheime Zeichen! Knacke den <b>Bildercode</b> und finde die <b>Lösungswörter</b>."},
-  {n:"Plätzchen-Tisch",e:"🥣",bg:"c3.webp",n0:8,skin:"cal",plan:["bp","gk"],merk:MERK.bp,hi:"Hier hängt ein großer <b>Adventskalender</b>! Bei jeder richtigen Antwort gehen Türchen auf. B oder P? G oder K?"},
-  {n:"Rodel-Hügel",e:"🛝",bg:"c1.webp",n0:3,fix:1,plan:["whV"],merk:MERK.verb,hi:"<b>Schneeballschlacht</b> am Rodel-Hügel! Wirf nur auf die <b>Verben</b>. Achtung, die Wörter verstecken sich schnell!"},
-  {n:"Gemütlicher Kamin",e:"🔥",bg:"c4.webp",n0:6,plan:["errBP","fix"],merk:MERK.fehler,hi:"Am Kamin liegen Briefe mit Fehlern: B oder P? G oder K? Sp oder St? Lies genau und finde die Fehler!"},
-  {n:"Hütte mit Stern",e:"🛖",bg:"c5.webp",n0:4,fix:1,plan:["detektiv","R4","werbinich@dark","code"],merk:MERK.raetsel,hi:"Über der Hütte leuchtet ein Stern. Hier wohnen die Wichtel-Detektive! Löse ihre Rätsel."},
-  {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",n0:8,skin:"race",plan:["satzRichtig","satzVoll"],merk:MERK.satz,hi:"Auf die Plätze, fertig, los! Renn gegen <b>Rudi Rentier</b>. Jeder richtig geschriebene <b>Satz</b> bringt dich nach vorn!"},
-  {n:"Nordpol-Tor",e:"🧊",bg:"c5.webp",n0:9,fix:1,story:"N",plan:["snake"],merk:MERK.form,hi:"Am Nordpol-Tor liegt ein Buch mit einer <b>Geschichte</b>. Aber es fehlen Wörter! Setz die richtigen <b>Verbformen</b> ein."},
-  {n:"Weihnachts-Geschenkeberg",e:"🎅",bg:"c5.webp",n0:10,fix:1,plan:["code","whN","artikel@band","mehrzahl@fish","verbform@tree","gk@cookie","detektiv","em1@chimney","spst@maze","bau"],merk:MERK.raetsel,hi:"Du hast es fast geschafft! Hier liegt der große Geschenkeberg. Zeig noch einmal alles, was du kannst – mit allen Spielen!",final:true}
+  {n:"Das kleine Geschenk",e:"🎁",bg:"c2.webp",plan:["whN", "nomen@tree*3", "fabNV", "ana", "catchN"],merk:MERK.nomen,hi:"Hallo! Ich bin Wichtel Wuschel. Hier geht es um <b>Nomen</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Schneemann Frosti",e:"⛄",bg:"c1.webp",plan:["verb@snow*3", "rakV", "verb@dark*2", "who", "whV"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Lebkuchenhaus",e:"🏠",bg:"c2.webp",plan:["fabArt", "memBild", "artikel@dark*2", "ana", "artikel@chimney*2"],merk:MERK.artikel,hi:"Hier geht es um <b>Artikel</b>: der, die oder das? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Tannenbaum",e:"🎄",bg:"c1.webp",plan:["verbform@tree*3", "wer@dark*2", "rakForm", "wer@chimney*2"],merk:MERK.form,hi:"Hier geht es um die richtige <b>Verbform</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Rentier-Stall",e:"🦌",bg:"c2.webp",plan:["memEM", "fabEM", "mehrzahl@tree*3", "ana", "rakMZ"],merk:MERK.em,hi:"Hier geht es um <b>Einzahl</b> und <b>Mehrzahl</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Backstube",e:"🍪",bg:"c3.webp",plan:["bp@cookie*3", "fabBP", "bp@dark*2", "whP", "ana"],merk:MERK.bp,hi:"Hier geht es um <b>B</b> oder <b>P</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Der Schlitten",e:"🛷",bg:"c4.webp",plan:["errGl", "markBig", "satzRichtig@post*2", "lock"],merk:MERK.gross,hi:"Hier geht es um <b>Großschreibung</b>: Satzanfang und Nomen. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Wichtel-Werkstatt",e:"🔨",bg:"c1.webp",plan:["wer@dark*2", "detektiv", "fabNV", "who", "verbform@race*3"],merk:MERK.form,hi:"Hier geht es um <b>Verbformen</b> und Detektiv-Fälle. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Zuckerstangen-Tor",e:"🍭",bg:"c3.webp",plan:["gk@maze*3", "fabGK", "gk@dark*2", "whK", "ana"],merk:MERK.gk,hi:"Hier geht es um <b>G</b> oder <b>K</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Sternen-Hügel",e:"⭐",bg:"c3.webp",plan:["spst@star*3", "fabSpSt", "spst@tree*2", "rueck@dark*2", "whSt"],merk:MERK.spst,hi:"Hier geht es um <b>Sp</b> oder <b>St</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Wunschzettel-Post",e:"📮",bg:"c4.webp",plan:["bau*3", "satzVoll@post*2", "snake*2", "lock"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b> für den Wunschzettel. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Weihnachts-Glocken",e:"🔔",bg:"c4.webp",plan:["markNd", "memBild", "fabNom4", "lock", "catchN"],merk:MERK.nomen,hi:"Hier geht es um <b>Nomen</b> in Texten. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Adventskranz",e:"🕯️",bg:"c4.webp",plan:["markVd", "verb@tree*3", "rakV", "who", "catchV"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b> in Texten. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Weihnachtsmarkt",e:"🏮",bg:"c2.webp",plan:["whTier", "fabNom4", "werbinich@dark*2", "who", "memBild"],merk:MERK.nomen,hi:"Hier geht es um <b>Nomen</b> auf dem Markt. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Eisteich",e:"⛸️",bg:"c5.webp",plan:["mehrzahl@fish*3", "snake*2", "fabEM", "memEM"],merk:MERK.em,hi:"Hier geht es um <b>Mehrzahl</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Nikolaus-Stiefel",e:"🧦",bg:"c2.webp",plan:["artikelEin@chimney*3", "artikel@tree*2", "rakArt", "memBild"],merk:MERK.artikel,hi:"Hier geht es um <b>ein</b>/<b>eine</b> und <b>der</b>/<b>die</b>/<b>das</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Mistel-Brücke",e:"🌉",bg:"c2.webp",plan:["em1|mehrzahl@bridge*4", "memEM", "mehrzahl@dark*2", "ana"],merk:MERK.em,hi:"Hier geht es um <b>Einzahl</b> und <b>Mehrzahl</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Sternen-Fernrohr",e:"🔭",bg:"c5.webp",fix:1,plan:["code", "R1", "detektiv", "lock"],merk:MERK.raetsel,hi:"Hier geht es um <b>Geheimcodes</b> und Rätsel. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Plätzchen-Tisch",e:"🥣",bg:"c3.webp",plan:["bp|gk@cal*4", "fabBP", "whP", "ana"],merk:MERK.bp,hi:"Hier geht es um <b>B/P</b> und <b>G/K</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Rodel-Hügel",e:"🛝",bg:"c1.webp",plan:["whV", "verbform@race*3", "rakV", "catchV", "who"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Gemütlicher Kamin",e:"🔥",bg:"c4.webp",plan:["errBPl", "fix*2", "fabGK", "spst@maze*2"],merk:MERK.fehler,hi:"Hier geht es um <b>Fehler finden</b>: B/P, G/K, Sp/St. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Hütte mit Stern",e:"🛖",bg:"c5.webp",fix:1,plan:["detektiv", "who", "R4", "werbinich@dark*2", "code", "lock"],merk:MERK.raetsel,hi:"Hier geht es um <b>Detektiv-Rätsel</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",plan:["satzRichtig|satzVoll@race*4", "bau*2", "snake", "markVl"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Nordpol-Tor",e:"🧊",bg:"c5.webp",fix:1,story:"N",plan:["markNl", "bau"],merk:MERK.form,hi:"Am Nordpol-Tor liegt ein Buch mit einer <b>Geschichte</b>. Aber es fehlen Wörter! Setz die richtigen <b>Verbformen</b> ein."},
+  {n:"Weihnachts-Geschenkeberg",e:"🎅",bg:"c5.webp",fix:1,plan:["code", "whN", "fabArt", "mehrzahl@fish", "verbform@tree", "gk@dark", "detektiv", "who", "rakV", "em1@chimney", "spst@maze", "bau", "lock"],merk:MERK.raetsel,hi:"Du hast es fast geschafft! Der große Geschenkeberg: Hier geht es um <b>alles</b>, was du gelernt hast. Zeig, was du kannst!",final:true}
 ];
 const RID = {
   R1:()=>riddle("STERN", ["nomen","verb","artikel","sortNomen","mehrzahl"]),
@@ -589,23 +625,25 @@ const RID = {
 const KEYS = ["GESCHENK", "SCHNEE", "LEBKUCHEN", "KUGEL", "RENTIER", "KEKSE", "SCHLITTEN", "WICHTEL", "ZUCKER", "STERN", "BRIEF", "GLOCKE", "KERZE", "MARKT", "SCHAL", "STIEFEL", "MISTEL", "FERNROHR", "TEIG", "RODELN", "FEUER", "DETEKTIV", "RENNEN", "NORDPOL", "FROHE WEIHNACHTEN"];
 ST.forEach((s, i) => s.key = KEYS[i]);
 function makeTask(entry, s){
-  const [key, skin] = entry.split("@");
+  const [keys, skin] = entry.split("@"), key = pick(keys.split("|"));
   const t = RID[key] ? RID[key]() : G[key]();
   if(t.t === "c" && (skin || s.skin)) t.t = skin || s.skin;
   return t;
 }
+/* plan: "Erzeuger@Spiel*Runden" – jeder Eintrag ist EIN Spiel (mit Runden), kein Spiel doppelt pro Station */
 function buildTasks(si){
-  const s = ST[si];
-  if(s.story) return storyTasks(s.story).concat(s.plan.map(e => makeTask(e, s)));
-  const k = CFG().aufgaben / 8, fixed = s.fix || s.final || s.plan.some(x => RID[x]), n = fixed ? s.n0 : Math.max(2, Math.round(s.n0 * k));
-  const out = [], seen = new Set();
-  let guard = 0;
-  while(out.length < n && guard++ < 400){
-    const t = makeTask(s.plan[out.length % s.plan.length], s);
-    const sig = JSON.stringify(t.q || t.words || t.word || t.sig) + (t.opts ? t.opts.map(o => o.h).sort().join() : "");
-    if(seen.has(sig) && guard < 300) continue;
-    seen.add(sig); out.push(t);
-  }
+  const s = ST[si], k = CFG().aufgaben / 8, out = [];
+  if(s.story) out.push(...storyTasks(s.story).map(t => Object.assign(t, {g:-1})));
+  s.plan.forEach((entry, g) => {
+    const m = entry.match(/^(.*)\*(\d+)$/), e = m ? m[1] : entry, c = m ? +m[2] : 1;
+    const cnt = s.fix || s.final || c === 1 ? c : Math.max(1, Math.round(c * k));
+    const seen = new Set(); let guard = 0;
+    for(let r = 0; r < cnt && guard++ < 60;){
+      const t = makeTask(e, s), sig = JSON.stringify(t.q || t.words || t.word || t.sig) + (t.opts ? t.opts.map(o => o.h).sort().join() : "");
+      if(seen.has(sig) && guard < 50) continue;
+      seen.add(sig); t.g = g; out.push(t); r++;
+    }
+  });
   return out;
 }
 
@@ -724,6 +762,7 @@ async function loadP(){
 }
 
 /* ================= Start ================= */
+const ALLOPEN = () => QS.get("test") === PIN;   /* Test-Link: alle Stationen offen */
 const isOpen = () => QS.get("test") === PIN || OPEN_DAYS.includes(todayStr()) || !!CFG().open;
 function normGrp(){
   GRP.gruppen = (GRP.gruppen || []).map((g, i) => ({n:g.n || ("Gruppe " + (i + 1)), c:g.c || DEF_PAL[i % DEF_PAL.length].c, k:g.k || "stern"}));
@@ -794,7 +833,7 @@ function drawTrail(){
   for(let i = 1; i < NUMST; i++){ all += seg(pts[i - 1], pts[i]); if(i <= Math.min(cur, NUMST - 1)) dn += seg(pts[i - 1], pts[i]); }
   let html = `<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}"><path d="${all}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="9" stroke-dasharray="2 16" stroke-linecap="round"/>${cur > 0 ? `<path d="${dn}" fill="none" stroke="#ffd23f" stroke-width="10" stroke-dasharray="2 16" stroke-linecap="round"/>` : ""}</svg>`;
   ST.forEach((s, i) => {
-    const p = pts[i], d = P.st[i], isDone = d !== undefined, isCur = i === cur, lock = i > cur;
+    const p = pts[i], d = P.st[i], isDone = d !== undefined, isCur = i === cur, lock = !ALLOPEN() && i > cur;
     html += `<button class="node ${isDone ? "done" : ""} ${isCur ? "cur" : ""} ${lock ? "lock" : ""}" style="left:${p.x}px;top:${p.y}px" data-i="${i}" aria-label="Station ${i + 1}: ${esc(s.n)}"><span class="ring">${im(`s${pad(i)}.webp`, "", s.e)}${lock ? '<span class="lk">🔒</span>' : ""}</span><span class="no">${i + 1}</span>${isDone ? `<span class="hearts">${"❤".repeat(d) || "✓"}</span>` : ""}<span class="nm">${esc(s.n)}</span></button>`;
   });
   if(cur < NUMST){ const p = pts[cur]; html += `<div class="avatar" style="left:${p.x + (p.x < Wd / 2 ? 78 : -78)}px;top:${p.y - 24}px">${im(`t_${KIDS[P.name] || "fuchs"}.webp`, "", "🐾")}</div>`; }
@@ -808,15 +847,16 @@ function drawTrail(){
   WALK = null;
   tr.querySelectorAll(".node").forEach(n => n.onclick = () => {
     const i = +n.dataset.i;
-    if(i > cur){ sfx("lock"); n.animate([{transform:"translate(-50%,-50%) rotate(-6deg)"},{transform:"translate(-50%,-50%) rotate(6deg)"},{transform:"translate(-50%,-50%)"}], {duration:300}); return; }
+    if(!ALLOPEN() && i > cur){ sfx("lock"); n.animate([{transform:"translate(-50%,-50%) rotate(-6deg)"},{transform:"translate(-50%,-50%) rotate(6deg)"},{transform:"translate(-50%,-50%)"}], {duration:300}); return; }
     sfx("click"); showIntro(i);
   });
 }
 
 /* ================= Einführung ================= */
 function showIntro(si){
-  const s = ST[si];
-  app.innerHTML = `<div class="st" style="background-image:${bgUrl(s.bg)}"><div class="sthead"><button class="ghost" id="back">← Karte</button><div class="ti">${si + 1}. ${esc(s.n)}</div>${muteBtn()}</div><div class="stbody"><div class="card">${sayBtn(strip(s.hi) + " " + strip(s.merk))}${im(`s${pad(si)}.webp`, "sp", s.e)}<div class="intro"><div class="who">${im(`wichtel${si % 6 + 1}.webp`, "", "🧝")}</div><div class="bubble">${s.hi}<div class="merk">${s.merk}</div>${s.key ? `<div class="merk" style="background:#fff0f3;border-color:#e5243b"><b class="h">🔑 Geheimes Weihnachtswort</b>Für jede richtige Aufgabe bekommst du Buchstaben. Am Ende legst du daraus das geheime Wort – das ist dein Schlüssel für die nächste Station!</div>` : ""}</div></div><p class="endc" style="margin:1rem 0 0"><button class="big-btn" id="go">Los geht's! ▶</button></p></div></div></div>`;
+  const s = ST[si], pv = buildTasks(si), gnames = [...new Map(pv.map(t => [t.g, gameName(t)])).values()];
+  const chips = `<div class="gchips"><b>${gnames.length} Spiele warten:</b>${gnames.map(g => `<span>${g}</span>`).join("")}</div>`;
+  app.innerHTML = `<div class="st" style="background-image:${bgUrl(s.bg)}"><div class="sthead"><button class="ghost" id="back">← Karte</button><div class="ti">${si + 1}. ${esc(s.n)}</div>${muteBtn()}</div><div class="stbody"><div class="card">${sayBtn(strip(s.hi) + " " + strip(s.merk))}${im(`s${pad(si)}.webp`, "sp", s.e)}<div class="intro"><div class="who">${im(`wichtel${si % 6 + 1}.webp`, "", "🧝")}</div><div class="bubble">${s.hi}<div class="merk">${s.merk}</div>${s.key ? `<div class="merk" style="background:#fff0f3;border-color:#e5243b"><b class="h">🔑 Geheimes Weihnachtswort</b>Für jede richtige Aufgabe bekommst du Buchstaben. Am Ende legst du daraus das geheime Wort – das ist dein Schlüssel für die nächste Station!</div>` : ""}</div></div><p class="endc" style="margin:1rem 0 0">${chips}<button class="big-btn" id="go">Los geht's! ▶</button></p></div></div></div>`;
   bindCommon();
   $("#back").onclick = showMap; $("#go").onclick = () => { sfx("click"); startStation(si); };
 }
@@ -882,10 +922,19 @@ function showDead(){
   o.querySelector("#again").onclick = () => { o.remove(); startStation(S.si); };
   o.querySelector("#map").onclick = () => { o.remove(); showMap(); };
 }
+function showNextGame(t){
+  const s = ST[S.si], gs = [...new Set(S.tasks.map(x => x.g))], nr = gs.indexOf(t.g) + 1;
+  app.innerHTML = `<div class="st" style="background-image:${bgUrl(s.bg)}">${head()}<div class="stbody"><div class="card endc" id="card"><div style="font-size:3.5rem">🎉</div><h2>Spiel geschafft!</h2>
+    <p style="font-size:1.25rem;margin:.6rem 0">Jetzt kommt Spiel ${nr} von ${gs.length}:</p><div class="ngame">${gameName(t)}</div><p><button class="big-btn" id="nxg">Los geht's! ▶</button></p></div></div>${helperHtml(S.si)}</div>`;
+  bindCommon(); sfx("win"); confetti(50);
+  $("#back").onclick = () => showMap();
+  $("#nxg").onclick = () => { sfx("click"); renderTask(); };
+}
 function renderTask(){
   document.querySelectorAll(".ov").forEach(o => o.remove());
   if(S.i >= S.tasks.length) return S.key ? showKeyPuzzle() : finishStation();
   const s = ST[S.si], t = S.tasks[S.i]; S.lock = false;
+  if(S.i > 0 && t.g !== S.tasks[S.i - 1].g && S.shownG !== S.i){ S.shownG = S.i; return showNextGame(t); }
   app.innerHTML = `<div class="st" style="background-image:${bgUrl(s.bg)}">${head()}<div class="stbody"><div class="card" id="card"></div></div>${helperHtml(S.si)}</div>`;
   bindCommon();
   $("#back").onclick = () => {
@@ -923,12 +972,16 @@ function rC(t, card, done, slots){
 function rM(t, card, done){
   const need = t.words.filter(w => w.c === t.kind).length, got = new Set(), bad = new Set();
   const show = w => t.kind === "B" ? w.w.charAt(0).toLowerCase() + w.w.slice(1) + w.p : w.w + w.p;
-  card.innerHTML = `${sayBtn(strip(t.q) + " " + t.words.map(w => w.w).join(" "))}<div class="q">${t.q}</div><div class="words">${t.words.map((w, k) => `<button class="w" data-k="${k}">${esc(show(w))}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+  card.innerHTML = `${sayBtn(strip(t.q) + " " + t.words.map(w => w.w).join(" "))}<div class="q">${t.q}</div>${t.dark ? `<div class="scene dark dtext" id="dk">` : t.lupe ? `<div class="lupe">` : ""}<div class="words">${t.words.map((w, k) => `<button class="w" data-k="${k}">${esc(show(w))}</button>`).join("")}</div>${t.dark ? `<div class="torch" id="torch"></div></div>` : t.lupe ? `<i class="fog"></i><i class="ring2"></i></div>` : ""}<div class="cnt" id="mcnt">Gefunden: 0 von ${need}</div><div class="fb" id="fb"></div>`;
   bindCommon(card);
+  lupeWrap(card);
+  if(t.dark){ card.classList.add("gwide"); const dk = card.querySelector("#dk"), tor = card.querySelector("#torch");
+    const mv = e => { const r = dk.getBoundingClientRect(); tor.style.setProperty("--x", (e.clientX - r.left) + "px"); tor.style.setProperty("--y", (e.clientY - r.top) + "px"); };
+    dk.addEventListener("pointermove", mv); dk.addEventListener("pointerdown", mv); }
   card.querySelectorAll(".w").forEach(b => b.onclick = () => {
     if(S.lock) return; const k = +b.dataset.k, w = t.words[k]; if(got.has(k)) return;
     if(w.c === t.kind){
-      got.add(k); b.classList.add("f" + t.kind); if(t.kind === "B") b.textContent = w.w + w.p; sfx("ok");
+      got.add(k); b.classList.add("f" + t.kind); if(t.kind === "B") b.textContent = w.w + w.p; sfx("ok"); const mc = $("#mcnt"); if(mc) mc.textContent = `Gefunden: ${got.size} von ${need}`;
       if(got.size === need){ S.lock = true; $("#fb").textContent = pick(PRAISE) + " ⭐"; setTimeout(done, 1100); }
     } else {
       if(bad.has(k)) return; bad.add(k); b.classList.add("bad"); sfx("no"); setTimeout(() => b.classList.remove("bad"), 600); lose();
@@ -937,10 +990,15 @@ function rM(t, card, done){
 }
 
 /* --- Fehlertext --- */
+function lupeWrap(card){
+  const lp = card.querySelector(".lupe"); if(!lp) return; card.classList.add("gwide");
+  const mv = e => { const r = lp.getBoundingClientRect(); lp.style.setProperty("--x", (e.clientX - r.left) + "px"); lp.style.setProperty("--y", (e.clientY - r.top) + "px"); };
+  lp.addEventListener("pointermove", mv); lp.addEventListener("pointerdown", mv);
+}
 function rE(t, card, done){
   const need = t.toks.filter(x => x.r).length, got = new Set(), bad = new Set();
-  card.innerHTML = `${sayBtn(strip(t.q))}<div class="q">${t.q}</div><div class="cnt" id="cnt">Gefunden: 0 von ${need} Fehlern</div><div class="words txt">${t.toks.map((w, k) => `<button class="w" data-k="${k}" style="padding-top:.45rem">${esc(w.w + w.p)}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
-  bindCommon(card);
+  card.innerHTML = `${sayBtn(strip(t.q))}<div class="q">${t.q}</div><div class="cnt" id="cnt">Gefunden: 0 von ${need} Fehlern</div>${t.lupe ? `<div class="lupe">` : ""}<div class="words txt">${t.toks.map((w, k) => `<button class="w" data-k="${k}" style="padding-top:.45rem">${esc(w.w + w.p)}</button>`).join("")}</div>${t.lupe ? `<i class="fog"></i><i class="ring2"></i></div>` : ""}<div class="fb" id="fb"></div>`;
+  bindCommon(card); lupeWrap(card);
   card.querySelectorAll(".w").forEach(b => b.onclick = () => {
     if(S.lock) return; const k = +b.dataset.k, w = t.toks[k]; if(got.has(k)) return;
     if(w.r){
@@ -1238,6 +1296,12 @@ body:has(.st) .peek{display:none}
 .house .chim{position:absolute;right:18%;top:-62px;width:26px;height:40px;background:#7b3a2a;border-top:8px solid #fff}
 .house .win{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:34px;height:30px;background:#ffd86b;border:4px solid #7a4319;box-shadow:0 0 14px #ffd86b}
 .house .sign{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:10px;padding:.15rem .6rem;font-weight:900;font-size:clamp(1.05rem,3.2vw,1.45rem);white-space:nowrap;box-shadow:0 2px 0 #0003}
+.house2{background:none!important;box-shadow:none!important;height:auto!important;width:clamp(110px,28%,210px)!important;border-radius:0!important}
+.house2::before{display:none}
+.house2 img{width:100%;display:block;filter:drop-shadow(0 6px 8px #0006)}
+.house2 .chim{width:24px!important;height:24px!important;background:none!important;border:0!important;transform:translate(-50%,-50%);top:auto;right:auto}
+.house2 .sign{bottom:8%!important}
+.house2.gone img{filter:grayscale(1)}
 .smoke{position:absolute;font-size:2rem;animation:smoke 1.2s forwards;z-index:5}
 @keyframes smoke{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-70px) scale(1.6);opacity:0}}
 
@@ -1305,6 +1369,11 @@ body:has(.st) .peek{display:none}
 .sman .arms{bottom:110px;width:220px;display:none;justify-content:space-between;font-size:2.4rem}.sman .arms.on{display:flex}
 .sman .btn{bottom:105px;font-size:.9rem;line-height:1.1;text-align:center}
 @media (max-width:560px){.sman{transform:translateX(-50%) scale(.72);transform-origin:bottom center;left:24%}}
+.sman2{position:absolute;left:27%;bottom:4%;height:90%;aspect-ratio:312/420;transform:translateX(-50%)}
+.sman2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sman2 .ghost{opacity:.22;filter:grayscale(1) brightness(1.4)}
+.sman2 .real{transition:clip-path .9s ease-out}
+.sman2.grow{animation:popo .6s}
 .sballs{position:absolute;right:3%;top:8%;bottom:8%;width:52%;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
 .sball{min-width:clamp(120px,26vw,190px);min-height:70px;border-radius:40px;background:radial-gradient(circle at 35% 30%,#fff,#d6e4f5);color:var(--ink);font-weight:900;font-size:clamp(1.1rem,3.4vw,1.5rem);box-shadow:0 5px 0 #9fb4d0;animation:rollin .7s cubic-bezier(.3,1.3,.5,1) both}
 .sball:nth-child(2){animation-delay:.15s}.sball:nth-child(3){animation-delay:.3s}
@@ -1350,6 +1419,99 @@ body:has(.st) .peek{display:none}
 .wz .wc{border-color:#1fa84f;box-shadow:none;animation:popo .35s}
 
 /* Geschichte */
+.dtext{height:auto;min-height:240px;padding:1.2rem .8rem;display:flex;align-items:center;justify-content:center}
+.dtext .words{position:relative;z-index:1}
+.dtext .w.fN,.dtext .w.fV{z-index:5;box-shadow:0 0 18px #ffe680}
+/* Weihnachts-Fabrik */
+.fab{position:relative;height:clamp(360px,56vh,480px);background:linear-gradient(#6b4a2b 0 8%,#f4e3c3 8% 70%,#8a5a2b 70%);overflow:hidden}
+.fab .pipe{position:absolute;left:4%;top:8%;width:90px;height:90px;background:radial-gradient(circle at 35% 30%,#d24a3a,#8e1b10);border-radius:18px;display:grid;place-items:center;font-size:2.4rem;box-shadow:inset 0 -8px 0 #0003;z-index:3}
+.fab .gear{position:absolute;font-size:3.4rem;animation:spin 4s linear infinite;opacity:.9;z-index:2}
+.fab .gear.g2{animation-direction:reverse;animation-duration:3s}
+.fab.fast .gear{animation-duration:.6s}
+.fab .lamp{position:absolute;top:2%;width:22px;height:22px;border-radius:50%;background:#555;box-shadow:inset 0 -3px 0 #0004;z-index:3}
+.fab .lamp.on{background:#ffd23f;box-shadow:0 0 16px #ffd23f}.fab .lamp.red{background:#ff3b3b;box-shadow:0 0 16px #ff3b3b}
+.fab .belt2{position:absolute;left:0;right:0;top:36%;height:16px;background:repeating-linear-gradient(90deg,#59607a 0 18px,#3b4057 18px 36px);animation:roll 1s linear infinite;z-index:1}
+.fab .item{position:absolute;top:calc(36% - 62px);left:8%;background:#fff;color:var(--ink);border:4px solid #e3b24c;border-radius:14px;padding:.35rem .9rem;font-weight:900;font-size:clamp(1.3rem,4vw,1.9rem);box-shadow:0 5px 0 #0003;z-index:4;transition:left 1.2s cubic-bezier(.3,1.2,.5,1)}
+.fab .item.in{left:50%;transform:translateX(-50%)}
+.fab .chutes{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(.5rem,3vw,1.6rem);padding:0 .6rem .6rem;z-index:3}
+.chute{flex:1;max-width:230px;min-height:0;border-radius:18px 18px 10px 10px;color:#fff;font-weight:900;font-family:Grandstander,Andika,sans-serif;font-size:clamp(1.2rem,4vw,1.8rem);padding:.6rem .3rem 3.6rem;position:relative;box-shadow:0 6px 0 #0004;text-shadow:0 2px 0 #0005}
+.chute .box2{position:absolute;left:10%;right:10%;bottom:.5rem;height:2.6rem;background:#fff3;border-radius:8px;display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end;justify-content:center;font-size:1.2rem;overflow:hidden}
+.chute.wig{animation:wob .5s}
+.fab .puff{position:absolute;font-size:2.6rem;animation:smoke 1s forwards;z-index:6}
+.fab .done2{position:absolute;inset:0;display:grid;place-items:center;font-size:6rem;z-index:8;animation:gpop 1.2s both}
+.fab.shk{animation:shake .5s}
+/* Weihnachts-Rakete */
+.rak{position:relative;height:clamp(330px,52vh,460px);background:linear-gradient(#0b1240,#1b2a6b 70%,#dfeaf7 70%);overflow:hidden}
+.rak .rocket{position:absolute;left:22%;bottom:8%;width:110px;height:230px;transform:translateX(-50%);z-index:3}
+.rak .body{position:absolute;inset:30px 15px 40px;background:linear-gradient(90deg,#fff,#e5e9f5);border-radius:50% 50% 14px 14px/40% 40% 14px 14px;box-shadow:inset -8px 0 0 #0001}
+.rak .nose{position:absolute;left:15px;right:15px;top:0;height:70px;background:#e5243b;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:4px}
+.rak .win2{position:absolute;left:50%;top:80px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#7fd0ff;border:5px solid #9aa3c7;display:grid;place-items:center;overflow:hidden}
+.rak .win2 img{width:100%;height:100%;object-fit:contain}
+.rak .fin{position:absolute;bottom:30px;width:30px;height:60px;background:#e5243b}
+.rak .fin.l{left:0;clip-path:polygon(100% 0,100% 100%,0 100%)}.rak .fin.r{right:0;clip-path:polygon(0 0,100% 100%,0 100%)}
+.rak .tank{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:28px;height:70px;border-radius:8px;background:#1f2340;overflow:hidden;border:3px solid #9aa3c7}
+.rak .fuel{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffe26b,#ff8a3d);transition:height .8s}
+.rak .flame{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);font-size:3rem;opacity:0}
+.rak.go .flame{opacity:1;animation:float .2s infinite}
+.rak.go .rocket{animation:launch 2.2s ease-in forwards}
+@keyframes launch{0%{transform:translateX(-50%)}15%{transform:translateX(-52%)}20%{transform:translateX(-48%)}100%{transform:translate(-50%,-140%)}}
+.rak .cans{position:absolute;right:3%;top:6%;bottom:30%;width:58%;display:flex;flex-direction:column;justify-content:space-around;align-items:center;z-index:4}
+.can{min-width:clamp(140px,30vw,230px);min-height:64px;border-radius:16px;background:linear-gradient(90deg,#ffd23f,#ffb300);color:var(--ink);font-weight:900;font-size:clamp(1.15rem,3.6vw,1.6rem);box-shadow:0 5px 0 #c78f00;animation:float 2.4s ease-in-out infinite}
+.can::before{content:"⛽ ";}.can:nth-child(2){animation-delay:-.8s}.can:nth-child(3){animation-delay:-1.6s}
+.rak .count3{position:absolute;inset:0;display:grid;place-items:center;font-family:Grandstander,Andika,sans-serif;font-size:7rem;color:#ffd23f;text-shadow:0 0 30px #ff8a3d;z-index:9;pointer-events:none}
+.rak .rq{position:absolute;left:3%;top:3%;color:#fff;font-weight:700;font-size:1rem;z-index:5}
+/* Detektiv-Lupe */
+.lupe{position:relative;padding:1.1rem .7rem;border-radius:22px;background:#fffdf2;border:3px solid #e3c98a;touch-action:none}
+.lupe .fog{position:absolute;inset:0;border-radius:20px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#fffdf255;pointer-events:none;z-index:3;-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,40%),transparent 0 75px,#000 80px);mask:radial-gradient(circle at var(--x,50%) var(--y,40%),transparent 0 75px,#000 80px)}
+.lupe .ring2{position:absolute;left:var(--x,50%);top:var(--y,40%);width:164px;height:164px;transform:translate(-50%,-50%);border:8px solid #8a5a2b;border-radius:50%;pointer-events:none;z-index:4;box-shadow:0 0 0 3px #fff8}
+.lupe .ring2::after{content:"";position:absolute;right:-46px;bottom:-40px;width:60px;height:14px;background:#5e3b1a;border-radius:8px;transform:rotate(45deg)}
+.lupe .w.fN,.lupe .w.fV,.lupe .w.fB,.lupe .w.fix2{z-index:5}
+.gchips{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:center;margin:.6rem 0 .9rem}.gchips b{width:100%;text-align:center}.gchips span{background:#fff3d6;border:2px solid #e3b24c;border-radius:99px;padding:.15rem .7rem;font-weight:700;font-size:.95rem;color:var(--ink)}
+/* Wörterschlange neu */
+.snk{position:relative;padding:1.2rem .6rem 1.4rem;border-radius:22px;background:radial-gradient(circle at 50% 120%,#bfe6a8,#eaf7e0);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0;row-gap:1rem}
+.snk .head{font-size:3rem;line-height:1;margin-right:.2rem;animation:wob 1.2s ease-in-out infinite;transform:scaleX(-1)}
+.sg{width:clamp(42px,7.5vw,58px);height:clamp(42px,7.5vw,58px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8f08a,#3fa34d 70%,#2a7a36);color:#fff;font-weight:900;font-size:clamp(1.3rem,4vw,1.8rem);font-family:Grandstander,Andika,sans-serif;text-shadow:0 2px 0 #0005;margin-left:-6px;padding:0;min-height:0;box-shadow:inset 0 -5px 0 #0002;animation:sway 1.6s ease-in-out infinite;transition:margin-right .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sway{50%{transform:translateY(-9px)}}
+.sg.cut{margin-right:clamp(16px,3.5vw,30px)}
+.sg.bad{background:radial-gradient(circle at 35% 30%,#ffb3b3,#e5243b);animation:shake .5s}
+.sg.tail{border-radius:50% 20% 20% 50%}
+.snk.win .sg{animation:sway .4s ease-in-out infinite}
+/* Buchstaben-Salat */
+.anabox{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:.6rem}
+.anaemo{font-size:4rem;animation:float 2.4s ease-in-out infinite}
+.aslots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+.aslot{width:clamp(38px,8vw,56px);height:clamp(46px,9vw,64px);border-radius:12px;border:3px dashed #aeb6e6;display:grid;place-items:center;font-family:Grandstander,Andika,sans-serif;font-size:clamp(1.5rem,4.5vw,2.2rem);color:var(--ink);background:#fff}
+.aslot.on{border:3px solid var(--green);background:#e6fbe9;animation:popo .35s}
+.atiles{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+.atile{width:clamp(50px,10vw,70px);height:clamp(54px,10.5vw,74px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7d79c,#d9a256 70%,#b47a33);box-shadow:inset 0 -5px 0 #a8692a,0 4px 0 #0002;font-family:Grandstander,Andika,sans-serif;font-size:clamp(1.5rem,4.5vw,2.1rem);color:#5a2d0c;animation:float 2.6s ease-in-out infinite}
+.atile:nth-child(odd){animation-delay:-1.3s}.atile.used{visibility:hidden}
+/* Zahlenschloss */
+.safe{background:linear-gradient(#5a6378,#3b4152);border-radius:22px;padding:1rem;color:#fff;box-shadow:inset 0 0 0 6px #8e97ab}
+.safe .lrow{background:#fff;color:var(--ink);border-radius:14px;padding:.5rem .7rem;margin-bottom:.6rem;display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}
+.safe .lt2{font-size:clamp(1.05rem,3vw,1.3rem)}.safe .lt2 b{display:block;font-size:.85em;color:#5a6a9a}
+.dial{display:flex;align-items:center;gap:.3rem}
+.dial button{width:46px;min-height:46px;border-radius:50%;background:#eef0ff;color:var(--ink);font-size:1.4rem;font-weight:900;padding:0}
+.dial .dv{width:54px;height:60px;border-radius:12px;background:#1f2340;color:#ffd23f;font-family:Grandstander,Andika,sans-serif;font-size:2.2rem;display:grid;place-items:center}
+.dial.bad .dv{background:#b3122b;animation:shake .5s}.dial.ok .dv{background:#1fa84f;color:#fff}
+.safe .open{display:block;margin:.4rem auto 0}
+.safe.opened{animation:popo .6s}
+/* Wer war's? */
+.who4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+@media (max-width:560px){.who4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sus{background:#fff;border:4px solid #c9cff0;border-radius:18px;padding:.4rem .3rem .6rem;color:var(--ink);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:.2rem;min-height:0}
+.sus img{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain}
+.sus .sign2{background:#fff3d6;border:3px solid #e3b24c;border-radius:10px;padding:.1rem .5rem;font-size:clamp(1.05rem,3vw,1.35rem)}
+.sus.caught{border-color:var(--green);background:#e6fbe9;animation:popo .5s}
+.clues{background:#fff7df;border:3px dashed #e8c66a;border-radius:16px;padding:.6rem .9rem;margin-bottom:.7rem;font-size:clamp(1.05rem,3vw,1.3rem);color:var(--ink);text-align:left}
+.clues li{margin:.2rem 0}
+.ngame{display:inline-block;background:linear-gradient(#ffe26b,#ffd23f);color:var(--ink);border-radius:20px;padding:.5rem 1.4rem;font-family:Grandstander,Andika,sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);margin:.3rem 0 1rem;box-shadow:0 .3rem 0 #c78f00;animation:popo .6s}
+.wh.catch{background:linear-gradient(#0b1240,#2a3a8a 80%,#e8f2ff 80%);touch-action:none}
+.csl{position:absolute;bottom:3%;width:130px;transform:translateX(-50%);z-index:4;pointer-events:none}
+.csl img{width:100%}
+.cgift{position:absolute;top:0;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
+.cgift .cg{font-size:2.4rem;line-height:1}
+.cgift .cw{background:#fff;color:var(--ink);border-radius:10px;padding:.05rem .5rem;font-weight:900;font-size:clamp(1.05rem,3vw,1.35rem);white-space:nowrap}
+.cgift.bad .cw{background:#ffd1d6}
 .story{background:linear-gradient(#fffdf2,#fff6e0);border:3px solid #e3c98a;border-radius:18px;padding:.9rem 1.1rem;font-size:clamp(1.15rem,3.3vw,1.45rem);line-height:2;color:var(--ink);text-align:left}
 .story .gp{display:inline-block;min-width:4.2em;text-align:center;border-bottom:3px solid #c9b27a;color:#b9a26a;font-weight:700;line-height:1.3}
 .story .gp.cur{background:#fff1a8;border-color:#e5243b;color:#e5243b;animation:pulse2 1.2s infinite}
@@ -1359,6 +1521,8 @@ body:has(.st) .peek{display:none}
 "use strict";
 /* ================= Mini-Spiele (wie Weltall und Unterwasser) ================= */
 const okAttr = o => `data-ok="${o.ok ? 1 : 0}"`;
+/* Fortschritt nur über die Aufgaben mit demselben Spiel (Station kann gemischt sein) */
+const prog = t => [S.tasks.slice(0, S.i).filter(x => x.t === t.t).length, S.tasks.filter(x => x.t === t.t).length];
 const alive = (s0, i0) => S === s0 && S.i === i0 && !S.dead && document.body.contains($("#card"));
 function qPanel(t, useIns){
   const txt = useIns && t.ins ? t.ins : t.q;
@@ -1396,11 +1560,11 @@ function wire(card, sel, t, onRight, onWrong){
 
 /* ---------- 1. Rentier-Rennen ---------- */
 function gRace(t, card, done){
-  const n = S.tasks.length; if(S.rv == null) S.rv = 0;
+  const [j, n] = prog(t); if(S.rv == null) S.rv = 0;
   const pos = v => Math.min(84, v / n * 84);
   card.classList.add("gwide");
   card.innerHTML = `<div class="scene race">
-      <div class="lane"><span class="who">Du</span><span class="runner" id="me" style="left:${pos(S.i)}%"><img src="${tierImg(P.name)}" alt=""></span><span class="goal">🏁</span></div>
+      <div class="lane"><span class="who">Du</span><span class="runner" id="me" style="left:${pos(j)}%"><img src="${tierImg(P.name)}" alt=""></span><span class="goal">🏁</span></div>
       <div class="lane"><span class="who">Rudi Rentier</span><span class="runner" id="rv" style="left:${pos(S.rv)}%">${im("deko_rentier.webp", "", "🦌")}</span><span class="goal">🏁</span></div>
     </div>${qPanel(t)}<div class="opts">${t.opts.map((o, k) => `<button class="opt sign${t.small ? " sm" : ""}" data-k="${k}" ${okAttr(o)}>${o.h}</button>`).join("")}</div><div class="fb" id="fb">Sei schneller als Rudi!</div>`;
   bindCommon(card);
@@ -1409,9 +1573,9 @@ function gRace(t, card, done){
   setTimeout(tick, 6500);
   wire(card, ".opt", t, b => {
     b.classList.add("right", "pop");
-    const me = card.querySelector("#me"); me.style.left = pos(S.i + 1) + "%"; me.classList.add("hop");
-    praise(S.i + 1 >= n ? "🏁 Ziel! Du bist schneller als Rudi!" : pick(PRAISE) + " Lauf weiter!");
-    setTimeout(done, S.i + 1 >= n ? 1600 : 1100);
+    const me = card.querySelector("#me"); me.style.left = pos(j + 1) + "%"; me.classList.add("hop");
+    praise(j + 1 >= n ? "🏁 Ziel! Du bist schneller als Rudi!" : pick(PRAISE) + " Lauf weiter!");
+    setTimeout(done, j + 1 >= n ? 1600 : 1100);
   }, () => { S.rv = Math.min(n - .7, S.rv + .6); rv.style.left = pos(S.rv) + "%"; praise("Oh! Rudi holt auf!"); });
 }
 
@@ -1489,11 +1653,12 @@ function gDark(t, card, done){
   wire(card, ".hw", t, (b, o) => { dk.classList.add("lit"); b.style.background = "#c9f5d4"; b.style.borderColor = "#1fa84f"; fillGap(card, o); praise("Gefunden! " + pick(PRAISE)); setTimeout(done, 1300); });
 }
 
+const HAUS = [{f:"haus_0.webp", x:20, y:14}, {f:"haus_2.webp", x:56, y:7}, {f:"haus_4.webp", x:21, y:17}];
 /* ---------- 6. Schornstein: Der Schlitten liefert das Geschenk ---------- */
 function gChimney(t, card, done){
   card.classList.add("gwide");
   card.innerHTML = `${qPanel(t, !!t.lab)}${labHtml(t)}<div class="scene roofs" id="rf"><div class="gsl" id="sl">${im("s07.webp", "", "🛷")}</div>
-    <div class="houses">${t.opts.map((o, k) => `<button class="house" data-k="${k}" ${okAttr(o)}><i class="chim"></i><i class="win"></i><span class="sign">${o.h}</span></button>`).join("")}</div></div>
+    <div class="houses">${t.opts.map((o, k) => { const h = HAUS[(k + S.i) % 3]; return `<button class="house house2" data-k="${k}" ${okAttr(o)}><img src="${IMGDIR}${h.f}" alt=""><i class="chim" style="left:${h.x}%;top:${h.y}%"></i><span class="sign">${o.h}</span></button>`; }).join("")}</div></div>
     <div class="fb" id="fb">In welchen Schornstein fällt das Geschenk? Tippe das Haus an!</div>`;
   bindCommon(card);
   const s0 = S, i0 = S.i, rf = card.querySelector("#rf"), sl = card.querySelector("#sl");
@@ -1513,16 +1678,16 @@ function gChimney(t, card, done){
 
 /* ---------- 7. Zuckerstangen-Labyrinth ---------- */
 function gMaze(t, card, done){
-  const n = S.tasks.length;
+  const [j, n] = prog(t);
   card.classList.add("gwide");
   card.innerHTML = `${qPanel(t, !!t.lab)}${labHtml(t)}<div class="scene maze">
-     <div class="mtrail">${Array.from({length:n}, (_, k) => k === S.i ? `<img src="${tierImg(P.name)}" alt="">` : `<i class="${k < S.i ? "on" : ""}"></i>`).join("")}<span style="font-size:1.8rem">🏠</span></div>
+     <div class="mtrail">${Array.from({length:n}, (_, k) => k === j ? `<img src="${tierImg(P.name)}" alt="">` : `<i class="${k < j ? "on" : ""}"></i>`).join("")}<span style="font-size:1.8rem">🏠</span></div>
      <div class="forks">${t.opts.map((o, k) => `<button class="path" data-k="${k}" ${okAttr(o)}><span class="post">${o.h}</span><span class="pole"></span><span class="road"></span></button>`).join("")}</div>
      <div class="walker"><img id="wk" src="${tierImg(P.name)}" alt=""></div></div><div class="fb" id="fb">Welcher Weg ist richtig? Tippe das Schild an!</div>`;
   bindCommon(card);
   const s0 = S, i0 = S.i;
   wire(card, ".path", t, async (b, o) => {
-    fillGap(card, o); praise(S.i + 1 >= n ? "Du hast den Weg aus dem Labyrinth gefunden! 🏠" : pick(PRAISE) + " Weiter geht's!");
+    fillGap(card, o); praise(j + 1 >= n ? "Du hast den Weg aus dem Labyrinth gefunden! 🏠" : pick(PRAISE) + " Weiter geht's!");
     const wk = card.querySelector("#wk"); wk.style.visibility = "hidden";
     await flyEl(wk, b.querySelector(".post"), `<img src="${tierImg(P.name)}" style="width:100%;height:100%;object-fit:contain">`, 800);
     if(alive(s0, i0)) setTimeout(done, 350);
@@ -1532,9 +1697,9 @@ function gMaze(t, card, done){
 /* ---------- 8. Adventskalender ---------- */
 const TREATS = ["🍫", "🍬", "🧸", "⭐", "🍪", "🎁", "🍭", "🪀", "🧦", "🔔", "🕯️", "🎄"];
 function gCal(t, card, done){
-  const n = S.tasks.length, per = Math.ceil(24 / n);
+  const [j, n] = prog(t), per = Math.ceil(24 / n);
   if(!S.cal) S.cal = shuffle(Array.from({length:24}, (_, k) => k + 1));
-  const opened = Math.min(24, S.i * per), next = S.cal.slice(opened, Math.min(24, opened + per));
+  const opened = Math.min(24, j * per), next = S.cal.slice(opened, Math.min(24, opened + per));
   card.classList.add("gwide");
   card.innerHTML = `<div class="scene cal">${Array.from({length:24}, (_, k) => k + 1).map(d => { const idx = S.cal.indexOf(d);
       return `<div class="door ${idx < opened ? "open" : ""} ${next.includes(d) ? "next" : ""}" data-d="${d}">${TREATS[d % TREATS.length]}<span class="lid">${d}</span></div>`; }).join("")}</div>
@@ -1550,21 +1715,21 @@ function gCal(t, card, done){
 
 /* ---------- 9. Mistel-Brücke bauen ---------- */
 function gBridge(t, card, done){
-  const n = S.tasks.length, wx = v => 6 + v / n * 82;
+  const [j, n] = prog(t), wx = v => 6 + v / n * 82;
   card.classList.add("gwide");
   card.innerHTML = `<div class="scene river" id="rv"><span class="cliff l"></span><span class="cliff r"></span>
-     <div class="planks">${Array.from({length:n}, (_, k) => `<i class="${k < S.i ? "on" : ""}" ${k === S.i ? 'id="slot"' : ""}></i>`).join("")}</div>
-     <span class="bwalker" id="bw" style="left:${wx(S.i)}%"><img src="${tierImg(P.name)}" alt=""></span></div>
+     <div class="planks">${Array.from({length:n}, (_, k) => `<i class="${k < j ? "on" : ""}" ${k === j ? 'id="slot"' : ""}></i>`).join("")}</div>
+     <span class="bwalker" id="bw" style="left:${wx(j)}%"><img src="${tierImg(P.name)}" alt=""></span></div>
     ${qPanel(t)}<div class="opts">${t.opts.map((o, k) => `<button class="opt plank${t.small ? " sm" : ""}" data-k="${k}" ${okAttr(o)}>${o.h}</button>`).join("")}</div><div class="fb" id="fb">Jede richtige Antwort ist ein neues Brett!</div>`;
   bindCommon(card);
   const s0 = S, i0 = S.i;
   wire(card, ".opt", t, async b => {
-    praise(S.i + 1 >= n ? "Die Brücke ist fertig! 🌉" : pick(PRAISE));
+    praise(j + 1 >= n ? "Die Brücke ist fertig! 🌉" : pick(PRAISE));
     const slot = card.querySelector("#slot");
     if(slot) await flyEl(b, slot, `<i style="display:block;width:100%;height:100%;border-radius:6px;background:linear-gradient(#c58b4a,#8a5a2b)"></i>`, 600);
     if(!alive(s0, i0)) return;
     if(slot) slot.className = "on new";
-    const bw = card.querySelector("#bw"); bw.style.left = wx(S.i + 1) + "%"; bw.classList.add("hop");
+    const bw = card.querySelector("#bw"); bw.style.left = wx(j + 1) + "%"; bw.classList.add("hop");
     setTimeout(done, 1000);
   });
 }
@@ -1573,7 +1738,7 @@ function gBridge(t, card, done){
 const ORN = [[50, 24], [40, 36], [60, 38], [33, 50], [52, 50], [68, 52], [27, 64], [44, 64], [61, 66], [74, 68], [36, 76], [56, 78], [46, 42], [50, 60]];
 const OCOL = ["#e5243b", "#ffd23f", "#3aa7ff", "#1fa84f", "#ff7ac8", "#b06bff", "#ff8a3d"];
 function gTree(t, card, done){
-  const n = S.tasks.length, per = Math.max(1, Math.floor(ORN.length / n)), have = Math.min(ORN.length, S.i * per);
+  const [j, n] = prog(t), per = Math.max(1, Math.floor(ORN.length / n)), have = Math.min(ORN.length, j * per);
   const orn = k => `<i class="torn" style="left:${ORN[k][0]}%;top:${ORN[k][1]}%;background:radial-gradient(circle at 35% 30%,#fff9,${OCOL[k % OCOL.length]} 55%)"></i>`;
   card.classList.add("gwide");
   card.innerHTML = `${qPanel(t)}<div class="treewrap"><div class="tree" id="tree">${im("s04.webp", "tb", "🎄")}${Array.from({length:have}, (_, k) => orn(k)).join("")}<i id="nx" style="position:absolute;left:${ORN[have % ORN.length][0]}%;top:${ORN[have % ORN.length][1]}%;width:1px;height:1px"></i></div>
@@ -1594,20 +1759,21 @@ function gTree(t, card, done){
 /* ---------- 11. Schneemann bauen ---------- */
 const SPARTS = [`<i class="p b1"></i>`, `<i class="p b2"></i>`, `<i class="p b3"></i>`, `<span class="p eyes">⚫⚫</span>`, `<span class="p nose">🥕</span>`, `<span class="p hat">🎩</span>`, `<span class="p scarf">🧣</span>`, `<span class="p arms"><b>🌿</b><b>🌿</b></span>`, `<span class="p btn">⚫<br>⚫</span>`];
 function gSnow(t, card, done){
-  const n = S.tasks.length, cnt = i => Math.round(i * SPARTS.length / n), have = cnt(S.i), after = cnt(S.i + 1);
+  const [j, n] = prog(t), cut = v => Math.max(0, 100 - Math.round(v / n * 100));
   card.classList.add("gwide");
-  card.innerHTML = `${qPanel(t)}<div class="scene snowfield"><div class="sman" id="sm">${SPARTS.map((p, k) => k < have ? p.replace('class="p', 'class="p on') : p).join("")}</div>
+  card.innerHTML = `${qPanel(t)}<div class="scene snowfield"><div class="sman2" id="sm">${im("s02.webp", "ghost", "⛄")}${im("s02.webp", "real", "")}</div>
      <div class="sballs">${t.opts.map((o, k) => `<button class="sball" data-k="${k}" ${okAttr(o)}>${o.h}</button>`).join("")}</div></div>
     <div class="fb" id="fb">Jede richtige Schneekugel baut Frosti weiter!</div>`;
   bindCommon(card);
+  const real = card.querySelector(".real"); if(real) real.style.clipPath = `inset(${cut(j)}% 0 0 0)`;
   const s0 = S, i0 = S.i;
   wire(card, ".sball", t, async b => {
-    praise(after >= SPARTS.length ? "Frosti ist fertig! ⛄" : pick(PRAISE));
+    praise(j + 1 >= n ? "Frosti ist fertig! ⛄" : pick(PRAISE));
     const sm = card.querySelector("#sm"); b.style.visibility = "hidden";
     await flyEl(b, sm, "<span style='font-size:2.6rem'>⚪</span>", 650);
     if(!alive(s0, i0)) return;
-    [...sm.children].forEach((el, k) => { if(k >= have && k < after) el.classList.add("on", "new"); });
-    setTimeout(done, 900);
+    if(real){ real.style.clipPath = `inset(${cut(j + 1)}% 0 0 0)`; sm.classList.remove("grow"); void sm.offsetWidth; sm.classList.add("grow"); }
+    setTimeout(done, 1100);
   });
 }
 
@@ -1616,7 +1782,7 @@ function gWhack(t, card, done){
   card.classList.add("gwide");
   let got = 0; const s0 = S, i0 = S.i, fall = t.mode === "fall";
   card.innerHTML = `<div class="gq">${sayBtn(strip(t.q))}<div class="q">${t.q}</div></div><div class="whtop"><span class="cnt2" id="wc">${t.ico} 0 von ${t.need}</span></div>
-    <div class="scene wh ${t.mode}" id="wh">${fall ? "" : `<div class="holes">${Array.from({length:6}, () => `<div class="hole"></div>`).join("")}</div>`}</div><div class="fb" id="fb"></div>`;
+    <div class="scene wh ${t.mode}" id="wh">${fall || t.mode === "catch" ? "" : `<div class="holes">${Array.from({length:6}, () => `<div class="hole"></div>`).join("")}</div>`}</div><div class="fb" id="fb"></div>`;
   bindCommon(card);
   const wh = card.querySelector("#wh"), wc = card.querySelector("#wc");
   let last = "";
@@ -1631,7 +1797,29 @@ function gWhack(t, card, done){
       if(got >= t.need){ S.lock = true; praise("Geschafft! " + pick(PRAISE)); setTimeout(() => { if(alive(s0, i0)) done(); }, 1200); }
     } else { sfx("no"); b.classList.add("bad"); lose(); }
   };
-  if(fall){
+  if(t.mode === "catch"){
+    wh.insertAdjacentHTML("beforeend", `<div class="csl" id="csl" style="left:50%">${im("s07.webp", "", "🛷")}</div><div class="tip" style="position:absolute;left:50%;top:.4rem;transform:translateX(-50%);color:#ffe9a8;font-weight:700;font-size:.95rem;white-space:nowrap;z-index:5">👆 Zieh den Schlitten mit dem Finger!</div>`);
+    const csl = wh.querySelector("#csl"); let sx = .5; const items = [];
+    const mv = e => { const r = wh.getBoundingClientRect(); sx = Math.min(.93, Math.max(.07, (e.clientX - r.left) / r.width)); csl.style.left = sx * 100 + "%"; };
+    wh.addEventListener("pointermove", mv); wh.addEventListener("pointerdown", mv);
+    let lastSp = 0;
+    const loop = ts => {
+      if(!alive(s0, i0) || S.lock) return;
+      if(ts - lastSp > 1700){ lastSp = ts; const {w, ok} = word(), el = document.createElement("div");
+        el.className = "cgift"; el.dataset.ok = ok ? 1 : 0; el.innerHTML = `<span class="cg">🎁</span><span class="cw">${esc(w)}</span>`;
+        const x = .1 + Math.random() * .8; el.style.left = x * 100 + "%"; wh.appendChild(el); items.push({el, x, y:-70, ok}); }
+      const H = wh.clientHeight, W = wh.clientWidth;
+      for(let q = items.length - 1; q >= 0; q--){
+        const it = items[q]; it.y += H / 420; it.el.style.top = it.y + "px";
+        if(it.y > H * .78 && it.y < H * .9 && Math.abs(it.x - sx) * W < 80){ items.splice(q, 1); it.el.remove();
+          if(it.ok){ sfx("ok"); got++; wc.textContent = `${t.ico} ${got} von ${t.need}`; if(got >= t.need){ S.lock = true; praise("Alle Geschenke gefangen! " + pick(PRAISE)); setTimeout(() => { if(alive(s0, i0)) done(); }, 1200); } }
+          else { sfx("no"); got = Math.max(0, got - 1); wc.textContent = `${t.ico} ${got} von ${t.need}`; praise(`Oh! <b>${esc(it.el.textContent.replace("🎁", ""))}</b> passt nicht – ein Geschenk weniger!`); } continue; }
+        if(it.y > H){ items.splice(q, 1); it.el.remove(); }
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  } else if(fall){
     const spawn = () => {
       if(!alive(s0, i0) || S.lock) return;
       const {w, ok} = word(), b = document.createElement("button");
@@ -1666,9 +1854,9 @@ function gWhack(t, card, done){
 function gMem(t, card, done){
   card.classList.add("gwide");
   const cards = shuffle([].concat(...t.pairs.map((p, i) => [{h:p[0], p:i}, {h:p[1], p:i}])));
-  card.innerHTML = `<div class="gq">${sayBtn("Finde immer zwei Karten, die zusammenpassen: Einzahl und Mehrzahl.")}<div class="q">${t.q}</div></div>
+  card.innerHTML = `<div class="gq">${sayBtn(t.say || "Finde immer zwei Karten, die zusammenpassen: Einzahl und Mehrzahl.")}<div class="q">${t.q}</div></div>
     <div class="whtop"><span class="cnt2" id="mc">🍪 0 von ${t.pairs.length} Paaren</span></div>
-    <div class="scene gmem">${cards.map((c, k) => `<button class="mc" data-k="${k}" data-p="${c.p}"><span class="ba">${pick(["❄️", "⭐", "🎄", "🍪"])}</span><span class="fa">${esc(c.h)}</span></button>`).join("")}</div><div class="fb" id="fb"></div>`;
+    <div class="scene gmem">${cards.map((c, k) => `<button class="mc" data-k="${k}" data-p="${c.p}"><span class="ba">${pick(["❄️", "⭐", "🎄", "🍪"])}</span><span class="fa"${/^\p{Extended_Pictographic}/u.test(c.h) ? ' style="font-size:2.6rem"' : ""}>${esc(c.h)}</span></button>`).join("")}</div><div class="fb" id="fb"></div>`;
   bindCommon(card);
   let open = [], got = 0, busy = false; const s0 = S, i0 = S.i;
   card.querySelectorAll(".mc").forEach(b => b.onclick = () => {
@@ -1715,7 +1903,151 @@ function gStory(t, card, done){
   wire(card, ".ball", t, (b, o) => { fillGap(card, o); praise(); speak(t.sent); setTimeout(done, 1500); });
 }
 
-const GAMES = {race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
+
+/* ---------- 16. Buchstaben-Salat ---------- */
+function gAna(t, card, done){
+  card.classList.add("gwide");
+  const letters = shuffle([...t.word].map((ch, i) => ({ch, i})));
+  card.innerHTML = `<div class="gq">${sayBtn("Der Wichtel hat die Buchstaben durcheinander gebracht. Tippe sie in der richtigen Reihenfolge an.")}<div class="q">🧝 Buchstaben-Salat! Der Wichtel hat ein Wort durcheinandergebracht.<small>Schau das Bild an und tippe die Buchstaben in der richtigen Reihenfolge.</small></div></div>
+    <div class="anabox"><div class="anaemo">${t.emo}</div><div class="aslots">${[...t.word].map(() => `<span class="aslot"></span>`).join("")}</div>
+    <div class="atiles">${letters.map((l, k) => `<button class="atile" data-k="${k}" data-l="${l.ch}">${l.ch}</button>`).join("")}</div></div><div class="fb" id="fb"></div>`;
+  bindCommon(card);
+  let pos = 0; const s0 = S, i0 = S.i, slots = card.querySelectorAll(".aslot");
+  card.querySelectorAll(".atile").forEach(b => b.onclick = () => {
+    if(S.lock || b.classList.contains("used")) return;
+    if(b.dataset.l === t.word[pos]){ sfx("ok"); b.classList.add("used"); slots[pos].textContent = t.word[pos]; slots[pos].classList.add("on"); pos++;
+      if(pos === t.word.length){ S.lock = true; praise(`${t.emo} ${t.word} – ${pick(PRAISE)}`); speak(t.word.charAt(0) + t.word.slice(1).toLowerCase()); setTimeout(() => { if(alive(s0, i0)) done(); }, 1600); } }
+    else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); sfx("no"); lose(); }
+  });
+}
+
+/* ---------- 17. Zahlenschloss am Geschenke-Tresor ---------- */
+function gLock(t, card, done){
+  card.classList.add("gwide");
+  const lab = {N:"Wie viele Nomen ▲?", V:"Wie viele Verben ●?"}, val = t.rows.map(() => 0);
+  card.innerHTML = `<div class="gq">${sayBtn("Der Wichtel hat die Geschenke eingeschlossen. Zähle die Nomen und Verben in den Sätzen. Dann stell die Zahlen ein und öffne den Tresor.")}<div class="q">🔐 Der Wichtel hat die Geschenke im <b>Tresor</b> eingeschlossen!<small>Zähle in jedem Satz. Stell die Zahlen ein und tippe auf „Öffnen“.</small></div></div>
+    <div class="safe" id="safe">${t.rows.map((r, i) => `<div class="lrow"><div class="lt2"><b>${i + 1}. Zahl: ${lab[r.kind]}</b>${esc(r.text)}</div><div class="dial" id="d${i}"><button data-i="${i}" data-d="-1">−</button><span class="dv">0</span><button data-i="${i}" data-d="1">+</button></div></div>`).join("")}
+    <button class="big-btn open" id="open">🔓 Öffnen</button></div><div class="fb" id="fb"></div>`;
+  bindCommon(card);
+  const s0 = S, i0 = S.i;
+  card.querySelectorAll(".dial button").forEach(b => b.onclick = () => { if(S.lock) return; const i = +b.dataset.i; val[i] = Math.max(0, Math.min(9, val[i] + +b.dataset.d)); card.querySelector(`#d${i} .dv`).textContent = val[i]; card.querySelector(`#d${i}`).classList.remove("bad", "ok"); sfx("click"); });
+  card.querySelector("#open").onclick = () => {
+    if(S.lock) return;
+    let ok = true; t.rows.forEach((r, i) => { const d = card.querySelector(`#d${i}`); d.classList.remove("bad", "ok"); void d.offsetWidth; if(val[i] === r.n) d.classList.add("ok"); else { d.classList.add("bad"); ok = false; } });
+    if(ok){ S.lock = true; sfx("ok"); sfx("win"); confetti(70); card.querySelector("#safe").classList.add("opened"); card.querySelector("#open").textContent = "🎁 Offen! Der Code war " + val.join(""); praise("Tresor geknackt! " + pick(PRAISE)); setTimeout(() => { if(alive(s0, i0)) done(); }, 2000); }
+    else { sfx("no"); praise("Eine Zahl stimmt noch nicht. Zähl nochmal!"); lose(); }
+  };
+}
+
+/* ---------- 18. Wer hat den Keks geklaut? ---------- */
+function gWho(t, card, done){
+  card.classList.add("gwide");
+  card.innerHTML = `<div class="gq">${sayBtn("Wer hat den Keks geklaut? Hinweis eins: Der Dieb hält ein Verb in der Hand. Hinweis zwei: Sein Wort fängt mit " + t.letter + " an.")}<div class="q">🕵️ <b>Wer hat den Keks geklaut?</b> 🍪<small>Jeder Wichtel hält ein Wort. Lies die Hinweise!</small></div></div>
+    <ol class="clues"><li>Der Dieb hält ein <b>Verb</b> in der Hand.</li><li>Sein Wort fängt mit <b>„${t.letter}“</b> an.</li></ol>
+    <div class="who4">${t.items.map((x, k) => `<button class="sus" data-k="${k}" data-ok="${x.thief ? 1 : 0}">${im(x.img, "", "🧝")}<span>${esc(x.name)}</span><span class="sign2">${esc(x.w)}</span></button>`).join("")}</div><div class="fb" id="fb">Tippe auf den Dieb!</div>`;
+  bindCommon(card);
+  card.querySelectorAll(".sus").forEach(b => b.onclick = () => {
+    if(S.lock || b.classList.contains("gone")) return;
+    const x = t.items[b.dataset.k];
+    if(x.thief){ S.lock = true; sfx("ok"); b.classList.add("caught"); praise(`Erwischt! ${esc(x.name)} hat den Keks! 🍪 „${esc(x.w)}“ ist ein Verb mit ${t.letter}.`); setTimeout(done, 2200); }
+    else { b.classList.add("gone"); sfx("no"); praise(`${esc(x.name)} war es nicht. Lies die Hinweise nochmal!`); lose(); }
+  });
+}
+
+/* ---------- 19. Weihnachts-Fabrik: Wörter in die richtige Rutsche ---------- */
+function gFab(t, card, done){
+  card.classList.add("gwide");
+  let i = 0; const s0 = S, i0 = S.i, cols = ["#2f6fd6", "#e5243b", "#1fa84f", "#b06bff"];
+  card.innerHTML = `<div class="gq">${sayBtn(strip(t.q))}<div class="q">${t.q}</div></div><div class="whtop"><span class="cnt2" id="fc">🏭 0 von ${t.items.length}</span></div>
+    <div class="scene fab" id="fab"><div class="pipe">🏭</div><span class="gear" style="left:20%;top:12%">⚙️</span><span class="gear g2" style="left:28%;top:20%;font-size:2.4rem">⚙️</span><span class="gear" style="right:8%;top:10%">⚙️</span><span class="gear g2" style="right:18%;top:20%;font-size:2.2rem">⚙️</span>
+      ${[30, 40, 50, 60, 70].map((x, k) => `<i class="lamp" data-l="${k}" style="left:${x}%"></i>`).join("")}<div class="belt2"></div><div id="slot2"></div>
+      <div class="chutes">${t.cats.map((c, k) => `<button class="chute" data-c="${esc(c.k)}" style="background:linear-gradient(${cols[k]},color-mix(in srgb,${cols[k]} 70%,#000))">${c.lab}<span class="box2"></span></button>`).join("")}</div></div><div class="fb" id="fb">Tippe auf die richtige Rutsche!</div>`;
+  bindCommon(card);
+  const fab = card.querySelector("#fab"), lamps = fab.querySelectorAll(".lamp");
+  const next = () => {
+    if(!alive(s0, i0)) return;
+    if(i >= t.items.length){ S.lock = true; fab.classList.add("fast"); fab.insertAdjacentHTML("beforeend", `<div class="done2">🎁</div>`); sfx("win"); confetti(60); praise("Die Fabrik hat alle Geschenke fertig! " + pick(PRAISE)); setTimeout(() => { if(alive(s0, i0)) done(); }, 2000); return; }
+    const it = t.items[i]; fab.querySelector("#slot2").innerHTML = `<div class="item" id="it" data-c="${esc(it.c)}">${esc(it.w)}</div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const e = fab.querySelector("#it"); if(e) e.classList.add("in"); }));
+    if(t.say) speak(it.w);
+  };
+  fab.querySelectorAll(".chute").forEach(b => { b.dataset.ok = 0; b.onclick = async () => {
+    if(S.lock) return; const it = t.items[i], el = fab.querySelector("#it"); if(!el) return;
+    if(b.dataset.c === it.c){
+      S.lock = true; sfx("ok"); lamps.forEach((l, k) => setTimeout(() => l.classList.add("on"), k * 70));
+      await flyEl(el, b.querySelector(".box2"), el.outerHTML.replace('id="it"', ""), 650); el.remove();
+      b.querySelector(".box2").insertAdjacentHTML("beforeend", "🎁"); b.classList.remove("wig"); void b.offsetWidth; b.classList.add("wig");
+      setTimeout(() => lamps.forEach(l => l.classList.remove("on")), 500);
+      i++; card.querySelector("#fc").textContent = `🏭 ${i} von ${t.items.length}`; S.lock = false; next();
+    } else {
+      sfx("no"); fab.classList.remove("shk"); void fab.offsetWidth; fab.classList.add("shk"); lamps.forEach(l => l.classList.add("red")); setTimeout(() => lamps.forEach(l => l.classList.remove("red")), 700);
+      const r = fab.getBoundingClientRect(), br = b.getBoundingClientRect(); const pf = document.createElement("span"); pf.className = "puff"; pf.textContent = "💨"; pf.style.left = (br.left - r.left + br.width / 2 - 20) + "px"; pf.style.top = (br.top - r.top - 40) + "px"; fab.appendChild(pf);
+      praise(`Oh! <b>${esc(it.w)}</b> gehört nicht in diese Rutsche.`); lose();
+    }
+  }; });
+  next();
+}
+/* Testhilfe: die richtige Rutsche bekommt data-ok */
+setInterval(() => { const it = document.querySelector("#fab #it"); if(it) document.querySelectorAll("#fab .chute").forEach(c => c.dataset.ok = c.dataset.c === it.dataset.c ? 1 : 0); }, 200);
+
+/* ---------- 20. Weihnachts-Rakete: tanken und starten ---------- */
+function gRak(t, card, done){
+  card.classList.add("gwide");
+  let r = 0; const s0 = S, i0 = S.i, n = t.rounds.length;
+  card.innerHTML = `<div id="rq"></div><div class="scene rak" id="rk"><span class="rq">🚀 Tank: <b id="tk">0</b> von ${n}</span>
+    <div class="rocket"><span class="nose"></span><span class="body"></span><span class="win2"><img src="${tierImg(P.name)}" alt=""></span><span class="fin l"></span><span class="fin r"></span><span class="tank"><i class="fuel" id="fu" style="height:0%"></i></span><span class="flame">🔥</span></div>
+    <div class="cans" id="cans"></div></div><div class="fb" id="fb">Tanke die Rakete mit den richtigen Wörtern!</div>`;
+  bindCommon(card);
+  const rk = card.querySelector("#rk");
+  const round = () => {
+    if(!alive(s0, i0)) return;
+    if(r >= n){ S.lock = true; praise("3 … 2 … 1 … Start! 🚀");
+      const c = document.createElement("div"); c.className = "count3"; rk.appendChild(c);
+      [3, 2, 1].forEach((x, k) => setTimeout(() => { c.textContent = x; sfx("click"); }, k * 600));
+      setTimeout(() => { c.textContent = ""; rk.classList.add("go"); sfx("win"); confetti(80); }, 1800);
+      setTimeout(() => { if(alive(s0, i0)) done(); }, 4200); return; }
+    const q = t.rounds[r];
+    card.querySelector("#rq").innerHTML = qPanel(q); bindCommon(card.querySelector("#rq"));
+    const cans = card.querySelector("#cans");
+    cans.innerHTML = q.opts.map((o, k) => `<button class="can" data-k="${k}" ${okAttr(o)}>${o.h}</button>`).join("");
+    cans.querySelectorAll(".can").forEach(b => b.onclick = async () => {
+      if(S.lock || b.classList.contains("gone")) return; const o = q.opts[b.dataset.k];
+      if(o.ok){ S.lock = true; sfx("ok"); b.style.visibility = "hidden"; await flyEl(b, card.querySelector(".tank"), b.outerHTML, 600);
+        r++; card.querySelector("#fu").style.height = (r / n * 100) + "%"; card.querySelector("#tk").textContent = r; S.lock = false; round(); }
+      else { b.classList.add("gone", "shake"); sfx("no"); praise("Das ist der falsche Treibstoff!"); lose(); }
+    });
+  };
+  round();
+}
+
+/* ---------- 21. Wörterschlange: Ende jedes Wortes finden ---------- */
+const SNCOL = [["#ffe082","#f2a900"],["#9fd7ff","#2f7fc0"],["#ffb3d1","#d6336c"],["#c9b3ff","#7b4fd6"],["#ffc9a3","#e06a1f"],["#b8f08a","#3fa34d"],["#ffe082","#c78f00"],["#9fd7ff","#1f5fa0"]];
+function gSnake(t, card, done){
+  card.classList.add("gwide");
+  const letters = [], ends = new Set(), wordOf = [];
+  t.words.forEach((w, wi) => { for(const ch of w){ letters.push(ch); wordOf.push(wi); } ends.add(letters.length - 1); });
+  const last = letters.length - 1; ends.delete(last);
+  card.innerHTML = `<div class="gq">${sayBtn("Die Wörterschlange! Alle Wörter kleben zusammen. Tippe auf den letzten Buchstaben von jedem Wort. " + t.text)}<div class="q">🐍 Die <b>Wörterschlange</b>! Alle Wörter kleben zusammen.<small>Tippe auf den <b>letzten Buchstaben</b> von jedem Wort. Dann trennt sich die Schlange!</small></div></div>
+    <div class="whtop"><span class="cnt2" id="sc">✂️ 0 von ${ends.size}</span></div>
+    <div class="snk" id="snk"><span class="head">🐍</span>${letters.map((ch, i) => `<button class="sg ${i === last ? "tail" : ""}" data-i="${i}" data-ok="${ends.has(i) ? 1 : 0}" style="animation-delay:${-(i * .12)}s">${esc(ch)}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+  bindCommon(card);
+  const cut = new Set(), s0 = S, i0 = S.i, segs = card.querySelectorAll(".sg");
+  const paint = wi => segs.forEach((b, i) => { if(wordOf[i] === wi){ const c = SNCOL[wi % SNCOL.length]; b.style.background = `radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 75%)`; } });
+  segs.forEach(b => b.onclick = () => {
+    if(S.lock) return; const i = +b.dataset.i; if(cut.has(i)) return;
+    if(ends.has(i)){
+      cut.add(i); sfx("ok"); b.classList.add("cut"); paint(wordOf[i]); card.querySelector("#sc").textContent = `✂️ ${cut.size} von ${ends.size}`;
+      if(cut.size === ends.size){ S.lock = true; paint(wordOf[last]); card.querySelector("#snk").classList.add("win");
+        const sent = t.text; praise(`🐍 Getrennt! <b>${esc(sent)}</b>`); speak(sent); confetti(50); setTimeout(() => { if(alive(s0, i0)) done(); }, 2600); }
+    } else if(i === last){ sfx("lock"); praise("Das ist das Ende der Schlange – das ist schon klar! 😉"); }
+    else { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); sfx("no"); setTimeout(() => b.classList.remove("bad"), 600); lose(); }
+  });
+}
+
+const GNAME = {sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
+const WHNAME = {fall:"🌠 Sternschnuppen", up:"❄️ Schneeballschlacht", market:"🏮 Markt-Suche", "catch":"🛷 Geschenke-Fänger"};
+const gameName = t => t.t === "wh" ? WHNAME[t.mode] : t.t === "m" && t.dark ? "🔦 Text im Dunkeln" : t.lupe ? "🔍 Detektiv-Lupe" : GNAME[t.t] || "Neues Spiel";
+const GAMES = {sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
 </script>
 </body>
 </html>
