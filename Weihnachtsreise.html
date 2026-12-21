@@ -811,6 +811,7 @@ async function loadGroups(){
   normGrp();
 }
 async function init(){
+  if(QS.get("lehrer") && QS.get("tab") === "gruppen") return location.replace("Weihnachts-Gruppen-Automat.html");
   if(QS.get("lehrer")) return teacher();
   app.innerHTML = `<div class="center"><div><div style="font-size:4rem">🎄</div><h2>Die Weihnachts-Welt wird geladen …</h2></div></div>`;
   await loadGroups();
