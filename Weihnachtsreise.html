@@ -790,9 +790,12 @@ async function loadP(){
   const local = lsGet(keyP(), null);
   let cloud = null;
   if(KIND){ try{ const d = await Promise.race([pullRow(KIND), sleep(4500).then(() => { throw 0; })]); cloud = d.xmas || null; }catch(e){} }
-  P = mergeP(local, cloud) || {name:null, st:{}, pts:0, ts:0};
+  P = mergeP(veraltet(local) ? null : local, veraltet(cloud) ? null : cloud) || {name:null, st:{}, pts:0, ts:0};
   P.st = P.st || {}; P.pts = calcPts(); lsSet(keyP(), P);
 }
+
+/* Ab dem Spieltag zählen Testspiele von vorher nicht mehr */
+const veraltet = x => !!x && todayStr() >= OPEN_DAYS[0] && (x.ts || 0) < new Date(OPEN_DAYS[0] + "T00:00:00").getTime();
 
 /* ================= Start ================= */
 const ALLOPEN = () => QS.get("test") === PIN;   /* Test-Link: alle Stationen offen */
@@ -1184,7 +1187,7 @@ async function teacher(){
 async function fetchAll(){
   const rows = await Promise.all(Array.from({length:24}, (_, i) => pullRow(i + 1).then(d => d.xmas || null).catch(() => undefined)));
   const by = {}; let fail = 0;
-  rows.forEach((x, i) => { if(x === undefined){ fail++; return; } if(x && x.name){ const n = x.name, cur = by[n]; if(!cur || (x.pts || 0) > cur.pts) by[n] = {pts:x.pts || 0, done:Object.keys(x.st || {}).length, kind:i + 1, ts:x.ts || 0}; } });
+  rows.forEach((x, i) => { if(x === undefined){ fail++; return; } if(x && x.name && !veraltet(x)){ const n = x.name, cur = by[n]; if(!cur || (x.pts || 0) > cur.pts) by[n] = {pts:x.pts || 0, done:Object.keys(x.st || {}).length, kind:i + 1, ts:x.ts || 0}; } });
   return {by, fail};
 }
 function totals(by){
