@@ -640,7 +640,7 @@ function buildTasks(si){
   if(s.story) out.push(...storyTasks(s.story).map(t => Object.assign(t, {g:-1})));
   s.plan.forEach((entry, g) => {
     const m = entry.match(/^(.*)\*(\d+)$/), e = m ? m[1] : entry, c = m ? +m[2] : 1;
-    const cnt = s.fix || s.final || c === 1 ? c : Math.max(1, Math.round(c * k));
+    const cnt = e.endsWith("@chimney") ? 10 : s.fix || s.final || c === 1 ? c : Math.max(1, Math.round(c * k));
     const seen = new Set(); let guard = 0;
     for(let r = 0; r < cnt && guard++ < 60;){
       const t = makeTask(e, s), sig = JSON.stringify(t.q || t.words || t.word || t.sig) + (t.opts ? t.opts.map(o => o.h).sort().join() : "");
