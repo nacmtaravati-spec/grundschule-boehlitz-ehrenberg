@@ -1506,8 +1506,9 @@ body:has(.st) .peek{display:none}
 .clues li{margin:.2rem 0}
 .ngame{display:inline-block;background:linear-gradient(#ffe26b,#ffd23f);color:var(--ink);border-radius:20px;padding:.5rem 1.4rem;font-family:Grandstander,Andika,sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);margin:.3rem 0 1rem;box-shadow:0 .3rem 0 #c78f00;animation:popo .6s}
 .wh.catch{background:linear-gradient(#0b1240,#2a3a8a 80%,#e8f2ff 80%);touch-action:none}
-.csl{position:absolute;bottom:3%;width:130px;transform:translateX(-50%);z-index:4;pointer-events:none}
-.csl img{width:100%}
+.csl{position:absolute;bottom:2%;width:clamp(140px,22%,190px);transform:translateX(-50%);z-index:4;pointer-events:none}
+.csl img{width:100%;display:block}
+.csl.wig{animation:wob .4s}
 .cgift{position:absolute;top:0;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
 .cgift .cg{font-size:2.4rem;line-height:1}
 .cgift .cw{background:#fff;color:var(--ink);border-radius:10px;padding:.05rem .5rem;font-weight:900;font-size:clamp(1.05rem,3vw,1.35rem);white-space:nowrap}
@@ -1802,18 +1803,27 @@ function gWhack(t, card, done){
     const csl = wh.querySelector("#csl"); let sx = .5; const items = [];
     const mv = e => { const r = wh.getBoundingClientRect(); sx = Math.min(.93, Math.max(.07, (e.clientX - r.left) / r.width)); csl.style.left = sx * 100 + "%"; };
     wh.addEventListener("pointermove", mv); wh.addEventListener("pointerdown", mv);
-    let lastSp = 0;
+    wh.addEventListener("touchmove", e => { if(e.touches[0]) mv(e.touches[0]); e.preventDefault(); }, {passive:false});
+    wh.addEventListener("touchstart", e => { if(e.touches[0]) mv(e.touches[0]); }, {passive:true});
+    let lastSp = 0, lastT = 0;
     const loop = ts => {
       if(!alive(s0, i0) || S.lock) return;
-      if(ts - lastSp > 1700){ lastSp = ts; const {w, ok} = word(), el = document.createElement("div");
+      const dt = lastT ? Math.min(50, ts - lastT) : 16; lastT = ts;
+      if(ts - lastSp > 1800){ lastSp = ts; const {w, ok} = word(), el = document.createElement("div");
         el.className = "cgift"; el.dataset.ok = ok ? 1 : 0; el.innerHTML = `<span class="cg">🎁</span><span class="cw">${esc(w)}</span>`;
-        const x = .1 + Math.random() * .8; el.style.left = x * 100 + "%"; wh.appendChild(el); items.push({el, x, y:-70, ok}); }
-      const H = wh.clientHeight, W = wh.clientWidth;
+        const x = .1 + Math.random() * .8; el.style.left = x * 100 + "%"; wh.appendChild(el); items.push({el, x, y:-80, ok, w}); }
+      const H = wh.clientHeight, wr = wh.getBoundingClientRect(), sr = csl.getBoundingClientRect();
+      const catchTop = sr.top - wr.top + sr.height * .25, sl = sr.left - wr.left - 15, srr = sr.right - wr.left + 15;
       for(let q = items.length - 1; q >= 0; q--){
-        const it = items[q]; it.y += H / 420; it.el.style.top = it.y + "px";
-        if(it.y > H * .78 && it.y < H * .9 && Math.abs(it.x - sx) * W < 80){ items.splice(q, 1); it.el.remove();
-          if(it.ok){ sfx("ok"); got++; wc.textContent = `${t.ico} ${got} von ${t.need}`; if(got >= t.need){ S.lock = true; praise("Alle Geschenke gefangen! " + pick(PRAISE)); setTimeout(() => { if(alive(s0, i0)) done(); }, 1200); } }
-          else { sfx("no"); got = Math.max(0, got - 1); wc.textContent = `${t.ico} ${got} von ${t.need}`; praise(`Oh! <b>${esc(it.el.textContent.replace("🎁", ""))}</b> passt nicht – ein Geschenk weniger!`); } continue; }
+        const it = items[q]; it.y += H / 8000 * dt; it.el.style.top = it.y + "px";
+        const bottom = it.y + it.el.offsetHeight, cx = it.x * wr.width;
+        if(bottom >= catchTop && it.y < catchTop + sr.height * .5 && cx >= sl && cx <= srr){
+          items.splice(q, 1); it.el.remove();
+          const sp = document.createElement("span"); sp.className = "splat"; sp.textContent = it.ok ? "✨🎁✨" : "💨"; sp.style.left = (sl + 20) + "px"; sp.style.top = (catchTop - 40) + "px"; wh.appendChild(sp); setTimeout(() => sp.remove(), 700);
+          csl.classList.remove("wig"); void csl.offsetWidth; csl.classList.add("wig");
+          if(it.ok){ sfx("ok"); got++; wc.textContent = `${t.ico} ${got} von ${t.need}`; praise(`Gefangen: <b>${esc(it.w)}</b> ✔️`); if(got >= t.need){ S.lock = true; praise("Alle Geschenke gefangen! " + pick(PRAISE)); setTimeout(() => { if(alive(s0, i0)) done(); }, 1200); } }
+          else { sfx("no"); got = Math.max(0, got - 1); wc.textContent = `${t.ico} ${got} von ${t.need}`; praise(`Oh! <b>${esc(it.w)}</b> passt nicht – ein Geschenk weniger!`); }
+          continue; }
         if(it.y > H){ items.splice(q, 1); it.el.remove(); }
       }
       requestAnimationFrame(loop);
