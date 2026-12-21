@@ -1172,7 +1172,7 @@ function showWin(){
 }
 
 /* ================= Lehrerseite ================= */
-const T = {tab:"punkte", tm:null, data:null};
+const T = {tab:["gruppen","einst","sieger"].includes(QS.get("tab")) ? QS.get("tab") : "punkte", tm:null, data:null};
 async function teacher(){
   document.body.style.background = "linear-gradient(#0a1038,#1b2a6b)";
   if(sessionStorage.getItem("xmasT") !== PIN){
