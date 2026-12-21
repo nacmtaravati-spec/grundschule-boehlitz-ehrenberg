@@ -524,7 +524,7 @@ const G = {
     const items = shuffle([{w:v1, thief:true}, {w:v2}, {w:n1}, {w:n2}]), names = sample(DNAMES, 4);
     return {t:"who", items:items.map((x, i) => Object.assign(x, {name:names[i], img:"wichtel" + (i + 1 + rnd(2)) + ".webp"})), letter:v1[0].toUpperCase(), sig:v1}; },
   fabNV(){ const items = shuffle(sample(NOUNS_ALL, 4).map(w => ({w, c:"N"})).concat(sample(VERBS, 4).map(w => ({w, c:"V"}))));
-    return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert Wörter! Ist es ein <b>Nomen</b> oder ein <b>Verb</b>?", cats:[{k:"N", lab:"Nomen ▲"}, {k:"V", lab:"Verben ●"}], items, sig:Math.random()}; },
+    return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert Wörter! Ist es ein <b>Nomen</b> oder ein <b>Verb</b>?", cats:[{k:"N", lab:'Nomen <span class="symb">▲</span>'}, {k:"V", lab:'Verben <span class="symb red">●</span>'}], items, sig:Math.random()}; },
   fabArt(){ return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> packt Geschenke! Welcher <b>Artikel</b> passt?", cats:[{k:"der", lab:"der"}, {k:"die", lab:"die"}, {k:"das", lab:"das"}], items:sample(ARTW, 8).map(([a, w]) => ({w, c:a})), sig:Math.random()}; },
   fabEM(){ return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert: <b>Einzahl</b> oder <b>Mehrzahl</b>?", cats:[{k:"E", lab:"Einzahl 1"}, {k:"M", lab:"Mehrzahl 🎁🎁"}], items:sample(PL, 8).map(p => Math.random() < .5 ? {w:p[0] + " " + p[1], c:"E"} : {w:"die " + p[2], c:"M"}), sig:Math.random()}; },
   fabNom4(){ const cats = Object.keys(NOM); return {t:"fab", say:1, q:"🏭 Die <b>Weihnachts-Fabrik</b> sortiert Nomen: Mensch, Tier, Pflanze oder Ding?", cats:cats.map(k => ({k, lab:k})), items:shuffle([].concat(...cats.map(k => sample(NOM[k], 2).map(w => ({w, c:k}))))), sig:Math.random()}; },
@@ -1514,6 +1514,7 @@ body:has(.st) .peek{display:none}
 .pw.big{animation:popo .6s;color:#1f6b3a}
 .pw .fl{color:#1fa84f;font-size:1.15em}
 .pw.bad{background:#ffd1d6;animation:shake .5s}
+.symb{display:inline-grid;place-items:center;background:#fff;color:#000;border-radius:10px;padding:0 .3rem;min-width:1.4em;text-shadow:none;margin-left:.2rem}.symb.red{color:#e5243b}
 /* Buchstaben-Salat */
 .anabox{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:.6rem}
 .anaemo{font-size:4rem;animation:float 2.4s ease-in-out infinite}
@@ -1984,7 +1985,7 @@ function gAna(t, card, done){
 /* ---------- 17. Zahlenschloss am Geschenke-Tresor ---------- */
 function gLock(t, card, done){
   card.classList.add("gwide");
-  const lab = {N:"Wie viele Nomen ▲?", V:"Wie viele Verben ●?"}, val = t.rows.map(() => 0);
+  const lab = {N:'Wie viele Nomen <span style="color:#000">▲</span>?', V:'Wie viele Verben <span style="color:#e5243b">●</span>?'}, val = t.rows.map(() => 0);
   card.innerHTML = `<div class="gq">${sayBtn("Der Wichtel hat die Geschenke eingeschlossen. Zähle die Nomen und Verben in den Sätzen. Dann stell die Zahlen ein und öffne den Tresor.")}<div class="q">🔐 Der Wichtel hat die Geschenke im <b>Tresor</b> eingeschlossen!<small>Zähle in jedem Satz. Stell die Zahlen ein und tippe auf „Öffnen“.</small></div></div>
     <div class="safe" id="safe">${t.rows.map((r, i) => `<div class="lrow"><div class="lt2"><b>${i + 1}. Zahl: ${lab[r.kind]}</b>${esc(r.text)}</div><div class="dial" id="d${i}"><button data-i="${i}" data-d="-1">−</button><span class="dv">0</span><button data-i="${i}" data-d="1">+</button></div></div>`).join("")}
     <button class="big-btn open" id="open">🔓 Öffnen</button></div><div class="fb" id="fb"></div>`;
