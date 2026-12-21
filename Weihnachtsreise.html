@@ -794,8 +794,8 @@ async function loadP(){
   P.st = P.st || {}; P.pts = calcPts(); lsSet(keyP(), P);
 }
 
-/* Ab dem Spieltag zählen Testspiele von vorher nicht mehr */
-const veraltet = x => !!x && todayStr() >= OPEN_DAYS[0] && (x.ts || 0) < new Date(OPEN_DAYS[0] + "T00:00:00").getTime();
+/* Spielstände von vor dem Spieltag oder vor „Alle Punkte auf 0“ zählen nicht */
+const veraltet = x => !!x && (x.ts || 0) < Math.max(GRP.reset || 0, todayStr() >= OPEN_DAYS[0] ? new Date(OPEN_DAYS[0] + "T00:00:00").getTime() : 0);
 
 /* ================= Start ================= */
 const ALLOPEN = () => QS.get("test") === PIN;   /* Test-Link: alle Stationen offen */
@@ -1207,7 +1207,16 @@ async function tPunkte(){
   const draw = async () => {
     const {by, fail} = await fetchAll(); if(T.tab !== "punkte") return;
     const {tot, none} = totals(by), mx = Math.max(1, ...tot.map(t => t.pts)), rank = [...tot].sort((a, b) => b.pts - a.pts).map(t => t.i);
-    box.innerHTML = `<p class="small">Aktualisiert um ${new Date().toLocaleTimeString("de-DE")} · alle 10 Sekunden neu${fail ? ` · <b style="color:#ffd23f">${fail} Kinder-Zeilen nicht erreichbar</b>` : ""}</p><div class="gr">${tot.map(t => `<div class="gc" style="--c:${t.g.c}"><h3><span>${rank.indexOf(t.i) + 1}.</span> ${GICO[t.g.k] || "⭐"} ${esc(t.g.n)}<span class="tot">${t.pts}</span></h3><div class="bar"><i style="width:${t.pts / mx * 100}%"></i></div><div class="mem">${t.mem.sort((a, b) => b.pts - a.pts).map(m => `<div class="${m.played ? "" : "off"}">${im(`t_${KIDS[m.n]}.webp`, "", "🐾")}<span>${esc(m.n)}</span><span class="small" style="color:#fff9">${m.done}/${NUMST}</span><b>${m.pts}</b></div>`).join("")}</div></div>`).join("")}</div>${none.length ? `<p class="small">Ohne Gruppe: ${none.map(m => esc(m.n) + " (" + m.pts + ")").join(", ")}</p>` : ""}`;
+    box.innerHTML = `<p class="small">Aktualisiert um ${new Date().toLocaleTimeString("de-DE")} · alle 10 Sekunden neu${fail ? ` · <b style="color:#ffd23f">${fail} Kinder-Zeilen nicht erreichbar</b>` : ""}</p><div class="gr">${tot.map(t => `<div class="gc" style="--c:${t.g.c}"><h3><span>${rank.indexOf(t.i) + 1}.</span> ${GICO[t.g.k] || "⭐"} ${esc(t.g.n)}<span class="tot">${t.pts}</span></h3><div class="bar"><i style="width:${t.pts / mx * 100}%"></i></div><div class="mem">${t.mem.sort((a, b) => b.pts - a.pts).map(m => `<div class="${m.played ? "" : "off"}">${im(`t_${KIDS[m.n]}.webp`, "", "🐾")}<span>${esc(m.n)}</span><span class="small" style="color:#fff9">${m.done}/${NUMST}</span><b>${m.pts}</b></div>`).join("")}</div></div>`).join("")}</div>${none.length ? `<p class="small">Ohne Gruppe: ${none.map(m => esc(m.n) + " (" + m.pts + ")").join(", ")}</p>` : ""}<p style="margin-top:1.2rem"><button class="ghost" id="nullen">🧹 Alle Punkte auf 0</button> <span id="nmsg" class="small"></span></p>`;
+    let sicher = false;
+    $("#nullen").onclick = async e => {
+      const b = e.currentTarget;
+      if(!sicher){ sicher = true; clearInterval(T.tm); b.textContent = "Wirklich alle Punkte löschen? Nochmal tippen"; return; }
+      b.disabled = true; $("#nmsg").textContent = "Speichere …";
+      try{ await loadGroups(); GRP.reset = Date.now(); await pushGroups(GRP); await draw(); $("#nmsg").textContent = "✅ Alle Punkte sind auf 0."; }
+      catch(err){ b.disabled = false; $("#nmsg").textContent = "❌ Nicht gespeichert – Internet prüfen."; return; }
+      clearInterval(T.tm); T.tm = setInterval(draw, 10000);
+    };
   };
   box.innerHTML = "<p>Lade …</p>"; await draw(); T.tm = setInterval(draw, 10000);
 }
