@@ -508,6 +508,11 @@ const G = {
   whTier(){ return {t:"wh", mode:"market", ico:"🦌", need:5, q:"Auf dem Markt verstecken sich Wörter. Tippe nur die <b>Tiere</b> an!", good:NOM.Tiere, bad:NOM.Dinge.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whDing(){ return {t:"wh", mode:"market", ico:"🎁", need:5, q:"Jetzt suchen wir <b>Dinge</b>! Tippe nur die Dinge an.", good:NOM.Dinge, bad:NOM.Tiere.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whMensch(){ return {t:"wh", mode:"market", ico:"🧑", need:5, q:"Wer ist auf dem Markt? Tippe nur die <b>Menschen</b> an!", good:NOM.Menschen, bad:NOM.Tiere.concat(NOM.Dinge, NOM.Pflanzen), sig:Math.random()}; },
+  rad(){ const nouns = shuffle([].concat(...["der","die","das"].map(a => sample(ARTW.filter(x => x[0] === a), 3)))).slice(0, 8); return {t:"rad", q:"🎡 Weihnachts-<b>Glücksrad</b>! Dreh das Rad. Welcher <b>Artikel</b> passt: der, die oder das?", nouns, sig:Math.random()}; },
+  rub(){ return {t:"rub", q:"🪟 <b>Eisfenster</b>! Rubble das Eis weg. Ist das Wort ein <b>Nomen</b> oder ein <b>Verb</b>?", items:shuffle([].concat(sample(NOUNS_ALL, 3).map(w => [w, "N"]), sample(VERBS, 3).map(w => [w, "V"]))), sig:Math.random()}; },
+  sack(){ const mk = (list, a, b) => list.map(x => ({e:x[2], rest:x[0], c:x[1], a, b})); return {t:"sack", q:"🎅 <b>Nikolaus-Säcke</b>! Zieh das Päckchen in den Sack mit dem richtigen Buchstaben.", items:shuffle([].concat(mk(sample(BP, 4), "B", "P"), mk(sample(GK, 4), "G", "K"))), sig:Math.random()}; },
+  zug(){ return {t:"zug", q:"🚂 <b>Weihnachts-Zug</b>! <b>Sp</b> oder <b>St</b>? Häng den richtigen Wagen an.", items:sample(SPST, 7), sig:Math.random()}; },
+  feuer(){ return {t:"feuer", q:"🎆 Das große <b>Feuerwerk</b>! Zünde die richtige Rakete.", rounds:shuffle([G.verbform(), G.verbform(), G.verbform(), G.mehrzahl(), G.mehrzahl(), G.mehrzahl()]), sig:Math.random()}; },
   memBild(){ const pr = shuffle([].concat(...["der","die","das"].map(a => sample(BILD.filter(x => x[1].startsWith(a + " ")), 2).map(x => [a, x[1].slice(4)])))); return {t:"mem", art:1, q:"🍪 Artikel-Memory: Finde den <b>Artikel</b> und das passende <b>Nomen</b>! <b>der</b>, <b>die</b> oder <b>das</b>?", say:"Finde immer den Artikel und das passende Nomen.", pairs:pr, sig:Math.random()}; },
   whP(){ return {t:"wh", mode:"fall", ico:"🍪", need:5, q:"Sternschnuppen! Tippe nur die Wörter mit <b>P</b> am Anfang an.<small>Sprich leise mit: Bei P spürst du Luft an der Hand.</small>", good:BP.filter(x => x[1] === "P").map(x => "P" + x[0]), bad:BP.filter(x => x[1] === "B").map(x => "B" + x[0]), sig:Math.random()}; },
   whK(){ return {t:"wh", mode:"up", ico:"🍭", need:5, q:"Die Wichtel verstecken sich! Triff nur die Wörter mit <b>K</b> am Anfang.", good:GK.filter(x => x[1] === "K").map(x => "K" + x[0]), bad:GK.filter(x => x[1] === "G").map(x => "G" + x[0]), sig:Math.random()}; },
@@ -617,7 +622,7 @@ const ST = [
   {n:"Hütte mit Stern",e:"🛖",bg:"c5.webp",fix:1,plan:["R4", "code", "lock"],merk:MERK.raetsel,hi:"Hier geht es um <b>Detektiv-Rätsel</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",plan:["satzRichtig|satzVoll@cal*3", "pkt*2", "markVd"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Nordpol-Tor",e:"🧊",bg:"c5.webp",fix:1,story:"N",plan:["markNl", "whMensch", "lock"],merk:MERK.form,hi:"Am Nordpol-Tor liegt ein Buch mit einer <b>Geschichte</b>. Aber es fehlen Wörter! Setz die richtigen <b>Verbformen</b> ein."},
-  {n:"Weihnachts-Geschenkeberg",e:"🎅",bg:"c5.webp",fix:1,plan:["fabArt", "rakN", "R5", "errGl", "memBild"],merk:MERK.raetsel,hi:"Du hast es fast geschafft! Der große Geschenkeberg: Hier geht es um <b>alles</b>, was du gelernt hast. Zeig, was du kannst!",final:true}
+  {n:"Weihnachts-Geschenkeberg",e:"🎅",bg:"c5.webp",fix:1,plan:["rad", "rub", "sack", "zug", "feuer"],merk:MERK.raetsel,hi:"Du hast es fast geschafft! Der große Geschenkeberg: Hier geht es um <b>alles</b>, was du gelernt hast. Zeig, was du kannst!",final:true}
 ];
 const RID = {
   R1:()=>riddle("STERN", ["nomen","verb","artikel","sortNomen","mehrzahl"]),
@@ -1579,6 +1584,34 @@ body:has(.st) .peek{display:none}
 .story .gp{display:inline-block;min-width:4.2em;text-align:center;border-bottom:3px solid #c9b27a;color:#b9a26a;font-weight:700;line-height:1.3}
 .story .gp.cur{background:#fff6c4;border-color:#c9b27a;box-shadow:0 0 12px #ffd23f;animation:pulse2 1.4s infinite}
 .story .gp.ok{border-color:var(--green);color:var(--green);background:#e6fbe9}
+
+.radsc,.rubsc,.sacksc,.zugsc,.fwsc{position:relative;display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:.8rem;border-radius:22px;color:#fff;overflow:hidden}
+.radsc{background:linear-gradient(#4b1d5c,#1f2340)}.radwrap{position:relative;width:min(300px,70vw);aspect-ratio:1}
+.rad{position:absolute;inset:0;border-radius:50%;border:8px solid #ffd23f;transition:transform 2.1s cubic-bezier(.15,.7,.15,1)}
+.rad span{position:absolute;inset:0;text-align:center;pointer-events:none}.rad b{display:inline-block;margin-top:9%;font-size:.95rem;writing-mode:vertical-rl;text-shadow:0 1px 3px #000}
+.zeiger{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:2;font-size:2rem;font-style:normal}
+.radword{font-size:1.8rem;font-weight:800;min-height:2.4rem}.radart,.rubb,.wagen,.saecke,.rks{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.ra,.rb,.wg{font:800 1.5rem inherit;font-family:inherit;font-weight:800;font-size:1.5rem;padding:.7rem 1.5rem;border-radius:16px;border:4px solid #ffd23f;background:#fff;color:#1f2340}
+.ra:disabled,.rb:disabled{opacity:.4}
+.rubsc{background:linear-gradient(#5b3a22,#3a2414)}.fenster{position:relative;width:min(520px,100%);height:210px;border:12px solid #8a5a2b;border-radius:18px;background:#fffdf2;overflow:hidden}
+.rubw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#1f2340;font-size:clamp(2rem,7vw,3.2rem);font-weight:800}
+.fenster canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.rubhint{font-weight:700;color:#ffe9a8}
+.sacksc{background:linear-gradient(#1f7a4d,#0f3d27);min-height:360px;justify-content:space-between;overflow:visible}
+.paket{position:relative;z-index:5;display:flex;align-items:center;gap:.6rem;background:#fff;color:#1f2340;border:5px solid #e0353b;border-radius:18px;padding:.8rem 1.4rem;font-size:2rem;font-weight:800;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.paket i,.zfrage i{font-style:normal;color:#e0353b}
+.sack{width:150px;height:160px;border:0;border-radius:40% 40% 48% 48%/30% 30% 55% 55%;background:radial-gradient(circle at 35% 30%,#e0454b,#8f1d22);color:#fff;font-family:inherit;box-shadow:0 8px 0 #5a1014}
+.sack b{font-size:3.6rem}
+.zugsc{background:linear-gradient(#12204a,#2c4a80 70%,#e8f3ff 70%)}.gleis{width:100%;min-height:100px;border-bottom:8px dashed #5b4632;overflow:hidden;display:flex;align-items:flex-end}
+.zug{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:flex-end;gap:4px;white-space:nowrap}.lok{font-size:3.6rem;line-height:1;transform:scaleX(-1)}
+.zug .wn{background:#c0392b;border:3px solid #ffd23f;border-radius:10px;padding:.35rem .4rem;font-size:.95rem;font-weight:700;margin-bottom:6px;animation:wnin .6s}
+.zug .wn b{color:#ffe37a}@keyframes wnin{from{transform:translateX(-200px);opacity:0}}
+.zug.fahr{transition:transform 2.6s ease-in;transform:translateX(130%)}
+.zfrage{background:#fff;color:#1f2340;border-radius:16px;padding:.6rem 1.4rem;font-size:2.1rem;font-weight:800}
+.fwsc{background:linear-gradient(#050a1f,#1b2a55);min-height:400px;justify-content:space-between}
+.fwfrage{background:#fffdf2;color:#1f2340;border-radius:18px;padding:.6rem 1rem;text-align:center;font-size:1.25rem;font-weight:700;margin-top:3.5rem;z-index:2}
+.rk{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:0;font-family:inherit;color:#fff;min-width:130px}
+.rke{font-size:3.6rem;display:inline-block;rotate:-45deg}.rkw{background:#fff;color:#1f2340;border-radius:12px;padding:.4rem .9rem;font-size:1.45rem;font-weight:800;border:4px solid #ffd23f}
+.funke{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none}
 </style>
 <script>
 "use strict";
@@ -2149,10 +2182,132 @@ function gPkt(t, card, done){
   });
 }
 
-const GNAME = {pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
+
+/* ===== Nur Station 25: eigene Spiele ===== */
+function finShell(t, card, inner, total){
+  card.classList.add("gwide");
+  card.innerHTML = `${qPanel(t)}<div class="whtop"><span class="cnt2" id="fc">⭐ 0 von ${total}</span></div>${inner}<div class="fb" id="fb"></div>`;
+  bindCommon(card);
+  const s0 = S, i0 = S.i;
+  return {ok:() => alive(s0, i0), count:n => card.querySelector("#fc").textContent = `⭐ ${n} von ${total}`,
+    end:(done, ms) => { S.lock = true; setTimeout(() => { if(alive(s0, i0)){ praise("Geschafft! " + pick(PRAISE)); confetti(90); sfx("win"); } }, 300); setTimeout(() => { if(alive(s0, i0)) done(); }, ms || 2000); }};
+}
+const miss = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); sfx("no"); lose(); };
+
+function gRad(t, card, done){
+  const n = t.nouns.length, rounds = 6, a = 360 / n;
+  const F = finShell(t, card, `<div class="scene radsc"><div class="radwrap"><i class="zeiger">🔻</i><div class="rad" id="rad" style="background:conic-gradient(${t.nouns.map((_, k) => `${["#c0392b","#1f7a4d","#2c5aa0","#b8860b"][k % 4]} ${k * a}deg ${(k + 1) * a}deg`).join(",")})">${t.nouns.map((x, k) => `<span style="transform:rotate(${k * a + a / 2}deg)"><b>${x[1]}</b></span>`).join("")}</div></div>
+    <button class="big-btn" id="dreh">🎡 Drehen!</button><div class="radword" id="rw">?</div><div class="radart">${["der","die","das"].map(x => `<button class="ra" data-a="${x}" disabled>${x}</button>`).join("")}</div></div>`, rounds);
+  const rad = card.querySelector("#rad"), dreh = card.querySelector("#dreh"), rw = card.querySelector("#rw"), bs = [...card.querySelectorAll(".ra")];
+  let got = 0, turn = 0, cur = null; const left = shuffle(t.nouns.map((_, k) => k));
+  dreh.onclick = () => {
+    if(S.lock || cur !== null) return; dreh.disabled = true; sfx("click"); rw.textContent = "…";
+    const k = left.pop(); turn += 1440; rad.style.transform = `rotate(${turn - (k * a + a / 2)}deg)`;
+    setTimeout(() => { if(!F.ok()) return; cur = k; rw.textContent = t.nouns[k][1]; speak(t.nouns[k][1]); bs.forEach(b => { b.disabled = false; b.dataset.ok = b.dataset.a === t.nouns[k][0] ? 1 : 0; }); }, 2200);
+  };
+  bs.forEach(b => b.onclick = () => {
+    if(S.lock || cur === null) return;
+    if(b.dataset.a !== t.nouns[cur][0]) return miss(b);
+    sfx("ok"); rw.textContent = b.dataset.a + " " + t.nouns[cur][1]; speak(rw.textContent); cur = null; bs.forEach(x => x.disabled = true);
+    F.count(++got); if(got === rounds) return F.end(done); dreh.disabled = false;
+  });
+}
+
+function gRub(t, card, done){
+  const F = finShell(t, card, `<div class="scene rubsc"><div class="fenster"><div class="rubw" id="rbw"></div><canvas id="cv"></canvas></div><div class="rubhint">👆 Rubble mit dem Finger!</div><div class="rubb"><button class="rb" data-c="N"><span class="symb">▲</span> Nomen</button><button class="rb" data-c="V"><span class="symb red">●</span> Verb</button></div></div>`, t.items.length);
+  const cv = card.querySelector("#cv"), w = card.querySelector("#rbw"), bs = [...card.querySelectorAll(".rb")], x = cv.getContext("2d");
+  let got = 0, down = false, cells = new Set(), busy = false;
+  const frost = () => {
+    const r = cv.getBoundingClientRect(); cv.width = r.width; cv.height = r.height; cells = new Set();
+    x.globalCompositeOperation = "source-over"; x.fillStyle = "#cfe6f7"; x.fillRect(0, 0, r.width, r.height);
+    x.font = "34px sans-serif"; for(let k = 0; k < 40; k++){ x.fillStyle = "#fff"; x.fillText("❄", Math.random() * r.width, Math.random() * r.height); }
+    w.textContent = t.items[got][0]; bs.forEach(b => { b.disabled = true; b.dataset.ok = b.dataset.c === t.items[got][1] ? 1 : 0; });
+  };
+  const wipe = e => {
+    if(!down || busy) return; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(px, py, 38, 0, 7); x.fill();
+    cells.add(Math.floor(px / r.width * 8) + "," + Math.floor(py / r.height * 3));
+    if(cells.size >= 7) bs.forEach(b => b.disabled = false);
+  };
+  cv.addEventListener("pointerdown", e => { down = true; wipe(e); }); cv.addEventListener("pointermove", wipe);
+  ["pointerup","pointercancel","pointerleave"].forEach(n => cv.addEventListener(n, () => down = false));
+  bs.forEach(b => b.onclick = () => {
+    if(S.lock || busy) return;
+    if(b.dataset.c !== t.items[got][1]) return miss(b);
+    busy = true; sfx("ok"); x.clearRect(0, 0, cv.width, cv.height); speak(w.textContent); F.count(got + 1);
+    if(got + 1 === t.items.length) return F.end(done);
+    setTimeout(() => { if(!F.ok()) return; got++; busy = false; frost(); }, 900);
+  });
+  frost();
+}
+
+function gSack(t, card, done){
+  const F = finShell(t, card, `<div class="scene sacksc"><div class="paket" id="pk"></div><div class="saecke"><button class="sack" id="sa"></button><button class="sack" id="sb"></button></div></div>`, t.items.length);
+  const pk = card.querySelector("#pk"), sacks = [card.querySelector("#sa"), card.querySelector("#sb")];
+  let got = 0, start = null, busy = false;
+  const show = () => { const o = t.items[got]; pk.style.transform = ""; pk.style.opacity = 1;
+    pk.innerHTML = `<span class="pe">${o.e}</span><span><i>_</i>${o.rest}</span>`;
+    sacks.forEach((s, k) => { const l = k ? o.b : o.a; s.dataset.l = l; s.dataset.ok = l === o.c ? 1 : 0; s.innerHTML = `<b>${l}</b>`; }); };
+  const drop = s => {
+    if(S.lock || busy) return; const o = t.items[got];
+    if(s.dataset.l !== o.c){ pk.style.transform = ""; return miss(s); }
+    busy = true; sfx("ok"); pk.innerHTML = `<span class="pe">${o.e}</span><span><i>${o.c}</i>${o.rest}</span>`; speak(o.c + o.rest);
+    setTimeout(() => { if(!F.ok()) return; const a = pk.getBoundingClientRect(), b = s.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(pk).transform);
+      pk.style.transition = "transform .5s, opacity .5s"; pk.style.transform = `translate(${m.m41 + b.left + b.width / 2 - a.left - a.width / 2}px, ${m.m42 + b.top + b.height / 2 - a.top - a.height / 2}px) scale(.2)`; pk.style.opacity = 0; }, 600);
+    setTimeout(() => { if(!F.ok()) return; F.count(++got); pk.style.transition = ""; if(got === t.items.length) return F.end(done); busy = false; show(); }, 1250);
+  };
+  pk.addEventListener("pointerdown", e => { if(busy || S.lock) return; start = [e.clientX, e.clientY]; pk.setPointerCapture(e.pointerId); });
+  pk.addEventListener("pointermove", e => { if(start) pk.style.transform = `translate(${e.clientX - start[0]}px, ${e.clientY - start[1]}px)`; });
+  pk.addEventListener("pointerup", e => { if(!start) return; start = null;
+    const hit = sacks.find(s => { const r = s.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top - 20 && e.clientY < r.bottom + 20; });
+    if(hit) drop(hit); else pk.style.transform = ""; });
+  pk.addEventListener("pointercancel", () => { start = null; pk.style.transform = ""; });
+  sacks.forEach(s => s.onclick = () => drop(s));
+  show();
+}
+
+function gZug(t, card, done){
+  const F = finShell(t, card, `<div class="scene zugsc"><div class="gleis"><div class="zug" id="zg"><span class="lok">🚂</span></div></div><div class="zfrage" id="zf"></div><div class="wagen"><button class="wg" data-l="Sp">Sp</button><button class="wg" data-l="St">St</button></div></div>`, t.items.length);
+  const zg = card.querySelector("#zg"), zf = card.querySelector("#zf"), bs = [...card.querySelectorAll(".wg")];
+  let got = 0, busy = false;
+  const show = () => { const o = t.items[got]; zf.innerHTML = `<span>${o[2]}</span> <i>__</i>${o[0]}`; bs.forEach(b => b.dataset.ok = b.dataset.l === o[1] ? 1 : 0); };
+  bs.forEach(b => b.onclick = () => {
+    if(S.lock || busy) return; const o = t.items[got];
+    if(b.dataset.l !== o[1]) return miss(b);
+    busy = true; sfx("ok"); speak(o[1] + o[0]); zf.innerHTML = `<span>${o[2]}</span> <i>${o[1]}</i>${o[0]}`;
+    zg.insertAdjacentHTML("beforeend", `<span class="wn"><b>${o[1]}</b>${o[0]}</span>`);
+    F.count(++got);
+    if(got === t.items.length){ setTimeout(() => zg.classList.add("fahr"), 700); return F.end(done, 3400); }
+    setTimeout(() => { if(!F.ok()) return; busy = false; show(); }, 900);
+  });
+  show();
+}
+
+function gFeuer(t, card, done){
+  const F = finShell(t, card, `<div class="scene fwsc" id="fw"><div class="fwfrage" id="ff"></div><div class="rks" id="rks"></div></div>`, t.rounds.length);
+  const fw = card.querySelector("#fw"), ff = card.querySelector("#ff"), rks = card.querySelector("#rks");
+  let got = 0, busy = false;
+  const boom = (px, py) => { for(let k = 0; k < 36; k++){ const p = document.createElement("i"); p.className = "funke"; p.style.left = px + "px"; p.style.top = py + "px"; p.style.background = ["#ffd23f","#ff5a5f","#6ee7a0","#7ec8ff","#fff"][k % 5]; fw.appendChild(p);
+    const w = k / 36 * 6.283, d = 60 + Math.random() * 110; p.animate([{transform:"translate(0,0)", opacity:1}, {transform:`translate(${Math.cos(w) * d}px, ${Math.sin(w) * d + 40}px)`, opacity:0}], {duration:1100, easing:"ease-out", fill:"forwards"}); setTimeout(() => p.remove(), 1150); } };
+  const show = () => { const r = t.rounds[got]; ff.innerHTML = (r.ins && r.lab) ? `<div class="fwi">${r.ins}</div><div class="lab">${r.lab}</div>` : r.q;
+    rks.innerHTML = shuffle(r.opts.slice()).map(o => `<button class="rk" data-ok="${o.ok ? 1 : 0}"><span class="rke">🚀</span><span class="rkw">${o.h}</span></button>`).join("");
+    rks.querySelectorAll(".rk").forEach(b => b.onclick = () => {
+      if(S.lock || busy) return;
+      if(b.dataset.ok !== "1") return miss(b);
+      busy = true; sfx("ok"); const a = fw.getBoundingClientRect(), c = b.getBoundingClientRect(), ro = b.querySelector(".rke"), dy = -(c.top - a.top) + 40;
+      fillGap(card, {h:b.querySelector(".rkw").innerHTML});
+      ro.animate([{transform:"translateY(0)"}, {transform:`translateY(${dy}px)`}], {duration:700, easing:"ease-in", fill:"forwards"});
+      setTimeout(() => { if(!F.ok()) return; ro.style.visibility = "hidden"; boom(c.left - a.left + c.width / 2, 55); boom(a.width * (.2 + Math.random() * .6), 110); sfx("win"); F.count(++got); }, 700);
+      setTimeout(() => { if(!F.ok()) return; if(got === t.rounds.length) return F.end(done); busy = false; show(); }, 1900);
+    });
+  };
+  show();
+}
+
+const GNAME = {rad:"🎡 Glücksrad", rub:"🪟 Eisfenster rubbeln", sack:"🎅 Nikolaus-Säcke", zug:"🚂 Weihnachts-Zug", feuer:"🎆 Feuerwerk", pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
 const WHNAME = {fall:"🌠 Sternschnuppen", up:"❄️ Schneeballschlacht", market:"🏮 Markt-Suche", "catch":"🛷 Geschenke-Fänger"};
 const gameName = t => t.t === "wh" ? WHNAME[t.mode] : t.t === "m" && t.dark ? "🔦 Text im Dunkeln" : t.lupe ? "🔍 Detektiv-Lupe" : GNAME[t.t] || "Neues Spiel";
-const GAMES = {pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
+const GAMES = {rad:gRad, rub:gRub, sack:gSack, zug:gZug, feuer:gFeuer, pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
 </script>
 </body>
 </html>
