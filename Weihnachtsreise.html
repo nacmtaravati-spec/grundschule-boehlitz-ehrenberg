@@ -1594,8 +1594,11 @@ body:has(.st) .peek{display:none}
 .clues{background:#fff7df;border:3px dashed #e8c66a;border-radius:16px;padding:.6rem .9rem;margin-bottom:.7rem;font-size:clamp(1.05rem,3vw,1.3rem);color:var(--ink);text-align:left}
 .clues li{margin:.2rem 0}
 .ngame{display:inline-block;background:linear-gradient(#ffe26b,#ffd23f);color:var(--ink);border-radius:20px;padding:.5rem 1.4rem;font-family:Andika,sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);margin:.3rem 0 1rem;box-shadow:0 .3rem 0 #c78f00;animation:popo .6s}
-.wh.catch{background:linear-gradient(#0b1240,#2a3a8a 80%,#e8f2ff 80%);touch-action:none}
-.csl{position:absolute;bottom:2%;width:clamp(140px,22%,190px);transform:translateX(-50%);z-index:4;pointer-events:none}
+.wh.catch{background:linear-gradient(#0b1240,#2a3a8a 88%,#e8f2ff 88%);touch-action:none}
+.card.cwide{width:min(100%,1400px);padding:.6rem}.cwide .gq{padding-top:.35rem;padding-bottom:.35rem;margin-bottom:.3rem}.cwide .whtop{margin:.2rem 0}
+.wh>#fb{position:absolute;left:50%;top:.4rem;transform:translateX(-50%);z-index:6;margin:0;min-height:0;white-space:nowrap}.wh>#fb:not(:empty){background:#fffdf2;color:var(--ink);border-radius:14px;padding:.2rem 1rem}
+.st:has(.cwide) .helper{display:none}
+.csl{position:absolute;bottom:1%;width:clamp(84px,10.5%,118px);transform:translateX(-50%);z-index:4;pointer-events:none}
 .csl img{width:100%;display:block}
 .csl.wig{animation:wob .4s}
 .cgift{position:absolute;top:0;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
@@ -1968,9 +1971,12 @@ function gWhack(t, card, done){
     } else { sfx("no"); b.classList.add("bad"); lose(); }
   };
   if(t.mode === "catch"){
-    wh.insertAdjacentHTML("beforeend", `<div class="csl" id="csl" style="left:50%">${im("s07.webp", "", "🛷")}</div><div class="tip" style="position:absolute;left:50%;top:.4rem;transform:translateX(-50%);color:#ffe9a8;font-weight:700;font-size:.95rem;white-space:nowrap;z-index:5">👆 Zieh den Schlitten mit dem Finger!</div>`);
-    const csl = wh.querySelector("#csl"); let sx = .5; const items = [];
-    const mv = e => { const r = wh.getBoundingClientRect(); sx = Math.min(.93, Math.max(.07, (e.clientX - r.left) / r.width)); csl.style.left = sx * 100 + "%"; };
+    wh.insertAdjacentHTML("beforeend", `<div class="csl" id="csl" style="left:50%">${im("s07.webp", "", "🛷")}</div>`);
+    const csl = wh.querySelector("#csl"); let sx = .5, lx = .5, lx2 = .2; const items = [];
+    card.classList.add("cwide");
+    const fit = () => { const top = wh.getBoundingClientRect().top + window.scrollY; wh.style.height = Math.max(360, window.innerHeight - top - 18) + "px"; };
+    wh.appendChild(card.querySelector("#fb")); fit(); fit(); setTimeout(fit, 300); const onRs = () => { if(alive(s0, i0)) fit(); else window.removeEventListener("resize", onRs); }; window.addEventListener("resize", onRs);
+    const mv = e => { const r = wh.getBoundingClientRect(); sx = Math.min(.96, Math.max(.04, (e.clientX - r.left) / r.width)); csl.style.left = sx * 100 + "%"; };
     wh.addEventListener("pointermove", mv); wh.addEventListener("pointerdown", mv);
     wh.addEventListener("touchmove", e => { if(e.touches[0]) mv(e.touches[0]); e.preventDefault(); }, {passive:false});
     wh.addEventListener("touchstart", e => { if(e.touches[0]) mv(e.touches[0]); }, {passive:true});
@@ -1980,13 +1986,13 @@ function gWhack(t, card, done){
       const dt = lastT ? Math.min(50, ts - lastT) : 16; lastT = ts;
       if(ts - lastSp > 1800){ lastSp = ts; const {w, ok} = word(), el = document.createElement("div");
         el.className = "cgift"; el.dataset.ok = ok ? 1 : 0; el.innerHTML = `<span class="cg">🎁</span><span class="cw">${esc(w)}</span>`;
-        const x = .1 + Math.random() * .8; el.style.left = x * 100 + "%"; wh.appendChild(el); items.push({el, x, y:-80, ok, w}); }
+        let x, n = 0; do { x = .08 + Math.random() * .84; } while(++n < 40 && (Math.abs(x - lx) < .24 || Math.abs(x - lx2) < .16)); lx2 = lx; lx = x; el.style.left = x * 100 + "%"; wh.appendChild(el); items.push({el, x, y:-80, ok, w}); }
       const H = wh.clientHeight, wr = wh.getBoundingClientRect(), sr = csl.getBoundingClientRect();
-      const catchTop = sr.top - wr.top + sr.height * .25, sl = sr.left - wr.left - 15, srr = sr.right - wr.left + 15;
+      const catchTop = sr.top - wr.top + sr.height * .25, sl = sr.left - wr.left, srr = sr.right - wr.left;
       for(let q = items.length - 1; q >= 0; q--){
         const it = items[q]; it.y += H / 8000 * dt; it.el.style.top = it.y + "px";
         const bottom = it.y + it.el.offsetHeight, cx = it.x * wr.width;
-        if(bottom >= catchTop && it.y < catchTop + sr.height * .5 && cx >= sl && cx <= srr){
+        if(bottom >= catchTop && it.y < catchTop + sr.height * .5 && cx >= sl - (it.ok ? 22 : -8) && cx <= srr + (it.ok ? 22 : -8)){
           items.splice(q, 1); it.el.remove();
           const sp = document.createElement("span"); sp.className = "splat"; sp.textContent = it.ok ? "✨🎁✨" : "💨"; sp.style.left = (sl + 20) + "px"; sp.style.top = (catchTop - 40) + "px"; wh.appendChild(sp); setTimeout(() => sp.remove(), 700);
           csl.classList.remove("wig"); void csl.offsetWidth; csl.classList.add("wig");
