@@ -541,6 +541,10 @@ const G = {
   markVl(){ return Object.assign(G.markV(), {lupe:1, q:"🔍 Detektiv-Wichtel sucht <b>Verben</b>! Schieb die Lupe über den Text und tippe alle Verben an. <span class='sym' style='color:#e5243b'>●</span>"}); },
   markNl(){ return Object.assign(G.markN(), {lupe:1, q:"🔍 Detektiv-Wichtel sucht <b>Nomen</b>! Schieb die Lupe über den Text und tippe alle Nomen an. <span class='sym'>▲</span>"}); },
   memEM(){ return {t:"mem", q:"🍪 Plätzchen-Memory: Finde die Paare! <b>Einzahl</b> und <b>Mehrzahl</b> gehören zusammen.", pairs:sample(PL, 6).map(p => [p[0] + " " + p[1], "die " + p[2]]), sig:Math.random()}; },
+  pkt(){ const ss = sample(SHORT, 3).map(x => x.replace(/[*#]/g, "").replace(/\.$/, "").split(" ")), toks = [];
+    ss.forEach(ws => ws.forEach((w, i) => { const noun = SHORT.some(x => x.includes(w + "*")) && w[0] === w[0].toUpperCase();
+      toks.push({W:w, w:i === 0 && !noun && toks.length ? w[0].toLowerCase() + w.slice(1) : w, end:i === ws.length - 1, start:i === 0}); }));
+    return {t:"pkt", toks, sig:ss.join("|")}; },
   bau(){ const s = pick(BAU); return {t:"bau", toks:s.replace(/\.$/, "").split(" ").concat(["."]), sig:s}; }
 };
 const BILD = [["🕯️","die Kerze"],["⭐","der Stern"],["🎁","das Geschenk"],["🦌","das Rentier"],["⛄","der Schneemann"],["🔔","die Glocke"],["🧦","der Strumpf"],["🍪","der Keks"],["🎄","der Tannenbaum"],["🛷","der Schlitten"],["🧣","der Schal"],["🧤","der Handschuh"],["🍎","der Apfel"],["🐻","der Bär"],["🎅","der Weihnachtsmann"],["👼","der Engel"],["🐑","das Schaf"],["🦉","die Eule"],["🐭","die Maus"],["🥜","die Nuss"]];
@@ -599,7 +603,7 @@ const ST = [
   {n:"Wichtel-Werkstatt",e:"🔨",bg:"c1.webp",plan:["verbform@race*3", "detektiv", "fabNV"],merk:MERK.form,hi:"Hier geht es um <b>Verbformen</b> und Detektiv-Fälle. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Zuckerstangen-Tor",e:"🍭",bg:"c3.webp",plan:["gk@maze*3", "whK", "gk@sock*2"],merk:MERK.gk,hi:"Hier geht es um <b>G</b> oder <b>K</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Sternen-Hügel",e:"⭐",bg:"c3.webp",plan:["spst@star*3", "rueck@dark*2", "spst@tree*2"],merk:MERK.spst,hi:"Hier geht es um <b>Sp</b> oder <b>St</b>? Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
-  {n:"Wunschzettel-Post",e:"📮",bg:"c4.webp",plan:["bau*3", "satzVoll@post*2", "snake"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b> für den Wunschzettel. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Wunschzettel-Post",e:"📮",bg:"c4.webp",plan:["pkt*2", "satzVoll@post*2", "snake"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b> für den Wunschzettel. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Weihnachts-Glocken",e:"🔔",bg:"c4.webp",plan:["markNd", "nomen@bell*3", "catchN"],merk:MERK.nomen,hi:"Hier geht es um <b>Nomen</b> in Texten. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Adventskranz",e:"🕯️",bg:"c4.webp",plan:["markVl", "verb@candle*3", "rakV"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b> in Texten. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Weihnachtsmarkt",e:"🏮",bg:"c2.webp",plan:["whTier", "sortNomen@band*2", "who"],merk:MERK.nomen,hi:"Hier geht es um <b>Nomen</b> auf dem Markt. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
@@ -611,7 +615,7 @@ const ST = [
   {n:"Rodel-Hügel",e:"🛝",bg:"c1.webp",plan:["catchV", "verbform@race*3", "verb@candle*2"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Gemütlicher Kamin",e:"🔥",bg:"c4.webp",plan:["errBPl", "bp|gk@sock*3", "fix*2"],merk:MERK.fehler,hi:"Hier geht es um <b>Fehler finden</b>: B/P, G/K, Sp/St. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Hütte mit Stern",e:"🛖",bg:"c5.webp",fix:1,plan:["R4", "code", "lock"],merk:MERK.raetsel,hi:"Hier geht es um <b>Detektiv-Rätsel</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
-  {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",plan:["satzRichtig|satzVoll@cal*3", "bau*2", "markVd"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",plan:["satzRichtig|satzVoll@cal*3", "pkt*2", "markVd"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Nordpol-Tor",e:"🧊",bg:"c5.webp",fix:1,story:"N",plan:["markNl", "whMensch", "lock"],merk:MERK.form,hi:"Am Nordpol-Tor liegt ein Buch mit einer <b>Geschichte</b>. Aber es fehlen Wörter! Setz die richtigen <b>Verbformen</b> ein."},
   {n:"Weihnachts-Geschenkeberg",e:"🎅",bg:"c5.webp",fix:1,plan:["fabArt", "rakN", "R5", "errGl", "memBild"],merk:MERK.raetsel,hi:"Du hast es fast geschafft! Der große Geschenkeberg: Hier geht es um <b>alles</b>, was du gelernt hast. Zeig, was du kannst!",final:true}
 ];
@@ -1501,6 +1505,15 @@ body:has(.st) .peek{display:none}
 .sg.bad{background:radial-gradient(circle at 35% 30%,#ffb3b3,#e5243b);animation:shake .5s}
 .sg.tail{border-radius:50% 20% 20% 50%}
 .snk.win .sg{animation:sway .4s ease-in-out infinite}
+/* Punkte setzen */
+.pktx{background:linear-gradient(#fffdf2,#fff6e0);border:3px solid #e3c98a;border-radius:18px;padding:1rem;display:flex;flex-wrap:wrap;gap:.35rem .15rem;align-items:baseline;justify-content:flex-start}
+.pw{background:#fff8;border:2px solid transparent;border-radius:10px;color:var(--ink);font-weight:700;font-size:clamp(1.25rem,3.6vw,1.7rem);padding:.15rem .35rem;min-height:0;transition:background .2s}
+.pw:active{background:#eef0ff}
+.pw .dt{display:inline-block;color:#e5243b;font-weight:900;animation:dotdrop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes dotdrop{from{transform:translateY(-60px) scale(2);opacity:0}}
+.pw.big{animation:popo .6s;color:#1f6b3a}
+.pw .fl{color:#1fa84f;font-size:1.15em}
+.pw.bad{background:#ffd1d6;animation:shake .5s}
 /* Buchstaben-Salat */
 .anabox{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:.6rem}
 .anaemo{font-size:4rem;animation:float 2.4s ease-in-out infinite}
@@ -2091,10 +2104,31 @@ function gSnake(t, card, done){
   });
 }
 
-const GNAME = {bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
+/* ---------- 22. Punkte setzen: Satzende finden, Satzanfang wird groß ---------- */
+function gPkt(t, card, done){
+  card.classList.add("gwide");
+  const need = t.toks.filter(x => x.end).length;
+  card.innerHTML = `<div class="gq">${sayBtn("Der Schneesturm hat alle Punkte weggeweht! Tippe auf das letzte Wort von jedem Satz. Dann kommt der Punkt zurück und der nächste Satz fängt groß an.")}<div class="q">❄️ Der <b>Schneesturm</b> hat alle <b>Punkte</b> weggeweht!<small>Tippe auf das <b>letzte Wort</b> von jedem Satz. Dann kommt der Punkt zurück – und der Satzanfang wird <b>groß</b>.</small></div></div>
+    <div class="whtop"><span class="cnt2" id="pc">⚫ 0 von ${need} Punkten</span></div>
+    <div class="pktx">${t.toks.map((x, k) => `<button class="pw" data-k="${k}" data-ok="${x.end ? 1 : 0}">${esc(x.w)}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+  bindCommon(card);
+  let got = 0; const s0 = S, i0 = S.i, bs = card.querySelectorAll(".pw");
+  bs.forEach(b => b.onclick = () => {
+    if(S.lock || b.dataset.done) return; const k = +b.dataset.k, x = t.toks[k];
+    if(x.end){
+      b.dataset.done = 1; sfx("ok"); b.insertAdjacentHTML("beforeend", `<span class="dt">.</span>`); got++;
+      card.querySelector("#pc").textContent = `⚫ ${got} von ${need} Punkten`;
+      const nx = t.toks[k + 1], nb = bs[k + 1];
+      if(nx && nb && nx.w !== nx.W){ setTimeout(() => { nb.innerHTML = `<span class="fl">${esc(nx.W[0])}</span>${esc(nx.W.slice(1))}`; nb.classList.add("big"); }, 400); }
+      if(got === need){ S.lock = true; praise("Alle Punkte sind wieder da! " + pick(PRAISE)); speak(t.toks.map(y => y.W + (y.end ? "." : "")).join(" ")); setTimeout(() => { if(alive(s0, i0)) done(); }, 2400); }
+    } else { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); sfx("no"); praise(`Nach <b>${esc(x.w)}</b> ist der Satz noch nicht zu Ende.`); lose(); }
+  });
+}
+
+const GNAME = {pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
 const WHNAME = {fall:"🌠 Sternschnuppen", up:"❄️ Schneeballschlacht", market:"🏮 Markt-Suche", "catch":"🛷 Geschenke-Fänger"};
 const gameName = t => t.t === "wh" ? WHNAME[t.mode] : t.t === "m" && t.dark ? "🔦 Text im Dunkeln" : t.lupe ? "🔍 Detektiv-Lupe" : GNAME[t.t] || "Neues Spiel";
-const GAMES = {bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
+const GAMES = {pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
 </script>
 </body>
 </html>
