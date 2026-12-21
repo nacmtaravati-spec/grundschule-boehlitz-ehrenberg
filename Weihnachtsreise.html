@@ -430,6 +430,19 @@ const ERRBP = [
   "Am {Gamin|Kamin} ist es warm. Opa liest ein {Puch|Buch} vor. Wir essen {Schpekulatius|Spekulatius}. Er schmeckt {kut|gut}. Die {Gerze|Kerze} brennt hell.",
   "Der Wichtel malt mit dem {Binsel|Pinsel}. Er malt ein {Bferd|Pferd} und einen {Schtern|Stern}. Das Bild ist ein {Keschenk|Geschenk} für den Weihnachtsmann. Er hat viel {Schpaß|Spaß}."
 ];
+/* Fälschung: {falsch|Original} */
+const FAELSCH = [
+  "Liebes Kind, ich komme am {Morgen|Abend} zu dir. Ich bringe {vier|drei} {Keschenke|Geschenke} mit. Mein Schlitten ist {blau|rot}. Stell bitte {Gekse|Kekse} auf den {tisch|Tisch}.",
+  "Lieber Wichtel, bitte pack den {Pall|Ball} ein. Er ist für {tim|Tim}. Im Sack liegt noch eine {gelbe|grüne} {Buppe|Puppe}. Das {Baket|Paket} ist {klein|groß}.",
+  "Liebe Oma, wir backen heute {Blätzchen|Plätzchen}. Papa holt {fünf|zwei} Eier. Mama rührt den {teig|Teig}. Der {Pär|Bär} aus Teig ist {klein|groß}. Der Ofen ist {kalt|heiß}.",
+  "Liebes Rentier, heute Nacht fliegen wir los. Es ist {warm|kalt} und der {schnee|Schnee} fällt. Am Himmel leuchtet ein {Schtern|Stern}. Viele {Ginder|Kinder} warten auf uns. Ich gebe dir {zehn|zwei} {karotten|Karotten}."
+];
+const HUERDE = [
+  "Der Schneemann hat eine lange {nase|Nase}.", "{die|Die} Kinder rodeln den Hügel hinunter.", "Oma {backen|backt} leckere Kekse.", "Unter dem {Paum|Baum} liegen Geschenke.",
+  "Am Fenster brennt eine {Gerze|Kerze}.", "Das Rentier {ziehen|zieht} den Schlitten.", "Der Wichtel malt ein {bild|Bild}.", "Wir {schpielen|spielen} im Schnee.",
+  "{mama|Mama} liest ein Buch vor.", "Ich {schreibst|schreibe} einen Wunschzettel.", "Am Himmel leuchtet ein {Schtern|Stern}.", "Du {singe|singst} ein Lied.",
+  "Die {Klocke|Glocke} läutet laut.", "Ben trägt eine warme {mütze|Mütze}.", "Der Hund spielt mit dem {Pall|Ball}.", "Die Kinder {lacht|lachen} laut."
+];
 const parseErr = s => s.split(" ").map(tok => { const m = tok.match(/^\{([^|]+)\|([^}]+)\}(.*)$/); return m ? {w:m[1], r:m[2], p:m[3]} : {w:tok, r:null, p:""}; });
 
 
@@ -516,6 +529,9 @@ const G = {
   laden(){ return {t:"laden", q:"🛷 Belade den <b>Schlitten</b>! Zieh nur die <b>Nomen</b> in den Schlitten.<small>Nomen sind Wörter für Menschen, Tiere, Pflanzen und Dinge.</small>", items:shuffle([].concat(sample(NOUNS_ALL.filter(w => w.length < 11), 6).map(w => ({w, ok:1})), sample(VERBS, 3).map(w => ({w, ok:0})), sample(ADJ, 2).map(w => ({w, ok:0})))), sig:Math.random()}; },
   ofen(){ return {t:"ofen", q:"👩‍🍳 Wichtel-<b>Bäckerei</b>! Tippe ein Bild an und hör genau hin: <b>B</b> oder <b>P</b>?<small>Zieh das Plätzchen in den richtigen Ofen. Bei P spürst du Luft an der Hand.</small>", items:shuffle(["B","P"].flatMap(l => sample(OFENW.filter(x => x[0] === l), 4).map(([l, rest, e]) => ({l, rest, e})))), sig:Math.random()}; },
   repa(){ const ws = sample(GK, 8); return {t:"repa", q:"🔧 Wichtel-<b>Werkstatt</b>! In 4 Wörtern ist <b>G</b> oder <b>K</b> falsch. Schau das Bild an und lies das Wort.<small>Tippe nur die <b>falschen</b> Wörter an. Dann repariert sie der Wichtel.</small>", items:shuffle(ws.map(([rest, l, e], i) => ({rest, l, e, bad:i < 4 ? 1 : 0}))), sig:Math.random()}; },
+  kobold(){ return {t:"kobold", q:"👾 <b>Monster-Jagd</b>! Freche Fehler-Monster verstecken sich hinter <b>falschen Wörtern</b>.<small>Lies den Text. Tippe ein falsches Wort an, dann fängst du das Monster!</small>", toks:parseErr(pick(ERRBP)), sig:Math.random()}; },
+  faelsch(){ return {t:"faelsch", q:"✉️ <b>Achtung, Fälschung</b>! Das Monster hat den Brief vom Weihnachtsmann falsch abgeschrieben.<small>Vergleiche die Briefe. Tippe rechts alle falschen Wörter an.</small>", toks:parseErr(pick(FAELSCH)), sig:Math.random()}; },
+  huerde(){ return {t:"huerde", q:"🏁 <b>Hürden-Lauf</b>! Das Fehler-Monster rennt hinter dir her.<small>In jedem Satz ist <b>ein Wort falsch</b>. Tippe es an, dann springst du weiter!</small>", sents:sample(HUERDE, 6).map(parseErr), sig:Math.random()}; },
   rad(){ const nouns = shuffle([].concat(...["der","die","das"].map(a => sample(ARTW.filter(x => x[0] === a), 3)))).slice(0, 8); return {t:"rad", q:"🎡 Weihnachts-<b>Glücksrad</b>! Dreh das Rad. Welcher <b>Artikel</b> passt: der, die oder das?", nouns, sig:Math.random()}; },
   rub(){ return {t:"rub", q:"🪟 <b>Eisfenster</b>! Rubble das Eis weg. Ist das Wort ein <b>Nomen</b> oder ein <b>Verb</b>?", items:shuffle([].concat(sample(NOUNS_ALL, 3).map(w => [w, "N"]), sample(VERBS, 3).map(w => [w, "V"]))), sig:Math.random()}; },
   sack(){ const mk = (list, a, b) => list.map(x => ({e:x[2], rest:x[0], c:x[1], a, b})); return {t:"sack", q:"🎅 <b>Nikolaus-Säcke</b>! Zieh das Päckchen in den Sack mit dem richtigen Buchstaben.", items:shuffle([].concat(mk(sample(BP, 4), "B", "P"), mk(sample(GK, 4), "G", "K"))), sig:Math.random()}; },
@@ -624,11 +640,11 @@ const ST = [
   {n:"Nikolaus-Stiefel",e:"🧦",bg:"c2.webp",plan:["artikelEin@chimney*3", "artikel@star*2", "ana"],merk:MERK.artikel,hi:"Hier geht es um <b>ein</b>/<b>eine</b> und <b>der</b>/<b>die</b>/<b>das</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Mistel-Brücke",e:"🌉",bg:"c2.webp",plan:["em1|mehrzahl@bridge*4", "mehrzahl@snow*3", "mehrzahl@bell*2"],merk:MERK.em,hi:"Hier geht es um <b>Einzahl</b> und <b>Mehrzahl</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Sternen-Fernrohr",e:"🔭",bg:"c5.webp",fix:1,plan:["code", "R1", "detektiv"],merk:MERK.raetsel,hi:"Hier geht es um <b>Geheimcodes</b> und Rätsel. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
-  {n:"Plätzchen-Tisch",e:"🥣",bg:"c3.webp",plan:["bp|gk@cal*4", "errBP", "fix"],merk:MERK.bp,hi:"Hier geht es um <b>B/P</b> und <b>G/K</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Plätzchen-Tisch",e:"🥣",bg:"c3.webp",plan:["kobold", "faelsch", "fix"],merk:MERK.bp,hi:"Hier geht es um <b>B/P</b> und <b>G/K</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Rodel-Hügel",e:"🛝",bg:"c1.webp",plan:["catchV", "verbform@race*3", "verb@candle*2"],merk:MERK.verb,hi:"Hier geht es um <b>Verben</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Gemütlicher Kamin",e:"🔥",bg:"c4.webp",plan:["errBPl", "bp|gk@sock*3", "fix*2"],merk:MERK.fehler,hi:"Hier geht es um <b>Fehler finden</b>: B/P, G/K, Sp/St. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Hütte mit Stern",e:"🛖",bg:"c5.webp",fix:1,plan:["R4", "code", "lock"],merk:MERK.raetsel,hi:"Hier geht es um <b>Detektiv-Rätsel</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
-  {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",plan:["satzRichtig|satzVoll@cal*3", "pkt*2", "markVd"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
+  {n:"Die Rentier-Rennbahn",e:"🏁",bg:"c4.webp",plan:["huerde", "pkt*2", "markVd"],merk:MERK.satz,hi:"Hier geht es um <b>Sätze</b>. Spiel alle Spiele und sammle die Buchstaben für das Geheimwort!"},
   {n:"Nordpol-Tor",e:"🧊",bg:"c5.webp",fix:1,story:"N",plan:["markNl", "whMensch", "lock"],merk:MERK.form,hi:"Am Nordpol-Tor liegt ein Buch mit einer <b>Geschichte</b>. Aber es fehlen Wörter! Setz die richtigen <b>Verbformen</b> ein."},
   {n:"Weihnachts-Geschenkeberg",e:"🎅",bg:"c5.webp",fix:1,plan:["rad", "rub", "sack", "zug", "feuer"],merk:MERK.raetsel,hi:"Du hast es fast geschafft! Der große Geschenkeberg: Hier geht es um <b>alles</b>, was du gelernt hast. Zeig, was du kannst!",final:true}
 ];
@@ -1641,6 +1657,29 @@ body:has(.st) .peek{display:none}
 .resc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;padding:1rem;border-radius:22px;background:linear-gradient(#3a5f4a,#20392c)}@media(max-width:640px){.resc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rc{background:#fffdf2;color:var(--ink);border:4px solid #d9b36a;border-radius:18px;padding:.7rem .3rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:transform .3s}
 .re{font-size:3rem;line-height:1.15}.rw2{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700}.rw2 b{color:#1a7f3c}.rc.heil{background:#dff7e4;border-color:#1fa84f}.rc.dreh{animation:repdreh .6s}@keyframes repdreh{50%{transform:rotateY(90deg)}}
+
+.mon{width:64px;height:64px;display:block}
+.kobt,.hsatz{display:flex;flex-wrap:wrap;gap:.3rem .35rem;justify-content:center}
+.kobt{background:#fffdf2;border:3px solid #e3c98a;border-radius:20px;padding:1rem .7rem;margin:.6rem 0}
+.kw,.hwo{position:relative;background:none;color:var(--ink);font-size:clamp(1.25rem,3vw,1.65rem);padding:.15rem .4rem;min-height:46px;border-radius:10px}
+.kw.gut,.fw.gut,.hwo.gut{background:#d9f7e0}.kw b,.fw b,.hwo b{color:#1a7f3c}
+.kw .guck{position:absolute;left:50%;top:-30px;margin-left:-22px;width:44px;height:44px;animation:guck 1.5s both;pointer-events:none}@keyframes guck{0%,100%{transform:translateY(24px) scale(.3);opacity:0}25%,75%{transform:none;opacity:1}}
+.kaefig{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:.2rem;height:112px;padding:.3rem 1rem;border:7px solid #5b6472;border-radius:20px 20px 6px 6px;background:#2a2f45;max-width:560px;margin:0 auto;overflow:hidden}
+.kaefig::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 36px,#aab4c4 36px 41px);pointer-events:none}
+.ktx{position:absolute;top:2px;left:10px;color:#fff9;font-size:.95rem}.kaefig .drin{width:76px;height:76px;animation:zappel .7s ease-in-out infinite alternate}.kaefig .drin:nth-child(odd){animation-delay:-.35s}@keyframes zappel{to{transform:translateY(-14px) rotate(8deg)}}
+.kaefig.ruck{animation:shake .4s}.mfly .mon{width:90px;height:90px;margin:-20px auto}
+.brsc{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.6rem 0}@media(max-width:640px){.brsc{grid-template-columns:1fr}}
+.brief{position:relative;background:#fff8e3;color:var(--ink);border:4px solid #1f7a4d;border-radius:14px;padding:.6rem .9rem;text-align:left}.brief.fal{border-color:#8b5cf6;background:#f6f0ff}
+.brief h3{font-size:1.25rem;margin-bottom:.3rem}.brief p{margin:0;font-size:1.38rem;line-height:1.95}
+.fw{background:none;color:inherit;font-size:inherit;line-height:1.5;padding:0 .12rem;min-height:0;border-radius:6px;display:inline}.fw s{color:#b3122b;opacity:.6}
+.stempel{position:absolute;right:8%;bottom:14%;transform:rotate(-14deg);border:6px solid #d3202f;color:#d3202f;border-radius:14px;padding:.1rem 1rem;font-size:2.3rem;font-weight:700;background:#fffc;animation:pop .4s}
+.husc{position:relative;height:215px;border-radius:22px;overflow:hidden;background:linear-gradient(#14205a,#4066b0 68%,#f2f8ff 69%);margin:.5rem 0 .9rem}
+.hue{position:absolute;bottom:34px;width:12px;height:52px;border-radius:4px;background:repeating-linear-gradient(#e5243b 0 12px,#fff 12px 24px);transform:translateX(-50%)}
+.hziel{position:absolute;right:1.5%;bottom:36px;font-size:3.2rem;line-height:1}
+.hlauf,.hm{position:absolute;bottom:26px;transform:translateX(-50%);transition:left 1s ease-in-out}.hlauf img{width:92px;height:92px;object-fit:contain;display:block}.hm .mon{width:82px;height:82px;animation:zappel .4s ease-in-out infinite alternate}
+.hlauf.hops img{animation:hops 1s ease-in-out}@keyframes hops{50%{transform:translateY(-85px) rotate(-8deg)}}
+.hm.platsch .mon{animation:platsch 1s forwards}@keyframes platsch{to{transform:rotate(100deg) translateX(12px)}}
+.hsatz{min-height:3.6rem}.hwo{background:#fffdf2;border:3px solid #cbb98a;font-weight:700;padding:.3rem .8rem;font-size:clamp(1.35rem,3.3vw,1.85rem)}
 </style>
 <script>
 "use strict";
@@ -2383,10 +2422,62 @@ function gRepa(t, card, done){
   });
 }
 
-const GNAME = {laden:"🛷 Schlitten beladen", ofen:"👩‍🍳 Wichtel-Bäckerei", repa:"🔧 Wichtel-Werkstatt", rad:"🎡 Glücksrad", rub:"🪟 Eisfenster rubbeln", sack:"🎅 Nikolaus-Säcke", zug:"🚂 Weihnachts-Zug", feuer:"🎆 Feuerwerk", pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
+/* ===== Fehler-Monster ===== */
+const MCOL = ["#8b5cf6", "#22b573", "#ff8a3d", "#2f9be6", "#e84f8a"];
+const monster = (c, cl) => `<svg class="mon ${cl || ""}" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 34 L16 12 L38 24Z M76 34 L84 12 L62 24Z" fill="#ffe08a"/><path d="M50 18c26 0 34 20 34 40 0 10 4 22 2 30l-12-7-11 9-13-8-13 8-11-9-12 7c-2-8 2-20 2-30 0-20 8-40 34-40z" fill="${c}"/><circle cx="37" cy="46" r="11" fill="#fff"/><circle cx="63" cy="46" r="11" fill="#fff"/><circle cx="39" cy="48" r="5" fill="#1f2340"/><circle cx="61" cy="48" r="5" fill="#1f2340"/><path d="M32 64q18 16 36 0z" fill="#5a1030"/><path d="M38 65l5 6 4-5M54 67l4 5 5-7" fill="#fff"/></svg>`;
+
+function gKobold(t, card, done){
+  const need = t.toks.filter(x => x.r).length;
+  const F = finShell(t, card, `<div class="kobsc"><div class="kobt">${t.toks.map((x, k) => `<button class="kw" data-k="${k}" data-ok="${x.r ? 1 : 0}">${esc(x.w)}${esc(x.p)}</button>`).join("")}</div><div class="kaefig" id="kf"><span class="ktx">Käfig</span></div></div>`, need);
+  const kf = card.querySelector("#kf"); let got = 0, last = Date.now();
+  card.querySelectorAll(".kw").forEach(b => b.onclick = () => {
+    if(S.lock || b.dataset.done) return; const x = t.toks[b.dataset.k];
+    if(!x.r){ praise("Hier ist kein Monster. Das Wort ist richtig."); return miss(b); }
+    b.dataset.done = 1; last = Date.now(); sfx("ok"); b.innerHTML = `<b>${esc(x.r)}</b>${esc(x.p)}`; b.classList.add("gut");
+    const c = MCOL[got % MCOL.length]; praise("👾 Erwischt! Ab in den Käfig!"); F.count(++got);
+    flyEl(b, kf, `<span class="mfly">${monster(c)}</span>`, 900).then(() => { if(!F.ok()) return; kf.insertAdjacentHTML("beforeend", monster(c, "drin")); kf.classList.remove("ruck"); void kf.offsetWidth; kf.classList.add("ruck"); });
+    if(got === need) F.end(done, 3400);
+  });
+  /* Hilfe: nach einer Weile schaut ein Monster kurz heraus */
+  const peek = () => { if(!F.ok() || S.lock) return;
+    if(Date.now() - last > 14000){ const h = [...card.querySelectorAll('.kw[data-ok="1"]')].filter(b => !b.dataset.done); if(h.length){ const b = pick(h); b.insertAdjacentHTML("beforeend", monster(MCOL[got % MCOL.length], "guck")); setTimeout(() => { const g = b.querySelector(".guck"); if(g) g.remove(); }, 1500); last = Date.now() - 6000; } }
+    setTimeout(peek, 1000); };
+  setTimeout(peek, 1000);
+}
+
+function gFaelsch(t, card, done){
+  const need = t.toks.filter(x => x.r).length;
+  const F = finShell(t, card, `<div class="brsc"><div class="brief"><h3>🎅 Original</h3><p>${t.toks.map(x => esc(x.r || x.w) + esc(x.p)).join(" ")}</p></div><div class="brief fal" id="fal"><h3>👾 Fälschung</h3><p>${t.toks.map((x, k) => `<button class="fw" data-k="${k}" data-ok="${x.r ? 1 : 0}">${esc(x.w)}${esc(x.p)}</button>`).join(" ")}</p></div></div>`, need);
+  let got = 0;
+  card.querySelectorAll(".fw").forEach(b => b.onclick = () => {
+    if(S.lock || b.dataset.done) return; const x = t.toks[b.dataset.k];
+    if(!x.r){ praise("Dieses Wort ist gleich. Vergleiche noch einmal!"); return miss(b); }
+    b.dataset.done = 1; sfx("ok"); b.innerHTML = `<s>${esc(x.w)}</s> <b>${esc(x.r)}</b>${esc(x.p)}`; b.classList.add("gut"); praise(); F.count(++got);
+    if(got === need){ setTimeout(() => card.querySelector("#fal").insertAdjacentHTML("beforeend", `<span class="stempel">Entlarvt!</span>`), 500); F.end(done, 3200); }
+  });
+}
+
+function gHuerde(t, card, done){
+  const n = t.sents.length, at = k => 13 + k / n * 74;
+  const F = finShell(t, card, `<div class="scene husc">${t.sents.map((_, k) => `<span class="hue" style="left:${at(k + .55)}%"></span>`).join("")}<span class="hziel">🏁</span><span class="hm" id="hm">${monster(MCOL[0])}</span><span class="hlauf" id="hl" style="left:${at(0)}%"><img src="${tierImg(P.name)}" alt=""></span></div><div class="hsatz" id="hs"></div>`, n);
+  const hl = card.querySelector("#hl"), hm = card.querySelector("#hm"), hs = card.querySelector("#hs"); let got = 0, near = 0, busy = false;
+  const mpos = () => hm.style.left = Math.max(3, at(got) - 13 + near) + "%";
+  const show = () => { hs.innerHTML = t.sents[got].map((x, k) => `<button class="hwo" data-k="${k}" data-ok="${x.r ? 1 : 0}">${esc(x.w)}${esc(x.p)}</button>`).join("");
+    hs.querySelectorAll(".hwo").forEach(b => b.onclick = () => {
+      if(S.lock || busy) return; const x = t.sents[got][b.dataset.k];
+      if(!x.r){ near = Math.min(5, near + 4); mpos(); praise("Achtung, das Monster kommt näher!"); return miss(b); }
+      busy = true; near = 0; sfx("ok"); b.innerHTML = `<b>${esc(x.r)}</b>${esc(x.p)}`; b.classList.add("gut"); praise("Hopp! " + pick(PRAISE));
+      F.count(++got); hl.style.left = at(got) + "%"; hl.classList.remove("hops"); void hl.offsetWidth; hl.classList.add("hops"); setTimeout(() => { if(F.ok()) mpos(); }, 500);
+      if(got === n){ setTimeout(() => { hm.classList.add("platsch"); praise("🏁 Im Ziel! Das Monster hat verloren!"); }, 1000); return F.end(done, 3400); }
+      setTimeout(() => { if(!F.ok()) return; busy = false; show(); }, 1700);
+    }); };
+  mpos(); show();
+}
+
+const GNAME = {kobold:"👾 Monster-Jagd", faelsch:"✉️ Achtung, Fälschung", huerde:"🏁 Hürden-Lauf", laden:"🛷 Schlitten beladen", ofen:"👩‍🍳 Wichtel-Bäckerei", repa:"🔧 Wichtel-Werkstatt", rad:"🎡 Glücksrad", rub:"🪟 Eisfenster rubbeln", sack:"🎅 Nikolaus-Säcke", zug:"🚂 Weihnachts-Zug", feuer:"🎆 Feuerwerk", pkt:"❄️ Punkte-Sturm", bell:"🔔 Glocken läuten", sock:"🧦 Strümpfe am Kamin", candle:"🕯️ Kerzen anzünden", sn:"🐍 Wörterschlange", fab:"🏭 Weihnachts-Fabrik", rak:"🚀 Weihnachts-Rakete", ana:"🧝 Buchstaben-Salat", lock:"🔐 Geschenke-Tresor", who:"🕵️ Wer hat den Keks geklaut?", race:"🏁 Rentier-Rennen", band:"🎁 Geschenke-Band", fish:"🎣 Eisfischen", cookie:"🍪 Plätzchen-Blech", star:"⭐ Sternenhimmel", post:"📮 Briefkasten", dark:"🔦 Taschenlampe", chimney:"🛷 Schornstein-Flug", maze:"🍭 Zuckerstangen-Labyrinth", cal:"🚪 Adventskalender", bridge:"🌉 Brücke bauen", tree:"🎄 Baum schmücken", snow:"⛄ Schneemann bauen", mem:"🃏 Memory", bau:"📝 Sätze bauen", lg:"📖 Geschichte", m:"📜 Text-Detektiv", e:"🔍 Fehler-Suche", s:"🐍 Wörterschlange", k:"🔐 Bildercode", d:"🕵️ Wichtel-Detektiv", f:"✏️ Fehler verbessern", r:"🔮 Rätsel", c:"❓ Frage"};
 const WHNAME = {fall:"🌠 Sternschnuppen", up:"❄️ Schneeballschlacht", market:"🏮 Markt-Suche", "catch":"🛷 Geschenke-Fänger"};
 const gameName = t => t.t === "wh" ? WHNAME[t.mode] : t.t === "m" && t.dark ? "🔦 Text im Dunkeln" : t.lupe ? "🔍 Detektiv-Lupe" : GNAME[t.t] || "Neues Spiel";
-const GAMES = {laden:gLaden, ofen:gOfen, repa:gRepa, rad:gRad, rub:gRub, sack:gSack, zug:gZug, feuer:gFeuer, pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
+const GAMES = {kobold:gKobold, faelsch:gFaelsch, huerde:gHuerde, laden:gLaden, ofen:gOfen, repa:gRepa, rad:gRad, rub:gRub, sack:gSack, zug:gZug, feuer:gFeuer, pkt:gPkt, bell:gBell, sock:gSock, candle:gCandle, sn:gSnake, fab:gFab, rak:gRak, ana:gAna, lock:gLock, who:gWho, race:gRace, band:gBand, fish:gFish, cookie:gCookie, star:gStar, post:gPost, dark:gDark, chimney:gChimney, maze:gMaze, cal:gCal, bridge:gBridge, tree:gTree, snow:gSnow, wh:gWhack, mem:gMem, bau:gBau, lg:gStory};
 </script>
 </body>
 </html>
