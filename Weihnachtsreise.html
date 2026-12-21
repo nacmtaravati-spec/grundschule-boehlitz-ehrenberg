@@ -508,7 +508,7 @@ const G = {
   whTier(){ return {t:"wh", mode:"market", ico:"🦌", need:5, q:"Auf dem Markt verstecken sich Wörter. Tippe nur die <b>Tiere</b> an!", good:NOM.Tiere, bad:NOM.Dinge.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whDing(){ return {t:"wh", mode:"market", ico:"🎁", need:5, q:"Jetzt suchen wir <b>Dinge</b>! Tippe nur die Dinge an.", good:NOM.Dinge, bad:NOM.Tiere.concat(NOM.Menschen, NOM.Pflanzen), sig:Math.random()}; },
   whMensch(){ return {t:"wh", mode:"market", ico:"🧑", need:5, q:"Wer ist auf dem Markt? Tippe nur die <b>Menschen</b> an!", good:NOM.Menschen, bad:NOM.Tiere.concat(NOM.Dinge, NOM.Pflanzen), sig:Math.random()}; },
-  memBild(){ return {t:"mem", q:"🍪 Bilder-Memory: Finde das <b>Bild</b> und das passende <b>Nomen</b> mit Artikel!", say:"Finde immer das Bild und das passende Nomen.", pairs:sample(BILD, 6).map(([e, w]) => [e, w]), sig:Math.random()}; },
+  memBild(){ const pr = shuffle([].concat(...["der","die","das"].map(a => sample(BILD.filter(x => x[1].startsWith(a + " ")), 2).map(x => [a, x[1].slice(4)])))); return {t:"mem", art:1, q:"🍪 Artikel-Memory: Finde den <b>Artikel</b> und das passende <b>Nomen</b>! <b>der</b>, <b>die</b> oder <b>das</b>?", say:"Finde immer den Artikel und das passende Nomen.", pairs:pr, sig:Math.random()}; },
   whP(){ return {t:"wh", mode:"fall", ico:"🍪", need:5, q:"Sternschnuppen! Tippe nur die Wörter mit <b>P</b> am Anfang an.<small>Sprich leise mit: Bei P spürst du Luft an der Hand.</small>", good:BP.filter(x => x[1] === "P").map(x => "P" + x[0]), bad:BP.filter(x => x[1] === "B").map(x => "B" + x[0]), sig:Math.random()}; },
   whK(){ return {t:"wh", mode:"up", ico:"🍭", need:5, q:"Die Wichtel verstecken sich! Triff nur die Wörter mit <b>K</b> am Anfang.", good:GK.filter(x => x[1] === "K").map(x => "K" + x[0]), bad:GK.filter(x => x[1] === "G").map(x => "G" + x[0]), sig:Math.random()}; },
   whSt(){ return {t:"wh", mode:"fall", ico:"⭐", need:5, q:"Sternschnuppen! Tippe nur die Wörter mit <b>St</b> am Anfang an.", good:SPST.filter(x => x[1] === "St").map(x => "St" + x[0]), bad:SPST.filter(x => x[1] === "Sp").map(x => "Sp" + x[0]), sig:Math.random()}; },
@@ -946,7 +946,7 @@ function renderTask(){
     o.innerHTML = `<div class="card endc"><h2>Station verlassen?</h2><p style="font-size:1.15rem">Dann fängst du die Station später von vorn an.</p><p><button class="big-btn" id="stay">Hier bleiben</button></p><p><button class="ghost" id="leave" style="color:#1f2340;border-color:#aeb6e6">Zur Karte</button></p></div>`;
     document.body.appendChild(o); o.querySelector("#stay").onclick = () => o.remove(); o.querySelector("#leave").onclick = () => { o.remove(); showMap(); };
   };
-  const card = $("#card"), adv = () => { S.i++; renderTask(); };
+  const card = $("#card"), s0 = S, adv = () => { if(S !== s0) return; S.i++; renderTask(); };
   Object.assign({c:rC, m:rM, s:rS, f:rF, r:rR, e:rE, k:rK, d:rD}, GAMES)[t.t](t, card, adv);
   window.scrollTo(0, 0);
 }
@@ -1214,7 +1214,30 @@ async function tSieger(){
   };
   draw();
 }
+/* Nur im Test-Link: zum nächsten Spiel springen (Kinder sehen den Knopf nicht) */
+function testSkip(){
+  if(!S) return;
+  document.querySelectorAll(".ov").forEach(o => o.remove());
+  const g = S.tasks[S.i] && S.tasks[S.i].g;
+  let j = S.i; while(j < S.tasks.length && S.tasks[j].g === g) j++;
+  if(j < S.tasks.length){ S = Object.assign({}, S, {i:j, shownG:j, lock:false, dead:false, hearts:S.maxH}); renderTask(); }
+  else if(S.si + 1 < ST.length) startStation(S.si + 1);
+  else { S = null; showMap(); }
+}
+function testButton(){
+  if(!ALLOPEN()) return;
+  const b = document.createElement("button");
+  b.id = "tskip"; b.textContent = "⏭ Weiter (Test)";
+  b.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:9999;display:none;background:#ffd23f;color:#1f2340;border:3px solid #fff;border-radius:999px;padding:.7rem 1.2rem;font:800 1.15rem inherit;font-family:inherit;box-shadow:0 4px 14px #0007";
+  b.style.fontSize = "1.15rem"; b.style.fontWeight = "800";
+  b.onclick = testSkip;
+  document.body.appendChild(b);
+  const upd = () => { b.style.display = app.querySelector(".sthead") ? "block" : "none"; };
+  new MutationObserver(upd).observe(app, {childList:true, subtree:true}); upd();
+}
+testButton();
 init();
+
 </script>
 <style>
 /* ================= Mini-Spiele ================= */
@@ -1908,10 +1931,10 @@ function gWhack(t, card, done){
 /* ---------- 13. Plätzchen-Memory ---------- */
 function gMem(t, card, done){
   card.classList.add("gwide");
-  const cards = shuffle([].concat(...t.pairs.map((p, i) => [{h:p[0], p:i}, {h:p[1], p:i}])));
+  const cards = shuffle([].concat(...t.pairs.map((p, i) => [{h:p[0], p:t.art ? p[0] : i, a:t.art ? 1 : 0}, {h:p[1], p:t.art ? p[0] : i, a:0}])));
   card.innerHTML = `<div class="gq">${sayBtn(t.say || "Finde immer zwei Karten, die zusammenpassen: Einzahl und Mehrzahl.")}<div class="q">${t.q}</div></div>
     <div class="whtop"><span class="cnt2" id="mc">🍪 0 von ${t.pairs.length} Paaren</span></div>
-    <div class="scene gmem">${cards.map((c, k) => `<button class="mc" data-k="${k}" data-p="${c.p}"><span class="ba">${pick(["❄️", "⭐", "🎄", "🍪"])}</span><span class="fa"${/^\p{Extended_Pictographic}/u.test(c.h) ? ' style="font-size:2.6rem"' : ""}>${esc(c.h)}</span></button>`).join("")}</div><div class="fb" id="fb"></div>`;
+    <div class="scene gmem">${cards.map((c, k) => `<button class="mc" data-k="${k}" data-p="${c.p}" data-a="${c.a}"><span class="ba">⭐</span><span class="fa"${/^\p{Extended_Pictographic}/u.test(c.h) ? ' style="font-size:2.6rem"' : ""}>${esc(c.h)}</span></button>`).join("")}</div><div class="fb" id="fb"></div>`;
   bindCommon(card);
   let open = [], got = 0, busy = false; const s0 = S, i0 = S.i;
   card.querySelectorAll(".mc").forEach(b => b.onclick = () => {
@@ -1919,8 +1942,8 @@ function gMem(t, card, done){
     b.classList.add("up"); sfx("click"); open.push(b);
     if(open.length < 2) return;
     const [a, c] = open; open = [];
-    if(a.dataset.p === c.dataset.p){
-      setTimeout(() => { a.classList.add("got"); c.classList.add("got"); sfx("ok"); speak(a.textContent + " – " + c.textContent); }, 350);
+    if(a.dataset.p === c.dataset.p && (!t.art || a.dataset.a !== c.dataset.a)){
+      setTimeout(() => { a.classList.add("got"); c.classList.add("got"); sfx("ok"); speak(t.art ? (a.dataset.a === "1" ? a.textContent + " " + c.textContent : c.textContent + " " + a.textContent) : a.textContent + " – " + c.textContent); }, 350);
       got++; card.querySelector("#mc").textContent = `🍪 ${got} von ${t.pairs.length} Paaren`;
       if(got === t.pairs.length){ S.lock = true; setTimeout(() => { praise("Alle Paare gefunden! " + pick(PRAISE)); }, 500); setTimeout(() => { if(alive(s0, i0)) done(); }, 1800); }
     } else { busy = true; setTimeout(() => { a.classList.remove("up"); c.classList.remove("up"); busy = false; }, 1100); }
