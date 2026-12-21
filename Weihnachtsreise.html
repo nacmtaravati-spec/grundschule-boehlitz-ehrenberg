@@ -1485,10 +1485,10 @@ body:has(.st) .peek{display:none}
 /* Memory */
 .gmem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;padding:.6rem;background:linear-gradient(#16246a,#0b1240);perspective:800px}
 @media (max-width:560px){.gmem{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mc{position:relative;aspect-ratio:4/3;background:none;padding:0;min-height:0;transform-style:preserve-3d;transition:transform .45s}
+.mc{position:relative;height:clamp(84px,15vh,170px);background:none;padding:0;min-height:0;transform-style:preserve-3d;transition:transform .45s}
 .mc .fa,.mc .ba{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mc .ba{background:radial-gradient(circle,#d9a256,#a8692a);font-size:2rem;box-shadow:inset 0 0 0 4px #f7d79c}
-.mc .fa{background:#fff;color:var(--ink);font-weight:900;font-size:clamp(1rem,3vw,1.35rem);transform:rotateY(180deg);padding:.2rem;text-align:center;line-height:1.1;border:4px solid #c9cff0}
+.mc .fa{background:#fff;color:var(--ink);font-weight:700;font-size:clamp(1.1rem,3vw,1.7rem);transform:rotateY(180deg);padding:.2rem;text-align:center;line-height:1.1;border:4px solid #c9cff0}
 .mc.up{transform:rotateY(180deg)}
 .mc.got .fa{border-color:var(--green);background:#e6fbe9}
 
@@ -2036,6 +2036,8 @@ function gWhack(t, card, done){
 }
 
 /* ---------- 13. Plätzchen-Memory ---------- */
+/* Jedes gefundene Paar bekommt eine eigene Farbe */
+const MEMCOL = [["#ffd6d6","#e5243b"],["#cfe4ff","#1f6fd6"],["#fff0a8","#d9a400"],["#d3f5d0","#1fa84f"],["#e6d5ff","#8b46e0"],["#ffdcb8","#f07a13"]];
 function gMem(t, card, done){
   card.classList.add("gwide");
   const cards = shuffle([].concat(...t.pairs.map((p, i) => [{h:p[0], p:t.art ? p[0] : i, a:t.art ? 1 : 0}, {h:p[1], p:t.art ? p[0] : i, a:0}])));
@@ -2050,9 +2052,9 @@ function gMem(t, card, done){
     if(open.length < 2) return;
     const [a, c] = open; open = [];
     if(a.dataset.p === c.dataset.p && (!t.art || a.dataset.a !== c.dataset.a)){
-      setTimeout(() => { a.classList.add("got"); c.classList.add("got"); sfx("ok"); speak(t.art ? (a.dataset.a === "1" ? a.textContent + " " + c.textContent : c.textContent + " " + a.textContent) : a.textContent + " – " + c.textContent); }, 350);
+      const col = MEMCOL[got % MEMCOL.length]; setTimeout(() => { [a, c].forEach(m => { m.classList.add("got"); m.querySelector(".fa").style.cssText = `background:${col[0]};border-color:${col[1]};color:#1f2340`; }); sfx("ok"); speak(t.art ? (a.dataset.a === "1" ? a.textContent + " " + c.textContent : c.textContent + " " + a.textContent) : a.textContent + " – " + c.textContent); }, 350);
       got++; card.querySelector("#mc").textContent = `🍪 ${got} von ${t.pairs.length} Paaren`;
-      if(got === t.pairs.length){ S.lock = true; setTimeout(() => { praise("Alle Paare gefunden! " + pick(PRAISE)); }, 500); setTimeout(() => { if(alive(s0, i0)) done(); }, 1800); }
+      if(got === t.pairs.length){ S.lock = true; setTimeout(() => { praise("Alle Paare gefunden! " + pick(PRAISE)); }, 500); setTimeout(() => { if(alive(s0, i0)) done(); }, 3500); }
     } else { busy = true; setTimeout(() => { a.classList.remove("up"); c.classList.remove("up"); busy = false; }, 1100); }
   });
 }
