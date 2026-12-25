@@ -672,6 +672,19 @@ textarea{width:100%;min-height:120px}
 .gxb .rays{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax;background:repeating-conic-gradient(var(--c) 0 9deg,transparent 9deg 18deg);opacity:.5;animation:lray 26s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 46%);mask:radial-gradient(circle,#000 0,transparent 46%)}
 .gxb h2{position:absolute;left:0;right:0;top:3vh;margin:0;font-size:clamp(28px,min(5.4vw,10vh),84px);line-height:1.05;text-shadow:0 4px 0 #16162a,0 0 30px var(--c)}
 .gxb p{position:absolute;left:0;right:0;bottom:3vh;margin:0;font-weight:700;font-size:clamp(16px,1.8vw,28px);text-shadow:0 2px 0 #16162a}
+/* Einstellen: wie viele Gruppen, wie viele Kinder */
+.gst{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;background:#fffdf4;color:#16162a;border:3px solid #16162a;border-radius:18px;padding:6px 10px;box-shadow:3px 3px 0 #16162a;font-weight:700;width:100%;font-size:clamp(14px,1.25vw,20px)}
+.gst>label{display:grid;justify-items:center;line-height:1.15}
+.pm{display:inline-flex;align-items:center;gap:4px}.pm b{min-width:1.7em;text-align:center;font-size:1.5em;line-height:1;white-space:nowrap}
+.pm button{width:42px;height:42px;flex:none;border:3px solid #16162a;border-radius:13px;background:#ffd23f;color:#16162a;font:700 26px/1 Fredoka,sans-serif;padding:0;cursor:pointer}.pm button:active{transform:scale(.92)}
+.gst .al{border:3px solid #16162a;border-radius:13px;background:#c9f7cf;color:#16162a;font:inherit;padding:0 10px;min-height:38px;cursor:pointer}.gst .al.on{background:#8fe8a0}
+.gst small{flex-basis:100%;text-align:center;font-size:.9em;color:#1b7a3d}.gst small.rest{color:#c2410c}
+.losG .gst{grid-column:1/-1}
+.kx .fr .pm{background:none;box-shadow:none;padding:0;gap:6px}.kx .fr .pm b{background:#fffdf4;border-radius:10px;padding:3px 2px;font-size:clamp(18px,calc(var(--kh,170px)*.16),34px)}.kx .fr .pm button{width:clamp(34px,calc(var(--kh,170px)*.25),46px);height:clamp(32px,calc(var(--kh,170px)*.25),46px);min-height:0;border:3px solid #16162a;background:#ffd23f;font-size:24px;line-height:1;box-shadow:none;border-radius:12px}
+#gSt .gst{box-shadow:none;margin-bottom:12px;font-size:clamp(17px,1.7vw,24px);gap:8px 26px;padding:10px}#gSt .pm button{width:52px;height:52px}
+#gZ{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:10px}
+#gZ>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:14px;background:var(--c);border:3px solid #16162a;padding:4px 6px 4px 10px;color:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 2px #0009}#gZ .pm b{color:#16162a;background:#fff;border-radius:9px;text-shadow:none;padding:4px 0;font-size:1.3em}#gZ .pm button{width:38px;height:38px}
+.rw .pmb{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#fffdf4;color:#16162a}.rw .pmb{--u:min(4.4cqw,calc(17cqw/var(--g,3)))}.rw .pmb .pm{gap:calc(var(--u)*.12)}.rw .pmb .pm b{font-size:var(--u);min-width:1em}.rw .pmb .pm button{width:var(--u);height:calc(var(--u)*1.25);font-size:calc(var(--u)*.7);border-width:2px;border-radius:calc(var(--u)*.28)}
 /* Übersicht */
 #grpR{z-index:58;background:radial-gradient(circle at 50% 30%,#5a35c9,#1d0f56 75%);backdrop-filter:none}
 #grpR .wrap{width:min(1500px,100%);max-height:100%;overflow:auto;display:grid;gap:14px;justify-items:center;color:#fff}
@@ -730,16 +743,15 @@ textarea{width:100%;min-height:120px}
 #casGo{background:radial-gradient(circle at 40% 25%,#fffbd0,#ffd23f 45%,#ff9f1c);font-size:clamp(15px,3.1cqw,56px)!important;padding:.2cqw 4cqw;border-radius:99px;border-width:4px;animation:cgo 1.2s ease-in-out infinite}
 #casGo:disabled{opacity:.5;animation:none}
 @keyframes cgo{50%{transform:scale(1.06)}}
-#casMsg{position:absolute;left:12px;top:10px;z-index:6;background:#16083fdd;border:3px solid #ffd23f;border-radius:16px;padding:5px 14px;font-weight:700;font-size:clamp(14px,1.5vw,24px)}
+#casTop{position:absolute;left:12px;top:10px;z-index:6;display:grid;gap:8px;justify-items:start}#casZ .gst{width:auto;max-width:max(290px,30vw);gap:5px 10px}#casZ .gst small{flex-basis:auto}
+#casMsg{background:#16083fdd;border:3px solid #ffd23f;border-radius:16px;padding:5px 14px;font-weight:700;font-size:clamp(14px,1.5vw,24px)}
 #casX{position:absolute;right:10px;top:10px;z-index:6}
 #casV .b{color:#16162a}
 </style>
 <div class="ov" id="grpS"><div class="box"><h2>🎰 Auslosen</h2>
   <h3>Was möchtest du auslosen?</h3>
   <div class="wahl"><button class="b" data-w="1">🙋 1 Kind</button><button class="b" data-w="2">⚔️ 2 Kinder gegeneinander</button><button class="b" data-w="g">👨‍👩‍👧‍👦 Gruppen</button></div>
-  <div id="gGr"><div class="st2"><span>Wie viele Gruppen?</span><button class="b" data-g="-1" aria-label="Weniger Gruppen">−</button><b id="gG"></b><button class="b" data-g="1" aria-label="Mehr Gruppen">+</button></div>
-  <div class="st2"><span>Kinder pro Gruppe?</span><button class="b" data-k="-1" aria-label="Weniger Kinder">−</button><b id="gK"></b><button class="b" data-k="1" aria-label="Mehr Kinder">+</button></div>
-  <p id="gInfo"></p></div>
+  <div id="gGr"><div id="gSt"></div><h3>Wie viele Kinder in jeder Gruppe?</h3><div id="gZ"></div></div>
   <h3>Womit?</h3>
   <div class="wahl bild"><button class="b" data-d="1"><img src="los/w1.webp" alt="">Glaskugel</button><button class="b" data-d="2"><img src="los/w2.webp" alt="">Goldenes Rad</button><button class="b" data-d="3"><img src="los/w3.webp" alt="">Casino-Automat</button></div>
   <div id="gHow"><h3>Wie sollen die Bälle kommen?</h3><div class="wahl"><button class="b" data-m="alle">Alle Gruppen auf einmal</button><button class="b" data-m="gruppe">Eine Gruppe auf einmal</button><button class="b" data-m="einzeln">Jedes Kind einzeln</button></div></div>
@@ -751,9 +763,9 @@ textarea{width:100%;min-height:120px}
   <div id="casM"><div id="casBu"></div><div id="casSt"></div><div class="pil l"></div><div class="pil r"></div><div id="casW"></div>
   <button id="casL" aria-label="Hebel ziehen"><img class="hS" src="los/hebelS.webp" alt=""><img class="hB" src="los/hebelB.webp" alt=""><img class="hK" src="los/hebelK.webp" alt=""></button>
   <div class="casBt"><button class="b" id="casSet">⚙️ Ändern</button><button class="b" id="casGo">DREHEN!</button><button class="b" id="casOk">Groß zeigen</button><button class="b" id="casDu" style="display:none;background:#ff8fbf">⚔️ Duell starten</button></div></div>
-  <div class="beam a"></div><div class="beam z"></div><div id="casMsg"></div>
+  <div class="beam a"></div><div class="beam z"></div><div id="casTop"><div id="casMsg"></div><div id="casZ"></div></div>
   <button class="b" id="casX" title="Schließen">✖</button></div>
-<div class="ov" id="grpR"><div class="wrap"><h2>Unsere Gruppen</h2><div class="gg" id="gRl"></div><p id="gRr"></p><p>Tauschen: Tippe zwei Namen nacheinander an.</p><div style="display:flex;gap:12px;flex-wrap:wrap;color:#16162a"><button class="b" id="gRn" style="background:#ffd23f">🎰 Neu auslosen</button><button class="b" id="gRx">Fertig</button></div></div></div>
+<div class="ov" id="grpR"><div class="wrap"><h2>Unsere Gruppen</h2><div class="gg" id="gRl"></div><p id="gRr"></p><p>Tauschen: Tippe zwei Namen nacheinander an.</p><div style="display:flex;gap:12px;flex-wrap:wrap;color:#16162a"><button class="b" id="gRd" style="background:linear-gradient(90deg,#ff8fbf,#ffd23f)">⚔️ Duell mit diesen Gruppen</button><button class="b" id="gRn">🎰 Neu auslosen</button><button class="b" id="gRx">Fertig</button></div></div></div>
 <style>
 #duS h3{margin:0 0 8px;font-size:clamp(17px,1.7vw,24px)}
 #duP{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
@@ -770,6 +782,11 @@ textarea{width:100%;min-height:120px}
 #duS .wahl .b:disabled{opacity:.45;cursor:not-allowed}#duS .wahl small{font-size:11px;font-weight:600}
 #duS .st2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:clamp(17px,1.7vw,24px)}#duS .st2 b{min-width:8.5em;text-align:center;background:#fff3b0;border:3px solid #16162a;border-radius:14px;padding:4px 10px}#duS .st2 .b{min-width:54px;justify-content:center;font-size:1.3em;padding:2px 10px}
 #duS .fuss{position:sticky;bottom:-22px;z-index:3;background:#fffdf8;margin:0 -8px;padding:10px 8px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#duK.gru{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}#duK.gru button{--c:#888;background:#fff;border-width:4px;border-color:var(--c);padding:6px;font-size:14px;line-height:1.25;gap:2px}#duK.gru button.on{background:#ffd23f;border-color:#16162a}#duK.gru em{font-style:normal;font-size:19px}#duK.gru span{display:flex;justify-content:center}#duK.gru img{height:46px;margin:0 -5px}#duK p{grid-column:1/-1;margin:4px 0;font-weight:700}
+.dsl.gr{flex-direction:column;gap:0;border-color:var(--c)!important}.dsl.gr span{display:flex;justify-content:center}.dsl.gr img{height:80px;margin:0 -8px}
+.du .mit{position:absolute;z-index:-1;height:62%;transform:translateX(-50%);left:calc(50% - 5.5cqw - var(--q)*var(--st));bottom:calc(mod(var(--q),2)*26%)}.du .mit img{height:100%}.du .fi.l img{transform:scaleX(-1)}.du .fi.v{display:block;height:100%}
+.du.gru b{margin-left:-4cqw}
+#duW .alle{position:relative;display:flex;justify-content:center;align-items:flex-end;max-width:96vw}#duW .alle div{display:grid;justify-items:center;margin:0 -.4vw;animation:lnew .6s backwards}#duW .alle img{height:var(--h);max-width:calc(92vw/var(--n));object-fit:contain}#duW .alle b{position:relative;background:#ffd23f;color:#16162a;border:3px solid #16162a;border-radius:13px;padding:0 10px;font-size:clamp(14px,1.7vw,26px)}
 #duGo{background:linear-gradient(90deg,#ff8fbf,#ffd23f);font-size:clamp(20px,2.2vw,34px);padding:8px 34px}#duGo:disabled{opacity:.45}
 #duV{position:fixed;inset:0;z-index:59;display:none;overflow:hidden;background:#1b1147;color:#16162a}
 #duV.show{display:block}
@@ -802,12 +819,13 @@ textarea{width:100%;min-height:120px}
 </style>
 <div class="ov" id="duS"><div class="box"><h2>⚔️ Duell</h2>
   <h3>Wer spielt gegeneinander?</h3>
+  <div class="wahl" style="--n:2"><button class="b" data-who="k">🙋 Kind gegen Kind</button><button class="b" data-who="g">👨‍👩‍👧‍👦 Gruppe gegen Gruppe</button></div>
   <div id="duP"></div><div id="duK"></div>
   <div class="wahl" style="--n:2"><button class="b" id="duRnd">🎲 Zwei Kinder per Zufall</button><button class="b" id="duAus">🎰 Mit dem Losgerät auslosen</button></div>
   <h3>In welcher Welt?</h3><div class="wahl bild" id="duWe" style="--n:7"></div><div class="wahl bild" id="duBi" style="--n:5"></div>
   <div class="st2"><span>Bis zum Ziel:</span><button class="b" data-z="-1" aria-label="Weniger">−</button><b id="duN"></b><button class="b" data-z="1" aria-label="Mehr">+</button></div>
   <h3>Wer ist dran?</h3><div class="wahl" style="--n:2"><button class="b" data-t="1">Immer abwechselnd</button><button class="b" data-t="0">Beide gleichzeitig</button></div>
-  <h3>Was passiert bei einer falschen Antwort?</h3><div class="wahl"><button class="b" data-x="g">Das andere Kind kommt weiter</button><button class="b" data-x="n">Nichts</button><button class="b" data-x="z">Ein Schritt zurück</button></div>
+  <h3>Was passiert bei einer falschen Antwort?</h3><div class="wahl"><button class="b" data-x="g" id="duXg">Das andere Kind kommt weiter</button><button class="b" data-x="n">Nichts</button><button class="b" data-x="z">Ein Schritt zurück</button></div>
   <div class="fuss"><button class="b" id="duGo">Duell starten!</button><button class="b" id="duSX">Schließen</button></div>
 </div></div>
 <div id="duV" role="dialog" aria-label="Duell"><div class="bk"></div><div id="duF"></div><div id="duBar"></div><div id="duW"></div></div>
@@ -1535,7 +1553,7 @@ const lBg=()=>{const L=los();L.bg=L.bg||{};const d=dev2()?2:1,b=L.bg[d];return b
 function lDev(){const d=dev2(),v=$('losV'),p=lBg()==='buehne';v.classList.toggle('pic',p);p&&v.style.setProperty('--lb','url(los/buehne.webp)');document.querySelectorAll('#losV [data-dev]').forEach(b=>b.classList.toggle('on',(+b.dataset.dev===2)===d))}
 $('losBg').onclick=()=>{const L=los(),b=lBg();L.bg[dev2()?2:1]=b==='buehne'?'strahlen':'buehne';save();lDev()};
 document.querySelectorAll('#losV [data-dev]').forEach(b=>b.onclick=()=>{if(lMode!=='idle')return;gC().dev=los().dev=+b.dataset.dev;save();lOut=null;lAng=0;lPicks=[];lStage();lDev();lFill(true);lDraw();lInfo()});
-$('losBtn').onclick=()=>{ac();gOpen()};
+$('losBtn').onclick=()=>{ac();dFrom=false;gOpen()};
 $('losX').onclick=()=>{lRun++;gM=null;document.querySelectorAll('.gball,.gfly,.gx,.gxb').forEach(e=>e.remove());lMul=[];gA=null;lMode='idle';lOm=0;$('losV').classList.remove('show');render()};
 $('losC').onclick=losStart;$('losGo').onclick=losStart;
 $('losR').onclick=()=>{if(lMode!=='idle')return;los().out=[];lPicks=[];lStage();save();lFill();lInfo();SND.plus()};
@@ -1553,16 +1571,28 @@ const GSYM=['⭐','💎','🍒','🔔','🍀','🍋'];
 const gC=()=>{const c=S.grp=S.grp||{G:3,K:3,last:null};if(!c.mode)c.mode=c.all===false?'einzeln':'gruppe';if(!c.what)c.what='1';if(!c.dev)c.dev=los().dev===2?2:1;return c};
 const gKids=()=>S.kids.filter(k=>!los().off.includes(k.id));
 const gShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function gSizes(){const {G,K}=gC(),n=gKids().length;if(K&&G*K<=n)return Array(G).fill(K);const b=Math.floor(n/G),x=n%G;return Array.from({length:G},(_,i)=>b+(i<x?1:0))}
+const gSum=z=>z.reduce((a,b)=>a+b,0);
+function gSizes(){const {G,K,Z}=gC(),n=gKids().length;if(Z&&Z.length===G){const z=Z.slice();let s=gSum(z);while(s>n){const m=Math.max(...z);if(!m)break;z[z.lastIndexOf(m)]--;s--}return z}if(K&&G*K<=n)return Array(G).fill(K);const b=Math.floor(n/G),x=n%G;return Array.from({length:G},(_,i)=>b+(i<x?1:0))}
 const gNew=()=>({sizes:gSizes(),groups:gSizes().map(()=>[]),cur:0,auto:false});
 const gSave=L=>{gC().last=L.map(g=>g.map(k=>k.id));save()};
 const gLoad=()=>(gC().last||[]).map(g=>g.map(id=>S.kids.find(k=>k.id===id)).filter(Boolean));
 const gImg=k=>heroSrc(k)?`<img src="${heroSrc(k)}" alt="">`:'<i style="font-style:normal">🦸</i>';
-function gBox(L,i,{tap=false,size=0,now=false}={}){const g=GRP[i%8];return`<div class="gk${now?' now':''}" data-gi="${i}" style="--c:${g[1]};--m:${Math.max(3,L.length)};--v:url(los/kisteV${i%8+1}.webp)"><div class="gt">${g[2]} ${g[0]}${size?` ${L.length}/${size}`:''}</div><div class="kx"><img class="kb" src="los/kiste${i%8+1}.webp" alt=""><div class="in">${L.map(gImg).join('')}</div><div class="fr">${L.map(k=>tap?`<button data-id="${k.id}">${esc(k.name)}</button>`:`<span>${esc(k.name)}</span>`).join('')}</div></div></div>`}
+/* Einstellen am Gerät und im Fenster: G = Gruppen, K = Kinder pro Gruppe, Z = eigene Zahl für jede Gruppe */
+const gPm=(s,v,t,i=0)=>`<span class="pm"><button data-s="${s}" data-v="-1" data-i="${i}" aria-label="${t}: weniger">−</button><b>${v}</b><button data-s="${s}" data-v="1" data-i="${i}" aria-label="${t}: mehr">+</button></span>`;
+function gBar(){const c=gC(),z=gSizes(),n=gKids().length,l=n-gSum(z),mx=Math.max(...z),mn=Math.min(...z);return`<div class="gst"><label>Gruppen${gPm('G',c.G,'Gruppen')}</label><label>Kinder pro Gruppe${gPm('K',mx===mn?mx:mn+'–'+mx,'Kinder pro Gruppe')}</label><button class="al${l?'':' on'}" data-s="A">Alle ${n} aufteilen</button><small class="${l?'rest':''}">${l?`${l} ${l===1?'Kind bleibt':'Kinder bleiben'} übrig`:`Alle ${n} Kinder sind dabei`}</small></div>`}
+function gPut(s,d,i){const c=gC(),n=gKids().length,z=gSizes(),mx=Math.max(...z),mn=Math.min(...z),l=n-gSum(z);
+ if(s==='G'){const g=Math.max(2,Math.min(8,n,c.G+d));if(c.Z&&g!==c.G)c.Z=g<c.G?z.slice(0,g):l?[...z,Math.min(l,z[z.length-1])]:null;c.G=g}
+ else if(s==='K'){c.Z=null;c.K=d>0?Math.min(mx+1,Math.ceil(n/c.G)):Math.max(1,mn<mx?mn:mx-1)}
+ else if(s==='A'){c.Z=null;c.K=0}
+ else if(d>0&&!l)return toast(`Es sind nur ${n} Kinder da. Nimm zuerst bei einer anderen Gruppe ein Kind weg.`);
+ else{z[i]=Math.max(1,z[i]+d);c.Z=z}
+ save()}
+const gSetup=()=>gM&&lMode==='idle'&&!gM.groups.some(g=>g.length);
+const cBar=()=>{$('casZ').innerHTML=cW==='g'&&!cB?gBar():'';if(cW==='g'&&!cB&&!cL)$('casMsg').textContent='Zieh am Hebel!'};
+function gClick(e){const b=e.target.closest('[data-s]');if(!b)return;e.stopPropagation();ac();tone(520,700,.07,'triangle',.12);gPut(b.dataset.s,+b.dataset.v,+b.dataset.i);if($('grpS').classList.contains('show'))gSet();else if($('casV').classList.contains('show')){if(cB)return;cL=null;gSel=null;$('casV').classList.remove('win');casDraw();cBtn()}else if(gSetup()){gM=gNew();lInfo()}}
+function gBox(L,i,{tap=false,size=0,now=false,set=false}={}){const g=GRP[i%8];return`<div class="gk${now?' now':''}" data-gi="${i}" style="--c:${g[1]};--m:${Math.max(3,L.length)};--v:url(los/kisteV${i%8+1}.webp)"><div class="gt">${g[2]} ${g[0]}${size&&!set?` ${L.length}/${size}`:''}</div><div class="kx"><img class="kb" src="los/kiste${i%8+1}.webp" alt=""><div class="in">${L.map(gImg).join('')}</div><div class="fr">${set?gPm('Z',size,g[0],i):L.map(k=>tap?`<button data-id="${k.id}">${esc(k.name)}</button>`:`<span>${esc(k.name)}</span>`).join('')}</div></div></div>`}
 /* Eine gemeinsame Auswahl: was wird gelost, womit, und wie kommen die Bälle */
-function gSet(){const c=gC(),n=gKids().length,z=gSizes(),short=c.K&&c.G*c.K>n,gr=c.what==='g';$('gG').textContent=c.G+' Gruppen';$('gK').textContent=c.K?c.K+' Kinder':'alle aufteilen';
- const mx=Math.max(...z),a=z.filter(x=>x===mx).length,left=n-z.reduce((p,q)=>p+q,0);
- $('gInfo').textContent=(short?`Für ${c.G} × ${c.K} Kinder sind nur ${n} da. Ich teile alle auf: `:'')+(a===z.length?`${c.G} Gruppen mit je ${mx} Kindern.`:`${a} × ${mx} Kinder und ${z.length-a} × ${mx-1} Kinder.`)+(left?` ${left} ${left===1?'Kind bleibt':'Kinder bleiben'} übrig.`:'');
+function gSet(){const c=gC(),n=gKids().length,z=gSizes(),gr=c.what==='g';$('gSt').innerHTML=gBar();$('gZ').innerHTML=z.map((m,i)=>`<div style="--c:${GRP[i%8][1]}">${GRP[i%8][2]} ${GRP[i%8][0]}${gPm('Z',m,GRP[i%8][0],i)}</div>`).join('');
  $('gOff').innerHTML=S.kids.map(k=>`<button data-id="${k.id}" class="${los().off.includes(k.id)?'off':''}">${esc(k.name)}</button>`).join('');
  $('gGr').style.display=gr?'':'none';$('gHow').style.display=gr&&c.dev<3?'':'none';$('gCasI').style.display=gr&&c.dev===3?'':'none';$('gLast').style.display=gr&&(c.last||[]).length?'':'none';
  const on=(q,v)=>document.querySelectorAll(`#grpS [data-${q}]`).forEach(b=>{const t=b.dataset[q]===String(v);b.classList.toggle('on',t);b.setAttribute('aria-pressed',t)});on('w',c.what);on('d',c.dev);on('m',c.mode);$('gGo').disabled=n<(gr?c.G:+c.what)}
@@ -1571,20 +1601,23 @@ $('losGr').onclick=()=>{if(lMode!=='idle')return;$('losX').onclick();gOpen()};
 $('gSX').onclick=()=>$('grpS').classList.remove('show');
 $('grpS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=gC(),d=b.dataset;
  if(d.w)c.what=d.w;else if(d.d)c.dev=+d.d;else if(d.m)c.mode=d.m;
- else if(d.g){c.G=Math.max(2,Math.min(8,c.G+ +d.g))}else if(d.k){const L=[0,2,3,4,5,6,7,8,9,10,11,12],i=L.indexOf(c.K);c.K=L[Math.max(0,Math.min(L.length-1,i+ +d.k))]}
  else if(d.id){const L=los(),k=S.kids.find(q=>String(q.id)===d.id);L.off=L.off.includes(k.id)?L.off.filter(i=>i!==k.id):[...L.off,k.id]}else return;ac();save();gSet()});
+['grpS','losG1','casV'].forEach(id=>$(id).addEventListener('click',gClick));
 $('gGo').onclick=()=>{ac();const c=gC(),gr=c.what==='g';$('grpS').classList.remove('show');if(!gr)los().n=+c.what;if(c.dev<3)los().dev=c.dev;save();if(c.dev===3)casOpen(gr?'g':+c.what);else losOpen(gr?gNew():null)};
 $('gLast').onclick=()=>{$('grpS').classList.remove('show');gRes()};
 /* Übersicht mit Tauschen */
 let gSel=null;
 function gSwap(id,L){id=String(id);if(gSel===null){gSel=id;return false}if(gSel===id){gSel=null;return false}const f=q=>{for(const g of L){const i=g.findIndex(k=>String(k.id)===q);if(i>=0)return[g,i]}};const a=f(gSel),b=f(id);gSel=null;if(!a||!b)return false;[a[0][a[1]],b[0][b[1]]]=[b[0][b[1]],a[0][a[1]]];gSave(L);SND.plus();return true}
-function gRes(){const L=gLoad(),n=L.length,cols=n<=4?n:Math.ceil(n/2),rest=gKids().filter(k=>!L.some(g=>g.includes(k)));$('gRl').style.cssText=`--gc:${innerWidth<760?2:cols};--kh:${Math.max(90,(innerHeight-235)/Math.ceil(n/(innerWidth<760?2:cols))-46)}px`;$('gRl').innerHTML=L.map((g,i)=>gBox(g,i,{tap:true})).join('');$('gRr').textContent=rest.length?'Nicht dabei: '+rest.map(k=>k.name).join(', '):'';$('grpR').classList.add('show')}
+function gRes(){const L=gLoad(),n=L.length,cols=n<=4?n:Math.ceil(n/2),rest=gKids().filter(k=>!L.some(g=>g.includes(k)));$('gRl').style.cssText=`--gc:${innerWidth<760?2:cols};--kh:${Math.max(90,(innerHeight-235)/Math.ceil(n/(innerWidth<760?2:cols))-46)}px`;$('gRl').innerHTML=L.map((g,i)=>gBox(g,i,{tap:true})).join('');$('gRd').style.display=n>1?'':'none';$('gRr').textContent=rest.length?'Nicht dabei: '+rest.map(k=>k.name).join(', '):'';$('grpR').classList.add('show')}
 $('gRl').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const L=gLoad();gSwap(b.dataset.id,L);gRes();if(gSel!==null){const x=$('gRl').querySelector(`[data-id="${gSel}"]`);x&&x.classList.add('sel')}};
-$('gRx').onclick=()=>{gSel=null;$('grpR').classList.remove('show');$('casV').classList.remove('show');if($('losV').classList.contains('show'))$('losX').onclick();render()};
-$('gRn').onclick=()=>{$('gRx').onclick();gOpen()};
+let dFrom=false; /* true: die Gruppen werden für das Duell ausgelost, danach geht es dort weiter */
+const gRzu=()=>{gSel=null;$('grpR').classList.remove('show');$('casV').classList.remove('show');if($('losV').classList.contains('show'))$('losX').onclick()};
+$('gRd').onclick=()=>{ac();gRzu();render();duGrp()};
+$('gRx').onclick=()=>{gRzu();render();if(dFrom)duGrp()};
+$('gRn').onclick=()=>{gRzu();gOpen()};
 /* Losgerät mit Kisten */
-function gSide(){const n=gM.groups.length,c=n<=6?2:n<=4?2:2,r=Math.ceil(n/c),e=$('losG1');e.style.setProperty('--gc',n===3?2:c);e.style.setProperty('--kh',Math.max(60,(innerHeight-165)/r-42)+'px');
- e.innerHTML=gM.groups.map((L,i)=>gBox(L,i,{size:gM.sizes[i],now:gC().mode!=='alle'&&i===gM.cur})).join('');
+function gSide(){const n=gM.groups.length,r=Math.ceil(n/2),e=$('losG1'),st=gSetup();e.style.setProperty('--gc',2);
+ e.innerHTML=(st?gBar():'')+gM.groups.map((L,i)=>gBox(L,i,{size:gM.sizes[i],set:st,now:!st&&gC().mode!=='alle'&&i===gM.cur})).join('');const bh=st?e.firstChild.offsetHeight+10:0;e.style.setProperty('--kh',Math.max(st?52:60,(innerHeight-165-bh)/r-42)+'px');
  const end=gM.cur>=n,al=gC().mode==='alle';$('losGo').textContent=end?'Alle Gruppen zeigen':al?'Alle Gruppen ziehen!':`${GRP[gM.cur%8][2]} ${GRP[gM.cur%8][0]} ziehen!`;$('gAuto').style.display=lMode==='idle'&&!end&&!al?'inline-flex':'none'}
 function gNext(){$('gW').classList.remove('show');if(gM.cur>=gM.groups.length)return gRes();lPicks=[];lSpin(gC().mode==='alle'?false:gM.groups[gM.cur].length?2:true)}
 function gShow(k,cc){const run=++lRun,g=gM.cur,ok=()=>run===lRun&&gM;lMode='show';const mx=innerWidth*.77,my=innerHeight*.44,T=(x,y,s,r=0)=>`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
@@ -1639,13 +1672,13 @@ function casPool(){gM=null;lPicks=[];let P=gShuf(losPool());if(P.length<cW){los(
 function casDraw(L){if(!L)return casOne();const z=L?L.map(g=>g.length):cSz(),f=casFit(z);$('casW').style.setProperty('--g',z.length);
  $('casW').innerHTML=z.map((n,i)=>`<div class="reel${L?' ok':''}" style="--c:${cG(i)[1]};--sc:${f.c}"><h3><span>${cN(i)}</span></h3><div class="rw"><div class="strip">${cRows(L?L[i]:cSym(f.r*f.c),f,!!L)}</div></div></div>`).join('');cSize(f);cTxt($('casW'));return f}
 function cSize(f){document.querySelectorAll('#casW .rw').forEach(r=>{const h=r.clientHeight/f.r;r.style.setProperty('--ch',h+'px');r.style.setProperty('--cw',r.clientWidth/f.c+'px');r.classList.toggle('wide',r.clientWidth/f.c>h*1.7);r.querySelectorAll('.rr').forEach(q=>q.style.height=h+'px')})}
-const cBtn=()=>{$('casSet').disabled=cB;$('casDu').style.display=cL&&!cB&&cW===2?'':'none';$('casOk').style.display=cL&&!cB&&cW==='g'?'':'none';$('casGo').textContent=cB?'⏩ Schneller':cL?'NOCHMAL!':'DREHEN!'};
-function casOpen(w){if(w)cW=w;gM=null;cRun++;cB=false;cL=null;gSel=null;const v=$('casV');v.classList.remove('run','win');v.classList.add('show');casBulbs();casDraw();cBtn();$('casMsg').textContent=cW==='g'?`${gSizes().reduce((a,b)=>a+b,0)} Kinder, ${gC().G} Gruppen. Zieh am Hebel!`:'Zieh am Hebel!'}
+const cBtn=()=>{cBar();$('casSet').disabled=cB;$('casDu').style.display=cL&&!cB&&cW===2?'':'none';$('casOk').style.display=cL&&!cB&&cW==='g'?'':'none';$('casGo').textContent=cB?'⏩ Schneller':cL?'NOCHMAL!':'DREHEN!'};
+function casOpen(w){if(w)cW=w;gM=null;cRun++;cB=false;cL=null;gSel=null;const v=$('casV');v.classList.remove('run','win');v.classList.add('show');casBulbs();casDraw();cBtn();$('casMsg').textContent='Zieh am Hebel!'}
 /* Text genau in sein Feld einpassen */
 function cTxt(root){const E=[...root.querySelectorAll('.cell b,.sl b,.reel h3 span')];E.forEach(e=>e.style.fontSize='');const M=E.map(e=>{const p=e.tagName==='SPAN'?e.parentElement:e;return[parseFloat(getComputedStyle(e).fontSize),e.tagName==='SPAN'?p.clientWidth/(e.offsetWidth+4):p.clientWidth/p.scrollWidth]});E.forEach((e,i)=>{if(M[i][1]<1)e.style.fontSize=M[i][0]*M[i][1]*.94+'px'});const H=[...root.querySelectorAll('.reel h3 span')];if(H.length){const m=Math.min(...H.map(e=>parseFloat(getComputedStyle(e).fontSize)));H.forEach(e=>e.style.fontSize=m+'px')}}
 /* Ansicht beim Losen: ein Fenster mit einer Person, darunter die Plätze der Gruppe */
-function casOne(){$('casW').classList.toggle('solo',cW!=='g');const z=cSz(),mx=Math.max(...z),lc=Math.ceil(mx/(z.length<=3?4:5)),rows=Math.ceil(mx/lc);$('casW').style.setProperty('--g',z.length);
- $('casW').innerHTML=z.map((n,i)=>`<div class="reel r1" style="--c:${cG(i)[1]};--sc:1"><h3><span>${cN(i)}</span></h3><div class="rw"><div class="strip"><div class="rr">${cCell(GSYM[i%6])}</div></div></div>${mx===1?'':`<div class="cl" style="--lc:${lc};--lr:${rows}">${Array.from({length:n},(_,k)=>`<div class="sl"><em>${k+1}</em></div>`).join('')}</div>`}</div>`).join('');
+function casOne(){$('casW').classList.toggle('solo',cW!=='g');const z=cSz(),st=cW==='g'&&!cB,mx=Math.max(...z),lc=Math.ceil(mx/(z.length<=3?4:5)),rows=Math.ceil(mx/lc);$('casW').style.setProperty('--g',z.length);
+ $('casW').innerHTML=z.map((n,i)=>`<div class="reel r1" style="--c:${cG(i)[1]};--sc:1"><h3><span>${cN(i)}</span></h3><div class="rw"><div class="strip"><div class="rr">${cCell(GSYM[i%6])}</div></div>${st?`<div class="pmb">${gPm('Z',n,cG(i)[0],i)}</div>`:''}</div>${mx===1?'':`<div class="cl" style="--lc:${lc};--lr:${rows}">${Array.from({length:n},(_,k)=>`<div class="sl"><em>${k+1}</em></div>`).join('')}</div>`}</div>`).join('');
  document.querySelectorAll('#casW .reel').forEach(r=>{const w=r.querySelector('.rw'),h=w.clientHeight;w.style.setProperty('--ch',h+'px');w.style.setProperty('--cw',w.clientWidth+'px');w.classList.toggle('wide',w.clientWidth>h*1.9);w.querySelectorAll('.rr').forEach(q=>q.style.height=h+'px');const c=r.querySelector('.cl');c&&c.style.setProperty('--sh',c.clientHeight/rows+'px')});cTxt($('casW'));return{mx}}
 const cWait=ms=>new Promise(r=>setTimeout(r,ms));
 let cFast=false;
@@ -1680,40 +1713,52 @@ const DUB={rally:[650,694,664,640,694],magic:[694,694,668,672,672]};
 /* Raumschiffe, die im Bild nach links schauen */
 const DUL=new Set([4,5,8,9,11,12,14,15,17,18,19,20,23,24,26,27,29,30,31,35,36,39,42,43,48]);
 let dS=0,dR=null,dB=false,dH=[],dRun=0;
-const dC=()=>{const c=S.du=S.du||{a:null,b:null,w:'space',p:0,N:6,alt:true,x:'g'};if(!DUD[c.w])c.w='space';return c},dK=id=>S.kids.find(k=>k.id===id),dW=()=>W.find(w=>w.id===dC().w);
+const dC=()=>{const c=S.du=S.du||{a:null,b:null,w:'space',p:0,N:6,alt:true,x:'g'};if(!DUD[c.w])c.w='space';if(!c.who)c.who='k';if(c.ga==null){c.ga=0;c.gb=1}return c},dK=id=>S.kids.find(k=>k.id===id),dW=()=>W.find(w=>w.id===dC().w);
 const dImg=k=>{const u=charSrc(k,dW());return u?`<img src="${u}" alt="">`:'🦸'},dFl=k=>dC().w==='space'&&!k.img&&DUL.has(k.hero+1);
-function duSet(){const c=dC(),A=dK(c.a),B=dK(c.b);if(!A)c.a=null;if(!B)c.b=null;
+/* Die zwei Seiten: je ein Kind oder je eine ausgeloste Gruppe. In der Gruppe antworten die Kinder der Reihe nach. */
+const dGr=i=>{const K=i==null?null:gLoad()[i],g=GRP[(i||0)%8];return K&&K.length?{kids:K,name:g[0],ic:g[2]+' ',c:g[1],gr:true}:null};
+const dSide=()=>{const c=dC();return c.who==='g'?[dGr(c.ga),dGr(c.gb)]:[c.a,c.b].map(id=>{const k=dK(id);return k?{kids:[k],name:k.name,ic:''}:null})};
+const dAct=(T,i,p=0)=>T.kids[(dR.n[i]+p)%T.kids.length];
+const dFig=(T,i)=>T.gr?T.kids.map((_,q)=>{const k=dAct(T,i,q);return`<span class="fi ${q?'mit':'v'}${dFl(k)?' l':''}" style="--q:${q}">${dImg(k)}</span>`}).join(''):dImg(T.kids[0]);
+function duSetG(){const c=dC(),G=gLoad(),n=G.length;if(!dGr(c.ga))c.ga=null;if(!dGr(c.gb)||c.gb===c.ga)c.gb=null;if(n===2&&(c.ga==null||c.gb==null)){c.ga=0;c.gb=1}
+ const im=K=>`<span>${K.map(gImg).join('')}</span>`;$('duP').innerHTML=[c.ga,c.gb].map((g,i)=>{const T=dGr(g);return`<button class="dsl gr${T?' on':''}${dS===i?' sel':''}" data-s="${i}" style="--c:${T?T.c:'#b9b3e6'}">${T?im(T.kids)+T.ic+T.name:`Gruppe ${i+1} wählen`}</button>`}).join('<b>gegen</b>');
+ $('duK').innerHTML=n?G.map((K,i)=>K.length?`<button data-g="${i}" class="${i===c.ga||i===c.gb?'on':''}" style="--c:${GRP[i%8][1]}"><em>${GRP[i%8][2]} ${GRP[i%8][0]}</em>${im(K)}${K.map(k=>esc(k.name)).join(', ')}</button>`:'').join(''):'<p>Es gibt noch keine Gruppen. Lose sie zuerst aus.</p>'}
+function duSet(){const c=dC(),gr=c.who==='g';$('duK').classList.toggle('gru',gr);$('duRnd').textContent=gr?'🎲 Zwei Gruppen per Zufall':'🎲 Zwei Kinder per Zufall';$('duRnd').disabled=gr&&gLoad().length<2;$('duAus').textContent=gr?(gLoad().length?'🎰 Gruppen neu auslosen':'🎰 Gruppen auslosen'):'🎰 Mit dem Losgerät auslosen';$('duXg').textContent=gr?'Die andere Gruppe kommt weiter':'Das andere Kind kommt weiter';gr?duSetG():duSetK();duSetW()}
+function duSetK(){const c=dC(),A=dK(c.a),B=dK(c.b);if(!A)c.a=null;if(!B)c.b=null;
  const sl=(k,i)=>`<button class="dsl${k?' on':''}${dS===i?' sel':''}" data-s="${i}">${k?gImg(k)+esc(k.name):`Kind ${i+1} wählen`}</button>`;$('duP').innerHTML=sl(A,0)+'<b>gegen</b>'+sl(B,1);
- $('duK').innerHTML=gKids().map(k=>`<button data-id="${k.id}" class="${k.id===c.a||k.id===c.b?'on':''}">${gImg(k)}${esc(k.name)}</button>`).join('');
- $('duWe').innerHTML=W.map(w=>{const ok=!!DUD[w.id];return`<button class="b${w.id===c.w?' on':''}" data-w="${w.id}"${ok?'':' disabled'}><img src="${ok?`duell/${w.id}-1.webp`:`bg/${w.id}-1.webp`}" alt="">${w.icon} ${w.name}${ok?'':'<small>Bilder fehlen noch</small>'}</button>`}).join('');
+ $('duK').innerHTML=gKids().map(k=>`<button data-id="${k.id}" class="${k.id===c.a||k.id===c.b?'on':''}">${gImg(k)}${esc(k.name)}</button>`).join('')}
+function duSetW(){const c=dC();$('duWe').innerHTML=W.map(w=>{const ok=!!DUD[w.id];return`<button class="b${w.id===c.w?' on':''}" data-w="${w.id}"${ok?'':' disabled'}><img src="${ok?`duell/${w.id}-1.webp`:`bg/${w.id}-1.webp`}" alt="">${w.icon} ${w.name}${ok?'':'<small>Bilder fehlen noch</small>'}</button>`}).join('');
  const st=stN(c.w);$('duBi').innerHTML=DUD[c.w].map((_,i)=>`<button class="b${i===c.p?' on':''}" data-p="${i}"><img src="duell/${c.w}-${i+1}.webp" alt="">${st[i]}</button>`).join('');
- $('duN').textContent=c.N+' richtige Antworten';const on=(q,v)=>document.querySelectorAll(`#duS [data-${q}]`).forEach(b=>{const t=b.dataset[q]===String(v);b.classList.toggle('on',t);b.setAttribute('aria-pressed',t)});on('t',c.alt?1:0);on('x',c.x);$('duGo').disabled=!(c.a&&c.b)}
+ $('duN').textContent=c.N+' richtige Antworten';const on=(q,v)=>document.querySelectorAll(`#duS [data-${q}]`).forEach(b=>{const t=b.dataset[q]===String(v);b.classList.toggle('on',t);b.setAttribute('aria-pressed',t)});on('t',c.alt?1:0);on('x',c.x);on('who',c.who);$('duGo').disabled=dSide().some(t=>!t)}
 const stN=id=>{const w=W.find(x=>x.id===id);return[w.start[1],...w.mids.slice(0,3).map(m=>m[1]),w.goal[1]]};
-function duOpen(a,b){if(a&&b){const c=dC();c.a=a.id;c.b=b.id;save()}dS=0;duSet();$('duS').classList.add('show')}
+function duOpen(a,b){dFrom=false;if(a&&b){const c=dC();c.who='k';c.a=a.id;c.b=b.id;save()}dS=0;duSet();$('duS').classList.add('show')}
+/* mit den ausgelosten Gruppen ins Duell */
+function duGrp(){const c=dC(),n=gLoad().length;c.who='g';if(c.ga==null||c.gb==null||c.ga>=n||c.gb>=n||c.ga===c.gb||n===2){c.ga=0;c.gb=1}save();duOpen()}
 $('duBtn').onclick=()=>{ac();duOpen()};$('duSX').onclick=()=>$('duS').classList.remove('show');
 $('duS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=dC(),d=b.dataset;
- if(d.s)dS=+d.s;else if(d.id){const k=S.kids.find(q=>String(q.id)===d.id);if(c.a===k.id)c.a=null,dS=0;else if(c.b===k.id)c.b=null,dS=1;else{if(dS===0)c.a=k.id;else c.b=k.id;dS=!c.a?0:!c.b?1:1-dS}}
+ if(d.who){c.who=d.who;dS=0}else if(d.s)dS=+d.s;else if(d.g){const g=+d.g;if(c.ga===g)c.ga=null,dS=0;else if(c.gb===g)c.gb=null,dS=1;else{if(dS===0)c.ga=g;else c.gb=g;dS=c.ga==null?0:c.gb==null?1:1-dS}}
+ else if(d.id){const k=S.kids.find(q=>String(q.id)===d.id);if(c.a===k.id)c.a=null,dS=0;else if(c.b===k.id)c.b=null,dS=1;else{if(dS===0)c.a=k.id;else c.b=k.id;dS=!c.a?0:!c.b?1:1-dS}}
  else if(d.w){c.w=d.w;c.p=0}else if(d.p)c.p=+d.p;else if(d.z)c.N=Math.max(2,Math.min(20,c.N+ +d.z));else if(d.t)c.alt=d.t==='1';else if(d.x)c.x=d.x;else return;save();duSet()});
-$('duRnd').onclick=()=>{ac();const P=gShuf(gKids());if(P.length<2)return;const c=dC();c.a=P[0].id;c.b=P[1].id;save();SND.plus();duSet()};
-$('duAus').onclick=()=>{ac();$('duS').classList.remove('show');gC().what='2';save();gOpen()};
+$('duRnd').onclick=()=>{ac();if(dC().who==='g'){const P=gShuf(gLoad().map((_,i)=>i)),c=dC();if(P.length<2)return;c.ga=P[0];c.gb=P[1];save();SND.plus();return duSet()}const P=gShuf(gKids());if(P.length<2)return;const c=dC();c.a=P[0].id;c.b=P[1].id;save();SND.plus();duSet()};
+$('duAus').onclick=()=>{ac();$('duS').classList.remove('show');const c=gC(),gr=dC().who==='g';c.what=gr?'g':'2';if(gr&&!(c.last||[]).length){c.G=2;c.Z=null}save();gOpen();dFrom=gr};
 $('duGo').onclick=()=>{ac();$('duS').classList.remove('show');duStart()};
 /* Rennen */
-const dX=(i,s)=>{const N=dC().N,z=i?1215:1105;return 9+(z/1344*100-9)*Math.min(s,N)/N+(s>=N?i?3:4:0)};
-function duDraw(){const c=dC(),dv=DUD[c.w][c.p],bt=DUB[c.w]?.[c.p]||694,Y=[(dv-10)/7.56,bt/7.56],hh=Math.min(25,(bt-dv+62)/7.56),K=[dK(c.a),dK(c.b)];$('duV').style.setProperty('--b',`url(duell/${c.w}-${c.p+1}.webp)`);
- $('duF').innerHTML=K.map((k,i)=>Array.from({length:c.N-1},(_,s)=>`<i class="dmk" style="left:${dX(i,s+1)}%;top:${Y[i]}%"></i>`).join('')).join('')+K.map((k,i)=>`<div class="du${dFl(k)?' fl':''}" data-i="${i}" style="left:${dX(i,dR.s[i])}%;top:${Y[i]}%;height:${hh}cqh"><div class="sh"></div><div class="fig">${dImg(k)}</div><b>${esc(k.name)}</b></div>`).join('')+'<div id="duZ"></div>';duBar()}
-function duBar(){const c=dC(),K=[dK(c.a),dK(c.b)],fr=i=>!dB&&dR.win==null&&(!c.alt||dR.t===i),pl=i=>`<div class="dpl${c.alt&&dR.t===i?' dran':''}${c.alt&&dR.t!==i?' aus':''}"><div class="nm">${esc(K[i].name)}<small>${dR.s[i]} von ${c.N}${c.alt&&dR.t===i?' · ist dran':''}</small></div><button class="b j" data-i="${i}" data-r="1"${fr(i)?'':' disabled'}>✅ Richtig</button><button class="b n" data-i="${i}" data-r="0"${fr(i)?'':' disabled'}>❌ Falsch</button></div>`;
+const dX=(i,s)=>{const N=dC().N,z=i?1215:1105,a=dC().who==='g'?25:9;return a+(z/1344*100-a)*Math.min(s,N)/N+(s>=N?i?3:4:0)};
+function duDraw(){const c=dC(),dv=DUD[c.w][c.p],bt=DUB[c.w]?.[c.p]||694,Y=[(dv-10)/7.56,bt/7.56],hh=Math.min(25,(bt-dv+62)/7.56),K=dSide();$('duV').style.setProperty('--b',`url(duell/${c.w}-${c.p+1}.webp)`);
+ $('duF').innerHTML=K.map((k,i)=>Array.from({length:c.N-1},(_,s)=>`<i class="dmk" style="left:${dX(i,s+1)}%;top:${Y[i]}%"></i>`).join('')).join('')+K.map((k,i)=>`<div class="du${k.gr?' gru':dFl(k.kids[0])?' fl':''}" data-i="${i}" style="--st:${Math.min(4.6,14/Math.max(1,k.kids.length-1))}cqw;left:${dX(i,dR.s[i])}%;top:${Y[i]}%;height:${hh}cqh"><div class="sh"></div><div class="fig">${dFig(k,i)}</div><b>${k.ic}${esc(k.name)}</b></div>`).join('')+'<div id="duZ"></div>';duBar()}
+function duBar(){const c=dC(),K=dSide(),fr=i=>!dB&&dR.win==null&&(!c.alt||dR.t===i),pl=i=>`<div class="dpl${c.alt&&dR.t===i?' dran':''}${c.alt&&dR.t!==i?' aus':''}"><div class="nm">${K[i].ic}${esc(K[i].gr?dAct(K[i],i).name:K[i].name)}<small>${K[i].gr?K[i].name+' · ':''}${dR.s[i]} von ${c.N}${c.alt&&dR.t===i?' · ist dran':''}</small></div><button class="b j" data-i="${i}" data-r="1"${fr(i)?'':' disabled'}>✅ Richtig</button><button class="b n" data-i="${i}" data-r="0"${fr(i)?'':' disabled'}>❌ Falsch</button></div>`;
  $('duBar').innerHTML=pl(0)+`<div id="duMid"><button class="b" data-a="u" title="Letzte Antwort zurücknehmen">↩️</button><button class="b" data-a="x" title="Schließen">✖</button><button class="b" data-a="s" style="grid-column:1/3">⚙️ Ändern</button></div>`+pl(1);
  document.querySelectorAll('#duF .du').forEach((e,i)=>e.classList.toggle('dran',c.alt&&dR.t===i&&dR.win==null))}
-async function duStart(){const c=dC(),run=++dRun;dR={s:[0,0],t:Math.random()*2|0,win:null};dH=[];dB=true;$('duW').classList.remove('show');$('duV').classList.add('show');duDraw();const z=$('duZ');z.classList.add('show');
+async function duStart(){const c=dC(),run=++dRun;dR={s:[0,0],n:[0,0],t:Math.random()*2|0,win:null};dH=[];dB=true;$('duW').classList.remove('show');$('duV').classList.add('show');duDraw();const z=$('duZ');z.classList.add('show');
  for(const t of['3','2','1','Los!']){z.innerHTML=`<span>${t}</span>`;t==='Los!'?tone(880,880,.5,'triangle',.22):tone(440,440,.18,'triangle',.2);await cWait(t==='Los!'?650:800);if(run!==dRun)return}
  z.classList.remove('show');dB=false;duBar()}
 function duGoTo(i,s){const f=document.querySelector(`#duF .du[data-i="${i}"]`),vor=s>dR.s[i];dR.s[i]=s;f.style.left=dX(i,s)+'%';f.classList.add('go');const w=dW();vor?(w.move==='drive'?SND.drive():SND.fly()):SND.no();const run=dRun;
  for(let q=0;q<4;q++)setTimeout(()=>{if(run!==dRun||!vor)return;const r=f.querySelector('.fig').getBoundingClientRect();burst(r.left+r.width*.1,r.top+r.height*.6,w.trail,2,40)},q*230);setTimeout(()=>f.classList.remove('go'),1150)}
 async function duAns(i,ok){const c=dC();if(dB||dR.win!=null||c.alt&&dR.t!==i)return;const run=dRun;dH.push(JSON.stringify(dR));dB=true;const f=document.querySelector(`#duF .du[data-i="${i}"]`).getBoundingClientRect();
  if(ok){SND.plus();burst(f.left,f.top,['✅','⭐'],6,90);duGoTo(i,dR.s[i]+1)}else{SND.minus();burst(f.left,f.top,['❌'],3,60);if(c.x==='g'){await cWait(350);if(run!==dRun)return;duGoTo(1-i,dR.s[1-i]+1)}else if(c.x==='z'&&dR.s[i]>0)duGoTo(i,dR.s[i]-1)}
- if(c.alt)dR.t=1-i;duBar();await cWait(c.alt?1000:350);if(run!==dRun)return;const w=[0,1].find(q=>dR.s[q]>=c.N);if(w!=null){dR.win=w;await cWait(500);if(run!==dRun)return;dB=false;duBar();return duWin(w)}dB=false;duBar()}
-function duWin(i){const c=dC(),k=dK(i?c.b:c.a),o=dK(i?c.a:c.b);$('duW').innerHTML=`<div class="rays"></div>${dImg(k).replace('<img',`<img${dFl(k)?' style="scale:-1 1"':''}`)}<h2>🏆 ${esc(k.name)} gewinnt!</h2><p>${dR.s[i]} : ${dR.s[1-i]} · Super gemacht, ${esc(o.name)}!</p><div class="k"><button class="b" data-a="r" style="background:#ffd23f">🔁 Revanche</button><button class="b" data-a="s">⚔️ Neues Duell</button><button class="b" data-a="x">Fertig</button></div>`;$('duW').classList.add('show');SND.party();confetti();setTimeout(confetti,900)}
-function duAct(a){if(a==='x'||a==='s'){dRun++;$('duV').classList.remove('show');render();if(a==='s')duOpen()}else if(a==='r')duStart();else if(a==='u'&&!dB&&dH.length){dR=JSON.parse(dH.pop());$('duW').classList.remove('show');duDraw()}}
+ if(c.alt)dR.t=1-i;const G=dSide()[i];if(G.gr){dR.n[i]++;setTimeout(()=>{if(run===dRun)document.querySelector(`#duF .du[data-i="${i}"] .fig`).innerHTML=dFig(G,i)},950)}duBar();await cWait(c.alt?1000:350);if(run!==dRun)return;const w=[0,1].find(q=>dR.s[q]>=c.N);if(w!=null){dR.win=w;await cWait(500);if(run!==dRun)return;dB=false;duBar();return duWin(w)}dB=false;duBar()}
+function duWin(i){const T=dSide(),k=T[i],o=T[1-i],n=k.kids.length,fl=q=>dImg(q).replace('<img',`<img${dFl(q)?' style="scale:-1 1"':''}`);$('duW').innerHTML=`<div class="rays"></div>${k.gr?`<div class="alle" style="--n:${n};--h:${n<=4?36:n<=7?27:19}vh">${k.kids.map((q,j)=>`<div style="animation-delay:${j*.12}s">${fl(q)}<b>${esc(q.name)}</b></div>`).join('')}</div>`:fl(k.kids[0])}<h2>🏆 ${esc(k.name)} ${k.gr?'gewinnen':'gewinnt'}!</h2><p>${dR.s[i]} : ${dR.s[1-i]} · Super gemacht, ${esc(o.name)}!</p><div class="k"><button class="b" data-a="r" style="background:#ffd23f">🔁 Revanche</button><button class="b" data-a="s">⚔️ Neues Duell</button><button class="b" data-a="x">Fertig</button></div>`;$('duW').classList.add('show');SND.party();confetti();setTimeout(confetti,900)}
+function duAct(a){if(a==='x'||a==='s'){dRun++;$('duV').classList.remove('show');render();if(a==='s')duOpen();else dFrom=false}else if(a==='r')duStart();else if(a==='u'&&!dB&&dH.length){dR=JSON.parse(dH.pop());$('duW').classList.remove('show');duDraw()}}
 $('duBar').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ac();if(b.dataset.a)duAct(b.dataset.a);else duAns(+b.dataset.i,b.dataset.r==='1')};
 $('duW').onclick=e=>{const b=e.target.closest('button');if(b){ac();duAct(b.dataset.a)}};
 /* Nach dem Auslosen von zwei Kindern direkt ins Duell */
