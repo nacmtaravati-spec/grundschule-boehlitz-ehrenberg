@@ -159,7 +159,7 @@ const w3Offen = () => { const k = SCHL || localKey(); return !!k && lsGet("dr-w3
 function welt3Tile(){
   const k = SCHL || localKey();
   if(!k) return `<div class="tile zu w3" id="w3" role="button" tabindex="0"><div class="e">🔑</div><b>3. Welt</b><span class="tag">🔒 Schlüssel nötig</span></div>`;
-  if(w3Offen()) return `<div class="tile w3 open" id="w3" role="button" tabindex="0"><div class="e">🚪</div><b>3. Welt</b><span>Die Tür ist offen!</span></div>`;
+  if(w3Offen()) return `<div class="tile w3 open" id="w3" role="button" tabindex="0"><div class="e">🍭</div><b>3. Welt: Bonbonland</b><span>Die Tür ist offen!</span></div>`;
   return `<div class="tile w3" id="w3" role="button" tabindex="0"><div class="e">🔑</div><b>3. Welt</b><span>Du hast einen Schlüssel! Tippe hier.</span></div>`;
 }
 function showW3(){
@@ -172,8 +172,9 @@ function showW3(){
   }
   if(w3Offen()){
     app.innerHTML = `<h1>🌟 3. Welt</h1><div class="pick"><div class="bigkey">🚪✨</div><h2>Die Tür geht auf!</h2>
-      <p style="font-size:1.25rem;line-height:1.5">Das war der richtige Code. Du gehörst zu den Ersten, die den Schlüssel haben!<br>Die <b>3. Welt</b> ist noch geheim. Tuki baut sie gerade für dich.<br><b>Bald geht es los!</b></p>
-      <div class="btnrow"><button id="back">Zurück</button></div></div>`;
+      <p style="font-size:1.25rem;line-height:1.5">Das war der richtige Code. Dahinter wartet das <b>Bonbonland</b>! 🍭<br>Hier dreht sich alles um <b>Adjektive</b>: Wie ist etwas?</p>
+      <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="rein">🍭 Hineingehen</button></div></div>`;
+    document.getElementById("rein").onclick = () => { location.href = `Verb_Reisen_Tuki.html?kind=${kind}&welt=3&t=${Date.now()}`; };
     document.getElementById("back").onclick = showHome; return;
   }
   app.innerHTML = `<h1>🔑 3. Welt</h1><div class="pick"><div class="bigkey">🔑</div><h2>Gib deinen Schlüssel-Code ein</h2>
