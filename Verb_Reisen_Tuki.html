@@ -1679,11 +1679,13 @@ body.candy .o2{background:rgba(255,120,170,.22);border-color:rgba(255,170,205,.8
 .bwds{display:flex;justify-content:space-evenly;min-height:4.2rem;align-items:center;position:relative;z-index:4}
 .bslot{animation:slidein3 .8s cubic-bezier(.2,.9,.4,1) backwards}@keyframes slidein3{from{transform:translateX(-90vw)}}
 .btrk{height:30px;border:4px solid #2A2346;border-radius:18px;background:repeating-linear-gradient(115deg,#5B5578 0 22px,#7A7399 22px 44px);background-size:97px 100%;animation:trk3 2.4s linear infinite}@keyframes trk3{to{background-position:97px 0}}
-.jars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:1.5rem 0 1.6rem;position:relative}
 .jar{position:relative;font:inherit;border:4px solid #2A2346;border-top-width:14px;border-radius:14px 14px 34px 34px;background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(214,240,255,.75));height:clamp(170px,26vh,230px);padding:.4rem;cursor:pointer;color:#2A2346;display:flex;flex-direction:column;justify-content:space-between}
 .jin{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:.25rem;flex:1}
 .jin i{font:700 1.05rem Andika,sans-serif;background:var(--c);border:3px solid #2A2346;border-radius:12px;padding:.05rem .55rem;animation:dropin .4s}
 .jl{font-size:1.25rem;margin:.35rem auto .2rem}
+.jar.solo{width:min(640px,100%);margin:1.5rem auto 1.6rem;height:clamp(180px,30vh,280px)}
+.bwds.four .candyw{white-space:nowrap}.jar.solo .jin{gap:.4rem}.jar.solo .jin i{font-size:1.45rem}
+.bwds.rollaus .bslot{animation:rollaus3 .9s ease-in forwards!important}@keyframes rollaus3{to{transform:translateX(110vw)}}
 /* 19 Satz-Zug */
 .zug{overflow:hidden;padding:1rem 0 0}.zin{display:flex;align-items:flex-end;gap:8px;justify-content:center;transition:transform 2s cubic-bezier(.6,0,.9,.6)}.zin.go{transform:translateX(-130%)}
 .loco3{flex:0 0 clamp(84px,13vw,124px);}.loco3 svg{display:block;width:100%;height:auto;overflow:visible}
@@ -4474,24 +4476,24 @@ Object.assign(PTYPE, {
 const cst = (name, ico, art, parts, story) => ({type:"cs", def:5, name, ico, art, parts, story});
 const CANDYSTOPS = [
   cst("Monster-Wiese","👾","lolli",[["a1",8],["a2",4],["a20",6],["a3",5],["a22",3]],"Das <b>Nasch-Monster</b> hat großen Hunger! Es frisst aber nur <b>Adjektive</b>. Frag immer: <b>Wie ist es?</b>"),
-  cst("Eis-Wiese","🍦","eis",[["a13",8],["a18",9],["a4",4],["a23",4],["a16",5]],"Hier regnet es <b>Eiskugeln</b>! Fang nur die Kugeln mit einem <b>Adjektiv</b> auf."),
+  cst("Eis-Wiese","🍦","eis",[["a13",8],["a18",8],["a4",4],["a23",4],["a16",5]],"Hier regnet es <b>Eiskugeln</b>! Fang nur die Kugeln mit einem <b>Adjektiv</b> auf."),
   cst("Keks-Bäckerei","🍪","keks",[["a5",1],["a15",2],["a1",8],["a17",1],["a6",2]],"Die Kekse sind noch ganz weiß. <b>Lies genau</b> und mal sie mit Zuckerguss an!"),
   cst("Watte-Wolken","☁️","watte",[["a2",4],["a14",2],["a16",5],["a20",6],["a13",8]],"Unter der <b>Zuckerwatte</b> ist etwas versteckt. Wische sie weg. Was ist es? Und <b>wie ist es</b>?"),
-  cst("Schoko-Höhle","🔦","hoehle",[["a3",5],["a22",3],["a18",9],["a4",4],["a6",2]],"In der <b>Schoko-Höhle</b> ist es stockdunkel! Nimm die <b>Taschenlampe</b>. Pass auf, wer dich da anschaut …"),
+  cst("Schoko-Höhle","🔦","hoehle",[["a3",5],["a22",3],["a18",8],["a4",4],["a6",2]],"In der <b>Schoko-Höhle</b> ist es stockdunkel! Nimm die <b>Taschenlampe</b>. Pass auf, wer dich da anschaut …"),
   cst("Donut-Platz","🍩","donut",[["a24",4],["a5",1],["a23",4],["a15",2],["a1",8]],"Am <b>Donut-Platz</b> steht ein Zauber-Mixer. Er mischt neue Wörter: Eis und kalt wird <b>eiskalt</b>!"),
   cst("Muffin-Markt","🧁","muffin",[["a14",2],["a17",1],["a2",4],["a16",5],["a20",6]],"Auf dem Markt wohnt der <b>Monster-Bauer</b>. Er baut genau das Monster, das du <b>liest</b>!"),
   cst("Bonbon-Laden","🍬","glas",[["a4",4],["a24",4],["a13",8],["a22",3],["a6",2]],"Im Laden sehen viele Sachen fast gleich aus. Nur wer <b>genau liest</b>, findet das richtige Ding!"),
-  cst("Kaugummi-Automat","🔴","gum",[["a18",9],["a15",2],["a3",5],["a5",1],["a23",4]],"Der <b>Automat</b> hat alle Wörter vermischt. Sortiere sie: Nomen, Verben und <b>Adjektive</b>!"),
+  cst("Kaugummi-Automat","🔴","gum",[["a18",8],["a15",2],["a3",5],["a5",1],["a23",4]],"Der <b>Automat</b> hat alle Wörter vermischt. Nimm nur die <b>Adjektive</b> heraus!"),
   cst("Schoko-Brunnen","⛲","brunnen",[["a16",5],["a2",4],["a24",4],["a17",1],["a14",2]],"Hüpf über den <b>Schoko-Fluss</b>! Nur Steine mit einem <b>Adjektiv</b> tragen dich."),
   cst("Zauber-Quelle","🪄","stab",[["a7",4],["a21",6],["a8",5],["a13",8],["a4",4]],"An der <b>Zauber-Quelle</b> kannst du alles verwandeln: Aus klein wird groß! Du brauchst nur das <b>Gegenteil</b>."),
   cst("Bonbon-Schloss","🔐","schloss",[["a9",1],["a16",5],["a21",6],["a15",2],["a22",3]],"Das Tor ist zu! Finde die <b>Gegenteile</b>. Die blauen Kästchen verraten das <b>Lösungswort</b>."),
   cst("Lakritz-Schlucht","🌉","baer",[["a8",5],["a7",3],["a23",4],["a12",1],["a3",5]],"Der kleine Gummibär will über die Schlucht. Zieh <b>Lakritz-Seile</b> von jedem Wort zu seinem <b>Gegenteil</b>!"),
-  cst("Schoko-Fabrik","🏭","fabrik",[["a18",9],["a21",6],["a14",2],["a20",6],["a9",1]],"In der Fabrik läuft das <b>Fließband</b>. Hilf beim Sortieren und finde die Keks-Paare!"),
+  cst("Schoko-Fabrik","🏭","fabrik",[["a18",8],["a21",6],["a14",2],["a20",6],["a9",1]],"In der Fabrik läuft das <b>Fließband</b>. Nimm die <b>Adjektive</b> vom Band und finde die Keks-Paare!"),
   cst("Regenbogen-Rutsche","🌈","rutsche",[["a8",5],["a12",1],["a24",4],["a7",3],["a17",1]],"Grauella hat hier alles <b>verdreht</b>. Mach aus jedem Wort das <b>Gegenteil</b>, dann rutschst du los!"),
   cst("Torten-Gipfel","🎂","torte",[["a10",5],["a11",3],["a21",6],["a6",2],["a1",8]],"Vor dem Nomen bekommt das Adjektiv eine <b>Endung</b>: ein bunt<b>er</b> Lolli. Schieb die richtige ins Fenster!"),
   cst("Lakritz-Bahnhof","🚂","zug",[["a19",4],["a10",5],["a5",1],["a8",5],["a23",4]],"Alle einsteigen! Der <b>Satz-Zug</b> fährt nur los, wenn die Wörter in der richtigen <b>Reihenfolge</b> stehen."),
   cst("Eis-Palast","🏰","palast",[["a11",3],["a13",8],["a19",4],["a22",3],["a9",1]],"Hier wachsen Torten! Mit jedem <b>Adjektiv</b> kommt eine neue Schicht dazu."),
-  cst("Hexen-Wald","🧙","hut",[["a10",5],["a14",2],["a19",4],["a18",9],["a12",1]],"Du bist fast bei Grauella! Im <b>Hexen-Wald</b> brauchst du alles, was du gelernt hast."),
+  cst("Hexen-Wald","🧙","hut",[["a10",5],["a14",2],["a19",4],["a18",8],["a12",1]],"Du bist fast bei Grauella! Im <b>Hexen-Wald</b> brauchst du alles, was du gelernt hast."),
   cst("Hexen-Haus","🏠","haus",[["a11",3],["a10",5],["a3",5],["a19",4],["a12",1]],"Hier wohnt die Hexe <b>Grauella</b>. Schaffst du ihre letzten 5 Spiele? Dann ist der Zauber vorbei! 🔑")
 ];
 const CZONES = [["🍭","Lolli-Wald","Adjektive finden"],["🍩","Donut-Dorf","Genau beschreiben"],["🍫","Schoko-Berg","Gegenteile"],["🎂","Torten-Gipfel","Endungen und Sätze"]];
@@ -4510,14 +4512,12 @@ WORLDS.candy = {key:"candy", stops:CANDYSTOPS, title:"🍭 Bonbonland", stopWord
 
 const WZ = {a:'<i class="ws a"></i>', n:'<i class="ws n"></i>', v:'<i class="ws v"></i>'};
 const wsb = (t, w) => `<span class="wsb">${WZ[t]} ${w}</span>`;
-const WSN = {a:"ein Adjektiv", n:"ein Nomen", v:"ein Verb"};
 const adjH = w => `<span class="adj">${w}</span>`;
 const merkAdj = `<div class="merk"><h3>Adjektive ${wsb("a","Wiewörter")}</h3>
   <p><b>Adjektive</b> sagen, <b>wie</b> etwas ist. Frag: <b>Wie ist der Lolli?</b> Der Lolli ist <mark>bunt</mark>.</p>
   <p>Adjektive schreiben wir <b>klein</b>.</p>
   <p>Viele Adjektive haben ein <b>Gegenteil</b>: groß – klein, süß – sauer, hell – dunkel.</p>
-  <p>Vor dem Nomen bekommt das Adjektiv eine <b>Endung</b>: der bunt<mark>e</mark> Lolli, ein bunt<mark>er</mark> Lolli.</p>
-  <p>${wsb("n","Nomen")} ${wsb("v","Verb")} ${wsb("a","Adjektiv")}</p></div>`;
+  <p>Vor dem Nomen bekommt das Adjektiv eine <b>Endung</b>: der bunt<mark>e</mark> Lolli, ein bunt<mark>er</mark> Lolli.</p></div>`;
 Object.assign(SEAMERK, {cs:() => merkAdj});
 
 /* ---------- Zeichnungen ---------- */
@@ -6256,12 +6256,12 @@ function gNasch(n){
     if(isA === toMon){
       sfx.good(); const cw = document.getElementById("cw"); cw.style.transition = "scale .3s"; cw.style.scale = "0";
       if(toMon){ fat++; retrigger(mon, "eat"); mon.firstElementChild.style.transform = `scale(${1 + fat*.035},${1 + fat*.012})`; okSay(`Mmmh! ${wsb("a", r.w)} ${r.satz} <b>${r.w}</b>. Das passt!`); }
-      else { bounce(bin, "shake"); okSay(`Stimmt! „${r.satz} ${r.w}“ geht nicht. ${wsb(r.t, r.w)} ist <b>${WSN[r.t]}</b>.`); }
+      else { bounce(bin, "shake"); okSay(`Stimmt! „${r.satz} ${r.w}“ geht nicht. <b>${r.w}</b> ist <b>kein Adjektiv</b>.`); }
       cNext(i, n, "a1", "Das Monster ist satt!", n, mistakes, () => { i++; round(); }, 2000);
       return true;
     }
     mistakes++; sfx.bad(); bounce(t.firstElementChild, "shake"); later(() => { busy = false; }, 700);
-    okSay(isA ? `Halt! ${r.satz} <b>${r.w}</b>. Das geht doch! Das Wort sagt, <b>wie</b> etwas ist.` : `Bäh! „${r.satz} ${r.w}“? Das klingt falsch. ${wsb(r.t, r.w)} ist <b>${WSN[r.t]}</b>.`);
+    okSay(isA ? `Halt! ${r.satz} <b>${r.w}</b>. Das geht doch! Das Wort sagt, <b>wie</b> etwas ist.` : `Bäh! „${r.satz} ${r.w}“? Das klingt falsch. <b>${r.w}</b> ist <b>kein Adjektiv</b>.`);
     return false;
   }
   mon.onclick = () => give(mon); bin.onclick = () => give(bin);
@@ -6330,7 +6330,7 @@ function gHoehle(n){
       if(t === "a"){ got++; sfx.good(); b.classList.add("ok"); b.innerHTML = `${WZ.a} ${w}`; app.querySelectorAll(".tri").forEach((x,k) => x.classList.toggle("on", k < got));
         if(got === 5){ cv.classList.add("lit"); lp.style.opacity = 0; app.querySelectorAll(".eyes3").forEach(x => x.remove()); okSay("Alle 5 gefunden! Das Licht geht an: Es waren nur <b>Gummibären</b> und Kekse! 😄"); cNext(i, rounds, "a3", "Die Höhle ist hell!", rounds * 5, mistakes, () => { i++; round(); }, 3200); }
         else okSay(`Gefunden! ${wsb("a", w)} sagt, <b>wie</b> etwas ist. Noch <b>${5 - got}</b>!`); }
-      else { mistakes++; sfx.bad(); b.classList.add("no"); b.innerHTML = `${WZ[t]} ${w}`; okSay(`${wsb(t, w)} ist <b>${WSN[t]}</b>. Such ein Wort, das sagt, <b>wie</b> etwas ist!`); } });
+      else { mistakes++; sfx.bad(); b.classList.add("no"); okSay(`<b>${w}</b> ist <b>kein Adjektiv</b>. Such ein Wort, das sagt, <b>wie</b> etwas ist!`); } });
   }
 }
 
@@ -6428,7 +6428,7 @@ function gPlakat(n){
         if(got === 3){ okSay(`Alle drei gestempelt: ${base.map(x => `${WZ.a} <b>${x}</b>`).join(", ")}. Jetzt findet man es bestimmt!`); cNext(i, n, "a6", "Alle Plakate sind fertig!", n * 3, mistakes, () => { i++; round(); }, 2900); }
         else okSay(`Stempel drauf! ${show}. Das sagt, <b>wie</b> etwas ist.`); }
       else { mistakes++; sfx.bad(); b.classList.add("no"); const t = nn.includes(l) ? "n" : vv.includes(l) ? "v" : null;
-        if(t) b.insertAdjacentHTML("beforeend", `<span class="st">${WZ[t]}</span>`); okSay(t ? `${wsb(t, w)} ist <b>${WSN[t]}</b>. Frag: <b>Wie ist es?</b>` : `<b>${w}</b> sagt nicht, wie etwas ist. Frag: <b>Wie ist es?</b>`); } });
+        okSay(t ? `<b>${w}</b> ist <b>kein Adjektiv</b>. Frag: <b>Wie ist es?</b>` : `<b>${w}</b> sagt nicht, wie etwas ist. Frag: <b>Wie ist es?</b>`); } });
   }
 }
 
@@ -6680,7 +6680,7 @@ function gEis(n){
   const caught = f => { f.el.remove();
     if(f.t === "a"){ have.push(f); sfx.good(); sc.insertAdjacentHTML("beforeend", kugel(f.k, "", "sml")); hd(); okSay(`Lecker! ${wsb("a", f.w)} sagt, <b>wie</b> etwas ist.${have.length < n ? ` Noch <b>${n - have.length}</b>!` : ""}`);
       if(have.length >= n) fertig(); }
-    else { mistakes++; sfx.bad(); bounce(cone.lastElementChild, "shake"); okSay(`Igitt! ${wsb(f.t, f.w)} ist <b>${WSN[f.t]}</b>. Fang nur Adjektive ${WZ.a}!`); } };
+    else { mistakes++; sfx.bad(); bounce(cone.lastElementChild, "shake"); okSay(`Igitt! <b>${f.w}</b> ist <b>kein Adjektiv</b>. Fang nur Adjektive ${WZ.a}!`); } };
   /* Zum Schluss: ein Riesen-Eis mit allen gefangenen Kugeln */
   const fertig = () => { end = true; box.querySelectorAll(".scoop").forEach(x => x.remove()); cone.classList.add("weg");
     const R = []; let r = have.slice(); while(r.length) R.push(r.splice(0, r.length > 5 || r.length === 3 ? 3 : r.length > 3 ? (r.length === 5 ? 3 : 2) : r.length)); let d = 0;
@@ -6755,7 +6755,7 @@ function gHuepf(n){
     if(t === "a"){ busy = true; sfx.good(); s.classList.add("ok"); jump(s.style.left, s.style.top); c++; mark(); app.querySelector(".ghead").outerHTML = head("Stein-Hüpfer", Math.min(c, n-1), n); wireBack(app);
       if(c === n){ okSay(`${wsb("a", w)} Geschafft! Der Bär ist drüben! 🐻`); later(() => { jump("95%", "52%"); sparkle(app.querySelector(".hpf")); }, 900); cNext(0, 1, "a16", "Der Bär ist drüben!", n, mistakes, null, 2900); }
       else { okSay(`Hopp! ${wsb("a", w)} hält. Weiter zur nächsten Reihe!`); later(() => { busy = false; }, 550); } }
-    else { mistakes++; sfx.bad(); s.classList.add("sunk"); okSay(`Platsch! ${wsb(t, w)} ist <b>${WSN[t]}</b>. Der Stein geht unter. Frag: <b>Wie ist es?</b>`); } });
+    else { mistakes++; sfx.bad(); s.classList.add("sunk"); okSay(`Platsch! <b>${w}</b> ist <b>kein Adjektiv</b>. Der Stein geht unter. Frag: <b>Wie ist es?</b>`); } });
 }
 
 /* 17. Buchstaben-Gitter: versteckte Adjektive */
@@ -6782,23 +6782,27 @@ function gGitter(n){
   }
 }
 
-/* 18. Bonbon-Fließband: Nomen, Verben und Adjektive sortieren */
-const BAND = {n:["Zucker","Kuchen","Löffel","Kind","Sonne","Hase","Schere","Tasche","Blume","Stern","Affe","Nase"], v:["naschen","kochen","rühren","kleben","lachen","schlafen","trinken","öffnen","packen","helfen","schieben","zählen"], a:["klebrig","lecker","fleißig","winzig","rot","kaputt","scharf","neu","bunt","schwer","fröhlich","leer","flüssig","gelb","eckig"]};
+/* 18. Bonbon-Fließband: nur die Adjektive vom Band nehmen, alles andere fährt weiter */
+const BAND = {n:["Zucker","Kuchen","Löffel","Kind","Sonne","Hase","Schere","Tasche","Blume","Stern","Affe","Nase"], v:["naschen","kochen","rühren","kleben","lachen","schlafen","trinken","öffnen","packen","helfen","schieben","zählen"], a:["klebrig","lecker","fleißig","winzig","rot","kaputt","scharf","neu","bunt","schwer","fröhlich","leer","flüssig","gelb","eckig","süß","weich","traurig","sauber","mutig","dunkel","rund","kalt","leise"]};
 function gBand(n){
-  const rd = Math.max(1, Math.round(n / 3)), W = {n:bag("a18n", BAND.n, rd), v:bag("a18v", BAND.v, rd), a:bag("a18a", BAND.a, rd)}, all = []; for(let k = 0; k < rd; k++) all.push(...shuffle([[W.n[k],"n"],[W.v[k],"v"],[W.a[k],"a"]])); 
-  const mix = []; for(let k = 0; k < all.length; k += 6) mix.push(...shuffle(all.slice(k, k + 6)));
-  let r = 0, mistakes = 0, ok = 0, sel = null; const cnt = {n:0, v:0, a:0}, NM = {n:"Nomen", v:"Verben", a:"Adjektive"};
-  app.innerHTML = cscr("Bonbon-Fließband", 0, rd, `Welches Bonbon gehört in welches Glas? Zieh jedes Wort in das <b>richtige Glas</b>!`,
-    `<div class="belt3"><div class="bwds" id="bw"></div><div class="btrk"></div></div><div class="jars">${["n","v","a"].map(t => `<button class="jar" data-t="${t}"><span class="jin"></span><span class="jl">${wsb(t, NM[t])}</span></button>`).join("")}</div>`);
-  wireBack(app); const jars = [...app.querySelectorAll(".jar")], bw = document.getElementById("bw"); fill();
-  function fill(){ app.querySelector(".ghead").outerHTML = head("Bonbon-Fließband", r, rd); wireBack(app); sel = null;
-    bw.innerHTML = mix.slice(r*3, r*3+3).map(([w,t],k) => `<span class="bslot" style="animation-delay:${k*.12}s"><span class="candyw" data-w="${w}" data-t="${t}">${w}</span></span>`).join("");
-    bw.querySelectorAll(".candyw").forEach(el => cDrag(el, () => jars, j => put(el, j), () => { sel = el; bw.querySelectorAll(".candyw").forEach(x => { x.style.outline = x === el ? "5px solid #1E63C8" : ""; }); })); }
-  function put(el, j){ const w = el.dataset.w, t = el.dataset.t; if(el.dataset.off) return false;
-    if(j.dataset.t === t){ el.dataset.off = 1; el.style.visibility = "hidden"; ok++; cnt[t]++; sfx.good(); j.querySelector(".jin").insertAdjacentHTML("beforeend", `<i style="--c:${["#FF5D73","#FFD43B","#5BE37D","#4FC3FF","#B48CFF"][ok%5]}">${w}</i>`); bounce(j, "jump"); okSay(`Richtig! ${wsb(t, w)} ist <b>${WSN[t]}</b>.`); sel = null;
-      if(ok % 3 === 0){ r++; if(r < rd) later(fill, 900); else { okSay("Alles sortiert! Die Gläser sind voll. 🍬"); sparkle(app.querySelector(".jars")); cNext(0, 1, "a18", "Alles sortiert!", rd * 3, mistakes, null, 2300); } } return true; }
-    mistakes++; sfx.bad(); bounce(j, "shake"); okSay(t === "n" ? `<b>${w}</b>: Du kannst <b>der, die oder das</b> davor sagen. Und das Wort ist <b>groß</b> geschrieben!` : t === "v" ? `<b>${w}</b>: Das kann man <b>tun</b>. Ich, du, er … Probier es aus!` : `<b>${w}</b>: Das sagt, <b>wie</b> etwas ist.`); return false; }
-  jars.forEach(j => j.onclick = () => { if(sel) put(sel, j); else okSay("Zieh zuerst ein Bonbon vom Band."); });
+  const rd = Math.max(1, Math.round(n / 2)), Z = Array(rd).fill(2); for(let k = 0; k + 1 < rd; k += 2){ Z[k] = 3; Z[k+1] = 1; } Z[rd-1] += n - rd * 2;
+  const A = bag("a18a", BAND.a, n), X = shuffle([...bag("a18n", BAND.n, rd).map(w => [w,"n"]), ...bag("a18v", BAND.v, rd).map(w => [w,"v"])]);
+  const R = shuffle(Z).map(z => shuffle([...A.splice(0, z).map(w => [w,"a"]), ...X.splice(0, 4 - z)]));
+  let r = 0, mistakes = 0, ok = 0, busy = false;
+  app.innerHTML = cscr("Bonbon-Fließband", 0, rd, `Nimm nur die <b>Adjektive</b> ${WZ.a} vom Band und leg sie ins Glas! Frag: <b>Wie ist es?</b> Alle anderen Bonbons lässt du liegen.`,
+    `<div class="belt3"><div class="bwds four" id="bw"></div><div class="btrk"></div></div><button class="jar solo" id="jar" data-t="a"><span class="jin"></span><span class="jl">${wsb("a","Adjektive")}</span></button>`);
+  const jar = document.getElementById("jar"), bw = document.getElementById("bw"); fill();
+  function fill(){ app.querySelector(".ghead").outerHTML = head("Bonbon-Fließband", r, rd); wireBack(app); busy = false;
+    bw.classList.remove("rollaus"); bw.innerHTML = R[r].map(([w,t],k) => `<span class="bslot" style="animation-delay:${k*.12}s"><span class="candyw" data-w="${w}" data-t="${t}">${w}</span></span>`).join("");
+    bw.querySelectorAll(".candyw").forEach(el => cDrag(el, () => [jar], () => put(el), () => put(el))); }
+  function put(el){ const w = el.dataset.w; if(busy || el.dataset.off) return false;
+    if(el.dataset.t !== "a"){ mistakes++; sfx.bad(); bounce(el.parentElement, "shake"); okSay(`<b>${w}</b> sagt nicht, <b>wie</b> etwas ist. Das ist <b>kein Adjektiv</b>. Lass es auf dem Band!`); return false; }
+    el.dataset.off = 1; el.style.visibility = "hidden"; ok++; sfx.good(); jar.querySelector(".jin").insertAdjacentHTML("beforeend", `<i style="--c:${["#FF9DB0","#FFD43B","#5BE37D","#4FC3FF","#C9A8FF"][ok%5]}">${w}</i>`); bounce(jar, "jump");
+    const rest = bw.querySelectorAll('.candyw[data-t="a"]:not([data-off])').length; okSay(`Richtig! ${wsb("a", w)} sagt, <b>wie</b> etwas ist. ${rest ? `Auf dem Band ist noch <b>${rest === 1 ? "ein Adjektiv" : rest + " Adjektive"}</b>!` : "Super, der Rest fährt weiter!"}`);
+    if(!rest){ busy = true; r++; later(() => bw.classList.add("rollaus"), 500);
+      if(r < rd) later(fill, 1500); else { okSay(`Geschafft! Im Glas sind <b>nur Adjektive</b> ${WZ.a}. 🍬`); sparkle(jar); cNext(0, 1, "a18", "Das Glas ist voll!", n, mistakes, null, 2500); } }
+    return true; }
+  jar.onclick = () => okSay("Zieh ein <b>Adjektiv</b> vom Band ins Glas oder tippe es an.");
 }
 
 /* 19. Satz-Zug */
