@@ -1657,16 +1657,42 @@ body.candy .o2{background:rgba(255,120,170,.22);border-color:rgba(255,170,205,.8
 .mcd3 svg{height:clamp(98px,16vh,150px);width:auto;max-width:100%;display:block;margin:0 auto}
 .mcd3.out{transform:rotateX(75deg) scale(.8);opacity:.18;cursor:default}
 .mcd3.won{background:#FFF1B8;transform:scale(1.08);z-index:3}
-/* 16 Stein-Hüpfer */
-.hpf{position:relative;height:clamp(320px,50vh,450px);margin:-.4rem -.4rem 1.2rem;border-radius:22px;overflow:hidden;background:repeating-linear-gradient(90deg,#6B3A20 0 60px,#74421f 60px 120px);background-size:240px 100%;animation:flow3 9s linear infinite}
-@keyframes flow3{to{background-position:240px 0}}
-.bank{position:absolute;top:0;bottom:0;width:10.5%;background:#8FE0BE;border:solid #2A2346;border-width:0 5px 0 0;border-radius:0 40px 60px 0}
-.bank.r{right:0;border-width:0 0 0 5px;border-radius:60px 0 0 40px;display:grid;place-items:start center;font-size:2.4rem;padding-top:1rem}.bank.l{left:0}
-.stone{position:absolute;translate:-50% -50%;width:14.4%;height:78px;border-radius:44%;border:4px solid #2A2346;background:radial-gradient(circle at 35% 25%,#FFE9F4,#F2A9CC);color:#2A2346;font:700 clamp(.92rem,2.05vw,1.35rem) Andika,sans-serif;padding:0;animation:bob 3.4s ease-in-out infinite;opacity:.6;filter:saturate(.5);transition:opacity .3s,scale .5s}
-.stone.act{opacity:1;filter:none;cursor:pointer;box-shadow:0 0 0 5px #FFD43B}
-.stone.ok{opacity:1;filter:none;background:#DCEBFF;border-color:#1E63C8}.stone.sunk{scale:.3;opacity:0}
-.hbear{position:absolute;translate:-50% -82%;width:74px;z-index:4;pointer-events:none;transition:left .5s,top .5s}.hbear svg{display:block;width:100%;height:auto}
+/* 16 Stein-Hüpfer: ganze Seite, jede Runde ein anderes Feld */
+.hpg{position:absolute;inset:0;overflow:hidden}.hbg{position:absolute;inset:0;width:100%;height:100%}
+.hpg .eishud{z-index:9}.hpa{position:absolute;left:0;right:0;bottom:0;top:140px}
+.hstn{position:absolute;translate:-50% -50%;width:clamp(118px,16.5%,200px);height:clamp(56px,13%,74px);border:4px solid var(--hr);border-radius:var(--hs);background:var(--hb);color:#1E1838;font:700 clamp(1.2rem,2.3vw,1.7rem) Andika,sans-serif;padding:0;z-index:2;opacity:.62;animation:bob 3.4s ease-in-out infinite;transition:opacity .3s,scale .5s,rotate .5s}
+.hstn span{position:relative;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 5px #fff}
+.hstn.act{opacity:1;cursor:pointer;box-shadow:0 0 0 5px #FFD43B,0 0 22px 6px rgba(255,212,59,.75)}.hstn.ok{opacity:1;box-shadow:0 0 0 5px #1E63C8}.hstn.sunk{scale:.2;rotate:40deg;opacity:0}
+.hbk{position:absolute;background:var(--hu);border:5px solid var(--hr);z-index:1}
+.dir-r .hbk,.dir-l .hbk{top:30%;bottom:-10px;width:11%;border-radius:44px 44px 0 0}.dir-r .s,.dir-l .z{left:-8px}.dir-r .z,.dir-l .s{right:-8px}
+.dir-u .hbk,.dir-d .hbk{left:33%;right:33%;height:9%;border-radius:60px}.dir-u .z,.dir-d .s{top:1.5%}.dir-u .s,.dir-d .z{bottom:-6px}
+.hziel{position:absolute;left:50%;top:-1.2em;translate:-50% 0;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 0 8px #fff)}.dir-u .hziel,.dir-d .hziel{left:86%;top:-.1em}
+.htier{position:absolute;width:clamp(74px,8.6vw,104px);translate:-50% -100%;z-index:5;pointer-events:none;transition:left .5s,top .5s}.htier svg{display:block;width:100%;height:auto;overflow:visible}.dir-u .htier,.dir-d .htier{width:clamp(66px,7.6vw,92px)}
+@media (orientation:portrait){.dir-r .htier,.dir-l .htier{width:clamp(80px,14.5vw,130px)}}
+.htier.jubel{animation:jubel3 .5s ease-in-out .5s infinite alternate}@keyframes jubel3{to{transform:translateY(-16px) rotate(7deg)}}
+.hteil i{position:absolute;top:-60px;font-style:normal;font-size:1.7rem;opacity:.75;animation:hfall3 14s linear infinite}@keyframes hfall3{to{transform:translate(60px,115vh) rotate(200deg)}}
+.hf-lava .hteil i,.hf-meer .hteil i,.hf-teich .hteil i{top:auto;bottom:-60px;animation-name:hauf3}@keyframes hauf3{to{transform:translate(-30px,-115vh)}}
+.hw1{animation:hwog 7s linear infinite}.hw2{animation:hwog 10s linear infinite reverse}@keyframes hwog{to{transform:translateX(200px)}}
+.hfun{animation:hfun3 2.4s ease-in-out infinite alternate}@keyframes hfun3{from{opacity:.25}}.hpol{animation:hpol3 6s ease-in-out infinite alternate}@keyframes hpol3{to{transform:translateX(50px);opacity:.15}}
+.hlian{transform-box:fill-box;transform-origin:50% 0;animation:hli3 4s ease-in-out infinite alternate}.hf-meer .hlian{transform-origin:50% 100%}@keyframes hli3{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.hring{transform-box:fill-box;transform-origin:center;animation:hri3 4s ease-out infinite}@keyframes hri3{from{transform:scale(.2);opacity:.9}to{transform:scale(1.4);opacity:0}}
+.hfisch{animation:hfi3 19s linear infinite}@keyframes hfi3{from{transform:translateX(1260px)}to{transform:translateX(-160px)}}.hkom{animation:hko3 7s linear infinite}@keyframes hko3{from{transform:translate(-100px,60px)}50%,to{transform:translate(1500px,560px)}}
+.hblink{animation:hbl3 5s infinite}@keyframes hbl3{0%,8%,60%,68%{opacity:0}12%,56%,72%{opacity:1}}
+.hpar{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:center;gap:1.5%;padding:0 3%}.hpar span{width:19%;max-width:190px;animation:jubel3 .5s ease-in-out infinite alternate}.hpar svg{display:block;width:100%;overflow:visible}
 .hop{animation:hop3 .5s}@keyframes hop3{45%{transform:translateY(-70px) scale(1.12)}}
+.hf-schoko{--hb:radial-gradient(circle at 20% 30%,#7A4A25 0 6px,transparent 7px),radial-gradient(circle at 82% 26%,#7A4A25 0 6px,transparent 7px),radial-gradient(circle at 74% 82%,#7A4A25 0 5px,transparent 6px),radial-gradient(circle at 40% 30%,#FBD9A0,#E3A85C);--hr:#5A3420;--hs:44%;--hu:#8FE0BE}
+.hf-eis{--hb:linear-gradient(160deg,#fff 40%,#BFE6FA);--hr:#2C5E8C;--hs:30% 44% 26% 48%;--hu:#F4FBFF}
+.hf-dschungel{--hb:linear-gradient(100deg,#A6E86F 49%,#7CCB4B 51%);--hr:#1B5E32;--hs:70% 24% 70% 24%;--hu:#8A5A34}
+.hf-teich{--hb:radial-gradient(circle at 50% 40%,#B9F08A,#6CC24A);--hr:#1F6B3A;--hs:50%;--hu:#7CC95F}
+.hf-ballon{--hb:radial-gradient(circle at 30% 22%,#fff,#FFD1DE 35%,#FF8FA8);--hr:#7A2A4A;--hs:46% 46% 50% 50%/42% 42% 62% 62%;--hu:#fff}
+.hf-pilz{--hb:radial-gradient(circle at 14% 40%,#fff 0 9px,transparent 10px),radial-gradient(circle at 86% 42%,#fff 0 9px,transparent 10px),radial-gradient(circle at 50% 8%,#fff 0 8px,transparent 9px),linear-gradient(#FFB1A8,#FF8578);--hr:#7A1F1F;--hs:50% 50% 22% 22%/85% 85% 20% 20%;--hu:#C99A62}
+.hf-meer{--hb:repeating-conic-gradient(from -60deg at 50% 118%,#FFE9DC 0 9deg,#FFC7B0 9deg 18deg);--hr:#7A3A4A;--hs:50% 50% 26% 26%/80% 80% 26% 26%;--hu:#F6DDA2}
+.hf-lava{--hb:linear-gradient(170deg,#D9CEDA,#A392A8);--hr:#2A1226;--hs:34% 26% 40% 24%;--hu:#6B4A5E}
+.hf-spuk{--hb:repeating-linear-gradient(90deg,rgba(200,90,0,.28) 0 5px,transparent 5px 34px),radial-gradient(circle at 40% 25%,#FFD08A,#FF9B33);--hr:#4A2410;--hs:40%/48%;--hu:#6A55A8}
+.hf-all{--hb:linear-gradient(168deg,#C9E4FF 0 30%,#A9CFFF 30% 48%,#D9C2FF 48% 72%,#BFA0F5 72%);--hr:#1B1450;--hs:50%;--hu:#8F88B8}
+.hf-wueste{--hb:linear-gradient(175deg,#FFF0CC,#DDB06C);--hr:#6B4320;--hs:22% 30% 18% 26%;--hu:#8FCB62}
+.hf-wolken{--hb:radial-gradient(circle at 50% 30%,#fff 50%,#E6F0FF);--hr:#5B7FB8;--hs:60px;--hu:#FFD9EC}
+.hf-bonbon{--hb:repeating-linear-gradient(115deg,#fff 0 26px,#FFE1EE 26px 52px);--hr:#B8296A;--hs:30px;--hu:#FFD9A0}
 /* 17 Gitter */
 .gtr{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
 .grd{display:grid;grid-template-columns:repeat(8,1fr);width:min(50vh,430px,52vw);aspect-ratio:1;border:4px solid #2A2346;border-radius:16px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
@@ -4484,7 +4510,7 @@ const CANDYSTOPS = [
   cst("Muffin-Markt","🧁","muffin",[["a14",2],["a17",1],["a2",4],["a16",5],["a20",6]],"Auf dem Markt wohnt der <b>Monster-Bauer</b>. Er baut genau das Monster, das du <b>liest</b>!"),
   cst("Bonbon-Laden","🍬","glas",[["a4",4],["a24",4],["a13",8],["a22",3],["a6",2]],"Im Laden sehen viele Sachen fast gleich aus. Nur wer <b>genau liest</b>, findet das richtige Ding!"),
   cst("Kaugummi-Automat","🔴","gum",[["a18",8],["a15",2],["a3",5],["a5",1],["a23",4]],"Der <b>Automat</b> hat alle Wörter vermischt. Nimm nur die <b>Adjektive</b> heraus!"),
-  cst("Schoko-Brunnen","⛲","brunnen",[["a16",5],["a2",4],["a24",4],["a17",1],["a14",2]],"Hüpf über den <b>Schoko-Fluss</b>! Nur Steine mit einem <b>Adjektiv</b> tragen dich."),
+  cst("Schoko-Brunnen","⛲","brunnen",[["a16",5],["a2",4],["a24",4],["a17",1],["a14",2]],"Hilf den <b>Tieren</b> ans Ziel! Nur Steine mit einem <b>Adjektiv</b> halten."),
   cst("Zauber-Quelle","🪄","stab",[["a7",4],["a21",6],["a8",5],["a13",8],["a4",4]],"An der <b>Zauber-Quelle</b> kannst du alles verwandeln: Aus klein wird groß! Du brauchst nur das <b>Gegenteil</b>."),
   cst("Bonbon-Schloss","🔐","schloss",[["a9",1],["a16",5],["a21",6],["a15",2],["a22",3]],"Das Tor ist zu! Finde die <b>Gegenteile</b>. Die blauen Kästchen verraten das <b>Lösungswort</b>."),
   cst("Lakritz-Schlucht","🌉","baer",[["a8",5],["a7",3],["a23",4],["a12",1],["a3",5]],"Der kleine Gummibär will über die Schlucht. Zieh <b>Lakritz-Seile</b> von jedem Wort zu seinem <b>Gegenteil</b>!"),
@@ -6637,6 +6663,113 @@ function gVerhext(n){
       else { mistakes++; sfx.bad(); okSay(`<b>${bad}</b> ${bad === 1 ? "Wort ist" : "Wörter sind"} noch falsch (rot). Denk an das <b>Gegenteil</b>!`); } };
   }
 }
+/* 16. Stein-Hüpfer: 5 Runden, jede mit einem anderen Tier und einem ganz anderen Feld */
+const HUEPF = {a:["warm","lustig","glatt","frech","schwer","hungrig","grün","schmal","leicht","wild","krank","gesund","ruhig","tief","hoch","sauber","trocken","flach","breit","satt","jung","klug","lieb","eckig","rosa","kalt","heiß","süß","sauer","rund","spitz","weich","hart","alt","neu","dick","dünn","laut","leise","hell","dunkel","müde","mutig","traurig","fröhlich","nass","bunt","stark","schwach","langsam","schnell","leer","voll","schön","klein","groß","kurz","lang"],
+  n:["Brücke","Fluss","Boot","Frosch","Ufer","Stein","Welle","Fisch","Insel","Ente","Regen","Hut","Baum","Haus","Hand","Buch","Ball","Wolke","Schuh","Mond","Apfel","Tür","Lampe","Garten","Vogel","Berg","Tisch","Brot","Auge","Schule"],
+  v:["hüpfen","fallen","schwimmen","klettern","rennen","tauchen","fahren","werfen","suchen","warten","lachen","holen","malen","lesen","singen","tanzen","spielen","essen","fragen","sagen","bauen","kaufen","fliegen","tragen","schreiben","hören","sehen","gehen","graben","winken"]};
+/* Tiere: von vorn, sitzend. Teile: hinten, Körper, Kopf, Gesicht */
+const TIER = (() => {
+  const E = (x, y, a, b, f, r = 0, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${s ? SW : ""}${r ? ` transform="rotate(${r} ${x} ${y})"` : ""}/>`;
+  const P = (d, f = "none", x = SW) => `<path d="${d}" fill="${f}" ${x}/>`, two = f => f(-1) + f(1), X = (s, v) => 100 + s * v;
+  const auge = (y = 72, d = 20, r = 7) => two(s => `<circle cx="${X(s,d)}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${X(s,d)+2}" cy="${y-2.5}" r="${r*.35}" fill="#fff"/>`);
+  const nase = (y = 88, f = INK) => E(100, y, 8, 6, f, 0, 0) + P(`M88 ${y+9} q6 8 12 0 q6 8 12 0`), backe = (y = 90) => two(s => E(X(s,36), y, 8, 5, "#FF9DB5", 0, 0)), schnurr = two(s => P(`M${X(s,30)} 90 l${s*28} -5 M${X(s,30)} 97 l${s*28} 4`, "none", `stroke="${INK}" stroke-width="3" stroke-linecap="round"`));
+  const kp = (c, b) => two(s => E(X(s,34), 184, 21, 12, c)) + E(100, 150, 47, 42, c) + E(100, 157, 28, 29, b, 0, 0) + two(s => E(X(s,47), 142, 11, 21, c, s*-28)), ko = (c, a = 52, h = 45) => E(100, 76, a, h, c), schn = (f, y = 92) => E(100, y, 25, 18, f, 0, 0);
+  const rund = (c, i, x = 40, y = 38, r = 18) => two(s => E(X(s,x), y, r, r, c) + E(X(s,x), y, r*.55, r*.55, i, 0, 0)), spitz = (c, i) => two(s => P(`M${X(s,50)} 62 L${X(s,48)} 14 L${X(s,12)} 38Z`, c) + P(`M${X(s,44)} 48 L${X(s,43)} 27 L${X(s,26)} 38Z`, i, "")), lang = (c, i) => two(s => E(X(s,22), 24, 13, 36, c, s*10) + E(X(s,22), 26, 6, 25, i, s*10, 0));
+  const schnabel = (y = 86, f = "#FF9F2E") => P(`M82 ${y} Q100 ${y-12} 118 ${y} Q100 ${y+20} 82 ${y}Z`, f), zack = (n, r, R, f, cx = 100, cy = 78) => P(Array.from({length:n*2}, (_,k) => { const a = k * Math.PI / n, q = k % 2 ? r : R; return `${k ? "L" : "M"}${(cx + Math.cos(a)*q).toFixed(1)} ${(cy + Math.sin(a)*q).toFixed(1)}`; }).join("") + "Z", f);
+  const T = {
+    baer:() => rund("#A9673B","#F0B98A") + kp("#A9673B","#F0C9A0") + ko("#A9673B") + schn("#F0C9A0") + auge() + nase(86) + backe(),
+    pinguin:() => two(s => E(X(s,26), 186, 20, 10, "#FF9F2E") + E(X(s,52), 138, 12, 34, "#34405E", s*-22)) + E(100, 126, 52, 62, "#34405E") + E(100, 74, 48, 44, "#34405E") + P("M100 58 Q72 34 62 66 Q58 96 72 108 Q58 172 100 180 Q142 172 128 108 Q142 96 138 66 Q128 34 100 58Z","#fff","") + auge(74,18) + schnabel(88) + backe(96),
+    affe:() => P("M146 160 q40 8 32 -32 q-6 -18 -18 -6") + rund("#8A5A3C","#F5C9A0",52,74,20) + kp("#8A5A3C","#F5C9A0") + ko("#8A5A3C",48) + P("M100 58 Q84 40 68 58 Q58 76 70 88 Q66 116 100 116 Q134 116 130 88 Q142 76 132 58 Q116 40 100 58Z","#F5C9A0","") + auge(72,16) + P("M94 86 v2 M106 86 v2") + P("M82 97 Q100 114 118 97","#fff"),
+    frosch:() => two(s => E(X(s,52), 176, 32, 17, "#5BC94F")) + kp("#5BC94F","#D9F7B8") + ko("#5BC94F",58,38) + two(s => E(X(s,30), 38, 20, 20, "#5BC94F") + E(X(s,30), 37, 12, 12, "#fff", 0, 0) + `<circle cx="${X(s,29)}" cy="38" r="7" fill="${INK}"/>`) + P("M62 82 Q100 114 138 82") + backe(80),
+    katze:() => P("M142 172 q46 0 34 -46") + spitz("#FFA94D","#FFD0DC") + kp("#FFA94D","#FFE8C9") + ko("#FFA94D") + P("M100 34 v18 M84 37 v13 M116 37 v13","none",`stroke="#D9701B" stroke-width="7" stroke-linecap="round"`) + auge() + nase(86,"#FF6B8F") + schnurr,
+    hase:() => lang("#F4EDE6","#FFB9CC") + kp("#F4EDE6","#fff") + ko("#F4EDE6") + auge() + nase(84,"#FF6B8F") + `<rect x="93" y="98" width="14" height="13" rx="2" fill="#fff" ${SW}/>` + backe(),
+    krake:() => [-3,-2,-1,1,2,3].map(k => P(`M${100+k*13} 128 Q${100+k*24} 160 ${100+k*20} 178 Q${100+k*24} 194 ${100+k*31} 180`,"none",`stroke="${INK}" stroke-width="23" stroke-linecap="round"`) + P(`M${100+k*13} 128 Q${100+k*24} 160 ${100+k*20} 178 Q${100+k*24} 194 ${100+k*31} 180`,"none",`stroke="#B678F0" stroke-width="15" stroke-linecap="round"`)).join("") + P("M42 86 Q42 22 100 22 Q158 22 158 86 Q158 144 100 144 Q42 144 42 86Z","#B678F0") + E(66,48,9,6,"#D9B4FF",-30,0) + E(128,42,7,5,"#D9B4FF",30,0) + auge(86,22,10) + P("M84 108 Q100 124 116 108") + backe(106),
+    drache:() => two(s => P(`M${X(s,40)} 140 Q${X(s,66)} 82 ${X(s,96)} 96 Q${X(s,84)} 112 ${X(s,92)} 128 Q${X(s,74)} 128 ${X(s,72)} 146Z`,"#FF9F2E") + P(`M${X(s,26)} 42 L${X(s,34)} 8 L${X(s,44)} 48Z`,"#FFE08A")) + P("M88 38 L100 14 L112 38Z","#FF9F2E") + kp("#E8505B","#FFD98A") + P("M80 146 h40 M76 160 h48 M82 173 h36","none",`stroke="#E0A93E" stroke-width="4"`) + ko("#E8505B") + E(100,94,30,17,"#FF8A8F",0,0) + auge(68) + two(s => E(X(s,10), 90, 3.5, 3, INK, 0, 0)) + P("M80 101 Q100 114 120 101"),
+    eule:() => two(s => P(`M${X(s,44)} 60 L${X(s,52)} 14 L${X(s,14)} 36Z`,"#9B6B47") + E(X(s,48), 134, 16, 38, "#7A5236", s*-12)) + E(100,122,52,64,"#9B6B47") + E(100,144,32,38,"#F1D9B8",0,0) + P("M84 134 q6 8 12 0 M104 134 q6 8 12 0 M94 150 q6 8 12 0 M80 164 q6 8 12 0 M108 164 q6 8 12 0") + two(s => E(X(s,21), 74, 23, 23, "#fff") + `<circle cx="${X(s,18)}" cy="75" r="11" fill="${INK}"/><circle cx="${X(s,18)+4}" cy="71" r="4" fill="#fff"/>` + E(X(s,20),187,14,7,"#FF9F2E")) + P("M90 90 L110 90 L100 108Z","#FF9F2E"),
+    hund:() => P("M144 160 q34 -8 26 -36") + kp("#E6B877","#fff") + ko("#E6B877") + two(s => E(X(s,52), 74, 16, 36, "#9A5F33", s*-12)) + E(120,68,18,20,"#9A5F33",0,0) + schn("#fff",94) + auge() + nase(86) + P("M94 103 Q100 124 107 103Z","#FF7D95"),
+    elefant:() => two(s => E(X(s,66), 74, 34, 42, "#9DB4CC") + E(X(s,68), 76, 21, 28, "#FFC4D4", 0, 0)) + kp("#9DB4CC","#C8D8E8") + ko("#9DB4CC",46) + auge(66,20) + P("M88 82 Q86 128 104 138 Q126 142 124 122 L112 122 Q112 128 107 124 Q108 112 112 84Z","#9DB4CC") + P("M91 98 h16 M91 110 h15") + backe(86),
+    einhorn:() => P("M88 34 L100 -8 L112 34Z","#FFD43B") + P("M94 20 l13 -5 M91 30 l19 -7") + two(s => P(`M${X(s,44)} 50 L${X(s,42)} 16 L${X(s,20)} 38Z`,"#fff")) + ["#FF8FB4","#B48CFF","#7CD8FF"].map((c,i) => P(`M112 ${34+i*3} Q${168+i*6-i*16} ${50+i*10} ${160-i*14} ${126-i*8}`,"none",`stroke="${c}" stroke-width="15" stroke-linecap="round"`)).join("") + kp("#fff","#F6E9FF") + ko("#fff",47) + E(100,96,30,20,"#FFD3E4") + auge(70) + two(s => E(X(s,11),93,3.5,3,INK,0,0)) + P("M90 103 Q100 111 110 103") + backe(80),
+    kroete:() => two(s => E(X(s,50), 176, 20, 14, "#8FD16A") + E(X(s,60), 138, 20, 12, "#8FD16A", s*-30)) + E(100,140,58,48,"#3E9B5B") + P("M100 100 L126 116 V146 L100 164 L74 146 V116Z","#7CC97E") + P("M74 116 L50 108 M126 116 L150 108 M74 146 L54 164 M126 146 L146 164 M100 164 V188") + E(100,68,42,38,"#8FD16A") + auge(64,17) + P("M82 82 Q100 98 118 82") + backe(82),
+    eisbaer:() => rund("#F7FBFF","#C9DDF0") + kp("#F7FBFF","#DDEBF7") + ko("#F7FBFF") + schn("#DDEBF7") + auge() + nase(86) + P("M58 116 Q100 134 142 116 L140 130 Q100 146 60 130Z","#E3463F") + P("M126 126 l14 34 l-18 4 l-8 -32Z","#E3463F"),
+    fuchs:() => P("M140 168 Q196 166 182 104 Q150 112 140 168Z","#F2743A") + P("M182 104 Q196 134 180 144 Q164 128 182 104Z","#fff") + spitz("#F2743A","#4A2A20") + kp("#F2743A","#fff") + ko("#F2743A",54,43) + P("M48 84 Q74 78 100 98 Q126 78 152 84 Q142 118 100 121 Q58 118 48 84Z","#fff","") + auge(74) + nase(96),
+    loewe:() => P("M146 168 q38 -4 32 -40") + E(179,124,10,12,"#A8551C") + zack(14,60,76,"#C76B22") + kp("#FFC65C","#FFE9B8") + rund("#FFC65C","#FFE9B8",36,40,14) + ko("#FFC65C",46,42) + schn("#FFE9B8") + auge() + nase(86) + schnurr,
+    schwein:() => P("M146 150 q20 -14 22 2 q-2 14 -14 6") + two(s => P(`M${X(s,46)} 60 L${X(s,52)} 24 L${X(s,16)} 36Z`,"#FF9DB8")) + kp("#FFB3C9","#FFD6E2") + ko("#FFB3C9") + auge(68) + E(100,90,23,16,"#FF8FAF") + two(s => E(X(s,8),90,4,6,"#A83B5E",0,0)) + P("M86 110 Q100 118 114 110"),
+    koala:() => two(s => zackOhr(s)) + kp("#A7B0BF","#EEF1F5") + ko("#A7B0BF") + auge(70,24) + E(100,84,13,19,"#3A3550") + P("M86 108 Q100 118 114 108") + backe(96),
+    krebs:() => two(s => P(`M${X(s,56)} 128 Q${X(s,86)} 112 ${X(s,78)} 84`,"none",`stroke="${INK}" stroke-width="17"`) + P(`M${X(s,56)} 128 Q${X(s,86)} 112 ${X(s,78)} 84`,"none",`stroke="#F0523F" stroke-width="9"`) + P(`M${X(s,74)} 88 Q${X(s,40)} 66 ${X(s,58)} 34 L${X(s,74)} 60 L${X(s,90)} 32 Q${X(s,108)} 70 ${X(s,74)} 88Z`,"#F0523F") + [0,1,2].map(k => P(`M${X(s,48)} ${148+k*12} l${s*30} ${4+k*8}`,"none",`stroke="${INK}" stroke-width="8" stroke-linecap="round"`)).join("") + P(`M${X(s,20)} 112 V82`,"none",`stroke="${INK}" stroke-width="8"`) + E(X(s,20),74,15,15,"#fff") + `<circle cx="${X(s,19)}" cy="75" r="7" fill="${INK}"/>`) + E(100,146,62,42,"#F0523F") + E(76,124,12,6,"#FF9A88",-20,0) + P("M78 148 Q100 172 122 148","#fff") + backe(146),
+    maus:() => P("M142 172 q40 10 38 -26 q-2 -16 14 -14") + rund("#B8B2C6","#FFC4D4",48,40,30) + kp("#B8B2C6","#EDEAF3") + ko("#B8B2C6",46,42) + auge(74) + E(100,92,8,7,"#FF6B8F") + P("M90 102 q10 9 20 0") + schnurr,
+    panda:() => two(s => E(X(s,40),38,18,18,"#2F2B45")) + two(s => E(X(s,34),184,21,12,"#2F2B45")) + E(100,150,47,42,"#fff") + two(s => E(X(s,46),140,13,24,"#2F2B45",s*-30)) + ko("#fff") + two(s => E(X(s,22),74,14,17,"#2F2B45",s*20,0) + `<circle cx="${X(s,20)}" cy="73" r="7" fill="#fff"/><circle cx="${X(s,19)}" cy="74" r="4" fill="${INK}"/>`) + nase(92) + P("M146 172 L166 104 M160 126 q18 -12 24 2 q-14 10 -24 -2","#6CC24A",`stroke="#3E8F2C" stroke-width="7" stroke-linecap="round"`),
+    dino:() => P("M142 168 Q190 178 190 132 Q176 150 146 138Z","#4DB6AC") + [[-30,34],[-10,22],[12,22],[32,34]].map(([x,y]) => P(`M${100+x-13} ${y+16} L${100+x} ${y-14} L${100+x+13} ${y+16}Z`,"#FFB347")).join("") + kp("#4DB6AC","#D8F5DC") + ko("#4DB6AC",50,44) + E(100,94,36,20,"#7FD1C7",0,0) + auge(66) + two(s => E(X(s,10),86,3.5,3,INK,0,0)) + P("M72 98 Q100 118 128 98") + P("M82 105 l5 9 l6 -6 M107 108 l6 6 l5 -9","#fff"),
+    kueken:() => two(s => P(`M${X(s,18)} 178 v12 M${X(s,18)} 190 l${s*12} 3 M${X(s,18)} 190 l${s*-6} 4`,"none",`stroke="#F08A24" stroke-width="6" stroke-linecap="round"`) + E(X(s,58),124,15,26,"#FFC933",s*-34)) + P("M100 34 q-16 -22 -4 -28 M100 34 q2 -26 14 -26") + E(100,108,60,74,"#FFE04D") + auge(84,22,9) + schnabel(102) + backe(108),
+    ente:() => two(s => E(X(s,26),186,20,9,"#F08A24") + E(X(s,50),146,16,30,"#3FA66B",s*-16)) + E(100,146,50,42,"#E9DCC6") + ko("#2E9E5B",44,42) + P("M62 104 Q100 124 138 104 L136 116 Q100 134 64 116Z","#fff") + auge(66,19) + P("M66 90 Q100 66 134 90 Q100 110 66 90Z","#FFB52E") + P("M72 90 Q100 98 128 90"),
+    igel:() => zack(18,68,86,"#7A5638",100,106) + two(s => E(X(s,30),186,18,10,"#F1D0A4")) + E(100,130,48,54,"#F1D0A4") + rund("#F1D0A4","#D9A46C",36,74,12) + auge(104,19) + E(100,120,10,8,INK,0,0) + P("M86 132 Q100 146 114 132") + backe(124)
+  };
+  function zackOhr(s){ return zack(11, 23, 30, "#A7B0BF", X(s,50), 48) + E(X(s,50), 48, 14, 14, "#FFD6E2", 0, 0); }
+  return T; })();
+const tierSVG = k => `<svg viewBox="-4 -10 208 212" aria-hidden="true">${TIER[k]()}</svg>`;
+
+/* Felder: Hintergrundbild, Form der Steine (CSS hs-…), Teilchen, Text wenn etwas untergeht */
+const HFELD = (() => {
+  const R = (n, f) => Array.from({length:n}, (_,k) => f(k, (k*137+41)%1200, (k*89+23)%700, (k*7)%10/10)).join("");
+  const G = (id, a, b, c) => `<defs><linearGradient id="hf${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/>${c ? `<stop offset=".55" stop-color="${c}"/>` : ""}<stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1200" height="700" fill="url(#hf${id})"/>`;
+  const W = (y, c, a = 22, cls = "") => `<path class="${cls}" d="M-200 ${y}${` q50 -${a} 100 0 t100 0`.repeat(8)} V${y+900} H-200Z" fill="${c}"/>`;
+  const stern = (x, y, s) => `<circle class="hfun" style="animation-delay:${-(x%30)/10}s" cx="${x}" cy="${y}" r="${s}" fill="#fff"/>`;
+  const wolke = (x, y, s, c = "#fff", o = .9) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M-70 24 Q-96 22 -90 0 Q-84 -20 -58 -16 Q-48 -48 -14 -42 Q14 -64 40 -38 Q72 -42 74 -12 Q98 -8 92 12 Q88 26 66 24Z" fill="${c}"/></g>`;
+  const tanne = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -110 L42 -50 H22 L56 6 H-56 L-22 -50 H-42Z" fill="${c}"/>`;
+  return {
+    schoko:{t:"Schoko-Fluss", bg:() => G("sk","#8A4B27","#4A2412") + W(120,"#7A3F20",26,"hw1") + W(270,"#6B361B",30,"hw2") + W(430,"#5C2D16",26,"hw1") + W(580,"#4D2411",30,"hw2") + R(9,(k,x,y) => `<ellipse cx="${x}" cy="${y}" rx="34" ry="8" fill="#B8743F" opacity=".5"/>`), p:"🍫", weg:"Platsch! Der Keks geht unter."},
+    eis:{t:"Eis-Meer", bg:() => G("ei","#0E2A5A","#2F86B8","#1B5C96") + `<path class="hpol" d="M-50 130 Q200 10 420 110 T840 90 T1260 60 V150 Q1000 170 800 170 T400 190 T-50 220Z" fill="#6BFFC8" opacity=".35"/><path class="hpol" style="animation-delay:-3s" d="M-50 80 Q260 150 520 60 T1260 130 V200 Q900 120 620 160 T-50 170Z" fill="#B48CFF" opacity=".35"/>` + R(22,(k,x,y) => stern(x,y%180,2.4)) + `<path d="M-20 260 L120 150 L220 230 L330 130 L470 260Z M760 260 L900 120 L1000 210 L1090 150 L1230 260Z" fill="#DDF3FF"/>` + W(262,"#2873A8",14,"hw1") + W(420,"#22659A",18,"hw2") + W(570,"#1B5587",18,"hw1"), p:"❄️", weg:"Krach! Die Eis-Scholle bricht."},
+    dschungel:{t:"Dschungel-Baum", bg:() => G("ds","#BFF0A0","#1F7A46","#58B85E") + `<rect x="80" y="0" width="70" height="700" fill="#6B4426"/><rect x="560" y="0" width="90" height="700" fill="#7A5230"/><rect x="1040" y="0" width="72" height="700" fill="#6B4426"/>` + R(16,(k,x,y) => `<path d="M${x} ${y} q70 -56 140 0 q-70 56 -140 0Z M${x+8} ${y} h124" fill="${["#2E9E4F","#3FB55F","#248A45"][k%3]}" stroke="#1B6B3B" stroke-width="3" opacity=".75" transform="rotate(${k*37} ${x} ${y})"/>`) + R(5,(k,x) => `<path class="hlian" d="M${90+k*250} -10 q30 90 0 170 q-26 70 6 130" stroke="#1B6B3B" stroke-width="9" fill="none"/>`), p:"🦋", weg:"Knacks! Das Blatt fällt ab."},
+    teich:{t:"Seerosen-Teich", bg:() => G("te","#7FD8D0","#1F7F93","#3FAFB5") + W(200,"#49B6BD",12,"hw1") + W(380,"#3BA3AF",14,"hw2") + W(540,"#2D8E9F",14,"hw1") + R(9,(k) => `<g transform="translate(${k*140+20} 700)"><path d="M0 0 Q-10 -90 4 -170 M22 0 Q26 -70 12 -130" stroke="#2E7D46" stroke-width="9" fill="none"/><rect x="-5" y="-206" width="18" height="50" rx="9" fill="#7A4A25"/></g>`) + R(7,(k,x,y) => `<ellipse class="hring" style="animation-delay:${-k*.7}s" cx="${x}" cy="${y}" rx="46" ry="15" fill="none" stroke="#fff" stroke-width="4"/>`), p:"🫧", weg:"Blubb! Das Blatt geht unter."},
+    ballon:{t:"Ballon-Himmel", bg:() => G("ba","#FF9A76","#FFE7B0","#FFC18A") + `<circle cx="920" cy="150" r="90" fill="#FFF3C4"/>` + wolke(200,150,1.5) + wolke(980,330,1.2) + wolke(420,420,1.1) + `<path d="${R(14,(k) => `M${k*90-20} 700 V${590-(k*53)%110} h78 V700Z `)}" fill="#8A4B7E"/><g fill="#FFE08A">${R(26,(k) => `<rect x="${(k*47)%1180+10}" y="${640+(k%2)*26}" width="12" height="16"/>`)}</g>`, p:"🐦", weg:"Peng! Der Ballon platzt."},
+    pilz:{t:"Pilz-Wald", bg:() => G("pi","#CFF3FF","#6CBF5A","#A8E08A") + R(9,(k) => tanne(k*150+20,330,1.5+(k%3)*.3,["#4E9E5A","#5DB168","#3F8C4D"][k%3])) + `<path d="M0 330 Q300 280 600 330 T1200 320 V700 H0Z" fill="#7CC95F"/><path d="M0 500 Q300 450 600 510 T1200 490 V700 H0Z" fill="#66B64E"/>` + R(22,(k,x,y) => `<g transform="translate(${x} ${340+y%340})"><circle r="5" cx="-7" fill="${["#fff","#FFD43B","#FF8FB4"][k%3]}"/><circle r="5" cx="7" fill="${["#fff","#FFD43B","#FF8FB4"][k%3]}"/><circle r="5" cy="-7" fill="${["#fff","#FFD43B","#FF8FB4"][k%3]}"/><circle r="5" cy="7" fill="${["#fff","#FFD43B","#FF8FB4"][k%3]}"/><circle r="4" fill="#F08A24"/></g>`), p:"🐞", weg:"Plopp! Der Pilz knickt um."},
+    meer:{t:"Tiefsee", bg:() => G("me","#38C6E8","#0B2A5E","#1672B0") + `<path class="hpol" d="M200 -20 L60 700 H260 L300 -20Z M600 -20 L560 700 H820 L700 -20Z M960 -20 L1040 700 H1200 L1050 -20Z" fill="#fff" opacity=".1"/>` + R(9,(k) => `<path class="hlian" d="M${k*145+20} 710 q-28 -60 0 -110 q28 -50 0 -110" stroke="${["#1FA37A","#FF7D95","#FFB347"][k%3]}" stroke-width="18" stroke-linecap="round" fill="none"/>`) + R(7,(k,x,y) => `<g class="hfisch" style="animation-delay:${-k*2.6}s" ><path transform="translate(0 ${70+k*82})" d="M0 0 q28 -24 56 0 l20 -14 v28 l-20 -14 q-28 24 -56 0Z" fill="${["#FFD43B","#FF8FB4","#9FF0DC"][k%3]}"/></g>`), p:"🫧", weg:"Blubb! Die Muschel sinkt."},
+    lava:{t:"Vulkan", bg:() => G("la","#3A1530","#FF6A1F","#8A2A2A") + `<path d="M330 330 L520 70 H680 L870 330Z" fill="#4A2438"/><path d="M520 70 H680 L650 130 L622 100 L600 170 L572 104 L548 140Z" fill="#FF8A2A"/>` + W(330,"#D9431E",20,"hw1") + W(460,"#F05A1E",24,"hw2") + W(590,"#FF7A1F",22,"hw1") + R(10,(k,x,y) => `<circle class="hfun" style="animation-delay:${-k*.4}s" cx="${x}" cy="${360+y%320}" r="${10+k%3*6}" fill="#FFD43B" opacity=".7"/>`), p:"🔥", weg:"Zisch! Der Stein versinkt."},
+    spuk:{t:"Spuk-Wald", bg:() => G("sp","#1B1440","#4A2F7A","#33225E") + `<circle cx="930" cy="130" r="84" fill="#FFF3C4"/>` + R(24,(k,x,y) => stern(x,y%280,2.6)) + R(7,(k) => `<path d="M${k*190+20} 700 V420 q-60 -30 -70 -100 M${k*190+20} 470 q50 -30 60 -110 M${k*190+20} 420 q6 -60 -10 -120" stroke="#150F30" stroke-width="22" stroke-linecap="round" fill="none"/>`) + R(6,(k) => `<g class="hblink" style="animation-delay:${-k*1.3}s" fill="#FFD43B"><ellipse cx="${k*200+90}" cy="${330+k%3*110}" rx="9" ry="12"/><ellipse cx="${k*200+118}" cy="${330+k%3*110}" rx="9" ry="12"/></g>`) + `<path class="hpol" d="M0 600 Q300 540 600 600 T1200 580 V700 H0Z" fill="#B9A6E8" opacity=".4"/>`, p:"🦇", weg:"Huiii! Der Kürbis verschwindet."},
+    all:{t:"Weltall", bg:() => G("al","#0B0B2E","#3A1C66","#1C1450") + R(70,(k,x,y) => stern(x,(y*1.3)%700,1.5+k%3)) + `<g transform="translate(1010 170)"><circle r="70" fill="#FFB36B"/><path d="M-60 -20 Q0 6 66 -14 M-68 14 Q0 40 66 18" stroke="#E08A3E" stroke-width="10" fill="none"/><ellipse rx="118" ry="24" fill="none" stroke="#FFE0A8" stroke-width="11" transform="rotate(-18)"/></g><circle cx="140" cy="480" r="52" fill="#6BC8FF"/><path d="M104 470 q24 -30 40 -8 q20 20 -10 26Z M150 500 q26 -20 32 0 q-10 22 -32 0Z" fill="#5BE37D"/><g class="hkom"><path d="M0 0 L-150 -46" stroke="#fff" stroke-width="5" opacity=".6"/><circle r="9" fill="#fff"/></g>`, p:"⭐", weg:"Schwupp! Der Planet fliegt weg."},
+    wueste:{t:"Wüste", bg:() => G("wu","#5CC4F0","#F2B25A","#FFE3A3") + `<circle cx="180" cy="110" r="62" fill="#FFF0A0"/><path d="M640 330 L790 140 L940 330Z" fill="#E0A450"/><path d="M790 140 L940 330 H830Z" fill="#C4873A"/><path d="M880 330 L980 210 L1080 330Z" fill="#E0A450"/><path d="M980 210 L1080 330 H1005Z" fill="#C4873A"/><path d="M0 330 Q300 260 620 330 T1200 310 V700 H0Z" fill="#F4C671"/><path d="M0 480 Q340 400 680 490 T1200 460 V700 H0Z" fill="#EBB45A"/><path d="M0 620 Q300 560 600 620 T1200 600 V700 H0Z" fill="#E0A348"/>` + R(4,(k) => `<path transform="translate(${[60,420,1130,560][k]} ${[420,380,430,690][k]})" d="M0 0 V-90 M0 -40 h-26 v-26 M0 -30 h26 v-34" stroke="#3E9B5B" stroke-width="18" stroke-linecap="round" fill="none"/>`), p:"🦎", weg:"Rutsch! Der Stein versinkt im Sand."},
+    wolken:{t:"Regenbogen-Himmel", bg:() => G("wo","#8ACBFF","#FFE3F4","#C6E6FF") + ["#FF6B6B","#FFB347","#FFE34D","#6EDB7A","#5AB6FF","#B48CFF"].map((c,i) => `<circle cx="600" cy="760" r="${640-i*30}" fill="none" stroke="${c}" stroke-width="30" opacity=".6"/>`).join("") + wolke(150,160,1.6) + wolke(1040,130,1.4) + wolke(1100,560,1.7) + wolke(90,600,1.8) + wolke(620,90,1,"#FFE3F4"), p:"💖", weg:"Puff! Die Wolke löst sich auf."},
+    bonbon:{t:"Limo-See", bg:() => G("bo","#FFE0F2","#FF6FAF","#FFA9D2") + R(5,(k) => `<g transform="translate(${k*270+60} ${170+k%2*40})"><rect x="-7" y="0" width="14" height="190" fill="#fff"/><circle r="58" fill="${["#FF5D73","#7CD8FF","#FFD43B","#5BE37D","#B48CFF"][k]}"/><path d="M0 0 m-40 0 a40 40 0 1 1 40 40 a26 26 0 1 1 26 -26 a14 14 0 1 1 -14 -14" fill="none" stroke="#fff" stroke-width="10"/></g>`) + W(330,"#7FE3D4",22,"hw1") + W(460,"#62D3C6",24,"hw2") + W(590,"#48C0B6",24,"hw1") + R(12,(k,x,y) => `<circle class="hfun" style="animation-delay:${-k*.3}s" cx="${x}" cy="${370+y%300}" r="${7+k%3*4}" fill="#fff" opacity=".6"/>`), p:"🍬", weg:"Platsch! Das Bonbon geht unter."}
+  }; })();
+/* 5 Touren mit je 5 Runden: [Tier, Name, Feld, Richtung (r rechts, l links, u hoch, d runter), Ziel, Bild] */
+const HTOUR = [
+  [["baer","Der Bär","schoko","r","zum Honig","🍯"],["pinguin","Der Pinguin","eis","l","zu den Fischen","🐟"],["affe","Der Affe","dschungel","u","zu den Bananen","🍌"],["frosch","Der Frosch","teich","r","zu seiner Krone","👑"],["katze","Die Katze","ballon","u","zur Musik","🎵"]],
+  [["hase","Der Hase","pilz","r","zur Möhre","🥕"],["krake","Die Krake","meer","d","zum Schatz","💎"],["drache","Der Drache","lava","r","zu seinem Ei","🥚"],["eule","Die Eule","spuk","l","zu ihrem Buch","📖"],["hund","Der Hund","all","u","zum Knochen","🦴"]],
+  [["elefant","Der Elefant","wueste","r","zum Wasser","💧"],["einhorn","Das Einhorn","wolken","u","zum Stern","🌟"],["kroete","Die Schildkröte","bonbon","l","zur Erdbeere","🍓"],["eisbaer","Der Eisbär","eis","r","zum Eis","🍦"],["fuchs","Der Fuchs","spuk","r","zu den Trauben","🍇"]],
+  [["loewe","Der Löwe","wueste","l","zu seiner Krone","👑"],["schwein","Das Schwein","schoko","l","zum Kuchen","🍰"],["koala","Der Koala","dschungel","u","zu den Blättern","🌿"],["krebs","Der Krebs","meer","d","zur Muschel","🐚"],["maus","Die Maus","pilz","l","zum Käse","🧀"]],
+  [["panda","Der Panda","bonbon","r","zum Geschenk","🎁"],["dino","Der Dino","lava","l","zum Pilz","🍄"],["kueken","Das Küken","wolken","u","zur Sonne","🌞"],["ente","Die Ente","teich","l","zum Brot","🥖"],["igel","Der Igel","all","u","zum Mond","🌙"]]
+];
+let hpMerk = null;   /* Nach dem Verlieren geht es bei derselben Runde weiter */
+function gHuepf(n){
+  const M = 4, run = SPACE.run, key = run ? run.p.id + "|" + run.step : "", alt = hpMerk && hpMerk.key === key && hpMerk.tot ? hpMerk : null;
+  const T = alt ? alt.T : bag("a16tour", HTOUR, 1)[0].slice(0, n), A = bag("a16b", HUEPF.a, T.length * M), N = bag("a16nb", HUEPF.n, T.length * M), V = bag("a16vb", HUEPF.v, T.length * M);
+  let i = alt ? alt.i : 0, mistakes = 0; round();
+  function round(){
+    const [tier, name, fk, dir, ziel, zico] = T[i], F = HFELD[fk], hoch = dir === "u" || dir === "d"; let c = 0, busy = false; hpMerk = {key, T, i, tot:false};
+    if(run && run.o2max != null && run.o2 < run.o2max){ run.o2 = run.o2max; o2Draw(); }   /* neue Runde, neue Herzen */
+    const X = (k, j) => hoch ? [24, 52, 80][j] + (k % 2 ? 3 : -3) : dir === "r" ? 11.5 + (k + .5) * 77 / M : 88.5 - (k + .5) * 77 / M;
+    const Y = (k, j) => hoch ? (dir === "u" ? 78 - k * 19.5 : 20 + k * 19.5) : [28, 58, 88][j] + (k % 2 ? 2 : -2);
+    const start = {r:["5.5%","64%"], l:["94.5%","64%"], u:["50%","98.5%"], d:["50%","11%"]}[dir], ende = {r:["94.5%","64%"], l:["5.5%","64%"], u:["50%","13%"], d:["50%","98.5%"]}[dir];
+    const O = [0,1,2,3].map(k => shuffle([[A[i*M+k],"a"],[N[i*M+k],"n"],[V[i*M+k],"v"]]));
+    app.innerHTML = `<section class="hpg hf-${fk} dir-${dir}"><svg class="hbg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${F.bg()}</svg>
+      <div class="hteil" aria-hidden="true">${[0,1,2,3,4,5].map(k => `<i style="left:${8 + k*16}%;animation-delay:${-k*2.3}s">${F.p}</i>`).join("")}</div>
+      <div class="eishud"><div class="ghead"></div>${seaTalk(`<b>${F.t}!</b> ${name} will ${ziel} ${zico}. Tippe in der hellen Reihe immer auf das <b>Adjektiv</b> ${WZ.a}!`)}</div>
+      <div class="hpa" id="hpa"><div class="hbk s"></div><div class="hbk z"><span class="hziel">${zico}</span></div>${O.map((r,k) => r.map(([w,t],j) => `<button class="hstn" data-c="${k}" data-t="${t}" data-w="${w}" style="left:${X(k,j)}%;top:${Y(k,j)}%;animation-delay:${-(k+j)*.6}s"><span>${w}</span></button>`).join("")).join("")}<div class="htier" id="hb" style="left:${start[0]};top:${start[1]}"><div>${tierSVG(tier)}</div></div></div></section>`;
+    app.querySelector(".ghead").outerHTML = head("Stein-Hüpfer", i, T.length); wireBack(app);
+    const hb = document.getElementById("hb"), box = document.getElementById("hpa"); box.style.top = app.querySelector(".eishud").offsetHeight + 4 + "px";
+    const S = [...box.querySelectorAll(".hstn")], mark = () => S.forEach(s => s.classList.toggle("act", +s.dataset.c === c)); mark();
+    const jump = (x, y) => { hb.style.left = x; hb.style.top = y; retrigger(hb.firstElementChild, "hop"); };
+    /* Das Tier steht über dem Wort (waagerecht) oder links daneben (senkrecht), nie darauf */
+    const zu = s => hoch ? jump(`calc(${s.style.left} - ${s.offsetWidth/2 + hb.offsetWidth*.36}px)`, `calc(${s.style.top} + ${hb.offsetHeight*.5}px)`) : jump(s.style.left, `calc(${s.style.top} - ${s.offsetHeight/2 - 9}px)`);
+    S.forEach(s => s.onclick = () => { if(busy || +s.dataset.c !== c || s.classList.contains("sunk")) return; const w = s.dataset.w;
+      if(s.dataset.t !== "a"){ mistakes++; sfx.bad(); s.classList.add("sunk"); if(run && run.dead) hpMerk.tot = true; okSay(`${F.weg} <b>${w}</b> ist <b>kein Adjektiv</b>. Frag: <b>Wie ist es?</b>`); return; }
+      busy = true; sfx.good(); s.classList.add("ok"); zu(s); c++; mark();
+      if(c < M){ okSay(`Hopp! ${wsb("a", w)} hält. Weiter zur nächsten Reihe!`); later(() => { busy = false; }, 500); return; }
+      okSay(`${wsb("a", w)} hält! Geschafft: ${name} ist da! ${zico}`); later(() => { jump(...ende); hb.classList.add("jubel"); sparkle(box); }, 750);
+      if(i + 1 < T.length) later(() => { i++; round(); }, 2700);
+      else { hpMerk = null; later(() => { box.innerHTML = `<div class="hpar">${T.map((t,k) => `<span style="animation-delay:${k*.15}s">${tierSVG(t[0])}</span>`).join("")}</div>`; okSay(`Super! Du hast <b>alle ${T.length} Tiere</b> ans Ziel gebracht! 🎉`); confetti(); }, 2500); cNext(0, 1, "a16", "Alle Tiere sind am Ziel!", T.length * M, mistakes, null, 5600); } });
+  }
+}
+
 
 /* =============== Bonbonland: Spiele 13–24 =============== */
 const WZTAP = (els, sel) => els.forEach(x => x.classList.toggle("on", x === sel));
@@ -6738,24 +6871,6 @@ function gRaten(n){
         if(s < 3) later(ask, 500);
         else { end = true; const w = app.querySelector(".mcd3:not(.out)"); w.classList.add("won"); w.querySelector("svg").classList.add("mdance"); sparkle(w); okSay(`Gefunden! Es ist <b>${T.c}</b>, hat <b>${T.e === "groß" ? "große" : "kleine"}</b> Augen und <b>${T.h === "lang" ? "lange" : "kurze"}</b> Haare.`); cNext(i, n, "a15", "Super geraten!", n * 3, mistakes, () => { i++; round(); }, 2900); } } });
   }
-}
-
-/* 16. Stein-Hüpfer: Nur Adjektiv-Steine tragen */
-const HUEPF = {a:["warm","lustig","glatt","frech","schwer","hungrig","grün","schmal","leicht","wild","krank","gesund","ruhig","tief","hoch","sauber","trocken","flach","breit","satt","jung","klug","lieb","eckig","rosa"],
-  n:["Brücke","Fluss","Boot","Frosch","Ufer","Stein","Welle","Fisch","Insel","Ente","Regen","Hut"], v:["hüpfen","fallen","schwimmen","klettern","rennen","tauchen","fahren","werfen","suchen","warten","lachen","holen"]};
-function gHuepf(n){
-  const A = bag("a16", HUEPF.a, n), N = bag("a16n", HUEPF.n, n), V = bag("a16v", HUEPF.v, n); let c = 0, mistakes = 0, busy = false;
-  const Y = [24, 52, 80], X = k => 11.5 + (k + .5) * 77 / n, R = A.map((a,k) => shuffle([[a,"a"],[N[k],"n"],[V[k],"v"]]));
-  app.innerHTML = cscr("Stein-Hüpfer", 0, n, `Der Bär will über den Schoko-Fluss. Tippe in der hellen Reihe auf den Stein mit dem <b>Adjektiv</b> ${WZ.a}!`,
-    `<div class="hpf"><div class="bank l"></div><div class="bank r">🏁</div>${R.map((r,k) => r.map(([w,t],j) => `<button class="stone" data-c="${k}" data-t="${t}" data-w="${w}" style="left:${X(k)}%;top:${Y[j]}%;animation-delay:${-(k+j)*.6}s"><span>${w}</span></button>`).join("")).join("")}<div class="hbear" id="hb" style="left:5.5%;top:52%"><div>${bearSVG("#FF5D73","#FFB3BE")}</div></div></div>`);
-  wireBack(app); const hb = document.getElementById("hb");
-  const mark = () => app.querySelectorAll(".stone").forEach(s => s.classList.toggle("act", +s.dataset.c === c)); mark();
-  const jump = (x, y) => { hb.style.left = x; hb.style.top = y; retrigger(hb.firstElementChild, "hop"); };
-  app.querySelectorAll(".stone").forEach(s => s.onclick = () => { if(busy || +s.dataset.c !== c || s.classList.contains("sunk")) return; const w = s.dataset.w, t = s.dataset.t;
-    if(t === "a"){ busy = true; sfx.good(); s.classList.add("ok"); jump(s.style.left, s.style.top); c++; mark(); app.querySelector(".ghead").outerHTML = head("Stein-Hüpfer", Math.min(c, n-1), n); wireBack(app);
-      if(c === n){ okSay(`${wsb("a", w)} Geschafft! Der Bär ist drüben! 🐻`); later(() => { jump("95%", "52%"); sparkle(app.querySelector(".hpf")); }, 900); cNext(0, 1, "a16", "Der Bär ist drüben!", n, mistakes, null, 2900); }
-      else { okSay(`Hopp! ${wsb("a", w)} hält. Weiter zur nächsten Reihe!`); later(() => { busy = false; }, 550); } }
-    else { mistakes++; sfx.bad(); s.classList.add("sunk"); okSay(`Platsch! <b>${w}</b> ist <b>kein Adjektiv</b>. Der Stein geht unter. Frag: <b>Wie ist es?</b>`); } });
 }
 
 /* 17. Buchstaben-Gitter: versteckte Adjektive */
