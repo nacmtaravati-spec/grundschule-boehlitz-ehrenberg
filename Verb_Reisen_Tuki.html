@@ -1761,6 +1761,39 @@ body.candy .mission .cparts span{background:rgba(75,20,80,.75)}
 .pdots{display:flex;gap:.6rem;justify-content:center;margin:.6rem 0}.pdots span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;border:4px solid #C2387F;background:#5b1746;opacity:.55}.pdots .ok{opacity:1;background:#2E9E5B;border-color:#C8F7D4}.pdots .nx{opacity:1;background:#FFD43B;border-color:#fff;animation:bob 1.6s infinite}
 .cst .pill{color:#fff}
 .kopt .cbtn.ok{outline:4px solid #2E9E5B}
+/* ===== Neue Spiele, Teil 1 ===== */
+.ngm .hpa{touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden}
+.ngm b,.ngm button{font-family:Andika,sans-serif}
+.klo{position:absolute;inset:1% 4% 3%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1% 3%}
+.loch{position:relative;background:none;border:0;padding:0;overflow:hidden;cursor:pointer;border-radius:0 0 50% 50%/0 0 18% 18%}.loch>i{position:absolute;left:6%;right:6%;bottom:2%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3A1530,#6B2A4A);border:4px solid #2A2346;z-index:0}
+.kpf{position:absolute;left:50%;bottom:10%;width:min(74%,220px);height:86%;transform:translate(-50%,115%);transition:transform .28s cubic-bezier(.3,1.5,.6,1);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.kpf svg{height:72%;width:auto;display:block;flex:0 1 auto;min-height:0}.loch.auf .kpf{transform:translate(-50%,0)}.loch.hit9 .kpf{transform:translate(-50%,40%) scaleY(.6)}
+.kpf b{background:#fff;color:#2A2346;border:4px solid #2A2346;border-radius:14px;padding:.05rem .8rem;font-size:clamp(1.2rem,2.6vw,1.8rem);margin-top:-1rem;z-index:2;white-space:nowrap}
+.boot{position:absolute;top:0;width:clamp(90px,12vw,140px);translate:-50% 0;z-index:5;pointer-events:none;height:13%}.boot svg{height:100%;width:100%;display:block;overflow:visible}
+.schnur{position:absolute;width:0;border-left:4px solid #fff;z-index:4;pointer-events:none}.schnur i{position:absolute;bottom:-1.5rem;left:-2px;translate:-50% 0;font-style:normal;font-size:1.7rem}
+.fisch{position:absolute;width:clamp(150px,17vw,190px);translate:-50% -50%;pointer-events:none;z-index:3}.fisch svg{width:100%;display:block;overflow:visible}.fisch b{position:absolute;left:52%;top:50%;translate:-50% -50%;background:#fff;color:#2A2346;border-radius:12px;border:3px solid #2A2346;padding:0 .45rem;font-size:1.35rem;line-height:1.4}
+.lab{position:absolute;inset:1% 3% 2%;display:grid;border:7px solid #FFB3DC;border-radius:18px;background:rgba(24,16,60,.72);cursor:pointer}
+.lz{display:grid;place-items:center;position:relative;min-width:0;min-height:0}.lz.wr9{border-right:7px solid #FFB3DC}.lz.wu{border-bottom:7px solid #FFB3DC}.lz.war{background:rgba(255,212,59,.13)}
+.lz b{background:#fff;color:#2A2346;border:3px solid #2A2346;border-radius:12px;padding:0 .35rem;font-size:clamp(1rem,2vw,1.4rem);z-index:1;pointer-events:none}.lz b.hab9{background:#C8F7D4;opacity:.75;scale:.85}.lz b.nix{background:#FFB9C0;opacity:.55}.tuer{font-style:normal;font-size:2.6rem;filter:grayscale(1);opacity:.6}.lab.offen .tuer{filter:drop-shadow(0 0 12px #FFD43B);opacity:1;animation:bob 1s infinite}
+.lme{position:absolute;width:56px;translate:-50% -50%;transition:left .13s linear,top .13s linear;pointer-events:none;z-index:3}.lme svg{width:100%;height:auto;display:block}
+.nwt{position:absolute;translate:-50% -50%;background:#fff;color:#2A2346;border:4px solid #2A2346;border-radius:20px;padding:.1rem .8rem;font-size:clamp(1.3rem,2.6vw,1.75rem);z-index:2;pointer-events:none;animation:popin .3s;box-shadow:0 4px 0 #2A2346}.nwt.weg3{background:#FFB9C0;scale:.3;opacity:0;transition:.5s}
+.sgl{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:4px solid #2A2346;pointer-events:none}.sgl.kopf{width:62px;height:62px;display:flex;justify-content:center;gap:8px;padding-top:14px}.sgl.kopf u{width:13px;height:17px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#2A2346 0 4px,#fff 5px);border:2px solid #2A2346}
+.schl{position:absolute;left:13%;top:66%;width:110px;translate:-50% -22px;z-index:2;pointer-events:none}.bahn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.kugl{position:absolute;translate:-50% -50%;font-size:3.3rem;line-height:1;z-index:4;cursor:grab}
+.glas9{position:absolute;translate:-50% -50%;width:clamp(130px,14vw,160px);height:88px;border:4px solid #2A2346;border-top:13px solid var(--c);border-radius:12px 12px 24px 24px;background:linear-gradient(100deg,#fff,#DDF0FF);display:grid;place-items:center;color:#2A2346;font-size:clamp(1.2rem,2.4vw,1.6rem);z-index:2;pointer-events:none}.glas9.puff9{transition:.45s;scale:1.6;rotate:20deg;opacity:0}
+.flug{position:absolute;left:14%;width:clamp(120px,15vw,170px);translate:-50% -50%;z-index:5;pointer-events:none}.flug svg{display:block;width:100%;overflow:visible}.prop{transform-box:fill-box;transform-origin:center;animation:prop3 .16s linear infinite alternate}@keyframes prop3{to{transform:scaleY(.2)}}.flug.weit{transition:left 2s ease-in;left:120%}
+.tor3{position:absolute;top:0;bottom:0;width:0;pointer-events:none}.tor3 b{position:absolute;translate:-50% -50%;min-width:180px;text-align:center;padding:1.05rem 1.2rem;font-size:clamp(1.4rem,2.8vw,1.9rem);color:#2A2346;background:#fff;border:4px solid #5B7FB8;border-radius:60px;box-shadow:-38px 16px 0 -12px #EAF3FF,38px 16px 0 -12px #EAF3FF}.tor3 b.gut{background:#C8F7D4;border-color:#2E9E5B;scale:1.15}.tor3 b.doof{background:#FFB9C0}
+.flma{position:absolute;left:-30%;top:27%;translate:-50% -50%;transition:left .5s cubic-bezier(.2,1.2,.5,1);display:grid;justify-items:center;pointer-events:none}.flma.da{left:50%}.flma span{font-size:4.6rem;line-height:1;animation:bob 1.2s infinite}.flma b{background:#fff;color:#2A2346;border:5px solid #2A2346;border-radius:24px;padding:.1rem 1.8rem;font-size:clamp(2.4rem,6vw,3.6rem)}.flma u{width:78%;height:14px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:.5rem;overflow:hidden;text-decoration:none}.flma u i{display:block;height:100%;background:#FFD43B}
+.glo{position:absolute;left:50%;bottom:3%;translate:-50% 0;width:clamp(170px,24vw,250px);background:none;border:0;cursor:pointer;padding:0}.glo svg{display:block;width:100%;overflow:visible}.glo.laeut svg{transform-origin:50% 0;animation:lae3 .5s}@keyframes lae3{25%{transform:rotate(18deg)}60%{transform:rotate(-15deg)}}
+.gleis{position:absolute;inset:0;width:100%;height:100%}.wloch{position:absolute;bottom:2%;width:26%;height:21%;translate:-50% 0;border-radius:50% 50% 26px 26px/36% 36% 26px 26px;border:5px solid #2A2346;display:grid;place-items:end center;padding-bottom:.6rem;font-size:1.25rem;color:#fff;background:radial-gradient(ellipse at 50% 26%,#120B28 0 38%,#5A5470 40%)}.wloch.wa{left:21%;background:radial-gradient(ellipse at 50% 26%,#0B1A3C 0 38%,#1E63C8 40%)}.wloch.wx{left:79%}
+.wei{position:absolute;left:50%;top:60%;translate:-50% -50%;width:132px;height:132px;border-radius:50%;border:6px solid #2A2346;background:#FFD43B;color:#2A2346;cursor:pointer;display:grid;place-content:center;justify-items:center;font-weight:700;font-size:1.05rem;z-index:2;box-shadow:0 6px 0 #2A2346}.wei i{font-style:normal;font-size:3.4rem;line-height:1;transition:rotate .25s}.wei.li i{rotate:180deg}
+.kgl{position:absolute;translate:-50% -50%;min-width:104px;height:84px;padding:0 .7rem;border-radius:50px;border:4px solid #2A2346;background:radial-gradient(circle at 35% 25%,#fff,var(--c) 60%);color:#2A2346;display:grid;place-items:center;font-size:clamp(1.35rem,2.6vw,1.75rem);z-index:4;pointer-events:none;opacity:0}
+.slin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.stn{position:absolute;translate:-50% -50%;background:none;border:0;display:grid;justify-items:center;cursor:pointer;padding:.2rem .5rem;z-index:2}.stn i{font-style:normal;font-size:2.3rem;line-height:1;filter:grayscale(1) brightness(1.5);opacity:.85}.stn b{background:#fff;color:#2A2346;border:3px solid #2A2346;border-radius:14px;padding:0 .6rem;font-size:clamp(1.15rem,2.3vw,1.5rem);transition:opacity .4s}.stn.an i{filter:drop-shadow(0 0 12px #FFD43B);scale:1.4}.stn.an b{background:#FFF3B8}.stn.aus{opacity:.3}
+.efen{position:absolute;inset:0 3% 2%;margin:auto;max-width:1000px;border:8px solid #2C5E8C;border-radius:26px;overflow:hidden;background:linear-gradient(#FFE9B8,#FFB8D2)}.efen>svg{position:absolute;inset:3%;width:94%;height:94%}.egr{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:none}.egr button{border:3px solid #fff;background:linear-gradient(150deg,#F2FBFF,#8FCBEE);color:#1E1838;font-weight:700;font-size:clamp(1.15rem,2.5vw,1.7rem);cursor:pointer;transition:opacity .6s,scale .6s;padding:0}.egr .tau{opacity:0;scale:.6;pointer-events:none}.egr .fest{background:linear-gradient(150deg,#E6E9F2,#9BA7BD);color:#5A6078}
+.pkt{position:absolute;left:0;right:0;top:0;width:100%;height:58%;pointer-events:none}.pzo{position:absolute;left:3%;right:3%;top:0;height:46%}.pli{position:absolute;left:3%;right:3%;bottom:2%;height:46%;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;align-content:center}
+.prl{display:inline-grid;place-items:center;min-width:104px;height:70px;padding:0 .8rem;border-radius:50px;border:4px solid #2A2346;background:radial-gradient(circle at 32% 24%,#fff,var(--c) 58%);color:#2A2346;font-weight:700;font-size:clamp(1.2rem,2.3vw,1.6rem);z-index:4}.prl.fest{position:absolute;translate:-50% -50%;height:58px;min-width:0;padding:0 .7rem;font-size:clamp(1rem,1.9vw,1.35rem);animation:popin .3s;pointer-events:none}
+.gkas{position:absolute;inset:0 6% 96px;border:8px solid #2A2346;border-radius:26px 26px 10px 10px;background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(200,232,255,.5));overflow:hidden}.gsch{position:absolute;left:0;right:0;top:0;height:18px;background:#E0307F;border-bottom:4px solid #2A2346}
+.garm{position:absolute;top:14px;translate:-50% 0;z-index:4}.garm i{display:block;width:12px;height:calc(20px + var(--l));margin:0 auto;background:#8B98AA;border:3px solid #2A2346;border-top:0}.garm svg{display:block;width:120px}
+.gbod{position:absolute;left:0;right:0;bottom:0;top:0}.gkg{position:absolute;bottom:12px;translate:-50% 0;width:min(15.4%,150px);aspect-ratio:1;max-height:128px;border-radius:50%;border:4px solid #2A2346;background:radial-gradient(circle at 34% 24%,#fff,var(--c) 58%);color:#2A2346;display:grid;place-items:center;font-size:clamp(1.05rem,1.9vw,1.45rem)}
+.gst{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:1.6rem}.gst .cbtn{min-width:104px;font-size:1.8rem;touch-action:none}.rot3{background:linear-gradient(#FF8A8A,#E8354A)!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -4485,27 +4518,29 @@ function usePools(key){
 
 /* =====================================================================
    3. WELT: BONBONLAND – ADJEKTIVE
-   20 Stationen in 4 Gebieten. Jede Station hat 5 verschiedene Spiele (parts: [Spiel, Anzahl Aufgaben]).
+   20 Stationen in 4 Gebieten. Jede Station hat 4 eigene Spiele, kein Spiel kommt zweimal vor (parts: [Spiel, Anzahl Aufgaben]).
    Gebiet 1 Lolli-Wald (1–5): Adjektive finden · Gebiet 2 Donut-Dorf (6–10): genau beschreiben
    Gebiet 3 Schoko-Berg (11–15): Gegenteile · Gebiet 4 Torten-Gipfel (16–20): Endungen und Sätze
    Wortarten-Zeichen: Nomen = schwarzes Dreieck, Verb = roter Kreis, Adjektiv = blaues Dreieck
    ===================================================================== */
 Object.assign(PTYPE, {
-  cs:{t:"5 Spiele", e:"🎮", unit:"Spiele", min:3, max:5, step:1, sec:80},
+  cs:{t:"4 Spiele", e:"🎮", unit:"Spiele", min:3, max:4, step:1, sec:100},
   a1:{t:"Nasch-Monster", e:"👾"}, a2:{t:"Zuckerwatte wischen", e:"☁️"}, a3:{t:"Taschenlampe", e:"🔦"}, a4:{t:"Fundbüro", e:"🔎"},
   a5:{t:"Keks-Malerei", e:"🎨"}, a6:{t:"Such-Plakat", e:"📌"}, a7:{t:"Gegenteil-Zauber", e:"🪄"}, a8:{t:"Lakritz-Brücke", e:"🌉"},
   a9:{t:"Rätsel-Schloss", e:"🔐"}, a10:{t:"Wörter-Schieber", e:"🎰"}, a11:{t:"Torten-Treppe", e:"🎂"}, a12:{t:"Verhexte Geschichte", e:"📖"},
   a13:{t:"Eis-Fänger", e:"🍦"}, a14:{t:"Monster-Werkstatt", e:"🔧"}, a15:{t:"Monster-Raten", e:"🕵️"}, a16:{t:"Stein-Hüpfer", e:"🐾"},
   a17:{t:"Buchstaben-Gitter", e:"🔍"}, a18:{t:"Bonbon-Fließband", e:"🏭"}, a19:{t:"Satz-Zug", e:"🚂"}, a20:{t:"Stimmt oder Quatsch?", e:"🃏"},
-  a21:{t:"Keks-Memory", e:"🍪"}, a22:{t:"Rätsel-Kiste", e:"🎁"}, a23:{t:"Buchstaben-Suppe", e:"🍲"}, a24:{t:"Wörter-Mixer", e:"🥤"}
+  a21:{t:"Keks-Memory", e:"🍪"}, a22:{t:"Rätsel-Kiste", e:"🎁"}, a23:{t:"Buchstaben-Suppe", e:"🍲"}, a24:{t:"Wörter-Mixer", e:"🥤"},
+  a25:{t:"Klopf-Klopf", e:"🔨"}, a26:{t:"Angel-Spaß", e:"🎣"}, a27:{t:"Zucker-Labyrinth", e:"🌀"}, a28:{t:"Gummi-Schlange", e:"🐍"}, a29:{t:"Bonbon-Schleuder", e:"🎯"}, a30:{t:"Wolken-Flieger", e:"✈️"},
+  a31:{t:"Blitz-Glocke", e:"🔔"}, a32:{t:"Kugel-Bahn", e:"🎱"}, a33:{t:"Sternen-Bild", e:"⭐"}, a34:{t:"Eis-Fenster", e:"🧊"}, a35:{t:"Perlen-Kette", e:"📿"}, a36:{t:"Greif-Automat", e:"🕹️"}
 });
-const cst = (name, ico, art, parts, story) => ({type:"cs", def:5, name, ico, art, parts, story});
+const cst = (name, ico, art, parts, story) => ({type:"cs", def:4, name, ico, art, parts, story});
 const CANDYSTOPS = [
-  cst("Monster-Wiese","👾","lolli",[["a1",8],["a2",4],["a20",6],["a3",5],["a22",3]],"Das <b>Nasch-Monster</b> hat großen Hunger! Es frisst aber nur <b>Adjektive</b>. Frag immer: <b>Wie ist es?</b>"),
-  cst("Eis-Wiese","🍦","eis",[["a13",8],["a18",8],["a4",4],["a23",4],["a16",5]],"Hier regnet es <b>Eiskugeln</b>! Fang nur die Kugeln mit einem <b>Adjektiv</b> auf."),
-  cst("Keks-Bäckerei","🍪","keks",[["a5",1],["a15",2],["a1",8],["a17",1],["a6",2]],"Die Kekse sind noch ganz weiß. <b>Lies genau</b> und mal sie mit Zuckerguss an!"),
-  cst("Watte-Wolken","☁️","watte",[["a2",4],["a14",2],["a16",5],["a20",6],["a13",8]],"Unter der <b>Zuckerwatte</b> ist etwas versteckt. Wische sie weg. Was ist es? Und <b>wie ist es</b>?"),
-  cst("Schoko-Höhle","🔦","hoehle",[["a3",5],["a22",3],["a18",8],["a4",4],["a6",2]],"In der <b>Schoko-Höhle</b> ist es stockdunkel! Nimm die <b>Taschenlampe</b>. Pass auf, wer dich da anschaut …"),
+  cst("Monster-Wiese","👾","lolli",[["a1",8],["a25",7],["a35",7],["a28",7]],"Das <b>Nasch-Monster</b> hat großen Hunger! Es frisst aber nur <b>Adjektive</b>. Frag immer: <b>Wie ist es?</b>"),
+  cst("Eis-Wiese","🍦","eis",[["a13",8],["a23",4],["a26",6],["a34",9]],"Hier regnet es <b>Eiskugeln</b>! Fang nur die Kugeln mit einem <b>Adjektiv</b> auf."),
+  cst("Keks-Bäckerei","🍪","keks",[["a5",1],["a6",2],["a29",6],["a17",1]],"Die Kekse sind noch ganz weiß. <b>Lies genau</b> und mal sie mit Zuckerguss an!"),
+  cst("Watte-Wolken","☁️","watte",[["a2",4],["a30",8],["a33",2],["a20",6]],"Unter der <b>Zuckerwatte</b> ist etwas versteckt. Wische sie weg. Was ist es? Und <b>wie ist es</b>?"),
+  cst("Schoko-Höhle","🔦","hoehle",[["a3",5],["a27",6],["a32",9],["a31",7]],"In der <b>Schoko-Höhle</b> ist es stockdunkel! Nimm die <b>Taschenlampe</b>. Pass auf, wer dich da anschaut …"),
   cst("Donut-Platz","🍩","donut",[["a24",4],["a5",1],["a23",4],["a15",2],["a1",8]],"Am <b>Donut-Platz</b> steht ein Zauber-Mixer. Er mischt neue Wörter: Eis und kalt wird <b>eiskalt</b>!"),
   cst("Muffin-Markt","🧁","muffin",[["a14",2],["a17",1],["a2",4],["a16",5],["a20",6]],"Auf dem Markt wohnt der <b>Monster-Bauer</b>. Er baut genau das Monster, das du <b>liest</b>!"),
   cst("Bonbon-Laden","🍬","glas",[["a4",4],["a24",4],["a13",8],["a22",3],["a6",2]],"Im Laden sehen viele Sachen fast gleich aus. Nur wer <b>genau liest</b>, findet das richtige Ding!"),
@@ -4520,7 +4555,7 @@ const CANDYSTOPS = [
   cst("Lakritz-Bahnhof","🚂","zug",[["a19",4],["a10",5],["a5",1],["a8",5],["a23",4]],"Alle einsteigen! Der <b>Satz-Zug</b> fährt nur los, wenn die Wörter in der richtigen <b>Reihenfolge</b> stehen."),
   cst("Eis-Palast","🏰","palast",[["a11",3],["a13",8],["a19",4],["a22",3],["a9",1]],"Hier wachsen Torten! Mit jedem <b>Adjektiv</b> kommt eine neue Schicht dazu."),
   cst("Hexen-Wald","🧙","hut",[["a10",5],["a14",2],["a19",4],["a18",8],["a12",1]],"Du bist fast bei Grauella! Im <b>Hexen-Wald</b> brauchst du alles, was du gelernt hast."),
-  cst("Hexen-Haus","🏠","haus",[["a11",3],["a10",5],["a3",5],["a19",4],["a12",1]],"Hier wohnt die Hexe <b>Grauella</b>. Schaffst du ihre letzten 5 Spiele? Dann ist der Zauber vorbei! 🔑")
+  cst("Hexen-Haus","🏠","haus",[["a11",3],["a10",5],["a3",5],["a19",4],["a12",1]],"Hier wohnt die Hexe <b>Grauella</b>. Schaffst du ihre letzten 4 Spiele? Dann ist der Zauber vorbei! 🔑")
 ];
 const CZONES = [["🍭","Lolli-Wald","Adjektive finden"],["🍩","Donut-Dorf","Genau beschreiben"],["🍫","Schoko-Berg","Gegenteile"],["🎂","Torten-Gipfel","Endungen und Sätze"]];
 /* Wörter-Beutel: Erst wenn alle Aufgaben dran waren, wiederholt sich etwas */
@@ -7026,6 +7061,191 @@ function gMixer(n){
 }
 Object.assign(GAMEFN, {a1:n => gNasch(n), a2:n => gWatte(n), a3:n => gHoehle(n), a4:n => gFund(n), a5:n => gMalen(n), a6:n => gPlakat(n), a7:n => gZauber(n), a8:n => gBruecke(n), a9:n => gRaetselSchloss(n), a10:n => gSchieber(n), a11:n => gTreppe(n), a12:n => gVerhext(n),
   a13:n => gEis(n), a14:n => gWerkstatt(n), a15:n => gRaten(n), a16:n => gHuepf(n), a17:n => gGitter(n), a18:n => gBand(n), a19:n => gZug(n), a20:n => gQuatsch(n), a21:n => gKeksMem(n), a22:n => gKiste(n), a23:n => gSuppe(n), a24:n => gMixer(n)});
+/* =====================================================================
+   NEUE SPIELE, Teil 1: gemeinsame Werkzeuge und Lolli-Wald (Adjektive finden)
+   Jedes Spiel gibt es nur in EINER Station.
+   ===================================================================== */
+/* Ganze Seite als Spielfeld. fk = Hintergrund aus HFELD. Gibt das Spielfeld zurück */
+function feld(title, i, n, talk, fk, html, cls = ""){
+  const F = HFELD[fk];
+  app.innerHTML = `<section class="hpg hf-${fk} ngm ${cls}"><svg class="hbg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${F.bg()}</svg>
+    <div class="hteil" aria-hidden="true">${[0,1,2,3].map(k => `<i style="left:${10 + k*24}%;animation-delay:${-k*3.3}s">${F.p}</i>`).join("")}</div>
+    <div class="eishud"><div class="ghead"></div>${seaTalk(talk)}</div><div class="hpa" id="hpa">${html}</div></section>`;
+  punkte(title, i, n); const b = document.getElementById("hpa"); b.style.top = Math.max(app.querySelector(".eishud").offsetHeight + 4, 138) + "px"; return b;
+}
+const punkte = (title, i, n) => { app.querySelector(".ghead").outerHTML = head(title, Math.min(i, n - 1), n); wireBack(app); };
+const ende = (k, title, total, mist, ms = 2600) => { confetti(); cNext(0, 1, k, title, total, mist, null, ms); };
+/* Bewegung: ruft fn(Sekunden) bei jedem Bild auf und hält an, wenn ein Fenster offen ist */
+function lauf(fn){
+  let on = true, last = 0; if(cleanup) cleanup();
+  const t = ts => { if(!on) return; requestAnimationFrame(t); const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts; if(document.querySelector(".overlay") || (SPACE.run && SPACE.run.dead)) return; fn(dt); };
+  requestAnimationFrame(t); return cleanup = () => { on = false; };
+}
+const wMix = (key, a, x) => shuffle([...bag(key + "a", HUEPF.a, a).map(w => ({w, a:1})), ...bag(key + "x", [...HUEPF.n, ...HUEPF.v], x).map(w => ({w, a:0}))]);
+const nein = w => `<b>${w}</b> ist <b>kein Adjektiv</b>. Frag: <b>Wie ist es?</b>`;
+const jaw = w => `${wsb("a", w)} sagt, <b>wie</b> etwas ist.`;
+const noch = k => k > 0 ? ` Noch <b>${k}</b>!` : "";
+const quer = () => innerWidth > innerHeight;
+const BUNT = ["#FF8FB4","#FFD43B","#7CD8FF","#8FE08A","#C9A8FF","#FFB347","#6FE0CF","#FF9A8A"];
+
+/* 25. Klopf-Klopf: Bären schauen aus den Löchern */
+function nKlopf(n){
+  const T = "Klopf-Klopf", A = bag("a25", HUEPF.a, n), X = shuffle([...HUEPF.n, ...HUEPF.v]); let ok = 0, mist = 0, t = .6, xi = 0;
+  const b = feld(T, 0, n, `Die Gummibären halten Schilder hoch. Tippe schnell auf jeden Bären mit einem <b>Adjektiv</b> ${WZ.a}!`, "bonbon", `<div class="klo">${[0,1,2,3,4,5].map(k => `<button class="loch"><span class="kpf">${bearSVG(BUNT[k], "#fff", "happy")}<b></b></span><i></i></button>`).join("")}</div>`);
+  const L = [...b.querySelectorAll(".loch")].map(el => ({el, t:0, w:null}));
+  const zu = l => { l.el.classList.remove("auf"); l.w = null; l.t = -.7; delete l.el.dataset.t; };
+  L.forEach(l => l.el.onclick = () => { if(!l.w || l.t <= 0) return; const {w, a} = l.w; l.t = 0;
+    if(a){ ok++; sfx.good(); l.el.classList.add("hit9"); okSay(`Boing! ${jaw(w)}${noch(n - ok)}`); punkte(T, ok, n); later(() => { l.el.classList.remove("hit9"); zu(l); }, 420); if(ok >= n){ cleanup(); ende("a25", "Alle Bären erwischt!", n, mist); } }
+    else { mist++; sfx.bad(); bounce(l.el, "shake"); okSay(nein(w)); later(() => zu(l), 500); } });
+  lauf(dt => { t -= dt; L.forEach(l => { if(l.w && l.t > 0){ l.t -= dt; if(l.t <= 0){ if(l.w.a) A.push(l.w.w); zu(l); } } else if(!l.w && l.t < 0) l.t = Math.min(0, l.t + dt); });
+    if(t <= 0 && L.filter(l => l.w).length < 3){ const f = L.filter(l => !l.w && l.t === 0); if(!f.length) return; const l = pick(f), a = A.length && (Math.random() < .55 || !L.some(q => q.w && q.w.a)); l.w = a ? {w:A.shift(), a:1} : {w:X[xi++ % X.length], a:0}; l.t = 4.2; l.el.querySelector("b").textContent = l.w.w; l.el.dataset.t = l.w.a ? "a" : "x"; l.el.classList.add("auf"); t = 1.1; } });
+}
+
+/* 26. Angel-Spaß: Boot mit dem Finger bewegen, loslassen, Haken fällt */
+function nAngel(n){
+  const T = "Angel-Spaß", A = bag("a26", HUEPF.a, n), X = shuffle([...HUEPF.n, ...HUEPF.v]); let ok = 0, mist = 0, xi = 0, bx = .5, hook = null, F = [], w8 = 0;
+  const b = feld(T, 0, n, `Schieb das Boot mit dem Finger. <b>Lass los</b>, dann fällt der Haken. Angle nur Fische mit einem <b>Adjektiv</b> ${WZ.a}!`, "meer", `<div class="boot" id="boot"><svg viewBox="0 0 160 110"><path d="M78 6 V70 M78 10 L126 58 H78Z" fill="#FF8FB4" ${SW}/><path d="M8 68 H152 L128 102 H32Z" fill="#B8743F" ${SW}/></svg></div><div class="schnur" id="sch"><i>🪝</i></div>`);
+  const boot = b.querySelector("#boot"), sch = b.querySelector("#sch"); let held = false;
+  const mv = e => { if(hook) return; const r = b.getBoundingClientRect(); bx = Math.max(.07, Math.min(.93, (e.clientX - r.left) / r.width)); };
+  b.onpointerdown = e => { held = true; mv(e); }; b.onpointermove = e => { if(held || e.pointerType === "mouse") mv(e); }; b.onpointerup = e => { if(held && !hook){ mv(e); hook = {y:0, up:false, f:null}; sfx.whoosh(); } held = false; };
+  const neu = l => { const a = A.length && (!F.some(f => f.a) || Math.random() < .5), w = a ? A.shift() : X[xi++ % X.length], r = l % 2 ? -1 : 1, el = document.createElement("div"); el.className = "fisch"; el.dataset.t = a ? "a" : "x"; el.style.setProperty("--c", BUNT[(xi + ok + l) % 8]); el.innerHTML = `<svg viewBox="0 0 220 100" style="transform:scaleX(${r})"><path d="M44 50 L6 16 Q20 50 6 84Z" fill="var(--c)" ${SW}/><path d="M36 50 Q70 6 130 8 Q196 14 212 50 Q196 86 130 92 Q70 94 36 50Z" fill="var(--c)" ${SW}/><circle cx="186" cy="38" r="8" fill="#fff" ${SW}/></svg><b>${w}</b>`; b.appendChild(el); F.push({el, w, a, l, r, x:r > 0 ? -.12 : 1.12}); };
+  lauf(dt => { const W = b.clientWidth, H = b.clientHeight; [0,1,2].forEach(l => { if(!F.some(f => f.l === l && (f.r > 0 ? f.x < .42 : f.x > .58))) neu(l); });
+    F = F.filter(f => { if(f.fang) return true; f.x += f.r * dt * .085; f.y = .36 + f.l * .24; f.el.style.left = f.x*100 + "%"; f.el.style.top = f.y*100 + "%"; if(f.x < -.14 || f.x > 1.14){ if(f.a) A.push(f.w); f.el.remove(); return false; } return true; });
+    boot.style.left = sch.style.left = bx*100 + "%"; const y0 = H*.13;
+    if(hook){ hook.y += (hook.up ? -1 : 1) * dt * H * .95; if(!hook.up){ const f = F.find(f => Math.abs(f.x - bx) * W < 84 && Math.abs(f.y*H - (y0 + hook.y)) < 34); if(f){ hook.up = true; if(f.a){ f.fang = true; hook.f = f; sfx.pop(); } else { mist++; sfx.bad(); bounce(f.el, "shake"); okSay(nein(f.w)); } } else if(y0 + hook.y > H - 20) hook.up = true; }
+      if(hook.f){ hook.f.el.style.left = bx*100 + "%"; hook.f.el.style.top = y0 + hook.y + 26 + "px"; }
+      if(hook.y <= 0){ const f = hook.f; hook = null; if(f){ F.splice(F.indexOf(f), 1); f.el.remove(); ok++; sfx.good(); okSay(`Petri Heil! ${jaw(f.w)}${noch(n - ok)}`); punkte(T, ok, n); if(ok >= n){ cleanup(); ende("a26", "Der Eimer ist voll!", n, mist); } } } }
+    sch.style.height = (hook ? Math.max(0, hook.y) : 0) + 14 + "px"; sch.style.top = y0 - 14 + "px"; });
+}
+
+/* 27. Zucker-Labyrinth: den Weg mit dem Finger ziehen */
+function nLaby(n){
+  const T = "Zucker-Labyrinth", C = quer() ? 8 : 6, R = quer() ? 5 : 8, id = (x, y) => y*C + x, off = {}, seen = {0:1}, front = [[0,0]]; let ok = 0, mist = 0, me = 0, fertig = false;
+  while(front.length){ const k = Math.random() < .5 ? front.length - 1 : Math.floor(Math.random()*front.length), [x,y] = front[k], N = [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,c]) => a >= 0 && c >= 0 && a < C && c < R && !seen[id(a,c)]); if(!N.length){ front.splice(k, 1); continue; } const [a,c] = pick(N); seen[id(a,c)] = 1; (off[id(x,y)] ||= []).push(id(a,c)); (off[id(a,c)] ||= []).push(id(x,y)); front.push([a,c]); }
+  const blatt = shuffle(Array.from({length:C*R}, (_,k) => k).filter(k => k && off[k].length === 1 && k !== C*R - 1)), W = {}, words = wMix("a27", n, 4), falsch = words.filter(w => !w.a).slice(0, blatt.length), rest = shuffle(Array.from({length:C*R}, (_,k) => k).filter(k => k > 1 && k !== C && k !== C*R - 1));
+  falsch.forEach(w => { W[blatt.shift()] = w; }); words.filter(w => w.a).forEach(w => { const k = blatt.shift() ?? rest.find(k => !W[k]); W[k] = w; });
+  const b = feld(T, 0, n, `Zieh Tuki mit dem Finger durch das Labyrinth. Sammle alle <b>Adjektive</b> ${WZ.a}. Geh nicht zu den anderen Wörtern! Danach geht die Tür auf.`, "spuk", `<div class="lab" id="lab" style="grid-template-columns:repeat(${C},1fr);grid-template-rows:repeat(${R},1fr)">${Array.from({length:C*R}, (_,k) => { const o = off[k]; return `<div class="lz ${o.includes(k+1) ? "" : "wr9"} ${o.includes(k+C) ? "" : "wu"}" data-k="${k}">${W[k] ? `<b data-t="${W[k].a ? "a" : "x"}">${W[k].w}</b>` : k === C*R - 1 ? `<i class="tuer">🚪</i>` : ""}</div>`; }).join("")}<div class="lme" id="lme">${tukiSVG("happy", 60)}</div></div>`);
+  const lab = b.querySelector("#lab"), fig = b.querySelector("#lme"); lab.dataset.off = JSON.stringify(off); lab.dataset.c = C; lab.dataset.r = R;
+  const setz = () => { fig.style.left = (me % C + .5) / C * 100 + "%"; fig.style.top = (Math.floor(me / C) + .5) / R * 100 + "%"; lab.children[me].classList.add("war"); }; setz(); let unten = false;
+  const geh = e => { if(!unten || fertig) return; const r = lab.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * C), y = Math.floor((e.clientY - r.top) / r.height * R); if(x < 0 || y < 0 || x >= C || y >= R) return; const z = id(x, y); if(z === me || !off[me].includes(z)) return;
+    me = z; setz(); const w = W[me]; if(w && !w.weg){ w.weg = 1; const el = lab.children[me].firstElementChild; if(w.a){ ok++; sfx.good(); el.classList.add("hab9"); okSay(`Eingesammelt! ${jaw(w.w)}${ok < n ? noch(n - ok) : " Lauf schnell zur <b>Tür</b>! 🚪"}`); punkte(T, ok, n); if(ok === n) lab.classList.add("offen"); } else { mist++; sfx.bad(); el.classList.add("nix"); okSay(nein(w.w)); } } else sfx.pop();
+    if(me === C*R - 1 && ok === n){ fertig = true; sparkle(lab); okSay("Geschafft! Tuki ist aus dem Labyrinth heraus!"); ende("a27", "Du hast den Weg gefunden!", n, mist); } };
+  lab.onpointerdown = e => { unten = true; geh(e); }; lab.onpointermove = geh; lab.onpointerup = lab.onpointerleave = () => { unten = false; };
+}
+
+/* 28. Gummi-Schlange: läuft dem Finger nach und frisst Adjektive */
+function nSchlange(n){
+  const T = "Gummi-Schlange", A = bag("a28", HUEPF.a, n), X = shuffle([...HUEPF.n, ...HUEPF.v]); let ok = 0, mist = 0, xi = 0, W = [], len = 5, ruhe = 0;
+  const b = feld(T, 0, n, `Die Schlange kriecht deinem <b>Finger</b> nach. Friss nur <b>Adjektive</b> ${WZ.a}, dann wird sie immer länger!`, "pilz", `<div id="sg"></div>`), sg = b.querySelector("#sg");
+  let p = {x:b.clientWidth*.5, y:b.clientHeight*.55}, z = {x:p.x + 60, y:p.y}, spur = [{...p}];
+  const mv = e => { const r = b.getBoundingClientRect(); z = {x:e.clientX - r.left, y:Math.max(30, e.clientY - r.top)}; }; b.onpointerdown = mv; b.onpointermove = mv;
+  const seg = () => { while(sg.children.length < len){ const k = sg.children.length, e = document.createElement("i"); e.className = k ? "sgl" : "sgl kopf"; e.style.background = k ? BUNT[k % 8] : "#5BC94F"; e.style.zIndex = 60 - k; if(!k) e.innerHTML = "<u></u><u></u>"; sg.appendChild(e); } }; seg();
+  const neu = () => { const a = A.length && W.filter(w => w.a).length < 2; const w = a ? A.shift() : X[xi++ % X.length]; for(let t = 0; t < 200; t++){ const x = 90 + Math.random()*(b.clientWidth - 180), y = 50 + Math.random()*(b.clientHeight - 100); if(Math.hypot(x - p.x, y - p.y) > 210 - t && W.every(q => Math.abs(q.x - x) > 190 - t*.4 || Math.abs(q.y - y) > 100 - t*.2)){ const el = document.createElement("b"); el.className = "nwt"; el.dataset.t = a ? "a" : "x"; el.textContent = w; el.style.left = x + "px"; el.style.top = y + "px"; b.appendChild(el); W.push({el, w, a, x, y}); return; } } if(a) A.unshift(w); };
+  for(let k = 0; k < 5; k++) neu();
+  lauf(dt => { ruhe -= dt; const dx = z.x - p.x, dy = z.y - p.y, d = Math.hypot(dx, dy); if(d > 8){ const v = Math.min(d, 210 * dt); p.x += dx/d*v; p.y += dy/d*v; const q = spur[0]; if(Math.hypot(p.x - q.x, p.y - q.y) > 5) spur.unshift({...p}); spur.length = Math.min(spur.length, len * 6 + 6); }
+    [...sg.children].forEach((e,k) => { const q = k ? spur[Math.min(spur.length - 1, k*6)] : p; e.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%)`; });
+    const t = W.find(w => Math.abs(w.x - p.x) < 62 && Math.abs(w.y - p.y) < 40); if(!t || ruhe > 0) return;
+    if(t.a){ W.splice(W.indexOf(t), 1); t.el.remove(); ok++; len += 2; seg(); sfx.good(); okSay(`Mampf! ${jaw(t.w)}${noch(n - ok)}`); punkte(T, ok, n); if(ok >= n){ cleanup(); ende("a28", "Die Schlange ist riesig!", n, mist); } else { neu(); if(W.length < 5) neu(); } }
+    else { mist++; ruhe = 1.6; sfx.bad(); t.el.classList.add("weg3"); W.splice(W.indexOf(t), 1); later(() => t.el.remove(), 500); okSay(`Bäh! ${nein(t.w)}`); neu(); } });
+}
+
+/* 29. Bonbon-Schleuder: zielen und auf Gläser schießen */
+function nSchleuder(n){
+  const T = "Bonbon-Schleuder", rd = 2, je = Math.round(n / rd); let r = 0, ok = 0, mist = 0, D = []; runde();
+  function runde(){
+    D = wMix("a29", je, 3); let da = 0, fl = null, s = null;
+    const b = feld(T, ok, n, `Zieh das Bonbon in der Schleuder <b>nach hinten</b> und lass los! Triff nur die Gläser mit einem <b>Adjektiv</b> ${WZ.a}.`, "schoko", `<svg class="schl" viewBox="0 0 120 170"><path d="M60 166 V92 M60 96 Q22 80 22 26 M60 96 Q98 80 98 26" fill="none" stroke="#2A2346" stroke-width="22" stroke-linecap="round"/><path d="M60 166 V92 M60 96 Q22 80 22 26 M60 96 Q98 80 98 26" fill="none" stroke="#C98A4B" stroke-width="13" stroke-linecap="round"/></svg><svg class="bahn" id="bahn"></svg><div class="kugl" id="kg">🍬</div>${D.map((d,k) => `<div class="glas9" data-t="${d.a ? "a" : "x"}" data-k="${k}" style="--c:${BUNT[k]}"><b>${d.w}</b></div>`).join("")}`);
+    const W = b.clientWidth, H = b.clientHeight, S = {x:W*.13, y:H*.66}, kg = b.querySelector("#kg"), bahn = b.querySelector("#bahn"), G = H*.95; bahn.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const el = [...b.querySelectorAll(".glas9")], sp = quer() ? 3 : 2, zr = Math.ceil(D.length / sp); D.forEach((d,k) => { d.el = el[k]; const zl = Math.floor(k / sp); d.x = W*(quer() ? .46 : .5) + (k % sp) * W*(quer() ? .2 : .3) + (zl % 2 ? 30 : -10); d.y = H*(.16 + zl * (.74 / Math.max(1, zr - 1)) * .9); d.el.style.left = d.x + "px"; d.el.style.top = d.y + "px"; });
+    const ruh = () => { kg.style.left = S.x + "px"; kg.style.top = S.y + "px"; kg.style.opacity = 1; bahn.innerHTML = ""; }; ruh();
+    const wurf = (dx, dy) => { const f = 4.6 * Math.min(1.35, W / 900); return {vx:-dx*f, vy:-dy*f}; };
+    const zug = e => { const q = b.getBoundingClientRect(); let dx = e.clientX - q.left - S.x, dy = e.clientY - q.top - S.y; const l = Math.hypot(dx, dy), m = 170; if(l > m){ dx *= m/l; dy *= m/l; } return {dx, dy}; };
+    b.onpointerdown = e => { const q = b.getBoundingClientRect(); if(fl || Math.hypot(e.clientX - q.left - S.x, e.clientY - q.top - S.y) > 110) return; s = {dx:0, dy:0}; try{ b.setPointerCapture(e.pointerId); }catch(x){} };
+    b.onpointermove = e => { if(!s) return; s = zug(e); kg.style.left = S.x + s.dx + "px"; kg.style.top = S.y + s.dy + "px"; const v = wurf(s.dx, s.dy); bahn.innerHTML = Array.from({length:26}, (_,k) => { const t = k * .055; return `<circle cx="${S.x + v.vx*t}" cy="${S.y + v.vy*t + G*t*t/2}" r="${7 - k*.15}" fill="#fff" opacity="${.95 - k*.025}"/>`; }).join(""); };
+    b.onpointerup = () => { if(!s) return; const v = wurf(s.dx, s.dy), l = Math.hypot(s.dx, s.dy); s = null; bahn.innerHTML = ""; if(l < 25){ ruh(); return; } fl = {x:S.x, y:S.y, ...v}; sfx.whoosh(); };
+    b.kugel = {S, G, wurf, D};
+    lauf(dt => { if(!fl) return; for(let u = 0; u < 3; u++){ fl.x += fl.vx*dt/3; fl.vy += G*dt/3; fl.y += fl.vy*dt/3; const d = D.find(d => !d.weg && Math.abs(d.x - fl.x) < 76 && Math.abs(d.y - fl.y) < 44);
+        if(d){ fl = null; if(d.a){ d.weg = 1; da++; ok++; sfx.clank(); sfx.good(); d.el.classList.add("puff9"); okSay(`Treffer! ${jaw(d.w)}${noch(n - ok)}`); punkte(T, ok, n); if(da === je){ cleanup(); r++; if(r < rd) later(runde, 1700); else ende("a29", "Alle Gläser getroffen!", n, mist); return; } } else { mist++; sfx.bad(); bounce(d.el, "shake"); okSay(nein(d.w)); } ruh(); return; }
+        if(fl.y > H + 40 || fl.x > W + 60 || fl.x < -60){ fl = null; okSay("Daneben! Die weißen Punkte zeigen dir, wohin das Bonbon fliegt."); ruh(); return; } }
+      kg.style.left = fl.x + "px"; kg.style.top = fl.y + "px"; });
+  }
+}
+
+/* 30. Wolken-Flieger: durch die richtige Wolke fliegen */
+function nFlieger(n){
+  const T = "Wolken-Flieger", A = bag("a30", HUEPF.a, n), X = shuffle([...HUEPF.n, ...HUEPF.v]); let ok = 0, mist = 0, xi = 0, y = .5, z = .5, tor = null, i = 0;
+  const b = feld(T, 0, n, `Flieg mit dem Finger <b>hoch und runter</b>. Flieg immer durch die Wolke mit dem <b>Adjektiv</b> ${WZ.a}!`, "wolken", `<div class="flug" id="flug"><svg viewBox="0 0 190 120"><path d="M30 62 L6 26 H34 L56 52Z" fill="#7CD8FF" ${SW}/><path d="M26 66 Q40 38 110 42 Q170 48 182 68 Q168 92 104 92 Q44 94 26 66Z" fill="#FF6B8F" ${SW}/><path d="M118 44 Q134 18 156 52" fill="#CFF0FF" ${SW}/><path d="M66 70 L40 108 H72 L112 74Z" fill="#FFD43B" ${SW}/><g class="prop"><path d="M184 40 V96" stroke="#2A2346" stroke-width="7" stroke-linecap="round"/></g></svg></div>`), fl = b.querySelector("#flug");
+  const mv = e => { const r = b.getBoundingClientRect(); z = Math.max(.08, Math.min(.92, (e.clientY - r.top) / r.height)); }; b.onpointerdown = mv; b.onpointermove = mv;
+  const neu = () => { const O = shuffle([{w:A[i], a:1}, {w:X[xi++ % X.length], a:0}, {w:X[xi++ % X.length], a:0}]), el = document.createElement("div"); el.className = "tor3"; el.innerHTML = O.map((o,k) => `<b data-t="${o.a ? "a" : "x"}" style="top:${[17,50,83][k]}%">${o.w}</b>`).join(""); b.appendChild(el); tor = {el, O, x:1.12, f:{}}; };
+  lauf(dt => { y += (z - y) * Math.min(1, dt*7); fl.style.top = y*100 + "%"; fl.style.rotate = (z - y) * 50 + "deg"; if(!tor){ neu(); return; } tor.x -= dt * .165; tor.el.style.left = tor.x*100 + "%";
+    const k = [.17,.5,.83].findIndex(v => Math.abs(v - y) < .165), o = tor.O[k]; if(tor.x < .23 && tor.x > .1 && o && !tor.f[k] && !tor.da){ tor.f[k] = 1; const e = tor.el.children[k]; if(o.a){ tor.da = 1; ok++; i++; sfx.good(); e.classList.add("gut"); okSay(`Hui! ${jaw(o.w)}${noch(n - ok)}`); punkte(T, ok, n); if(ok >= n){ cleanup(); fl.classList.add("weit"); ende("a30", "Sicher gelandet!", n, mist); } } else { mist++; sfx.bad(); e.classList.add("doof"); okSay(`Rumpel! ${nein(o.w)}`); tor.da = 1; } }
+    if(tor.x < -.15){ tor.el.remove(); tor = null; } });
+}
+
+/* 31. Blitz-Glocke: nur bei Adjektiven läuten */
+function nGlocke(n){
+  const T = "Blitz-Glocke", L = wMix("a31", n, n), hold = 3.2; let ok = 0, mist = 0, cur = null, t = 0, frei = .8;
+  const b = feld(T, 0, n, `Die Fledermaus bringt Wörter. Siehst du ein <b>Adjektiv</b> ${WZ.a}? Dann <b>läute schnell die Glocke</b>! Bei anderen Wörtern wartest du.`, "spuk", `<div class="flma" id="fm"><span>🦇</span><b></b><u><i></i></u></div><button class="glo" id="glo"><svg viewBox="0 0 200 190"><path d="M100 14 q-14 0 -14 14 Q42 42 40 104 Q38 132 20 148 H180 Q162 132 160 104 Q158 42 114 28 q0 -14 -14 -14Z" fill="#FFD43B" ${SW}/><path d="M56 110 Q58 60 92 48" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="100" cy="164" r="17" fill="#E0952B" ${SW}/></svg></button>`), fm = b.querySelector("#fm"), glo = b.querySelector("#glo");
+  const weg = () => { cur = null; frei = .9; fm.classList.remove("da"); delete fm.dataset.t; };
+  glo.onclick = () => { retrigger(glo, "laeut"); if(!cur) return; const c = cur; if(c.a){ ok++; sfx.good(); tone(1180, .5, "triangle", .1); okSay(`Ding dong! ${jaw(c.w)}${noch(n - ok)}`); punkte(T, ok, n); weg(); if(ok >= n){ cleanup(); ende("a31", "Super geläutet!", n, mist); } } else { mist++; sfx.bad(); okSay(nein(c.w)); weg(); } };
+  lauf(dt => { if(cur){ t -= dt; fm.querySelector("i").style.width = Math.max(0, t / hold * 100) + "%"; if(t <= 0){ if(cur.a){ L.push(cur); okSay(`Zu langsam! <b>${cur.w}</b> war ein <b>Adjektiv</b>. Es kommt noch einmal.`); } weg(); } }
+    else if((frei -= dt) <= 0){ if(!L.length) L.push(...wMix("a31", 1, 1)); if(!L.some(l => l.a) && ok < n) L.push(...wMix("a31", 1, 0)); cur = L.shift(); t = hold; fm.querySelector("b").textContent = cur.w; fm.dataset.t = cur.a ? "a" : "x"; fm.classList.add("da"); } });
+}
+
+/* 32. Kugel-Bahn: die Weiche rechtzeitig umstellen */
+function nWeiche(n){
+  const T = "Kugel-Bahn", L = wMix("a32", Math.ceil(n * .55), Math.floor(n * .45)); let i = 0, mist = 0, li = true, k = null, wart = .9;
+  const b = feld(T, 0, n, `Die Kugeln rollen von allein. Tippe auf die <b>Weiche</b>: <b>Adjektive</b> ${WZ.a} rollen ins <b>blaue</b> Loch, alles andere ins <b>graue</b>.`, "lava", `<svg class="gleis" viewBox="0 0 1000 560" preserveAspectRatio="none"><g fill="none" stroke-linecap="round"><path d="M500 -20 V270 Q500 330 420 350 L210 410 V470 M500 270 Q500 330 580 350 L790 410 V470" stroke="#2A2346" stroke-width="46"/><path d="M500 -20 V270 Q500 330 420 350 L210 410 V470 M500 270 Q500 330 580 350 L790 410 V470" stroke="#C98A4B" stroke-width="34"/></g></svg><div class="wloch wa"><span>${wsb("a", "Adjektiv")}</span></div><div class="wloch wx"><span><b>kein Adjektiv</b></span></div><button class="wei" id="wei"><i>➜</i><span>Weiche</span></button><b class="kgl" id="kgl"></b>`), wei = b.querySelector("#wei"), el = b.querySelector("#kgl");
+  const zeig = () => { wei.classList.toggle("li", li); wei.dataset.li = li ? 1 : 0; }; zeig(); wei.onclick = () => { li = !li; sfx.pop(); zeig(); };
+  const ort = p => { const s = k && k.dir ? -1 : 1; if(p < .55) return [50, p / .55 * 49]; if(p < .68) return [50 + s*8*(p - .55)/.13, 49 + (p - .55)/.13*13]; if(p < .9) return [50 + s*(8 + 21*(p - .68)/.22), 62 + (p - .68)/.22*11]; return [50 + s*29, 73 + (p - .9)/.1*12]; };
+  lauf(dt => { if(!k){ if((wart -= dt) > 0) return; if(i >= n) return; k = {...L[i], p:0}; el.textContent = k.w; el.dataset.t = k.a ? "a" : "x"; el.style.setProperty("--c", BUNT[i % 8]); el.style.opacity = 1; }
+    k.p += dt / 6.2 * (k.p > .55 ? 1.8 : 1); if(k.p >= .55 && k.dir === undefined) k.dir = li; const [x, y] = ort(Math.min(1, k.p)); el.style.left = x + "%"; el.style.top = y + "%";
+    if(k.p >= 1){ const gut = k.dir === !!k.a; el.style.opacity = 0; if(gut){ i++; sfx.good(); okSay(k.a ? `Richtig! ${jaw(k.w)}` : `Richtig! <b>${k.w}</b> ist <b>kein Adjektiv</b>.`); punkte(T, i, n); if(i >= n){ cleanup(); ende("a32", "Alle Kugeln sind da!", n, mist); } } else { mist++; sfx.bad(); okSay(k.a ? `Falsches Loch! <b>${k.w}</b> sagt, <b>wie</b> etwas ist. Das ist ein <b>Adjektiv</b>.` : nein(k.w)); } k = null; wart = 1.1; delete el.dataset.t; } });
+}
+
+/* 33. Sternen-Bild: Adjektiv-Sterne verbinden sich zu einem Bild */
+const STERNB = [["Haus",[[30,88],[30,48],[50,14],[70,48],[70,88]]],["Fisch",[[14,50],[38,20],[66,48],[88,22],[88,78],[38,80]]],["Krone",[[20,84],[14,26],[36,52],[50,16],[64,52],[86,26],[80,84]]],["Schiff",[[12,60],[48,58],[48,12],[78,56],[90,60],[74,90],[28,90]]],["Pfeil",[[10,38],[54,38],[54,14],[90,50],[54,86],[54,64],[10,64]]],["Diamant",[[30,18],[70,18],[90,44],[50,90],[10,44]]]];
+function nSterne(n){
+  const T = "Sternen-Bild", B = bag("a33b", STERNB, n); let i = 0, mist = 0, tot = 0; runde();
+  function runde(){
+    const [name, P] = B[i], w = wMix("a33", P.length, 4), a = w.filter(x => x.a), x = w.filter(x => !x.a), fr = shuffle([[8,12],[92,10],[50,36],[50,72],[8,88],[93,92],[22,68],[78,34],[30,34],[70,70]]).filter(q => P.every(p => Math.abs(p[0] - q[0]) > 13 || Math.abs(p[1] - q[1]) > 12)).slice(0, 4), an = new Set();
+    const b = feld(T, i, n, `Am Himmel ist ein Bild versteckt! Tippe alle Sterne mit einem <b>Adjektiv</b> ${WZ.a} an. Dann siehst du es.`, "all", `<svg class="slin" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>${[...P.map((p,k) => ({p, ...a[k], k})), ...fr.map((p,k) => ({p, ...x[k], k:-1}))].map(s => `<button class="stn" data-t="${s.a ? "a" : "x"}" data-k="${s.k}" style="left:${s.p[0]}%;top:${s.p[1]}%"><i>⭐</i><b>${s.w}</b></button>`).join("")}`), svg = b.querySelector(".slin"); tot += P.length;
+    b.querySelectorAll(".stn").forEach(s => s.onclick = () => { const k = +s.dataset.k, w = s.querySelector("b").textContent; if(an.has(k) || s.classList.contains("aus")) return; if(k < 0){ mist++; sfx.bad(); s.classList.add("aus"); okSay(nein(w)); return; }
+      an.add(k); s.classList.add("an"); sfx.good(); svg.innerHTML = P.map((p,j) => { const q = P[(j+1) % P.length]; return an.has(j) && an.has((j+1) % P.length) ? `<path d="M${p} L${q}" stroke="#FFD43B" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round"/>` : ""; }).join("");
+      if(an.size === P.length){ svg.insertAdjacentHTML("afterbegin", `<path d="M${P.join(" L")}Z" fill="#FFD43B" opacity=".35"/>`); b.querySelectorAll(".stn b").forEach(z => z.style.opacity = .35); okSay(`Wow! Das ist ein Sternen-Bild: <b>${name}</b>! ✨`); sparkle(b); i++; if(i < n) later(runde, 2600); else ende("a33", "Der Himmel leuchtet!", tot, mist, 3000); } else okSay(`Pling! ${jaw(w)}${noch(P.length - an.size)}`); });
+  }
+}
+
+/* 34. Eis-Fenster: Adjektiv-Kacheln auftauen, dahinter ist ein Tier */
+function nFenster(n){
+  const T = "Eis-Fenster", tier = bag("a34t", Object.keys(TIER), 1)[0], D = wMix("a34", n, 16 - n), such = new Set(); let ok = 0, mist = 0;
+  const b = feld(T, 0, n, `Hinter dem Eis versteckt sich ein Tier! Tippe auf alle <b>Adjektive</b> ${WZ.a}. Dann taut das Eis.`, "eis", `<div class="efen">${tierSVG(tier)}<div class="egr">${D.map(d => `<button data-t="${d.a ? "a" : "x"}">${d.w}</button>`).join("")}</div></div>`);
+  b.querySelectorAll(".egr button").forEach((e,k) => e.onclick = () => { if(such.has(k)) return; such.add(k); const d = D[k]; if(d.a){ ok++; sfx.good(); e.classList.add("tau"); okSay(`Es taut! ${jaw(d.w)}${noch(n - ok)}`); punkte(T, ok, n); if(ok === n){ later(() => b.querySelectorAll(".egr button").forEach(x => x.classList.add("tau")), 500); okSay("Hallo! Da ist ja das Tier! Du hast es befreit. 🧊"); ende("a34", "Das Tier ist frei!", n, mist, 3400); } } else { mist++; sfx.bad(); e.classList.add("fest"); okSay(nein(d.w)); } });
+}
+
+/* 35. Perlen-Kette: nur Adjektiv-Perlen auffädeln */
+function nPerlen(n){
+  const T = "Perlen-Kette", D = wMix("a35", n, 5); let ok = 0, mist = 0;
+  const kp = k => { const t = (k + .5) / n; return [10 + t*80, 8 + Math.sin(t*Math.PI)*30]; };
+  const b = feld(T, 0, n, `Das Monster wünscht sich eine Kette! Zieh nur Perlen mit einem <b>Adjektiv</b> ${WZ.a} auf die Schnur.`, "pilz", `<svg class="pkt" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 2 Q50 78 96 2" fill="none" stroke="#7A2A4A" stroke-width="7" vector-effect="non-scaling-stroke"/></svg><div class="pzo" id="pz" data-z="1"></div><div class="pli">${D.map((d,k) => `<span class="prl" data-k="${k}" data-t="${d.a ? "a" : "x"}" style="--c:${BUNT[k % 8]}">${d.w}</span>`).join("")}</div>`), pz = b.querySelector("#pz");
+  const gib = el => { const d = D[+el.dataset.k]; if(el.dataset.off) return false; if(!d.a){ mist++; sfx.bad(); bounce(el, "shake"); okSay(nein(d.w)); return false; } el.dataset.off = 1; el.style.visibility = "hidden"; const t = (ok + .5) / n, x = 4 + t*92, y = (2*(1-t)*t*78 + 2*((1-t)**2 + t*t)); b.insertAdjacentHTML("beforeend", `<span class="prl fest" style="--c:${BUNT[ok % 8]};left:${x}%;top:${y * .58}%">${d.w}</span>`); ok++; sfx.good(); okSay(`Aufgefädelt! ${jaw(d.w)}${noch(n - ok)}`); punkte(T, ok, n); if(ok === n){ okSay("Was für eine <b>schöne, bunte</b> Kette! Das Monster freut sich! 👾"); sparkle(b); ende("a35", "Die Kette ist fertig!", n, mist, 3000); } return true; };
+  b.querySelectorAll(".pli .prl").forEach(el => cDrag(el, () => [pz], () => gib(el), () => okSay("Zieh die Perle nach oben auf die Schnur!")));
+}
+
+/* 36. Greif-Automat: Greifarm steuern */
+function nGreif(n){
+  const T = "Greif-Automat", A = bag("a36", HUEPF.a, n), X = shuffle([...HUEPF.n, ...HUEPF.v]); let ok = 0, mist = 0, xi = 0, x = .5, r = 0, g = null, K = [];
+  const b = feld(T, 0, n, `Steuere den Greifarm mit den <b>Pfeilen</b>. Drück dann auf <b>Greifen</b>! Hol nur Kugeln mit einem <b>Adjektiv</b> ${WZ.a}.`, "ballon", `<div class="gkas"><div class="gsch"></div><div class="garm" id="garm"><i></i><svg viewBox="0 0 120 90"><path d="M44 8 H76 V30 H44Z" fill="#B9C6D6" ${SW}/><path d="M48 30 Q6 44 22 82 L36 74 Q30 54 58 40Z M72 30 Q114 44 98 82 L84 74 Q90 54 62 40Z" fill="#E3EAF2" ${SW}/></svg></div><div class="gbod" id="gb"></div></div><div class="gst"><button class="cbtn" data-d="-1">◀</button><button class="cbtn rot3" id="gr">Greifen!</button><button class="cbtn" data-d="1">▶</button></div>`), arm = b.querySelector("#garm"), gb = b.querySelector("#gb"), kas = b.querySelector(".gkas"), m = quer() ? 6 : 5;
+  const ball = (k, a) => { const w = a ? A.shift() : X[xi++ % X.length], el = document.createElement("b"); el.className = "gkg"; el.dataset.t = a ? "a" : "x"; el.textContent = w; el.style.setProperty("--c", BUNT[(k + ok + xi) % 8]); el.style.left = (k + .5) / m * 100 + "%"; gb.appendChild(el); K[k] = {el, w, a, k}; };
+  shuffle(Array.from({length:m}, (_,k) => k)).forEach((k,j) => ball(k, j < 2)); const an = d => { r = d; };
+  b.querySelectorAll("[data-d]").forEach(e => { e.onpointerdown = q => { q.preventDefault(); an(+e.dataset.d); }; e.onpointerup = e.onpointerleave = e.onpointercancel = () => an(0); });
+  b.querySelector("#gr").onclick = () => { if(!g){ g = {y:0, up:false, b:null}; r = 0; sfx.clank(); } };
+  lauf(dt => { const H = kas.clientHeight; if(!g){ x = Math.max(.06, Math.min(.94, x + r*dt*.42)); } else { g.y += (g.up ? -1 : 1) * dt * H * .8; const tief = H - 190; if(!g.up && g.y >= tief){ g.y = tief; g.up = true; const k = K.find(q => Math.abs((q.k + .5)/m - x) < .42/m); if(k){ if(k.a){ g.b = k; sfx.pop(); k.el.style.transition = "none"; } else { mist++; sfx.bad(); bounce(k.el, "shake"); okSay(nein(k.w)); } } else okSay("Daneben! Fahr genau <b>über</b> die Kugel."); }
+      if(g.b){ g.b.el.style.bottom = 12 + (tief - g.y) + "px"; g.b.el.style.left = x*100 + "%"; }
+      if(g.y <= 0){ const k = g.b; g = null; if(k){ k.el.remove(); ok++; sfx.good(); okSay(`Geschnappt! ${jaw(k.w)}${noch(n - ok)}`); punkte(T, ok, n); if(ok >= n){ cleanup(); ende("a36", "Der Automat ist leer!", n, mist); return; } ball(k.k, A.length && (K.filter(q => q !== k && q.a).length < 2)); } } }
+    arm.style.left = x*100 + "%"; arm.style.setProperty("--l", (g ? Math.max(0, g.y) : 0) + "px"); });
+}
+Object.assign(GAMEFN, {a25:nKlopf, a26:nAngel, a27:nLaby, a28:nSchlange, a29:nSchleuder, a30:nFlieger, a31:nGlocke, a32:nWeiche, a33:nSterne, a34:nFenster, a35:nPerlen, a36:nGreif});
 
 /* ---------- Bonbonland: Zugang, Karte, Filme ---------- */
 const candyOpen = () => CFG.openAll || !!(PROG && PROG.key);
@@ -7074,7 +7294,7 @@ function candyPanels(key){
     {chap:"3. Welt · Bonbonland", who:SPK3.tuki, scene:SCC.land, text:() => `Dein Schlüssel hat gepasst, ${N()}! Das ist das <b>Bonbonland</b>. Hier ist alles <b>süß</b>, <b>bunt</b> und <b>klebrig</b>!`},
     {chap:"3. Welt · Bonbonland", who:SPK3.hexeB, scene:SCC.steal, wait:3600, text:() => `Oh nein! Die Hexe <b>Grauella</b> stiehlt alle <b>Adjektive</b> ${WZ.a}! Jetzt wird das ganze Land <b>grau</b>.`},
     {chap:"3. Welt · Bonbonland", who:SPK3.tuki, scene:SCC.sad, wait:2800, text:() => `Ohne <b>Adjektive</b> kann niemand sagen, <b>wie</b> etwas ist. Frag immer: <b>Wie ist es?</b> Dann findest du das Adjektiv. Sein Zeichen ist das <b>blaue Dreieck</b> ${WZ.a}.`},
-    {chap:"3. Welt · Bonbonland", who:SPK3.tuki, scene:() => SCC.zone(0), last:"Los geht’s! 🍭", text:() => `Es gibt <b>20 Stationen</b> mit je <b>5 Spielen</b>. Jede Station bringt <b>Farbe</b> zurück! Du sammelst <b>Bonbons 🍬</b>. Ganz ohne Fehler gibt es einen <b>Gold-Lolli 🍭</b>. Am Ende wartet der <b>Schlüssel 🔑 zur 4. Welt</b>!`}
+    {chap:"3. Welt · Bonbonland", who:SPK3.tuki, scene:() => SCC.zone(0), last:"Los geht’s! 🍭", text:() => `Es gibt <b>20 Stationen</b> mit je <b>4 Spielen</b>. Jede Station bringt <b>Farbe</b> zurück! Du sammelst <b>Bonbons 🍬</b>. Ganz ohne Fehler gibt es einen <b>Gold-Lolli 🍭</b>. Am Ende wartet der <b>Schlüssel 🔑 zur 4. Welt</b>!`}
   ];
   const Z = (z, sc, t, gift, nx) => [
     {chap:`${CZONES[z-1][1]} geschafft!`, who:SPK3.pilot, scene:sc, wait:3000, text:() => t},
@@ -7102,7 +7322,7 @@ function key4Scene(again, preview){
     <div class="row-actions" style="justify-content:center"><button class="big" data-a="ok">Juhu! 🎉</button></div>`);
   o.querySelector('[data-a="ok"]').onclick = () => o.remove();
 }
-/* Eine Station = 5 Spiele hintereinander. Der Zwischenstand bleibt gespeichert. */
+/* Eine Station = 4 Spiele hintereinander. Der Zwischenstand bleibt gespeichert. */
 const candyQueue = (p, n) => p.parts.slice(0, n);
 const candyPart = p => { const x = PROG && PROG.candy && PROG.candy.part; return x && x.s === p.id && x.i > 0 && x.i < counts(WORLDS.candy)[p.id] ? x : null; };
 function candySavePart(R){ PROG.candy = Object.assign({}, PROG.candy, {part:R ? {s:R.p.id, i:R.step, m:R.m, t:R.t} : null}); saveProg(); }
