@@ -984,6 +984,9 @@ body.z2 .bgz2,body.z3 .bgz3,body.z4 .bgz4{display:block}
 
 /* --- Zwischenfilme --- */
 .cine{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 35%,#1E1660,#05040F 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:.8rem;overflow:auto}
+.cskip{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5;font:inherit;font-weight:700;font-size:1.1rem;line-height:1.4;color:#2A2346;background:#FFF6DC;border:3px solid #2A2346;border-radius:999px;padding:.45rem 1.1rem;min-height:46px;cursor:pointer;box-shadow:0 4px 0 #2A2346}
+.cskip:active{translate:0 3px}
+@media (max-width:600px){body .cine{padding-top:76px}body .cine .cap{flex-wrap:wrap;justify-content:center}body .cine .cap .txt{flex:1 1 60%}}
 .cine .chap{color:#FFD66B;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(.9rem,2vw,1.1rem)}
 .cstage{position:relative;width:min(96vw,980px,calc(60vh * 16 / 9));aspect-ratio:16/9;border-radius:24px;overflow:hidden;flex:none;
   background:radial-gradient(ellipse at 30% 20%,#241A6B,transparent 60%),radial-gradient(ellipse at 80% 90%,#3A0F4F,transparent 60%),#070616;
@@ -6459,12 +6462,14 @@ function playStory(key, onDone, replay){
     if(onDone) onDone();
   };
   const next = () => { i++; if(i >= panels.length) fin(); else show(); };
+  const skip = () => { do i++; while(i < panels.length && !panels[i].ui); if(i >= panels.length) fin(); else show(); };   /* Film überspringen, aber beim Geschenk anhalten */
   const show = () => {
     const P = panels[i];
     const dots = `<div class="cdots">${panels.map((_,j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>`;
     if(P.ui){ o.innerHTML = `<div class="chap">${P.chap}</div><div class="chooser"></div>${dots}`; P.ui(o.querySelector(".chooser"), next); return; }
     o.innerHTML = `<div class="chap">${P.chap}</div><div class="cstage">${stageStars()}${P.scene()}</div>
-      <div class="cap"><span class="who">${P.who()}</span><span class="txt">${P.text()}</span><button class="big">${i === panels.length - 1 ? (P.last || "Weiter ▶") : "Weiter ▶"}</button></div>${dots}`;
+      <div class="cap"><span class="who">${P.who()}</span><span class="txt">${P.text()}</span><button class="big">${i === panels.length - 1 ? (P.last || "Weiter ▶") : "Weiter ▶"}</button></div>${dots}<button class="cskip">Überspringen ⏭</button>`;
+    o.querySelector(".cskip").onclick = skip;
     const b = o.querySelector(".cap .big");
     setTimeout(() => b.classList.add("show"), replay === true ? 600 : (P.wait || 1800));
     b.onclick = next;
