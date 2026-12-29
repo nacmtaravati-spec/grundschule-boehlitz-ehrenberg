@@ -1804,6 +1804,20 @@ body.candy .mission .cparts span{background:rgba(75,20,80,.75)}
 /* Labyrinth, Runde 2: Meer mit Muscheln */
 .mlab{border-color:#8FF0EA;background:rgba(0,52,96,.6)}.mlab .lz.wr9{border-right-color:#8FF0EA}.mlab .lz.wu{border-bottom-color:#8FF0EA}.mlab .lz.war{background:rgba(143,240,234,.16)}
 .mlab .lz b:not(.auf9){font-size:0;background:none;border-color:transparent;padding:0}.mlab .lz b:not(.auf9)::before{content:"🐚";font-size:2.3rem;line-height:1}.mlab .lz b.auf9{animation:popin .35s}
+/* Karte aufgeräumt: kleine Leiste am Rand, Welten und Sachen klappen auf */
+.smap{max-width:none}.top .pill{font-size:1rem;padding:.2rem .75rem}.top{padding-top:.3rem!important;padding-bottom:.3rem!important}
+.mdock{position:fixed;z-index:8;left:8px;top:50%;translate:0 -42%;display:grid;gap:.5rem;justify-items:center}
+.mdk{position:relative;width:70px;height:64px;padding:0;border:3px solid rgba(255,255,255,.55);border-radius:20px;background:rgba(24,20,54,.72);color:#fff;font:700 .82rem/1.1 Andika,sans-serif;display:grid;place-content:center;justify-items:center;gap:1px;cursor:pointer}.mdk>i{font-style:normal;font-size:1.6rem;line-height:1.15}.mdk.auf10{background:#FFD43B;color:#2A2346;border-color:#2A2346}
+.mdk.bud10{background:none;border:0;height:66px}.mdk.bud10 svg{width:62px;height:auto;display:block}
+#keyb.mdk{border-color:#FFD43B}#keyb.mdk.got{background:#FFD43B;color:#3a2600}
+.msay10{position:fixed;z-index:8;left:88px;top:50%;translate:0 -146px;width:min(222px,calc(50vw - 396px));box-sizing:border-box;background:rgba(24,20,54,.92);color:#fff;border:3px solid rgba(255,255,255,.55);border-radius:18px;padding:.4rem .7rem;font-size:1rem;line-height:1.35;transition:opacity .4s;pointer-events:none}.msay10.zu10{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.mpop10{position:fixed;z-index:9;left:90px;top:50%;translate:0 -50%;width:270px;background:#FFFBF0;color:#2A2346;border:4px solid #2A2346;border-radius:24px;padding:.8rem;box-shadow:0 8px 24px rgba(0,0,0,.4);display:grid;gap:.55rem;animation:popin .25s}.mpop10[hidden]{display:none}.mpop10 h3{margin:0 0 .1rem;font:900 1.25rem Grandstander,"Comic Sans MS",sans-serif;text-align:center;color:#2A2346}
+.mpop10 .pill,.mpop10 .hier10{margin:0;width:100%;box-sizing:border-box;font:700 1.1rem/1.3 Andika,sans-serif;padding:.55rem .9rem;border-radius:16px;text-align:left;animation:none}.mpop10 .mtools .pill{background:#2A2346;color:#fff;border-color:#2A2346}.mpop10 .hier10{font-size:1rem;padding:.5rem .7rem}.mpop10 .mtools{margin:0;display:grid;gap:.55rem}.mpop10 .hier10{border:3px dashed #8B86A8;color:#6a6588}
+.mpop10 #wsw,.mpop10 #wswS,.mpop10 #wsw3{color:#fff;border-color:#2A2346}.mpop10 .w-space{background:linear-gradient(90deg,#3B3FA8,#6B4BC8)}.mpop10 .w-sea{background:linear-gradient(90deg,#1593C4,#0B5F96)}.mpop10 .w-candy{background:linear-gradient(90deg,#E0508F,#A344C6)}
+.zst{font-size:.9rem;width:15rem;border-width:3px}.zst b{font-size:1.1rem}
+@media (max-height:760px){.pl-lab{font-size:.88rem}}
+@media (max-width:1149px){.mdock{left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);translate:-50% 0;grid-auto-flow:column;background:rgba(24,20,54,.8);border-radius:26px;padding:.35rem .5rem}.mdock .mdk{height:58px;border-color:transparent;background:none}.mdock .mdk.auf10,.mdock #keyb.got{background:#FFD43B}.mdk.bud10 svg{width:50px}
+  .msay10{left:50%;top:calc(var(--hh,48px) + 6px);translate:-50% 0;width:max-content;max-width:min(88vw,460px);text-align:center}.mpop10{left:50%;top:auto;bottom:92px;translate:-50% 0;width:min(88vw,320px)}}
 /* ===== Neue Spiele, Teil 2 ===== */
 .fpk{display:inline-block;width:1.2rem;height:1.2rem;border-radius:50%;border:3px solid #2A2346;vertical-align:-.15rem;margin-right:.35rem}
 .zettl{position:absolute;left:3%;right:3%;top:1%;background:#FFFBE8;color:#2A2346;border:4px solid #2A2346;border-radius:18px;padding:.5rem 1.1rem;font-size:clamp(1.2rem,2.5vw,1.6rem);text-align:center;z-index:3}
@@ -5219,28 +5233,38 @@ function onboarding(){
 function spaceMap(flyFrom=null, intro=false){
   if(!PROG){ onboarding(); return; }
   SPACE.run = null; missionTag(); hudUpdate();
-  const S = stops(), N = S.length, GAP = 230, H = N * GAP + 300, sea = WD.key === "sea", can = isC();
+  const S = stops(), N = S.length, GAP = 230, H = N * GAP + 330, sea = WD.key === "sea", can = isC();
   const XS = N > 20 ? [-.2,.18,-.06,.24,-.22,.06,-.24,.2,-.02,.24,-.18,.1,-.22,.2,-.04,.22,-.2,.08,-.16,.2,-.08,.24,-.2,.04,-.24,.18,0] : N > 12 ? [-.2,.18,-.06,.24,-.22,.06,-.24,.2,-.02,.24,-.18,.1,-.22,.2,-.04,.22,-.2,.08,-.16,0] : [-.2,.18,-.06,.24,-.22,.06,-.24,.2,-.02,.24,-.18,0];
-  const sw3 = !can && candyOpen() ? ` <button class="pill wswitch candy" id="wsw3">🍭 3. Welt: Bonbonland</button>` : "";
-  const sw = (can ? `<button class="pill wswitch" id="wsw">🚀 Weltall</button> <button class="pill" id="wswS">🤿 Meer</button>` : sea
-    ? `<button class="pill wswitch" id="wsw">🚀 Zurück ins Weltall</button>`
-    : seaOpen() ? `<button class="pill wswitch sea" id="wsw">🤿 ${gateActive() ? `Unterwasser-Reise · ${doneCount(WORLDS.sea)}/${seaNeed()}` : "Unterwasser-Reise für Profis"}</button>`
-                : `<button class="pill wswitch locked" id="wsw">🔒 Unterwasser-Reise – ab ${CFG.seaFrom} Planeten</button>`) + sw3;
+  /* Welten zum Aufklappen: Wo bin ich, wohin kann ich reisen? */
+  const hier = t => `<div class="hier10">${t} – du bist hier</div>`;
+  const wSp = !sea && !can ? hier("🚀 Weltall") : `<button class="pill w-space" id="wsw">🚀 Weltall</button>`;
+  const wSe = sea ? hier("🤿 Unterwasser") : `<button class="pill w-sea ${seaOpen() ? "" : "locked"}" id="${can ? "wswS" : "wsw"}">${seaOpen() ? `🤿 Unterwasser${gateActive() ? ` · ${doneCount(WORLDS.sea)}/${seaNeed()}` : ""}` : `🔒 Unterwasser – ab ${CFG.seaFrom} Planeten`}</button>`;
+  const wCa = can ? hier("🍭 Bonbonland") : candyOpen() ? `<button class="pill w-candy" id="wsw3">🍭 Bonbonland</button>` : "";
+  const sw = wSp + wSe + wCa, tools = can ? candyTools() : sea ? seaTools() : mapTools();
   const spN = doneCount(WORLDS.space), seN = doneCount(WORLDS.sea);
   const k4 = can && doneCount() === N && !PROG.key4 && !storyPending();
   if(k4){ PROG.key4 = genKeyCode(); saveProg(); }
   const caN = doneCount(WORLDS.candy);
-  const keyb = can ? `<button class="keybar ${PROG.key4 ? "got" : ""}" id="keyb">🔑 <b>${PROG.key4 ? "Mein Schlüssel zur 4. Welt" : "Schlüssel zur 4. Welt:"}</b> <span class="kw ${PROG.key4 ? "ok" : ""}">🍭 ${caN}/${N}${PROG.key4 ? " ✓" : ""}</span></button>` : PROG.key ? `<button class="keybar got" id="keyb">🔑 <b>Mein Schlüssel zur 3. Welt</b> <span class="kw ok">🚀 ${spN}/${PLANETS.length} ✓</span><span class="kw ok">🤿 ${seN}/${SEASTOPS.length} ✓</span></button>`
-    : `<button class="keybar" id="keyb">🔑 <b>Schlüssel:</b> <span class="kw ${spN >= PLANETS.length ? "ok" : ""}">🚀 Weltall ${spN}/${PLANETS.length}${spN >= PLANETS.length ? " ✓" : ""}</span><span class="kw ${seN >= SEASTOPS.length ? "ok" : seaOpen() ? "" : "lk"}">🤿 Meer ${seaOpen() ? seN + "/" + SEASTOPS.length + (seN >= SEASTOPS.length ? " ✓" : "") : "🔒 ab Planet " + CFG.seaFrom}</span></button>`;
+  const kHab = can ? PROG.key4 : PROG.key, kVon = can ? N : PLANETS.length + SEASTOPS.length;
+  const keyb = `<button class="mdk ${kHab ? "got" : ""}" id="keyb" aria-label="Schlüssel zur ${can ? 4 : 3}. Welt"><i>🔑</i>${kHab ? "Schlüssel" : `${can ? caN : spN + seN} / ${kVon}`}</button>`;
   app.innerHTML = `<section class="screen mapscr" id="mapscr"><div class="smap ${sea ? "seamap" : ""}" id="smap" style="height:${H}px">
     ${sea ? '<div class="surface"></div>' : ""}
-    <div class="maphead"><div class="talk">${wrapB(pilotBuddy(74,"happy"),"bob")}<div class="bubble" id="mapsay"></div></div>${sw}${keyb}${can ? candyTools() : sea ? seaTools() : mapTools()}</div>
-    <div id="zones"></div><svg class="spath" id="spath"></svg><div id="pls"></div></div></section>`;
+    <div id="zones"></div><svg class="spath" id="spath"></svg><div id="pls"></div></div></section>
+    <div class="mdock"><button class="mdk bud10" id="budb" aria-label="Was kommt als Nächstes?">${pilotBuddy(62,"happy")}</button><button class="mdk" data-p="mpW"><i>🌍</i>Welten</button>${tools ? `<button class="mdk" data-p="mpS"><i>🎒</i>Sachen</button>` : ""}${keyb}</div>
+    <div class="msay10" id="mapsay"></div>
+    <div class="mpop10" id="mpW" hidden><h3>Wohin reisen?</h3>${sw}</div><div class="mpop10" id="mpS" hidden><h3>Meine Sachen</h3>${tools}</div>`;
+  { /* Leiste am Rand: aufklappen, zuklappen, Co-Pilot spricht kurz */
+    const say = document.getElementById("mapsay"), K = [...app.querySelectorAll(".mdk[data-p]")], zu = () => K.forEach(k => { k.classList.remove("auf10"); document.getElementById(k.dataset.p).hidden = true; });
+    let t = 0; const sag = ms => { say.classList.remove("zu10"); clearTimeout(t); t = setTimeout(() => say.classList.add("zu10"), ms); };
+    K.forEach(k => k.onclick = () => { const p = document.getElementById(k.dataset.p), offen = !p.hidden; zu(); if(!offen){ p.hidden = false; k.classList.add("auf10"); say.classList.add("zu10"); } });
+    document.getElementById("budb").onclick = () => { zu(); say.classList.contains("zu10") ? sag(7000) : say.classList.add("zu10"); };
+    document.getElementById("mapscr").addEventListener("pointerdown", zu); say.style.setProperty("--hh", document.querySelector(".top").offsetHeight + "px"); sag(doneCount() === N ? 12000 : 7000);
+  }
   const scr = document.getElementById("mapscr"), map = document.getElementById("smap");
   const cur = curIdx(), D = doneMap();
   function layout(){
-    const W = map.clientWidth, sz = Math.max(104, Math.min(150, W * .16));
-    const pos = S.map((p,i) => ({x: W * (.5 + XS[i] * (W < 700 ? .85 : 1)), y: sea ? 330 + i * GAP : H - 170 - i * GAP}));
+    const W = map.clientWidth, sz = Math.max(100, Math.min(150, W * .16, scr.clientHeight * .2)), B = Math.min(W, 1000);
+    const pos = S.map((p,i) => ({x: W * .5 + B * XS[i] * (W < 700 ? .85 : 1), y: sea ? 240 + i * GAP : H - 230 - i * GAP}));
     if(can) document.getElementById("zones").innerHTML = candyZonesHTML(pos, W, H);
     else if(N === 20) document.getElementById("zones").innerHTML = sea ? seaZonesHTML(pos, W, H) : zonesHTML(pos, W, H, GAP);
     const seg = (q,i) => i ? `C ${pos[i-1].x} ${pos[i-1].y + WD.dir*GAP*.55}, ${q.x} ${q.y - WD.dir*GAP*.55}, ${q.x} ${q.y}` : `M ${q.x} ${q.y}`;
