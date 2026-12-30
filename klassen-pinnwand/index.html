@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Klassen-Pinnwand</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#8fd0ee,#12303f);--ink:light-dark(#12303f,#eaf6fc);--paper:light-dark(#fff,#1d4256);--line:light-dark(#12303f33,#eaf6fc40);--blue:light-dark(#1b5a96,#9fd6f5);--on:light-dark(#fff,#12303f);--red:light-dark(#c92f1b,#ff9c8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.55 "Trebuchet MS",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:700;line-height:1.1;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px}h3{font-size:21px}
+p{margin:0}
+header,main,footer{max-width:1240px;margin:auto;padding:16px max(16px,3vw)}
+header{padding-top:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+header>div:first-child{flex:1 1 300px}header p{margin-top:8px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid var(--blue);border-radius:10px;background:var(--paper);color:var(--blue);cursor:pointer;text-decoration:none;display:inline-block}
+button.haupt{background:var(--blue);color:var(--on)}button.weg{color:var(--red);border-color:var(--red)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#stand{font-weight:700}
+.wahl{max-width:1240px;margin:auto;padding:6px max(16px,3vw)}.wahl strong{flex:none}
+#ordner{gap:14px 10px;padding-top:20px}
+#ordner button{position:relative;border-radius:4px 10px 10px 10px;text-align:start;padding:10px 16px}
+#ordner button::before{content:"";position:absolute;left:-2px;top:-10px;width:46px;height:10px;background:var(--blue);border-radius:5px 5px 0 0}
+#ordner #o-auf{align-self:center;border-radius:10px}#ordner #o-auf::before{content:none}
+#ordner small{display:block;font-weight:400;font-size:14px}
+fieldset{border:2px solid var(--line);border-radius:8px;padding:12px;margin:0;display:grid;gap:12px}legend{font-weight:700;padding:0 6px}
+#f-kinder label{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px;padding-right:14px}#f-kinder input{width:22px;min-height:22px;height:22px;margin:0}
+.wahl button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 24px;align-items:start}
+main section{display:grid;gap:14px}
+.zettel{position:relative;display:block;width:100%;text-align:start;font-weight:400;color:#12303f;background:#fff;border:0;border-radius:4px;padding:16px;box-shadow:0 3px 0 #12303f40;overflow:hidden}
+.zettel:hover{box-shadow:0 6px 0 #12303f40}
+.gelb{background:#ffe27a}.rosa{background:#ffc9d4}.gruen{background:#c9ecb4}
+.zettel h3{margin-bottom:6px}
+.zettel img,.zettel video{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:4px;margin-bottom:12px;background:#12303f;pointer-events:none}
+.zettel .kurz{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.zettel small{display:block;font-size:14px;margin-top:10px;font-weight:700}
+.fertig{color:#a32312}
+.leer{background:var(--paper);padding:32px;border-radius:4px;grid-column:1/-1}
+footer{font-size:15px;padding-bottom:48px}footer button{margin-top:10px}
+dialog{width:min(760px,100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:10px;padding:0;background:var(--paper);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0b1f2ab3}
+.innen{padding:20px;display:grid;gap:16px}
+.kopf{display:flex;gap:12px;justify-content:space-between;align-items:start}.kopf h2{font-size:30px}.kopf button{flex:none}
+.voll{white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}
+.innen img,.innen video{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:6px}
+iframe{width:100%;height:min(520px,70vh);border:2px solid var(--line);border-radius:8px;background:#fff;color-scheme:light}
+label{font-weight:700;display:grid;gap:6px}label span{font-weight:400;font-size:15px}
+input,textarea,select{font:inherit;font-size:17px;font-weight:400;width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:light-dark(#fff,#12303f);color:inherit}
+textarea{min-height:120px;resize:vertical}#f-html{font:14px/1.5 monospace;min-height:90px}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.meldung{font-weight:700;color:var(--red)}.meldung:empty{display:none}
+
+#start{max-width:520px;margin:8vh auto;background:var(--paper);border-radius:10px;padding:24px;display:grid;gap:18px}
+#start form{display:grid;gap:14px}
+#s-code{font-size:26px;text-align:center;letter-spacing:.08em}
+details{background:var(--paper);border-radius:8px;padding:4px 16px}summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.liste{display:block}.liste>*{margin-bottom:14px}
+.eintrag{border-top:2px solid var(--line);padding:14px 0;display:grid;gap:8px}
+.eintrag .voll{background:light-dark(#eef7fc,#12303f);border-radius:8px;padding:10px 12px}
+.eintrag textarea{min-height:60px}
+.kasten{background:var(--paper);border-radius:8px;padding:16px;display:grid;gap:14px}
+.kind{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border-top:2px solid var(--line);padding-top:14px}
+.kind code{font-size:20px;font-weight:700;letter-spacing:.05em}
+.lob{border:2px solid var(--blue);border-radius:8px;padding:12px}
+#druck{display:none}
+@media print{body{background:#fff;color:#000}body>*:not(#druck){display:none!important}#druck{display:grid;grid-template-columns:1fr 1fr;gap:10px}#druck div{border:1px dashed #000;padding:14px;break-inside:avoid;font-size:14px;overflow-wrap:anywhere}#druck b{display:block;font-size:22px}}
+</style></head><body>
+<div id="druck"></div>
+<div id="start" hidden><h1>Klassen-Pinnwand</h1>
+<form id="s-kind"><label>Dein Code<input id="s-code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="12" placeholder="abcd-efgh"></label><button class="haupt">Los geht’s</button></form>
+<p class="meldung" id="s-meld" role="alert"></p>
+<details><summary>Für die Lehrkraft</summary><form id="s-lehr"><label>Passwort<input id="s-pw" type="password" autocomplete="current-password"></label><button>Anmelden</button></form>
+<details id="s-erst"><summary>Erstes Mal hier? Passwort festlegen</summary><form id="s-neu"><label>Einrichtungs-Code<input id="s-setup" autocomplete="off" autocapitalize="none"></label><label>Neues Passwort<span>Mindestens 10 Zeichen.</span><input id="s-npw" type="password" autocomplete="new-password" minlength="10"></label><button>Passwort speichern</button></form></details></details></div>
+<div id="app" hidden>
+<header><div><h1 id="titel"></h1><p id="info"></p></div>
+<div class="reihe"><span id="stand" role="status"></span><button id="neu" class="haupt" hidden>Aufgabe hinzufügen</button><button id="aktuell">Aktualisieren</button><button id="ab">Abmelden</button></div></header>
+<nav id="tabs" class="reihe wahl" aria-label="Bereich" hidden><button data-t="wand">Pinnwand</button><button data-t="antw">Antworten</button><button data-t="kinder">Kinder und Einstellungen</button></nav>
+<nav id="ordner" class="reihe wahl" aria-label="Ordner"></nav>
+<nav id="filter" class="reihe wahl" aria-label="Ansicht wählen"></nav>
+<main id="wand"></main>
+<footer id="fuss"></footer>
+</div>
+<dialog id="zeigen" aria-labelledby="z-titel"><div class="innen" id="z-inhalt"></div></dialog>
+<dialog id="form" aria-labelledby="f-kopf"><form class="innen" id="f">
+<div class="kopf"><h2 id="f-kopf"></h2><button type="button" id="f-zu">Schließen</button></div>
+<fieldset><legend>Ordner</legend><label>In welchen Ordner?<select id="f-ordner"></select></label><div class="zwei" id="f-neuo"><label>Thema<input id="f-thema" maxlength="60"></label><label>Datum<input id="f-datum" type="date"></label></div></fieldset>
+<label>Titel<input id="f-titel" required maxlength="120"></label>
+<div class="zwei"><label>Spalte, zum Beispiel das Fach<input id="f-spalte" list="spalten" required maxlength="40"></label><datalist id="spalten"></datalist>
+<label>Farbe<select id="f-farbe"><option value="weiss">Weiß</option><option value="gelb">Gelb</option><option value="rosa">Rosa</option><option value="gruen">Grün</option></select></label></div>
+<label>Text zum Lesen oder Arbeitsauftrag<textarea id="f-text" maxlength="50000"></textarea></label>
+<label>Bild, Video oder PDF<span>Höchstens 50 MB. Lange Videos besser als YouTube-Link.</span><input id="f-datei" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,application/pdf"></label>
+<div id="f-hat" class="reihe" hidden><span id="f-name"></span><button type="button" id="f-raus">Datei entfernen</button></div>
+<label>Link<span>YouTube-Videos laufen direkt auf der Pinnwand.</span><input id="f-link" type="url" placeholder="https://"></label>
+<label>Frage mit Antwortfeld<span>Leer lassen, wenn die Kinder nichts schreiben sollen.</span><input id="f-frage" maxlength="400"></label>
+<label>Abgabe bis<input id="f-bis" type="date"></label>
+<fieldset><legend>Für wen?</legend><label>Wer bekommt diese Aufgabe?<select id="f-wer"><option value="alle">Alle Kinder</option><option value="einzeln">Nur bestimmte Kinder</option></select></label><div id="f-kinder" class="reihe"></div></fieldset>
+<label>Interaktive Übung (HTML)<span>Code einfügen oder unten eine HTML-Datei auswählen.</span><textarea id="f-html" spellcheck="false"></textarea></label>
+<label>HTML-Datei<input id="f-hdatei" type="file" accept=".html,.htm,text/html"></label>
+<p class="meldung" id="f-meld" role="alert"></p>
+<div class="reihe"><button class="haupt" id="f-ok">Speichern</button><button type="button" id="f-hoch">Nach oben</button><button type="button" id="f-runter">Nach unten</button><button type="button" class="weg" id="f-weg">Löschen</button></div>
+</form></dialog>
+<dialog id="oform" aria-labelledby="o-kopf"><form class="innen" id="o"><div class="kopf"><h2 id="o-kopf">Ordner ändern</h2><button type="button" id="o-zu">Schließen</button></div>
+<div class="zwei"><label>Thema<input id="o-thema" required maxlength="60"></label><label>Datum<input id="o-datum" type="date" required></label></div>
+<p class="meldung" id="o-meld" role="alert"></p><div><button class="haupt">Speichern</button></div></form></dialog>
+<script>
+{
+const API='https://esjotlnkfltfsokcrzlo.supabase.co',PUB='sb_publishable_XeX8jeUpDLWRQq-UmyCjMQ_BxZK-H3M';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L={hol:k=>{try{return localStorage.getItem('pinnwand-'+k)||''}catch{return''}},setz:(k,v)=>{try{v?localStorage.setItem('pinnwand-'+k,v):localStorage.removeItem('pinnwand-'+k)}catch{}}};
+let token=L.hol('lehrer'),code=L.hol('kind'),lehrer=false,d=null,ordner='',sicht='',tab='wand',bearb=null,medium=null,altMedium=null,laeuft=false,offen=null;
+const NETZ='Keine Verbindung. Bitte prüfe das Internet und versuche es noch einmal.';
+const FEHLER={sitzung:'Du bist nicht mehr angemeldet. Bitte melde dich neu an.',code:'Diesen Code gibt es nicht. Schau noch einmal genau hin.',falsch:'Das stimmt leider nicht. Bitte versuche es noch einmal.',gesperrt:'Zu viele falsche Versuche. Bitte warte 10 Minuten.',passwort:'Das Passwort braucht mindestens 10 Zeichen (und höchstens 72).',doppelt:'Diesen Ordner gibt es schon.',rand:'Der Zettel hängt schon ganz am Rand.',weg:'Diese Aufgabe gibt es nicht mehr.','zu lang':'Der Text ist zu lang.','zu gross':'Die Übung ist zu groß (höchstens 1 MB).',typ:'Diese Datei geht hier nicht. Möglich sind Bilder, MP4-Videos und PDF.'};
+const text=e=>FEHLER[e?.message]||NETZ;
+async function rpc(name,p,opt={}){
+  const r=await fetch(API+'/rest/v1/rpc/pinnwand_'+name,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(p),...opt});
+  if(!r.ok)throw Error('server');
+  const t=await r.text(),x=t?JSON.parse(t):null;if(x?.fehler)throw Error(x.fehler);return x;
+}
+const tun=(aktion,p)=>rpc('lehrer_tun',{p_token:token,p_aktion:aktion,p});
+const eindeutig=a=>[...new Set(a.filter(Boolean))];
+const tag=s=>s.split('-').reverse().join('.');
+const datum=s=>{const[y,m,t]=s.split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'})};
+const wann=s=>new Date(s).toLocaleString('de-DE',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const heute=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const quelle=m=>m.pfad?API+'/storage/v1/object/public/pinnwand/'+encodeURIComponent(m.pfad):/^data:image\//.test(m.url||'')?m.url:'';
+const sicher=u=>/^https:\/\//i.test(u||'')?u:'';
+const youtube=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,'');const i=h==='youtu.be'?x.pathname.slice(1):/^youtube(-nocookie)?\.com$/.test(h)?x.searchParams.get('v')||x.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1]:'';return/^[\w-]{11}$/.test(i||'')?i:''}catch{return''}};
+const medien=(m,gross)=>!m?'':m.art==='bild'?`<img src="${esc(quelle(m))}" alt="${esc(m.name)}">`:m.art==='video'?`<video src="${esc(quelle(m))}#t=0.1" preload="metadata" playsinline ${gross?'controls':'muted'}></video>`:gross?`<p><a class="btn" target="_blank" rel="noopener" href="${esc(quelle(m))}">PDF öffnen: ${esc(m.name)}</a></p>`:'';
+const antwort=(karte,kind)=>d.antworten.find(a=>a.karte===karte&&(!kind||a.kind===kind));
+const kindName=id=>d.kinder.find(k=>k.id===id)?.name||'';
+const zweimal=(b,frage,fn)=>{const alt=b.textContent;let t=0;b.onclick=()=>{if(t){clearTimeout(t);t=0;b.textContent=alt;fn()}else{b.textContent=frage;t=setTimeout(()=>{t=0;b.textContent=alt},4000)}}};
+
+/* Anmelden */
+function start(meld=''){lehrer=false;d=null;$('app').hidden=true;$('start').hidden=false;$('s-meld').textContent=meld;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}
+async function laden(){
+  const x=lehrer?await rpc('lehrer',{p_token:token}):await rpc('kind',{p_code:code});
+  d=x;$('start').hidden=true;$('app').hidden=false;malen();
+}
+async function auffrischen(){
+  try{await laden()}catch(e){if(e.message==='sitzung'){L.setz('lehrer','');token='';start(text(e))}else if(e.message==='code'){L.setz('kind','');code='';start(text(e))}else if(!d)start(NETZ);else $('stand').textContent='Keine Verbindung'}
+}
+const putz=c=>c.toLowerCase().replace(/[^a-z0-9]/g,'');
+async function kindRein(c){code=putz(c);lehrer=false;try{await laden();L.setz('kind',code);nachreichen()}catch(e){code='';start(text(e))}}
+$('s-kind').onsubmit=e=>{e.preventDefault();$('s-meld').textContent='';if(putz($('s-code').value))kindRein($('s-code').value)};
+const lehrRein=async(p)=>{$('s-meld').textContent='';try{token=(await p).token;L.setz('lehrer',token);lehrer=true;$('s-pw').value=$('s-npw').value=$('s-setup').value='';await laden()}catch(e){start(text(e))}};
+$('s-lehr').onsubmit=e=>{e.preventDefault();lehrRein(rpc('anmelden',{p_passwort:$('s-pw').value}))};
+$('s-neu').onsubmit=e=>{e.preventDefault();lehrRein(rpc('einrichten',{p_code:$('s-setup').value,p_passwort:$('s-npw').value}))};
+$('ab').onclick=async()=>{
+  if(lehrer){rpc('abmelden',{p_token:token}).catch(()=>{});token='';L.setz('lehrer','')}
+  else{if(warte.size&&!await alleSenden()){$('stand').textContent='Deine Antwort ist noch nicht gespeichert. Bitte warte auf Internet.';return}code='';L.setz('kind','')}
+  $('s-code').value='';ordner='';sicht='';tab='wand';start()};
+$('aktuell').onclick=auffrischen;
+
+/* Anzeigen */
+const liste=()=>d.karten.filter(k=>k.ordner===ordner&&(!lehrer||!sicht||!k.einzeln||k.fuer.includes(sicht)));
+const empfaenger=k=>d.kinder.filter(x=>!k.einzeln||k.fuer.includes(x.id));
+function malen(){
+  $('titel').textContent=d.titel;$('info').textContent=lehrer?'Du bist als Lehrkraft angemeldet.':'Hallo '+d.name+'! '+d.info;
+  $('ab').textContent=lehrer?'Abmelden':'Ich bin nicht '+d.name;
+  $('neu').hidden=$('tabs').hidden=!lehrer;
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  if(!d.ordner.some(o=>o.id===ordner))ordner=d.ordner[0]?.id||'';
+  $('ordner').hidden=tab==='kinder'||!d.ordner.length;
+  $('ordner').innerHTML=d.ordner.map(o=>`<button data-o="${o.id}" aria-pressed="${o.id===ordner}">${esc(o.thema)}<small>${esc(tag(o.datum))}</small></button>`).join('')+(lehrer&&tab==='wand'?'<button id="o-auf">Ordner ändern</button>':'');
+  $('filter').hidden=!lehrer||tab==='kinder'||!d.kinder.length;
+  if(lehrer){if(!d.kinder.some(k=>k.id===sicht))sicht='';$('filter').innerHTML='<strong>Ansicht für</strong>'+[{id:'',name:'Alle'},...d.kinder].map(k=>`<button data-g="${k.id}" aria-pressed="${k.id===sicht}">${esc(k.name)}</button>`).join('')}
+  $('wand').className=tab==='wand'?'':'liste';
+  $('fuss').innerHTML=lehrer?'':'<p>Deine Lehrkraft kann deine Antworten und Häkchen sehen.</p>';
+  $('stand').textContent='';
+  if(tab==='wand')wand();else if(tab==='antw')antworten();else kinder();
+}
+function wand(){
+  const l=liste();
+  if(!lehrer&&l.length)$('stand').textContent=l.filter(k=>antwort(k.id)?.fertig).length+' von '+l.length+' fertig';
+  $('wand').innerHTML=eindeutig(l.map(k=>k.spalte)).map(s=>`<section><h2>${esc(s)}</h2>${l.filter(k=>k.spalte===s).map(k=>{
+    const arten=[(k.medium?.art==='video'||youtube(k.link))&&'Video',k.medium?.art==='pdf'&&'PDF',k.uebung&&'Übung',k.link&&!youtube(k.link)&&'Link',k.frage&&'Frage'].filter(Boolean).join(', ');
+    const a=lehrer?null:antwort(k.id),e=lehrer?empfaenger(k):[];
+    return `<button class="zettel ${['gelb','rosa','gruen'].includes(k.farbe)?k.farbe:''}" data-id="${k.id}">${medien(k.medium)}<h3>${esc(k.titel)}</h3><span class="kurz">${esc(k.text)}</span>${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln?`<small>${lehrer?'Nur für '+esc(e.map(x=>x.name).join(', ')||'niemanden'):'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp?'<small>Beispiel</small>':''}</button>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${lehrer?' Tippe oben auf „Aufgabe hinzufügen“.':''}</p>`;
+}
+function antworten(){
+  const l=liste();
+  if(!d.kinder.length){$('wand').innerHTML='<p class="leer">Lege zuerst unter „Kinder und Einstellungen“ deine Klasse an.</p>';return}
+  const auf=new Set([...$('wand').querySelectorAll('details[open]')].map(x=>x.dataset.k));
+  $('wand').innerHTML=l.map((k,i)=>{const e=empfaenger(k).filter(x=>!sicht||x.id===sicht);
+    return `<details data-k="${k.id}" ${auf.has(k.id)||(!auf.size&&(i===0||sicht))?'open':''}><summary>${esc(k.titel)}: ${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</summary>${k.frage?`<p><strong>Frage:</strong> ${esc(k.frage)}</p>`:''}${e.map(x=>{const a=antwort(k.id,x.id),da=a&&(a.fertig||a.text);
+      return `<div class="eintrag"><p><strong>${esc(x.name)}</strong>: ${a?.fertig?'✓ fertig':da?'angefangen':'noch nicht begonnen'}${da?', '+esc(wann(a.zeit)):''}</p>${a?.text?`<p class="voll">${esc(a.text)}</p>`:''}${da?`<form data-kind="${x.id}" data-karte="${k.id}"><label>Rückmeldung an ${esc(x.name)}<textarea maxlength="2000">${esc(a.rueckmeldung)}</textarea></label><div class="reihe" style="margin-top:8px"><button>Rückmeldung senden</button><span role="status"></span></div></form>`:''}</div>`}).join('')}</details>`}).join('')||'<p class="leer">In diesem Ordner gibt es keine Aufgaben.</p>';
+}
+$('wand').addEventListener('submit',async e=>{
+  const f=e.target;if(!f.dataset.karte)return;e.preventDefault();const s=f.querySelector('[role=status]'),t=f.querySelector('textarea').value.trim();s.textContent='Wird gesendet …';
+  try{await tun('rueckmeldung',{id:f.dataset.kind,karte:f.dataset.karte,text:t});const a=antwort(f.dataset.karte,f.dataset.kind);if(a)a.rueckmeldung=t;s.textContent='Gesendet'}catch(x){s.textContent=text(x)}});
+const schoen=c=>c.slice(0,4)+'-'+c.slice(4),adresse=()=>location.href.split('#')[0];
+function kinder(){
+  $('wand').innerHTML=`<form class="kasten" id="kn"><h2>Kinder hinzufügen</h2><label>Namen<span>Ein Kind pro Zeile. Am besten nur Vornamen oder Kürzel.</span><textarea id="kn-namen"></textarea></label><div><button class="haupt">Hinzufügen</button></div></form>
+  <div class="kasten"><h2>Zugangscodes</h2><p>Jedes Kind bekommt seinen eigenen Code. Es sieht damit nur seine eigenen Aufgaben und Antworten.</p>${d.kinder.length?'<div><button id="kd">Alle Codes drucken</button></div>':'<p>Noch keine Kinder angelegt.</p>'}
+  ${d.kinder.map(k=>`<div class="kind" data-kind="${k.id}"><label>Name<input id="n-${k.id}" value="${esc(k.name)}" maxlength="40"></label><p>Code: <code>${esc(schoen(k.code))}</code></p><div class="reihe"><button data-a="name">Name speichern</button><button data-a="link">Link kopieren</button><button data-a="code">Neuer Code</button><button data-a="weg" class="weg">Kind löschen</button></div></div>`).join('')}</div>
+  <form class="kasten" id="ke"><h2>Überschrift</h2><label>Überschrift<input id="ke-titel" required maxlength="80" value="${esc(d.titel)}"></label><label>Satz darunter<input id="ke-info" maxlength="200" value="${esc(d.info)}"></label><div><button>Speichern</button></div></form>
+  <form class="kasten" id="kp"><h2>Passwort ändern</h2><label>Neues Passwort<span>Mindestens 10 Zeichen.</span><input id="kp-neu" type="password" autocomplete="new-password" minlength="10" required></label><div><button>Passwort ändern</button></div></form>
+  <p class="meldung" id="k-meld" role="status"></p>`;
+  const mach=async(a,p,ok)=>{try{await tun(a,p);await auffrischen();if($('k-meld'))$('k-meld').textContent=ok}catch(e){$('k-meld').textContent=text(e)}$('k-meld')?.scrollIntoView({block:'nearest'})};
+  $('kn').onsubmit=e=>{e.preventDefault();const n=$('kn-namen').value.split('\n').map(x=>x.trim()).filter(Boolean);if(n.length)mach('kinder_neu',{namen:n},'Hinzugefügt.')};
+  $('ke').onsubmit=e=>{e.preventDefault();mach('kopf',{titel:$('ke-titel').value.trim(),info:$('ke-info').value.trim()},'Gespeichert.')};
+  $('kp').onsubmit=e=>{e.preventDefault();mach('passwort',{neu:$('kp-neu').value},'Passwort geändert.')};
+  if($('kd'))$('kd').onclick=()=>{$('druck').innerHTML=d.kinder.map(k=>`<div><b>${esc(k.name)}</b>Dein Code: <b>${esc(schoen(k.code))}</b>${esc(adresse())}</div>`).join('');window.print()};
+  $('wand').querySelectorAll('.kind').forEach(z=>{const id=z.dataset.kind,k=d.kinder.find(x=>x.id===id),q=a=>z.querySelector(`[data-a=${a}]`);
+    q('name').onclick=()=>mach('kind_name',{id,name:$('n-'+id).value},'Name gespeichert.');
+    q('link').onclick=async()=>{const l=adresse()+'#code='+schoen(k.code);try{await navigator.clipboard.writeText(l);$('k-meld').textContent='Link für '+k.name+' kopiert.'}catch{$('k-meld').textContent=l}};
+    zweimal(q('code'),'Alter Code gilt dann nicht mehr. Noch einmal tippen',()=>mach('kind_code',{id},'Neuer Code für '+k.name+' ist da.'));
+    zweimal(q('weg'),'Auch alle Antworten löschen? Noch einmal tippen',()=>mach('kind_weg',{id},'Gelöscht.'))});
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;malen();if(tab==='antw')auffrischen()}};
+$('filter').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sicht=b.dataset.g;malen()}};
+$('ordner').onclick=e=>{
+  if(e.target.closest('#o-auf')){const o=d.ordner.find(x=>x.id===ordner);$('o-thema').value=o.thema;$('o-datum').value=o.datum;$('o-meld').textContent='';$('oform').showModal();return}
+  const b=e.target.closest('[data-o]');if(b){ordner=b.dataset.o;malen()}};
+
+/* Antworten der Kinder speichern: erst auf dem Gerät, dann online */
+const warte=new Map();let uhr=0;
+const puffer=()=>L.setz('offen-'+code,warte.size?JSON.stringify([...warte]):'');
+function vormerken(id,a){warte.set(id,{text:a.text,fertig:a.fertig});puffer();clearTimeout(uhr);uhr=setTimeout(alleSenden,900);melde('Wird gespeichert …')}
+const melde=t=>{if($('z-meld'))$('z-meld').textContent=t};
+let sendet=null;
+function alleSenden(opt){return sendet??=(async()=>{
+  clearTimeout(uhr);let gut=true;
+  for(const[id,a]of[...warte]){
+    try{await rpc('antworten',{p_code:code,p_karte:id,p_text:a.text,p_fertig:a.fertig},opt?.keepalive?opt:{});if(warte.get(id)===a)warte.delete(id)}
+    catch(e){if(e.message==='weg'){warte.delete(id);melde(text(e))}else{gut=false;melde('Noch nicht gespeichert. Ich versuche es gleich wieder.')}}
+  }
+  puffer();if(gut&&!warte.size)melde('Gespeichert');else uhr=setTimeout(alleSenden,gut?100:8000);
+  return gut&&!warte.size})().finally(()=>sendet=null)}
+function nachreichen(){try{for(const[id,a]of JSON.parse(L.hol('offen-'+code)||'[]')){warte.set(id,a);const da=antwort(id);da?Object.assign(da,a):d.antworten.push({karte:id,rueckmeldung:'',...a})}}catch{}if(warte.size){malen();alleSenden()}}
+addEventListener('pagehide',()=>{if(warte.size)alleSenden({keepalive:true})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&d&&!lehrer&&!offen&&!warte.size)auffrischen()});
+
+const rahmen=h=>/<(html|body)[\s>]/i.test(h)?h:'<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{font:17px/1.5 Verdana,sans-serif;margin:16px;color:#12303f;background:#fff}</style>'+h;
+function oeffnen(id){
+  const k=d.karten.find(x=>x.id===id);if(!k)return;offen=id;
+  let a=lehrer?null:antwort(id);const y=youtube(k.link);
+  $('z-inhalt').innerHTML=`<div class="kopf"><h2 id="z-titel">${esc(k.titel)}</h2><button id="z-zu">Schließen</button></div>
+  ${k.bis?`<p><strong>Bis ${esc(datum(k.bis))}</strong></p>`:''}${medien(k.medium,1)}${k.text?`<p class="voll">${esc(k.text)}</p>`:''}
+  ${y?'<div id="z-yt"><button id="z-play">YouTube-Video abspielen</button></div>':sicher(k.link)?`<p><a class="btn" target="_blank" rel="noopener" href="${esc(k.link)}">Link öffnen</a></p>`:''}
+  ${k.uebung?'<iframe id="z-html" sandbox="allow-scripts allow-forms" title="Übung"></iframe>':''}
+  ${k.frage?(lehrer?`<p><strong>Frage:</strong> ${esc(k.frage)}</p>`:`<label>${esc(k.frage)}<textarea id="z-antwort" maxlength="10000" placeholder="Schreibe hier deine Antwort"></textarea></label>`):''}
+  ${a?.rueckmeldung?`<div class="lob"><strong>Rückmeldung für dich</strong><p class="voll">${esc(a.rueckmeldung)}</p></div>`:''}
+  <div class="reihe">${lehrer?'<button class="haupt" id="z-bearb">Bearbeiten</button>':'<button class="haupt" id="z-ok"></button><span id="z-meld" role="status"></span>'}</div>`;
+  if(y)$('z-play').onclick=()=>{$('z-yt').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1" title="Video" allow="autoplay; fullscreen; encrypted-media" allowfullscreen style="aspect-ratio:16/9;height:auto"></iframe>`};
+  if(k.uebung)rpc('uebung',{p_zugang:lehrer?token:code,p_karte:id}).then(h=>{if(offen===id&&$('z-html'))$('z-html').srcdoc=rahmen(h||'')}).catch(()=>{if($('z-html'))$('z-html').srcdoc=rahmen('Die Übung konnte nicht geladen werden.')});
+  $('z-zu').onclick=()=>$('zeigen').close();
+  if(lehrer)$('z-bearb').onclick=async()=>{const b=$('z-bearb');b.disabled=true;try{const h=k.uebung?await rpc('uebung',{p_zugang:token,p_karte:id}):'';$('zeigen').close();bearbeiten({...k,html:h})}catch{b.disabled=false;b.textContent='Keine Verbindung, noch einmal versuchen'}};
+  else{
+    const sorg=()=>{if(!a){a={karte:id,text:'',fertig:false,rueckmeldung:''};d.antworten.push(a)}return a};
+    const okText=()=>$('z-ok').textContent=a?.fertig?'✓ Fertig (zurücknehmen)':'Ich bin fertig';okText();
+    if(k.frage){$('z-antwort').value=a?.text||'';$('z-antwort').oninput=e=>{sorg().text=e.target.value;vormerken(id,a)}}
+    $('z-ok').onclick=()=>{sorg().fertig=!a.fertig;vormerken(id,a);okText();malen()};
+  }
+  if(!$('zeigen').open)$('zeigen').showModal();$('zeigen').scrollTop=0;
+}
+$('zeigen').addEventListener('close',()=>{offen=null;$('z-inhalt').innerHTML='';if(warte.size)alleSenden()});
+$('wand').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)oeffnen(b.dataset.id)});
+
+/* Aufgaben bearbeiten */
+const FELDER=['titel','spalte','farbe','text','link','frage','bis','html'];
+const zeigMedium=()=>{$('f-hat').hidden=!medium;$('f-name').textContent=medium?'Angehängt: '+(medium.name||medium.art):''};
+const umschalten=()=>{$('f-neuo').hidden=$('f-ordner').value!=='neu';$('f-kinder').hidden=$('f-wer').value==='alle'};
+$('f-ordner').onchange=$('f-wer').onchange=umschalten;
+function bearbeiten(k){
+  bearb=k?.id||null;k=k||{farbe:'gelb',ordner,fuer:[]};
+  for(const n of FELDER)$('f-'+n).value=k[n]||(n==='farbe'?'weiss':'');
+  $('f-ordner').innerHTML=d.ordner.map(o=>`<option value="${o.id}">${esc(tag(o.datum)+' '+o.thema)}</option>`).join('')+'<option value="neu">Neuer Ordner …</option>';
+  $('f-ordner').value=d.ordner.some(o=>o.id===k.ordner)?k.ordner:'neu';$('f-thema').value='';$('f-datum').value=heute();
+  $('f-wer').value=k.einzeln?'einzeln':'alle';
+  $('f-kinder').innerHTML=d.kinder.map(x=>`<label><input type="checkbox" value="${x.id}" ${k.fuer.includes(x.id)?'checked':''}>${esc(x.name)}</label>`).join('')||'<p>Lege zuerst unter „Kinder und Einstellungen“ deine Klasse an.</p>';
+  $('spalten').innerHTML=eindeutig(d.karten.map(x=>x.spalte)).map(s=>`<option value="${esc(s)}">`).join('');
+  umschalten();medium=altMedium=k.medium||null;$('f-datei').value=$('f-hdatei').value='';$('f-meld').textContent='';zeigMedium();
+  $('f-kopf').textContent=bearb?'Aufgabe bearbeiten':'Neue Aufgabe';
+  for(const n of['weg','hoch','runter'])$('f-'+n).hidden=!bearb;
+  $('form').showModal();$('form').scrollTop=0;
+}
+const datei=p=>fetch(API+'/functions/v1/pinnwand-datei',{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({token,...p})}).then(async r=>{const x=await r.json();if(x.fehler)throw Error(x.fehler);return x});
+const wegDamit=m=>{if(m?.pfad)datei({loeschen:m.pfad}).catch(()=>{})};
+async function speichern(fn,dlg,meld){
+  if(laeuft)return;laeuft=true;$(meld).textContent='Wird gespeichert …';
+  try{const r=await fn();if(r?.ordner)ordner=r.ordner;$(dlg).close();await auffrischen()}catch(e){$(meld).textContent=text(e)}finally{laeuft=false}
+}
+async function hochladen(f){
+  const art=f.type.startsWith('image/')?'bild':/^video\/(mp4|webm|quicktime)$/.test(f.type)?'video':f.type==='application/pdf'?'pdf':'';if(!art)throw Error('typ');
+  let blob=f;
+  if(art==='bild'&&f.type!=='image/gif'){
+    const lesbar='Dieses Bild kann nicht gelesen werden. Bitte speichere es als JPG.';let b;try{b=await createImageBitmap(f)}catch{throw Object.assign(Error(),{klar:lesbar})}
+    const s=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*s));c.height=Math.max(1,Math.round(b.height*s));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(!blob)throw Object.assign(Error(),{klar:lesbar});
+  }
+  if(blob.size>50*1024*1024)throw Object.assign(Error(),{klar:'Die Datei ist größer als 50 MB. Bitte kürze das Video oder nutze einen YouTube-Link.'});
+  const z=await datei({typ:blob.type});const r=await fetch(z.ziel,{method:'PUT',headers:{'Content-Type':blob.type},body:blob});if(!r.ok)throw Error('server');
+  return{art,pfad:z.pfad,name:f.name};
+}
+$('f-datei').onchange=async e=>{const f=e.target.files[0];if(!f||laeuft)return;laeuft=true;$('f-ok').disabled=true;$('f-meld').textContent='Datei wird hochgeladen …';
+  try{const neu=await hochladen(f);if(medium&&medium!==altMedium)wegDamit(medium);medium=neu;$('f-meld').textContent='';zeigMedium()}catch(x){$('f-meld').textContent=x.klar||text(x)}finally{laeuft=false;$('f-ok').disabled=false;e.target.value=''}};
+$('f-raus').onclick=()=>{if(medium!==altMedium)wegDamit(medium);medium=null;zeigMedium()};
+$('f-hdatei').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1e6){$('f-meld').textContent=FEHLER['zu gross'];return}$('f-html').value=await f.text();$('f-meld').textContent='HTML-Datei übernommen. Bitte noch speichern.'};
+$('f').onsubmit=e=>{e.preventDefault();const v=n=>$('f-'+n).value.trim(),neu=v('ordner')==='neu',einzeln=v('wer')==='einzeln',fuer=[...$('f-kinder').querySelectorAll('input:checked')].map(c=>c.value);
+  const nein=!v('titel')||!v('spalte')?'Bitte Titel und Spalte ausfüllen.':neu&&(!v('thema')||!v('datum'))?'Bitte Thema und Datum für den neuen Ordner eintragen.':v('link')&&!sicher(v('link'))?'Der Link muss mit https:// anfangen.':einzeln&&!fuer.length?'Bitte mindestens ein Kind auswählen oder „Alle Kinder“ einstellen.':'';
+  if(nein){$('f-meld').textContent=nein;return}
+  const daten={};for(const n of FELDER)if(n!=='html'&&v(n))daten[n]=v(n);if(medium)daten.medium=medium;
+  const alt=altMedium;
+  speichern(async()=>{const r=await tun('karte',{id:bearb||'',ordner:neu?'':v('ordner'),thema:v('thema'),datum:v('datum'),einzeln,fuer,daten,html:v('html')});if(alt&&alt!==medium)wegDamit(alt);altMedium=medium;return r},'form','f-meld')};
+zweimal($('f-weg'),'Auch alle Antworten löschen? Noch einmal tippen',()=>speichern(async()=>{const r=await tun('karte_weg',{id:bearb});wegDamit(altMedium);if(medium!==altMedium)wegDamit(medium);altMedium=medium;return r},'form','f-meld'));
+$('form').addEventListener('close',()=>{if(medium!==altMedium)wegDamit(medium);medium=altMedium=null});
+$('f-hoch').onclick=()=>speichern(()=>tun('schieben',{id:bearb,hoch:true}),'form','f-meld');
+$('f-runter').onclick=()=>speichern(()=>tun('schieben',{id:bearb,hoch:false}),'form','f-meld');
+$('f-zu').onclick=()=>$('form').close();$('o-zu').onclick=()=>$('oform').close();$('neu').onclick=()=>bearbeiten();
+$('o').onsubmit=e=>{e.preventDefault();speichern(()=>tun('ordner',{id:ordner,thema:$('o-thema').value.trim(),datum:$('o-datum').value}),'oform','o-meld')};
+
+/* Start */
+const link=location.hash.match(/^#code=([\w-]+)$/);
+if(link){history.replaceState(null,'',location.pathname+location.search);kindRein(link[1])}
+else if(token){lehrer=true;auffrischen()}
+else if(code){auffrischen().then(()=>{if(d)nachreichen()})}
+else start();
+}
+</script></body></html>
