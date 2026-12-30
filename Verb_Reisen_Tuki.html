@@ -4174,13 +4174,19 @@ async function cloudPull(){
   const rows = await r.json(); return rows[0] ? (rows[0].daten || {}) : null;
 }
 /* Alle anderen Fächer in derselben Zeile (Lesewelt, Diktat, Lumi und künftige Spiele) bleiben erhalten */
+/* sortiert, damit derselbe Stand immer gleich aussieht (die Datenbank ordnet Felder um) */
+const canon = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v) || "null";
 async function cloudPush(keep){
   const all = (await cloudPull()) || {};
-  const daten = Object.assign({}, all, cleanProg(PROG));
+  /* Hat inzwischen ein anderes iPad gespeichert (oder war beim Start kein Internet)? Dann zusammenführen statt überschreiben. */
+  const mine = canon(cleanProg(PROG));
+  const neu = PROG && all.done && canon(cleanProg(all)) !== CL.seen ? mergeProg(PROG, cleanProg(all)) : PROG;
+  const daten = Object.assign({}, all, cleanProg(neu));
   const body = JSON.stringify({kind:KIND, daten, aktualisiert:new Date().toISOString()});
   const r = await cReq(`/rest/v1/staende?on_conflict=kind`, {method:"POST", keepalive:!!keep, body,
     headers:{"Content-Type":"application/json", Prefer:"resolution=merge-duplicates,return=minimal"}});
   if(!r.ok) throw new Error("HTTP " + r.status);
+  CL.seen = mine;   /* eigener Stand: weicht die Datenbank davon ab, wird weiter zusammengeführt */
 }
 function mergeProg(a, r){
   if(!r || !Object.keys(r).length) return a;
@@ -4238,7 +4244,7 @@ function cloudBoot(){
   badge("load");
   const limit = new Promise((_, no) => setTimeout(() => no(new Error("Zeit abgelaufen")), 9000));
   Promise.race([cloudPull(), limit]).then(r => {
-    PROG = mergeProg(PROG, r);
+    CL.seen = r ? canon(cleanProg(r)) : ""; PROG = mergeProg(PROG, r);
     if(PROG){ if(!PROG.name) PROG.name = sGet("vws-name-" + KIND, ""); sSet("vws-prog", PROG); }
     CL.sent = 1; CL.v = PROG ? 2 : 1;   // zusammengeführten Stand einmal zurückschreiben
     badge("ok"); cloudFlush();
