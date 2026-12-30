@@ -115,7 +115,7 @@ main section.breit{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows
 <details id="s-erst"><summary>Erstes Mal hier? Passwort festlegen</summary><form id="s-neu"><label>Einrichtungs-Code<input id="s-setup" autocomplete="off" autocapitalize="none"></label><label>Neues Passwort<span>Mindestens 10 Zeichen.</span><input id="s-npw" type="password" autocomplete="new-password" minlength="10"></label><button>Passwort speichern</button></form></details></details></div>
 <div id="app" hidden>
 <header><div><h1 id="titel"></h1><p id="info"></p></div>
-<div class="reihe"><span id="stand" role="status"></span><button id="neu" class="haupt" hidden>Feld hinzufügen</button><button id="aktuell">Aktualisieren</button><button id="ab">Abmelden</button></div></header>
+<div class="reihe"><span id="stand" role="status"></span><button id="neu" class="haupt" hidden>Feld hinzufügen</button><button id="aktuell">Aktualisieren</button><button id="ab">Abmelden</button><button id="rad" aria-label="Einstellungen" aria-expanded="false" hidden>⚙️</button></div></header>
 <nav id="tabs" class="reihe wahl" aria-label="Bereich" hidden><button data-t="wand">Pinnwand</button><button data-t="antw">Antworten</button><button data-t="kinder">Kinder und Einstellungen</button></nav>
 <nav id="fach" class="reihe wahl" aria-label="Fenster"></nav>
 <nav id="ordner" class="reihe wahl" aria-label="Ordner"></nav>
@@ -152,7 +152,7 @@ const API='https://esjotlnkfltfsokcrzlo.supabase.co',PUB='sb_publishable_XeX8jeU
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L={hol:k=>{try{return localStorage.getItem('pinnwand-'+k)||''}catch{return''}},setz:(k,v)=>{try{v?localStorage.setItem('pinnwand-'+k,v):localStorage.removeItem('pinnwand-'+k)}catch{}}};
-let token=L.hol('lehrer'),code=L.hol('kind'),lehrer=false,d=null,ordner='',sicht='',tab='wand',bearb=null,dateien=[],alteDateien=[],laeuft=false,offen=null;
+let token=L.hol('lehrer'),code=L.hol('kind'),lehrer=false,d=null,ordner='',sicht='',tab='wand',bearb=null,dateien=[],alteDateien=[],laeuft=false,offen=null,offenEin=false,roh='';
 const BILD={
 deutsch:`<svg viewBox="0 0 600 350" aria-hidden="true"><path fill="#8fd0ee" d="M0 0h600v340H0z"/><path fill="#f3c24f" d="M0 262h600v80H0z"/><path fill="#dca934" d="M0 262h600v9H0z"/><path fill="#1b5a96" d="M118 232q90-32 182 6 92-38 182-6v58q-90-28-182 8-92-36-182-8z"/><path fill="#fff" d="M130 118q90-34 170 8v156q-80-38-170-10z"/><path fill="#eaf1f5" d="M470 118q-90-34-170 8v156q80-38 170-10z"/><path d="M300 126v156" stroke="#b8c7d0" stroke-width="5"/><g font-family="Trebuchet MS,Verdana,sans-serif" font-weight="700"><text x="158" y="212" font-size="88" fill="#c92f1b">Aa</text><text x="334" y="212" font-size="88" fill="#1b5a96">Bb</text><g font-size="40"><text x="66" y="92" fill="#1b5a96" transform="rotate(-14 66 92)">ß</text><text x="196" y="76" fill="#12303f" transform="rotate(8 196 76)">m</text><text x="368" y="78" fill="#c92f1b" transform="rotate(-9 368 78)">ü</text><text x="508" y="96" fill="#12303f" transform="rotate(12 508 96)">z</text></g></g><path d="M160 236q50-12 110 4M330 240q60-16 110-4" stroke="#b8c7d0" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="rotate(-18 520 270)"><path fill="#e8402a" d="M470 262h76v18h-76z"/><path fill="#b92c19" d="M470 273h76v7h-76z"/><path fill="#ffe0b8" d="M470 262l-24 9 24 9z"/><path fill="#12303f" d="M454 268l-8 3 8 3z"/></g><path d="M0 0h600v340H0zM22 22v296h556V22z" fill="#a8683a" fill-rule="evenodd"/><path d="M291 22h18v296h-18zM22 100h556v13H22z" fill="#a8683a"/><path d="M0 0h600v7H0zM22 318h556v5H22z" fill="#c98a58"/><path d="M0 333h600v17H0z" fill="#7d4a26"/></svg>`,
 sachunterricht:`<svg viewBox="0 0 600 350" aria-hidden="true"><path fill="#bfe8f7" d="M0 0h600v340H0z"/><circle cx="486" cy="84" r="36" fill="#ffd23f"/><path fill="#fff" d="M92 96a24 24 0 0 1 44-14 30 30 0 0 1 54 8 20 20 0 0 1 2 40H96a18 18 0 0 1-4-34z"/><path fill="#9bcf7e" d="M0 226q150-90 330-10t270-30v154H0z"/><path fill="#6cae4c" d="M0 270q180-64 340-16t260-10v96H0z"/><path fill="#2f86c9" d="M330 340q-16-40 40-54t20-40q60 24 20 52t10 42z"/><path fill="#7d4a26" d="M142 190h26v92h-26z"/><path fill="#633818" d="M158 190h10v92h-10z"/><circle cx="155" cy="146" r="56" fill="#3f8a3a"/><circle cx="116" cy="172" r="36" fill="#3f8a3a"/><circle cx="196" cy="172" r="36" fill="#34752f"/><g fill="#c92f1b"><circle cx="128" cy="150" r="7"/><circle cx="168" cy="122" r="7"/><circle cx="186" cy="168" r="7"/><circle cx="150" cy="180" r="7"/></g><g transform="translate(424 178) rotate(-12)"><path fill="#ff9d2e" d="M0 0q-44-46-50-8t50 14q-34 34-10 38t12-40z"/><path fill="#f07d12" d="M4 0q44-46 50-8T4 6q34 34 10 38T2 4z"/><path d="M2-8v44" stroke="#12303f" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(500 262)"><path d="M0 0v44" stroke="#34752f" stroke-width="6"/><g fill="#fff"><circle cy="-13" r="10"/><circle cx="13" cy="-3" r="10"/><circle cx="8" cy="12" r="10"/><circle cx="-8" cy="12" r="10"/><circle cx="-13" cy="-3" r="10"/></g><circle r="8" fill="#ffd23f"/></g><path d="M0 0h600v340H0zM22 22v296h556V22z" fill="#a8683a" fill-rule="evenodd"/><path d="M291 22h18v296h-18zM22 100h556v13H22z" fill="#a8683a"/><path d="M0 0h600v7H0zM22 318h556v5H22z" fill="#c98a58"/><path d="M0 333h600v17H0z" fill="#7d4a26"/></svg>`};
@@ -216,10 +216,10 @@ const kindName=id=>d.kinder.find(k=>k.id===id)?.name||'';
 const zweimal=(b,frage,fn)=>{const alt=b.textContent;let t=0;b.onclick=()=>{if(t){clearTimeout(t);t=0;b.textContent=alt;fn()}else{b.textContent=frage;t=setTimeout(()=>{t=0;b.textContent=alt},4000)}}};
 
 /* Anmelden */
-function start(meld=''){delete document.documentElement.dataset.fach;lehrer=false;d=null;for(const n of['filter','wand','ordner','f-kinder','z-inhalt'])$(n).innerHTML='';$('app').hidden=true;$('start').hidden=false;$('s-meld').textContent=meld;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}
+function start(meld=''){offenEin=false;delete document.documentElement.dataset.fach;lehrer=false;d=null;for(const n of['filter','wand','ordner','f-kinder','z-inhalt'])$(n).innerHTML='';$('app').hidden=true;$('start').hidden=false;$('s-meld').textContent=meld;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}
 async function laden(){
   const x=lehrer?await rpc('lehrer',{p_token:token}):await rpc('kind',{p_code:code});
-  if(lehrer){const nm=namen();x.kinder.forEach(k=>k.name=nm[k.code]||'Nr. '+k.code);const mit=x.kinder.filter(k=>nm[k.code]);x.alle=x.kinder;if(mit.length)x.kinder=mit}else x.name=nameHier(code)||'Nr. '+code;
+  if(lehrer){const nm=namen();x.kinder.forEach(k=>k.name=nm[k.code]||'Nr. '+k.code);const mit=x.kinder.filter(k=>nm[k.code]);x.alle=x.kinder;if(mit.length)x.kinder=mit}else{if(d&&(offen||warte.size))return;x.name=nameHier(code)||'Nr. '+code;const neu=JSON.stringify(x);if(d&&neu===roh){$('stand').textContent='';malenStand();return}roh=neu}
   d=x;$('start').hidden=true;$('app').hidden=false;malen();
 }
 async function auffrischen(){
@@ -240,14 +240,16 @@ $('ab').onclick=async()=>{
   else{if(warte.size&&!await alleSenden()){$('stand').textContent='Deine Antwort ist noch nicht gespeichert. Bitte warte auf Internet.';return}location.href='../Deutsch_Reise_Start.html?kind='+code+'&t='+Date.now();return}
   ordner='';sicht='';tab='wand';fach='';if(location.hash)location.hash='';start()};
 $('aktuell').onclick=auffrischen;
+$('rad').onclick=()=>{offenEin=!offenEin;malen();if(offenEin)auffrischen()};
 
 /* Anzeigen */
 const liste=()=>d.karten.filter(k=>k.ordner===ordner&&(!lehrer||!sicht||!k.einzeln||k.fuer.includes(sicht)));
 const empfaenger=k=>d.kinder.filter(x=>!k.einzeln||k.fuer.includes(x.id));
 function malen(){
-  $('titel').textContent=d.titel;$('info').textContent=lehrer?'Du bist als Lehrkraft angemeldet.':'Hallo '+d.name+'! '+d.info;
+  $('titel').textContent=d.titel;const auf=lehrer&&offenEin;if(!auf){tab='wand';sicht=''}
+  $('info').textContent=auf?'Einstellungen sind offen. Nur du siehst diese Knöpfe.':lehrer?d.info:'Hallo '+d.name+'! '+d.info;$('info').hidden=!$('info').textContent;
   $('ab').textContent=lehrer?'Abmelden':'Alle Spiele';
-  $('neu').hidden=$('tabs').hidden=!lehrer;
+  $('neu').hidden=$('tabs').hidden=$('aktuell').hidden=!auf;$('ab').hidden=lehrer&&!auf;$('rad').hidden=!lehrer;$('rad').textContent=auf?'Einstellungen schließen':'⚙️';$('rad').setAttribute('aria-expanded',auf);$('rad').setAttribute('aria-label',auf?'Einstellungen schließen':'Einstellungen');
   $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
   if(tab==='antw'&&!fach)fach='deutsch';
   document.documentElement.dataset.fach=fach||'start';
@@ -255,12 +257,12 @@ function malen(){
   if(fach&&tab!=='kinder')$('titel').textContent=FACH[fach];else if(!fach&&!lehrer)$('info').textContent='Hallo '+d.name+'! Öffne ein Fenster und such dir eine Aufgabe aus.';
   $('fach').hidden=!fach||tab==='kinder';$('fach').innerHTML=(tab==='wand'?['']:[]).concat(Object.keys(FACH)).map(f=>`<button data-f="${f}" aria-pressed="${f===fach}">${FACH[f]||'Startseite'}</button>`).join('');
   $('ordner').hidden=tab==='kinder'||!os.length;
-  $('ordner').innerHTML=os.map(o=>`<button data-o="${o.id}" aria-pressed="${o.id===ordner}">${esc(o.thema)}<small>${esc(tag(o.datum))}</small></button>`).join('')+(lehrer&&tab==='wand'?'<button id="o-auf">Ordner ändern</button>':'');
+  $('ordner').innerHTML=os.map(o=>`<button data-o="${o.id}" aria-pressed="${o.id===ordner}">${esc(o.thema)}<small>${esc(tag(o.datum))}</small></button>`).join('')+(auf&&tab==='wand'?'<button id="o-auf">Ordner ändern</button>':'');
   if(!lehrer||!d.kinder.some(k=>k.id===sicht))sicht='';
   $('filter').hidden=!lehrer||(tab!=='kinder'&&!sicht);
   $('filter').innerHTML=!lehrer?'':tab==='kinder'?'<strong>Pinnwand ansehen für</strong>'+[{id:'',name:'Alle'},...d.kinder].map(k=>`<button data-g="${k.id}" aria-pressed="${k.id===sicht}">${esc(k.name)}</button>`).join(''):sicht?'<strong>Du siehst gerade nur die Aufgaben von einem Kind.</strong><button data-g="">Alle Aufgaben zeigen</button>':'';
   $('wand').className=tab==='wand'?'':'liste';
-  $('fuss').innerHTML=lehrer?'':'<p>Deine Lehrkraft kann dein Quiz und deine Häkchen sehen.</p><div><button id="l-rein">Für die Lehrkraft</button></div>';if(!lehrer)$('l-rein').onclick=()=>start();
+  $('fuss').innerHTML=lehrer?'':'<p>Deine Lehrkraft kann dein Quiz und deine Häkchen sehen.</p><div><button id="l-rein">Für die Lehrkraft</button></div>';if(!lehrer)$('l-rein').onclick=()=>{start();$('s-lehr').parentElement.open=true};
   $('stand').textContent='';
   if(tab==='wand')wand();else if(tab==='antw')antworten();else kinder();
 }
@@ -291,15 +293,16 @@ $('wand').addEventListener('keydown',e=>{
   const g=e.target.closest('.griff'),z={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!g||!z)return;e.preventDefault();
   const k=d.karten.find(x=>x.id===g.dataset.griff),m=masse(k),b=klemm(m.b+z[0],3,12),h=klemm(m.h+z[1],3,40),f=g.parentElement;
   f.style.setProperty('--b',b);f.style.setProperty('--b6',b<5?3:6);f.style.setProperty('--h',h);groesse(k,b,h)});
+const malenStand=()=>{const l=fach?liste():[];if(!lehrer&&l.length)$('stand').textContent=l.filter(k=>antwort(k.id)?.fertig).length+' von '+l.length+' fertig'};
 function wand(){
   if(!fach)return startseite();
   const l=liste();
-  if(!lehrer&&l.length)$('stand').textContent=l.filter(k=>antwort(k.id)?.fertig).length+' von '+l.length+' fertig';
+  malenStand();
   $('wand').innerHTML=[...new Set(l.map(k=>k.spalte||''))].map((s,i,alle)=>`<section class="breit">${s?`<h2>${esc(s)}</h2>`:alle.length>1?'<h2>Aufgaben</h2>':''}${l.filter(k=>(k.spalte||'')===s).map(k=>{
     const arten=[(anhang(k).some(istFilm)||youtube(k.link))&&'Video',anhang(k).some(m=>m.art==='pdf')&&'PDF',anhang(k).some(m=>m.art==='ton')&&'Zum Anhören',k.uebung&&'Übung',k.link&&!youtube(k.link)&&'Link',k.quiz?.length&&'Quiz'].filter(Boolean).join(', ');
-    const a=lehrer?null:antwort(k.id),e=lehrer?empfaenger(k):[];
+    const a=lehrer?null:antwort(k.id),auf=lehrer&&offenEin,e=auf?empfaenger(k):[];
     const g=masse(k);
-    return `<div class="feld" style="--b:${g.b};--b6:${g.b<5?3:6};--h:${g.h}"><button class="zettel${dunkel(k.farbe)?' dunkel':''}" style="background:${farbe(k.farbe)}" data-id="${k.id}">${vorschau(k)}<h3>${esc(k.titel)}</h3>${k.text?`<span class="kurz${k.text.length>70?' lang':''}">${esc(k.text)}</span>`:''}${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln?`<small>${lehrer?e.length===1?'Nur für ein Kind':'Nur für '+e.length+' Kinder':'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp?'<small>Beispiel</small>':''}</button>${lehrer?`<button type="button" class="griff" data-griff="${k.id}" aria-label="Größe von ${esc(k.titel)} ändern: ziehen oder Pfeiltasten"></button>`:''}</div>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${lehrer?' Tippe oben auf „Feld hinzufügen“.':''}</p>`;
+    return `<div class="feld" style="--b:${g.b};--b6:${g.b<5?3:6};--h:${g.h}"><button class="zettel${dunkel(k.farbe)?' dunkel':''}" style="background:${farbe(k.farbe)}" data-id="${k.id}">${vorschau(k)}<h3>${esc(k.titel)}</h3>${k.text?`<span class="kurz${k.text.length>70?' lang':''}">${esc(k.text)}</span>`:''}${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln&&(auf||!lehrer)?`<small>${lehrer?e.length===1?'Nur für ein Kind':'Nur für '+e.length+' Kinder':'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp&&auf?'<small>Beispiel</small>':''}</button>${auf?`<button type="button" class="griff" data-griff="${k.id}" aria-label="Größe von ${esc(k.titel)} ändern: ziehen oder Pfeiltasten"></button>`:''}</div>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${!lehrer?'':offenEin?' Tippe oben auf „Feld hinzufügen“.':' Tippe oben auf ⚙️ und dann auf „Feld hinzufügen“.'}</p>`;
 }
 function antworten(){
   const l=liste();
@@ -346,7 +349,8 @@ function alleSenden(opt){return sendet??=(async()=>{
   return gut&&!warte.size})().finally(()=>sendet=null)}
 function nachreichen(){try{for(const[id,a]of JSON.parse(L.hol('offen-'+code)||'[]')){warte.set(id,a);const da=antwort(id);da?Object.assign(da,a):d.antworten.push({karte:id,rueckmeldung:'',...a})}}catch{}if(warte.size){malen();alleSenden()}}
 addEventListener('pagehide',()=>{if(warte.size)alleSenden({keepalive:true})});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&d&&!lehrer&&!offen&&!warte.size)auffrischen()});
+const kindNeu=()=>{if(document.visibilityState==='visible'&&d&&!lehrer&&!offen&&!warte.size)auffrischen()};
+document.addEventListener('visibilitychange',kindNeu);setInterval(kindNeu,60000);
 
 const HILFE='<script>try{localStorage}catch(e){for(const n of["localStorage","sessionStorage"]){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(k+"")?m.get(k+""):null,setItem:(k,v)=>{m.set(k+"",v+"")},removeItem:k=>{m.delete(k+"")},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}<\/script>';
 const rahmen=h=>{if(!/<(html|body)[\s>]/i.test(h))return'<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'+HILFE+'<style>body{font:17px/1.5 Verdana,sans-serif;margin:16px;color:#12303f;background:#fff}</style>'+h;const m=h.match(/<head[^>]*>/i)||h.match(/<html[^>]*>/i)||h.match(/<!doctype[^>]*>/i);const i=m?m.index+m[0].length:0;return h.slice(0,i)+HILFE+h.slice(i)};
@@ -360,7 +364,7 @@ function oeffnen(id,ab){
   ${k.uebung?'<div class="spiel"><div><button id="z-gross">Groß anzeigen</button></div><iframe id="z-html" sandbox="allow-scripts allow-forms" title="Übung"></iframe></div>':''}
   ${k.quiz?.length?'<div id="z-quiz"></div>':''}
   ${a?.rueckmeldung?`<div class="lob"><strong>Rückmeldung für dich</strong><p class="voll">${esc(a.rueckmeldung)}</p></div>`:''}
-  <div class="reihe">${lehrer?'<button class="haupt" id="z-bearb">Bearbeiten</button>':'<button class="haupt" id="z-ok"></button><span id="z-meld" role="status"></span>'}</div>`;
+  <div class="reihe">${lehrer?offenEin?'<button class="haupt" id="z-bearb">Bearbeiten</button>':'':'<button class="haupt" id="z-ok"></button><span id="z-meld" role="status"></span>'}</div>`;
   if(y)$('z-play').onclick=()=>{$('z-yt').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1" title="Video" allow="autoplay; fullscreen; encrypted-media" allowfullscreen style="aspect-ratio:16/9;height:auto"></iframe>`};
   filmStart(k);if(ab)($('z-inhalt').querySelector('[data-film]')||$('z-play'))?.click();quizStart(k,t=>{if(lehrer)return;const x=sorg();if(!x.text)x.text=t;x.fertig=true;vormerken(id,x);okText();malen()});
   if(k.uebung)grossKnopf();
@@ -368,7 +372,7 @@ function oeffnen(id,ab){
   $('z-zu').onclick=()=>$('zeigen').close();
   const sorg=()=>{if(!a){a={karte:id,text:'',fertig:false,rueckmeldung:''};d.antworten.push(a)}return a};
   const okText=()=>{if($('z-ok'))$('z-ok').textContent=a?.fertig?'✓ Fertig (zurücknehmen)':'Ich bin fertig'};
-  if(lehrer)$('z-bearb').onclick=async()=>{const b=$('z-bearb');b.disabled=true;try{const h=k.uebung?await rpc('uebung',{p_zugang:token,p_karte:id}):'';$('zeigen').close();bearbeiten({...k,html:h})}catch{b.disabled=false;b.textContent='Keine Verbindung, noch einmal versuchen'}};
+  if(lehrer){if(offenEin)$('z-bearb').onclick=async()=>{const b=$('z-bearb');b.disabled=true;try{const h=k.uebung?await rpc('uebung',{p_zugang:token,p_karte:id}):'';$('zeigen').close();bearbeiten({...k,html:h})}catch{b.disabled=false;b.textContent='Keine Verbindung, noch einmal versuchen'}}}
   else{
     okText();
     $('z-ok').onclick=()=>{sorg().fertig=!a.fertig;vormerken(id,a);okText();malen()};
