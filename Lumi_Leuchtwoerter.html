@@ -431,13 +431,19 @@ const DRC = (() => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     const rows = await r.json(); return rows[0] ? (rows[0].daten || {}) : {};
   }
+  /* sortiert, damit derselbe Stand immer gleich aussieht (die Datenbank ordnet Felder um) */
+  const canon = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v) || "null";
   async function push(keep) {
     const all = await pullAll();            /* erst lesen, damit die anderen Spiele nicht überschrieben werden */
-    all[st.ns] = st.get();
+    /* Hat inzwischen ein anderes iPad gespeichert (oder war beim Start kein Internet)? Dann zusammenführen statt überschreiben. */
+    const mine = st.get(), da = all[st.ns];
+    if (mine == null) return;
+    all[st.ns] = da && canon(da) !== st.seen && st.mix ? st.mix(da) : mine;
     const body = JSON.stringify({ kind: KIND, daten: all, aktualisiert: new Date().toISOString() });
     const r = await req(`/rest/v1/staende?on_conflict=kind`, { method: "POST", keepalive: !!keep, body,
       headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" } });
     if (!r.ok) throw new Error("HTTP " + r.status);
+    st.seen = canon(mine);      /* eigener Stand: weicht die Datenbank davon ab, wird weiter zusammengeführt */
   }
   function badge(state) {
     if (!KIND) return; st.state = state;
@@ -475,13 +481,13 @@ const DRC = (() => {
   addEventListener("pagehide", () => flush(true));
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(true); });
   /* boot(ns, getter, onData): lädt das eigene Fach, ruft onData(remote|null) und startet danach das Speichern */
-  function boot(ns, getter, onData) {
-    st.ns = ns; st.get = getter;
+  function boot(ns, getter, onData, mix) {
+    st.ns = ns; st.get = getter; st.mix = mix;
     if (!KIND) { onData(null, false); return; }
     badge("load");
     const limit = new Promise((_, no) => setTimeout(() => no(new Error("Zeit")), 9000));
     Promise.race([pullAll(), limit]).then(all => {
-      onData(all[ns] || null, true);
+      st.seen = canon(all[ns]); onData(all[ns] || null, true);
       st.sent = 1; st.v = 2; badge("ok"); flush();      /* zusammengeführten Stand einmal zurückschreiben */
     }).catch(() => {
       onData(null, false);
@@ -1072,7 +1078,8 @@ if(DRC.KIND){
   /* Kein "Spielstand löschen" mit Kindernummer, damit niemand aus Versehen alles löscht */
   const rb=$("#resetBtn");if(rb.nextSibling)rb.nextSibling.remove();rb.remove();
   $("#loadNr").textContent="Kind Nr. "+DRC.KIND;show("loading");
-  DRC.boot("lumi",cloudLumi,r=>{mergeLumi(r);try{localStorage.setItem(KEY,JSON.stringify(SAVE));}catch(e){}startUp();});
+  DRC.boot("lumi",cloudLumi,r=>{mergeLumi(r);try{localStorage.setItem(KEY,JSON.stringify(SAVE));}catch(e){}startUp();},
+    r=>{const o={nomen:{...SAVE.nomen},fehler:{...SAVE.fehler},intro:!!(SAVE.intro||r.intro)};["nomen","fehler"].forEach(w=>Object.entries(r[w]||{}).forEach(([i,v])=>{o[w][i]=Math.max(o[w][i]||0,Math.min(3,+v||0));}));return o;});
 }else startUp();
 </script>
 </body>
