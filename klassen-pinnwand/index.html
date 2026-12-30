@@ -148,6 +148,7 @@ let fach=ausHash();
 const NETZ='Keine Verbindung. Bitte prüfe das Internet und versuche es noch einmal.';
 const FEHLER={sitzung:'Du bist nicht mehr angemeldet. Bitte melde dich neu an.',code:'Diese Nummer gibt es nicht.',falsch:'Das stimmt leider nicht. Bitte versuche es noch einmal.',gesperrt:'Zu viele falsche Versuche. Bitte warte 10 Minuten.',passwort:'Das Passwort braucht mindestens 10 Zeichen (und höchstens 72).',doppelt:'Diesen Ordner gibt es schon.',rand:'Der Zettel hängt schon ganz am Rand.',weg:'Diese Aufgabe gibt es nicht mehr.','zu lang':'Der Text ist zu lang.','zu gross':'Die Übung ist zu groß (höchstens 1 MB).',typ:'Diese Datei geht hier nicht. Möglich sind Bilder, MP4-Videos und PDF.'};
 const text=e=>FEHLER[e?.message]||NETZ;
+FEHLER.server='Da ist auf der Seite etwas schiefgegangen. Bitte sag Claude Bescheid.';
 async function rpc(name,p,opt={}){
   const r=await fetch(API+'/rest/v1/rpc/pinnwand_'+name,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(p),...opt});
   if(!r.ok)throw Error('server');
