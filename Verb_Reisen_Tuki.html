@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Verb-Reisen – Weltall, Unterwasser und Bonbonland mit Tuki</title>
+<title>Wörter-Weltreise – Weltall, Unterwasser und Bonbonland mit Tuki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@700;900&display=swap" rel="stylesheet">
@@ -8525,7 +8525,7 @@ const HM = [
 function weltWahl(){
   document.querySelectorAll(".overlay,#hmenu").forEach(o => o.remove()); SPACE.run = null; go(() => { app.innerHTML = ""; });
   const m = document.createElement("div"); m.id = "hmenu";
-  m.innerHTML = `<div class="hmtop">${hubLink().replace('id="hubBtn"', 'id="hubBtn2"') || "<span></span>"}<span></span></div><h1>Verb-Reisen</h1><p>Wohin möchtest du reisen, <b class="hmn"></b>?</p><div class="hmg">${HM.map(w => {
+  m.innerHTML = `<div class="hmtop">${hubLink().replace('id="hubBtn"', 'id="hubBtn2"') || "<span></span>"}<span></span></div><h1>Wörter-Weltreise</h1><p>Wohin möchtest du reisen, <b class="hmn"></b>?</p><div class="hmg">${HM.map(w => {
     const offen = weltOffen(w.key), zu = !offen && standOf(W12[w.key]) === "zu", S = WORLDS[w.key], key = w.key === "candy" && PROG.key;
     return `<button class="hmc hm-${w.key} ${offen ? "" : "zu12"}" data-w="${w.key}"><span class="hmd" aria-hidden="true">${w.d.map(x => `<i>${x}</i>`).join("")}</span><span class="hme"><i>${w.e}</i>${offen ? "" : `<u>${key && !zu ? "🔑" : "🔒"}</u>`}</span><small>${w.n}</small><b>${w.t}</b><span class="hms">${w.s}</span><em>${offen ? `${doneCount(S)} von ${S.stops.length} geschafft` : zu ? "Noch geschlossen" : key ? "Du hast den Schlüssel!" : w.key === "candy" ? "Schlüssel oder Code" : "Code eingeben"}</em></button>`; }).join("")}</div>`;
   m.querySelector(".hmn").textContent = PROG.name; document.body.appendChild(m);
