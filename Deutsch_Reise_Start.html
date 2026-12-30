@@ -78,7 +78,7 @@ table.ueb td.c{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700
    ============================================================ */
 const SPIELE = [
   {titel:"Pinnwand",     text:"Deine Aufgaben in Deutsch und Sachunterricht", emoji:"📌", farbe:"#B4531A", datei:"klassen-pinnwand/index.html", code:"3627"},
-  {titel:"Wörter-Weltreise", text:"3 Welten mit Tuki: Verben und Adjektive", emoji:"🚀", farbe:"#6C4BD6", datei:"Verb_Reisen_Tuki.html", code:"1520"},
+  {titel:"Deutsch-Weltreise", text:"3 Welten mit Tuki: Verben und Adjektive", emoji:"🚀", farbe:"#6C4BD6", datei:"Verb_Reisen_Tuki.html", code:"1520"},
   {titel:"Lesewelt",     text:"Geschichten lesen mit Lino", emoji:"📚", farbe:"#2F66D9", datei:"Lesewelt.html", code:"6247"},
   {titel:"Diktat-Abenteuer", text:"Sätze abschreiben und Diktat üben", emoji:"✏️", farbe:"#E8890C", datei:"Abschreib_Abenteuer.html", code:"7183"},
   {titel:"Lumi und die Leuchtwörter", text:"Nomen finden und groß schreiben", emoji:"🦊", farbe:"#3E9B4F", datei:"Lumi_Leuchtwoerter.html", code:"8364"},
@@ -86,7 +86,7 @@ const SPIELE = [
 ];
 
 /* ===================== AUF- UND ZUSCHLIESSEN =====================
-   Jedes Spiel und jede Welt der Wörter-Weltreise hat drei Stellungen:
+   Jedes Spiel und jede Welt der Deutsch-Weltreise hat drei Stellungen:
      auf   = offen für alle Kinder
      code  = zu, aber ein Kind kann mit dem Zahlen-Code selbst aufschließen
      zu    = für alle geschlossen, auch mit Code
@@ -245,7 +245,7 @@ async function showSettings(){
     <p style="text-align:center;margin:0 0 .6em">Gilt für <b>alle 24 Kinder</b> auf allen iPads.</p>
     <p class="leg"><b>✅ Auf:</b> offen für alle.<br><b>🔢 Code:</b> zu. Ein Kind kann mit dem Zahlen-Code selbst aufschließen.<br><b>🔒 Zu:</b> geschlossen für alle, auch mit Code.</p>
     <h3>Spiele</h3>${L.filter(x => !/^w\d$/.test(x.id)).map(zeile).join("")}
-    <h3>Welten in der Wörter-Weltreise</h3>${L.filter(x => /^w\d$/.test(x.id)).map(zeile).join("")}
+    <h3>Welten in der Deutsch-Weltreise</h3>${L.filter(x => /^w\d$/.test(x.id)).map(zeile).join("")}
     <p class="leg">🍭 Das Bonbonland geht bei „Code“ auch mit dem 🔑 Schlüssel auf (nach allen 40 Stationen).</p>
     <p class="msg" id="smsg">${geladen ? "" : "⚠️ Kein Internet: Du siehst die letzte bekannte Einstellung."}</p>
     <div class="btnrow"><button class="alt" id="ueb">📊 Fortschritt und Schlüssel aller Kinder</button></div>
