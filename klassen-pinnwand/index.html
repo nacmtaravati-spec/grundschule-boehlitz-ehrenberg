@@ -93,6 +93,20 @@ dialog.gross iframe{height:calc(100dvh - 76px)}
 #z-quiz{border:2px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:14px}.q{font-size:23px;font-weight:700;overflow-wrap:anywhere}#q-meld{min-height:34px;font-size:21px;font-weight:700}
 .qf{border-top:2px solid var(--line);padding-top:12px;display:grid;gap:10px}.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}.qa input[type=radio]{width:26px;height:26px;min-height:26px}
 #z-ok{min-height:60px;font-size:21px}audio{width:100%}
+
+main section.breit{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(24px,auto);grid-auto-flow:row dense;gap:16px;align-items:stretch}
+.feld{position:relative;display:grid;grid-column:span var(--b);grid-row:span var(--h)}
+.feld .zettel{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:6px}
+.feld .zettel>*{flex:none}
+.feld .zettel>img,.feld .zettel>.film{flex:3 1 120px;min-height:0;max-height:none;margin:0 0 12px}
+.feld .zettel>img{object-fit:contain;background:none}
+.feld .film>:not(.play){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.feld .kurz{display:block}
+.feld .kurz.lang{flex:1 1 4.7em;min-height:0;overflow:hidden;mask-image:linear-gradient(#000 calc(100% - 1.4em),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 1.4em),transparent)}
+.griff{position:absolute;right:0;bottom:0;width:48px;height:48px;min-height:0;padding:0;border:0;background:none;touch-action:none;cursor:nwse-resize}
+.griff::after{content:"";position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,transparent 50%,#1b5a96 50%);filter:drop-shadow(0 0 2px #fff)}
+.zieht{z-index:3}.zieht .zettel{outline:4px solid #1b5a96;transform:none;transition:none}
+@media(max-width:699px){main section.breit{grid-template-columns:repeat(6,minmax(0,1fr))}.feld{grid-column:span var(--b6)}}
 </style></head><body>
 <div id="start" hidden><h1>Klassen-Pinnwand</h1>
 <h2>Tippe auf deine Nummer</h2><div id="s-nr"></div>
@@ -101,7 +115,7 @@ dialog.gross iframe{height:calc(100dvh - 76px)}
 <details id="s-erst"><summary>Erstes Mal hier? Passwort festlegen</summary><form id="s-neu"><label>Einrichtungs-Code<input id="s-setup" autocomplete="off" autocapitalize="none"></label><label>Neues Passwort<span>Mindestens 10 Zeichen.</span><input id="s-npw" type="password" autocomplete="new-password" minlength="10"></label><button>Passwort speichern</button></form></details></details></div>
 <div id="app" hidden>
 <header><div><h1 id="titel"></h1><p id="info"></p></div>
-<div class="reihe"><span id="stand" role="status"></span><button id="neu" class="haupt" hidden>Aufgabe hinzufügen</button><button id="aktuell">Aktualisieren</button><button id="ab">Abmelden</button></div></header>
+<div class="reihe"><span id="stand" role="status"></span><button id="neu" class="haupt" hidden>Feld hinzufügen</button><button id="aktuell">Aktualisieren</button><button id="ab">Abmelden</button></div></header>
 <nav id="tabs" class="reihe wahl" aria-label="Bereich" hidden><button data-t="wand">Pinnwand</button><button data-t="antw">Antworten</button><button data-t="kinder">Kinder und Einstellungen</button></nav>
 <nav id="fach" class="reihe wahl" aria-label="Fenster"></nav>
 <nav id="ordner" class="reihe wahl" aria-label="Ordner"></nav>
@@ -114,7 +128,7 @@ dialog.gross iframe{height:calc(100dvh - 76px)}
 <div class="kopf"><h2 id="f-kopf"></h2><button type="button" id="f-zu">Schließen</button></div>
 <fieldset><legend>Fenster und Ordner</legend><label>In welches Fenster?<select id="f-fach"><option value="deutsch">Deutsch</option><option value="sachunterricht">Sachunterricht</option></select></label><label>In welchen Ordner?<select id="f-ordner"></select></label><div class="zwei" id="f-neuo"><label>Thema<input id="f-thema" maxlength="60"></label><label>Datum<input id="f-datum" type="date"></label></div></fieldset>
 <label>Titel<input id="f-titel" required maxlength="120"></label>
-<label>Gruppe auf der Pinnwand<span>Freiwillig, zum Beispiel „Lesen“ oder „Schreiben“.</span><input id="f-spalte" list="spalten" maxlength="40"></label><datalist id="spalten"></datalist><fieldset><legend>Farbe des Kastens</legend><div class="farben" id="f-palette"></div><label>Eigene Farbe<input id="f-farbe" type="color"></label></fieldset>
+<label>Gruppe auf der Pinnwand<span>Freiwillig, zum Beispiel „Lesen“ oder „Schreiben“.</span><input id="f-spalte" list="spalten" maxlength="40"></label><datalist id="spalten"></datalist><fieldset><legend>Farbe des Feldes</legend><div class="farben" id="f-palette"></div><label>Eigene Farbe<input id="f-farbe" type="color"></label></fieldset>
 <label>Text zum Lesen oder Arbeitsauftrag<textarea id="f-text" maxlength="50000"></textarea></label>
 <label>Bilder, Videos, PDF oder Ton<span>Du kannst mehrere Dateien hinzufügen. Höchstens 50 MB pro Datei. Lange Videos besser als YouTube-Link.</span><input id="f-datei" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,application/pdf,audio/*"></label>
 <div class="reihe"><button type="button" id="f-rec">Meine Stimme aufnehmen</button><span id="f-recm" role="status"></span></div>
@@ -127,7 +141,7 @@ dialog.gross iframe{height:calc(100dvh - 76px)}
 <label>Interaktive Übung (HTML)<span>Code einfügen oder unten eine HTML-Datei auswählen.</span><textarea id="f-html" spellcheck="false"></textarea></label>
 <label>HTML-Datei<input id="f-hdatei" type="file" accept=".html,.htm,text/html"></label>
 <p class="meldung" id="f-meld" role="alert"></p>
-<div class="reihe"><button class="haupt" id="f-ok">Aufgabe speichern</button><button type="button" id="f-hoch">Nach oben</button><button type="button" id="f-runter">Nach unten</button><button type="button" class="weg" id="f-weg">Löschen</button></div>
+<div class="reihe"><button class="haupt" id="f-ok">Speichern</button><button type="button" id="f-hoch">Weiter nach vorne</button><button type="button" id="f-runter">Weiter nach hinten</button><button type="button" class="weg" id="f-weg">Löschen</button></div>
 </form></dialog>
 <dialog id="oform" aria-labelledby="o-kopf"><form class="innen" id="o"><div class="kopf"><h2 id="o-kopf">Ordner ändern</h2><button type="button" id="o-zu">Schließen</button></div>
 <div class="zwei"><label>Thema<input id="o-thema" required maxlength="60"></label><label>Datum<input id="o-datum" type="date" required></label></div>
@@ -257,14 +271,35 @@ function startseite(){
 const wechsel=f=>{fach=f;ordner='';malen();scrollTo(0,0);if(ausHash()!==f)location.hash=f};
 addEventListener('hashchange',()=>{if(d&&ausHash()!==fach)wechsel(ausHash())});
 $('fach').onclick=e=>{const b=e.target.closest('[data-f]');if(b)wechsel(b.dataset.f)};
+/* Größe der Felder: Breite in Zwölfteln, Höhe in Stufen von 40 Pixeln */
+const klemm=(v,a,b)=>Math.min(b,Math.max(a,Math.round(v)));
+const masse=k=>({b:k.breite||4,h:k.hoehe||(youtube(k.link)||anhang(k).some(m=>m.art==='bild'||m.art==='video')?8:5)});
+async function groesse(k,b,h){
+  if(b===masse(k).b&&h===masse(k).h)return;
+  const alt=[k.breite,k.hoehe];k.breite=b;k.hoehe=h;$('stand').textContent='Größe wird gespeichert …';
+  try{await tun('groesse',{id:k.id,breite:b,hoehe:h});$('stand').textContent='Größe gespeichert'}catch(e){[k.breite,k.hoehe]=alt;malen();$('stand').textContent=text(e)}
+}
+$('wand').addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.griff');if(!g||e.button)return;e.preventDefault();
+  const f=g.parentElement,k=d.karten.find(x=>x.id===g.dataset.griff),r=f.getBoundingClientRect(),s=f.parentElement.getBoundingClientRect(),teile=innerWidth<700?6:12,stufe=(s.width+16)/teile;
+  let {b,h}=masse(k);g.setPointerCapture(e.pointerId);f.classList.add('zieht');
+  const zug=x=>{if(x.pointerId!==e.pointerId)return;b=klemm((r.width+x.clientX-e.clientX+16)/stufe*12/teile,3,12);h=klemm((r.height+x.clientY-e.clientY+16)/40,3,40);f.style.setProperty('--b',b);f.style.setProperty('--b6',b<5?3:6);f.style.setProperty('--h',h)};
+  const ende=x=>{if(x.pointerId!==e.pointerId)return;g.onpointermove=g.onpointerup=g.onpointercancel=null;f.classList.remove('zieht');if(x.type==='pointercancel')malen();else groesse(k,b,h)};
+  g.onpointermove=zug;g.onpointerup=g.onpointercancel=ende;
+});
+$('wand').addEventListener('keydown',e=>{
+  const g=e.target.closest('.griff'),z={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!g||!z)return;e.preventDefault();
+  const k=d.karten.find(x=>x.id===g.dataset.griff),m=masse(k),b=klemm(m.b+z[0],3,12),h=klemm(m.h+z[1],3,40),f=g.parentElement;
+  f.style.setProperty('--b',b);f.style.setProperty('--b6',b<5?3:6);f.style.setProperty('--h',h);groesse(k,b,h)});
 function wand(){
   if(!fach)return startseite();
   const l=liste();
   if(!lehrer&&l.length)$('stand').textContent=l.filter(k=>antwort(k.id)?.fertig).length+' von '+l.length+' fertig';
-  $('wand').innerHTML=[...new Set(l.map(k=>k.spalte||''))].map((s,i,alle)=>`<section class="${alle.length===1?'breit':''}">${s?`<h2>${esc(s)}</h2>`:alle.length>1?'<h2>Aufgaben</h2>':''}${l.filter(k=>(k.spalte||'')===s).map(k=>{
+  $('wand').innerHTML=[...new Set(l.map(k=>k.spalte||''))].map((s,i,alle)=>`<section class="breit">${s?`<h2>${esc(s)}</h2>`:alle.length>1?'<h2>Aufgaben</h2>':''}${l.filter(k=>(k.spalte||'')===s).map(k=>{
     const arten=[(anhang(k).some(istFilm)||youtube(k.link))&&'Video',anhang(k).some(m=>m.art==='pdf')&&'PDF',anhang(k).some(m=>m.art==='ton')&&'Zum Anhören',k.uebung&&'Übung',k.link&&!youtube(k.link)&&'Link',k.quiz?.length&&'Quiz'].filter(Boolean).join(', ');
     const a=lehrer?null:antwort(k.id),e=lehrer?empfaenger(k):[];
-    return `<button class="zettel${dunkel(k.farbe)?' dunkel':''}" style="background:${farbe(k.farbe)}" data-id="${k.id}">${vorschau(k)}<h3>${esc(k.titel)}</h3><span class="kurz">${esc(k.text)}</span>${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln?`<small>${lehrer?e.length===1?'Nur für ein Kind':'Nur für '+e.length+' Kinder':'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp?'<small>Beispiel</small>':''}</button>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${lehrer?' Tippe oben auf „Aufgabe hinzufügen“.':''}</p>`;
+    const g=masse(k);
+    return `<div class="feld" style="--b:${g.b};--b6:${g.b<5?3:6};--h:${g.h}"><button class="zettel${dunkel(k.farbe)?' dunkel':''}" style="background:${farbe(k.farbe)}" data-id="${k.id}">${vorschau(k)}<h3>${esc(k.titel)}</h3>${k.text?`<span class="kurz${k.text.length>70?' lang':''}">${esc(k.text)}</span>`:''}${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln?`<small>${lehrer?e.length===1?'Nur für ein Kind':'Nur für '+e.length+' Kinder':'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp?'<small>Beispiel</small>':''}</button>${lehrer?`<button type="button" class="griff" data-griff="${k.id}" aria-label="Größe von ${esc(k.titel)} ändern: ziehen oder Pfeiltasten"></button>`:''}</div>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${lehrer?' Tippe oben auf „Feld hinzufügen“.':''}</p>`;
 }
 function antworten(){
   const l=liste();
@@ -358,7 +393,7 @@ function bearbeiten(k){
   $('f-kinder').innerHTML=d.kinder.map(x=>`<label><input type="checkbox" value="${x.id}" ${k.fuer.includes(x.id)?'checked':''}>${esc(x.name)}</label>`).join('')||'<p>Lege zuerst unter „Kinder und Einstellungen“ deine Klasse an.</p>';
   $('spalten').innerHTML=eindeutig(d.karten.map(x=>x.spalte)).map(s=>`<option value="${esc(s)}">`).join('');
   umschalten();alteDateien=anhang(k);dateien=[...alteDateien];quiz=(k.quiz||[]).map(q=>({...q,a:[...q.a]}));quizForm();farbForm();$('f-datei').value=$('f-hdatei').value='';$('f-meld').textContent='';zeigDateien();
-  $('f-kopf').textContent=bearb?'Aufgabe bearbeiten':'Neue Aufgabe';
+  $('f-kopf').textContent=bearb?'Feld bearbeiten':'Neues Feld';
   for(const n of['weg','hoch','runter'])$('f-'+n).hidden=!bearb;
   $('form').showModal();$('form').scrollTop=0;
 }
@@ -399,7 +434,7 @@ $('f-hdatei').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.siz
 $('f').onsubmit=e=>{e.preventDefault();const v=n=>$('f-'+n).value.trim(),neu=v('ordner')==='neu',einzeln=v('wer')==='einzeln',fuer=[...$('f-kinder').querySelectorAll('input:checked')].map(c=>c.value);
   const nein=!v('titel')?'Bitte einen Titel eintragen.':neu&&(!v('thema')||!v('datum'))?'Bitte Thema und Datum für den neuen Ordner eintragen.':v('link')&&!sicher(v('link'))?'Der Link muss mit https:// anfangen.':einzeln&&!fuer.length?'Bitte mindestens ein Kind auswählen oder „Alle Kinder“ einstellen.':'';
   if(nein){$('f-meld').textContent=nein;return}
-  const daten={};for(const n of FELDER)if(n!=='html'&&v(n))daten[n]=v(n);if(dateien.length)daten.medien=dateien;const qz=quizFertig();if(!qz){$('f-meld').textContent='Bitte bei jeder Quizfrage die Frage, mindestens zwei Antworten und die richtige Antwort eintragen.';return}if(qz.length)daten.quiz=qz;if(rec){$('f-meld').textContent='Bitte zuerst die Aufnahme beenden.';return}
+  const daten={},vorher=d.karten.find(x=>x.id===bearb);for(const n of['breite','hoehe'])if(vorher?.[n])daten[n]=vorher[n];for(const n of FELDER)if(n!=='html'&&v(n))daten[n]=v(n);if(dateien.length)daten.medien=dateien;const qz=quizFertig();if(!qz){$('f-meld').textContent='Bitte bei jeder Quizfrage die Frage, mindestens zwei Antworten und die richtige Antwort eintragen.';return}if(qz.length)daten.quiz=qz;if(rec){$('f-meld').textContent='Bitte zuerst die Aufnahme beenden.';return}
   const zf=v('fach');
   speichern(async()=>{const r=await tun('karte',{id:bearb||'',ordner:neu?'':v('ordner'),thema:v('thema'),datum:v('datum'),fach:zf,einzeln,fuer,daten,html:v('html')});aufraeumen(alteDateien,dateien);alteDateien=dateien;fach=zf;return r},'form','f-meld')};
 zweimal($('f-weg'),'Auch alle Antworten löschen? Noch einmal tippen',()=>speichern(async()=>{const r=await tun('karte_weg',{id:bearb});new Set([...alteDateien,...dateien]).forEach(wegDamit);alteDateien=dateien;return r},'form','f-meld'));
