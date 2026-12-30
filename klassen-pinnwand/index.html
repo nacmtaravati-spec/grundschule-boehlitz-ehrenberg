@@ -204,7 +204,7 @@ const zweimal=(b,frage,fn)=>{const alt=b.textContent;let t=0;b.onclick=()=>{if(t
 function start(meld=''){delete document.documentElement.dataset.fach;lehrer=false;d=null;$('app').hidden=true;$('start').hidden=false;$('s-meld').textContent=meld;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}
 async function laden(){
   const x=lehrer?await rpc('lehrer',{p_token:token}):await rpc('kind',{p_code:code});
-  if(lehrer){const mit=x.kinder.filter(k=>k.name!=='Nr. '+k.code);x.alle=x.kinder;if(mit.length)x.kinder=mit}else x.name=nameHier(code)||'Nr. '+code;
+  if(lehrer){const nm=namen();x.kinder.forEach(k=>k.name=nm[k.code]||'Nr. '+k.code);const mit=x.kinder.filter(k=>nm[k.code]);x.alle=x.kinder;if(mit.length)x.kinder=mit}else x.name=nameHier(code)||'Nr. '+code;
   d=x;$('start').hidden=true;$('app').hidden=false;malen();
 }
 async function auffrischen(){
@@ -212,6 +212,7 @@ async function auffrischen(){
 }
 const nummer=c=>{const n=parseInt(c,10);return n>=1&&n<=24?String(n):''};
 const aufruf=nummer(new URLSearchParams(location.search).get('kind'));
+const namen=()=>{try{return JSON.parse(L.hol('namen'))||{}}catch{return{}}};
 const nameHier=n=>{try{return JSON.parse(localStorage.getItem('vws-name-'+n))||''}catch{return''}};
 async function kindRein(c){code=nummer(c);lehrer=false;L.setz('kind',code);await auffrischen();if(d)nachreichen()}
 $('s-nr').innerHTML=Array.from({length:24},(_,i)=>`<button type="button" data-n="${i+1}">${i+1}</button>`).join('');
@@ -275,12 +276,14 @@ $('wand').addEventListener('submit',async e=>{
   const f=e.target;if(!f.dataset.karte)return;e.preventDefault();const s=f.querySelector('[role=status]'),t=f.querySelector('textarea').value.trim();s.textContent='Wird gesendet …';
   try{await tun('rueckmeldung',{id:f.dataset.kind,karte:f.dataset.karte,text:t});const a=antwort(f.dataset.karte,f.dataset.kind);if(a)a.rueckmeldung=t;s.textContent='Gesendet'}catch(x){s.textContent=text(x)}});
 function kinder(){
-  $('wand').innerHTML=`<form class="kasten" id="kn"><h2>Namen der Kinder</h2><p>Die Nummer ist dieselbe wie auf dem QR-Code. Lass Nummern leer, die niemand hat. Die Namen siehst nur du nach dem Anmelden.</p><div class="namen">${d.alle.map(k=>`<label>Nr. ${k.code}<input data-nr="${k.code}" maxlength="40" value="${esc(k.name==='Nr. '+k.code?'':k.name)}"></label>`).join('')}</div><div><button class="haupt">Namen speichern</button></div></form>
+  $('wand').innerHTML=`<form class="kasten" id="kn"><h2>Namen der Kinder</h2><p>Die Nummer ist dieselbe wie auf dem QR-Code. Lass Nummern leer, die niemand hat. Die Namen bleiben nur auf diesem Gerät und gehen nie ins Internet. Trage sie nur auf einem Gerät ein, das du selbst benutzt.</p><label>Ganze Liste einfügen<span>Eine Zeile pro Kind, zum Beispiel „1 Anna“.</span><textarea id="kn-liste"></textarea></label><div class="namen">${d.alle.map(k=>`<label>Nr. ${k.code}<input data-nr="${k.code}" maxlength="40" value="${esc(k.name==='Nr. '+k.code?'':k.name)}"></label>`).join('')}</div><div><button class="haupt">Namen speichern</button></div></form>
   <form class="kasten" id="ke"><h2>Überschrift</h2><label>Überschrift<input id="ke-titel" required maxlength="80" value="${esc(d.titel)}"></label><label>Satz darunter<input id="ke-info" maxlength="200" value="${esc(d.info)}"></label><div><button>Speichern</button></div></form>
   <form class="kasten" id="kp"><h2>Passwort ändern</h2><label>Neues Passwort<span>Mindestens 10 Zeichen.</span><input id="kp-neu" type="password" autocomplete="new-password" minlength="10" required></label><div><button>Passwort ändern</button></div></form>
   <p class="meldung" id="k-meld" role="status"></p>`;
   const mach=async(a,p,ok)=>{try{await tun(a,p);await auffrischen();if($('k-meld'))$('k-meld').textContent=ok}catch(e){$('k-meld').textContent=text(e)}$('k-meld')?.scrollIntoView({block:'nearest'})};
-  $('kn').onsubmit=e=>{e.preventDefault();mach('kinder_namen',{namen:Object.fromEntries([...$('kn').querySelectorAll('[data-nr]')].map(x=>[x.dataset.nr,x.value.trim()]))},'Namen gespeichert.')};
+  $('kn').onsubmit=e=>{e.preventDefault();const n={};$('kn').querySelectorAll('[data-nr]').forEach(x=>{const v=x.value.trim();if(v)n[x.dataset.nr]=v});
+    for(const z of $('kn-liste').value.split('\n')){const m=z.match(/^\s*(\d{1,2})[\s.:,)-]+(.+)$/);if(m&&nummer(m[1]))n[nummer(m[1])]=m[2].trim().slice(0,40)}
+    L.setz('namen',JSON.stringify(n));const da=Object.keys(namen()).length===Object.keys(n).length;auffrischen().then(()=>{if($('k-meld')){$('k-meld').textContent=da?'Namen auf diesem Gerät gespeichert.':'Dieses Gerät kann nichts speichern.';$('k-meld').scrollIntoView({block:'nearest'})}})};
   $('ke').onsubmit=e=>{e.preventDefault();mach('kopf',{titel:$('ke-titel').value.trim(),info:$('ke-info').value.trim()},'Gespeichert.')};
   $('kp').onsubmit=e=>{e.preventDefault();mach('passwort',{neu:$('kp-neu').value},'Passwort geändert.')};
 }
