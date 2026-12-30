@@ -202,7 +202,7 @@ const kindName=id=>d.kinder.find(k=>k.id===id)?.name||'';
 const zweimal=(b,frage,fn)=>{const alt=b.textContent;let t=0;b.onclick=()=>{if(t){clearTimeout(t);t=0;b.textContent=alt;fn()}else{b.textContent=frage;t=setTimeout(()=>{t=0;b.textContent=alt},4000)}}};
 
 /* Anmelden */
-function start(meld=''){delete document.documentElement.dataset.fach;lehrer=false;d=null;$('app').hidden=true;$('start').hidden=false;$('s-meld').textContent=meld;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}
+function start(meld=''){delete document.documentElement.dataset.fach;lehrer=false;d=null;for(const n of['filter','wand','ordner','f-kinder','z-inhalt'])$(n).innerHTML='';$('app').hidden=true;$('start').hidden=false;$('s-meld').textContent=meld;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}
 async function laden(){
   const x=lehrer?await rpc('lehrer',{p_token:token}):await rpc('kind',{p_code:code});
   if(lehrer){const nm=namen();x.kinder.forEach(k=>k.name=nm[k.code]||'Nr. '+k.code);const mit=x.kinder.filter(k=>nm[k.code]);x.alle=x.kinder;if(mit.length)x.kinder=mit}else x.name=nameHier(code)||'Nr. '+code;
@@ -242,8 +242,9 @@ function malen(){
   $('fach').hidden=!fach||tab==='kinder';$('fach').innerHTML=(tab==='wand'?['']:[]).concat(Object.keys(FACH)).map(f=>`<button data-f="${f}" aria-pressed="${f===fach}">${FACH[f]||'Startseite'}</button>`).join('');
   $('ordner').hidden=tab==='kinder'||!os.length;
   $('ordner').innerHTML=os.map(o=>`<button data-o="${o.id}" aria-pressed="${o.id===ordner}">${esc(o.thema)}<small>${esc(tag(o.datum))}</small></button>`).join('')+(lehrer&&tab==='wand'?'<button id="o-auf">Ordner ändern</button>':'');
-  $('filter').hidden=!lehrer||tab==='kinder'||!d.kinder.length;
-  if(lehrer){if(!d.kinder.some(k=>k.id===sicht))sicht='';$('filter').innerHTML='<strong>Ansicht für</strong>'+[{id:'',name:'Alle'},...d.kinder].map(k=>`<button data-g="${k.id}" aria-pressed="${k.id===sicht}">${esc(k.name)}</button>`).join('')}
+  if(!lehrer||!d.kinder.some(k=>k.id===sicht))sicht='';
+  $('filter').hidden=!lehrer||(tab!=='kinder'&&!sicht);
+  $('filter').innerHTML=!lehrer?'':tab==='kinder'?'<strong>Pinnwand ansehen für</strong>'+[{id:'',name:'Alle'},...d.kinder].map(k=>`<button data-g="${k.id}" aria-pressed="${k.id===sicht}">${esc(k.name)}</button>`).join(''):sicht?'<strong>Du siehst gerade nur die Aufgaben von einem Kind.</strong><button data-g="">Alle Aufgaben zeigen</button>':'';
   $('wand').className=tab==='wand'?'':'liste';
   $('fuss').innerHTML=lehrer?'':'<p>Deine Lehrkraft kann dein Quiz und deine Häkchen sehen.</p><div><button id="l-rein">Für die Lehrkraft</button></div>';if(!lehrer)$('l-rein').onclick=()=>start();
   $('stand').textContent='';
@@ -263,7 +264,7 @@ function wand(){
   $('wand').innerHTML=[...new Set(l.map(k=>k.spalte||''))].map((s,i,alle)=>`<section class="${alle.length===1?'breit':''}">${s?`<h2>${esc(s)}</h2>`:alle.length>1?'<h2>Aufgaben</h2>':''}${l.filter(k=>(k.spalte||'')===s).map(k=>{
     const arten=[(anhang(k).some(istFilm)||youtube(k.link))&&'Video',anhang(k).some(m=>m.art==='pdf')&&'PDF',anhang(k).some(m=>m.art==='ton')&&'Zum Anhören',k.uebung&&'Übung',k.link&&!youtube(k.link)&&'Link',k.quiz?.length&&'Quiz'].filter(Boolean).join(', ');
     const a=lehrer?null:antwort(k.id),e=lehrer?empfaenger(k):[];
-    return `<button class="zettel${dunkel(k.farbe)?' dunkel':''}" style="background:${farbe(k.farbe)}" data-id="${k.id}">${vorschau(k)}<h3>${esc(k.titel)}</h3><span class="kurz">${esc(k.text)}</span>${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln?`<small>${lehrer?'Nur für '+esc(e.map(x=>x.name).join(', ')||'niemanden'):'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp?'<small>Beispiel</small>':''}</button>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${lehrer?' Tippe oben auf „Aufgabe hinzufügen“.':''}</p>`;
+    return `<button class="zettel${dunkel(k.farbe)?' dunkel':''}" style="background:${farbe(k.farbe)}" data-id="${k.id}">${vorschau(k)}<h3>${esc(k.titel)}</h3><span class="kurz">${esc(k.text)}</span>${arten?`<small>${arten}</small>`:''}${k.bis?`<small>Bis ${esc(datum(k.bis))}</small>`:''}${k.einzeln?`<small>${lehrer?e.length===1?'Nur für ein Kind':'Nur für '+e.length+' Kinder':'Nur für dich ausgesucht'}</small>`:''}${a?.fertig?'<small class="fertig">✓ Fertig</small>':''}${a?.rueckmeldung?'<small class="fertig">Du hast eine Rückmeldung</small>':''}${e.length?`<small>${e.filter(x=>antwort(k.id,x.id)?.fertig).length} von ${e.length} fertig</small>`:''}${k.bsp?'<small>Beispiel</small>':''}</button>`}).join('')}</section>`).join('')||`<p class="leer">Hier hängen noch keine Aufgaben.${lehrer?' Tippe oben auf „Aufgabe hinzufügen“.':''}</p>`;
 }
 function antworten(){
   const l=liste();
@@ -289,7 +290,7 @@ function kinder(){
   $('kp').onsubmit=e=>{e.preventDefault();mach('passwort',{neu:$('kp-neu').value},'Passwort geändert.')};
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;malen();if(tab==='antw')auffrischen()}};
-$('filter').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sicht=b.dataset.g;malen()}};
+$('filter').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sicht=b.dataset.g;if(tab==='kinder')tab='wand';malen()}};
 $('ordner').onclick=e=>{
   if(e.target.closest('#o-auf')){const o=d.ordner.find(x=>x.id===ordner);$('o-thema').value=o.thema;$('o-datum').value=o.datum;$('o-meld').textContent='';$('oform').showModal();return}
   const b=e.target.closest('[data-o]');if(b){ordner=b.dataset.o;malen()}};
