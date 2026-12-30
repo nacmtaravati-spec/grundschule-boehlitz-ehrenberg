@@ -35,10 +35,8 @@ a.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .tile.zu{background:#9C98B3!important;box-shadow:0 7px 0 #6E6A88;border-color:#6E6A88;cursor:not-allowed}
 .tile.zu .e{filter:grayscale(1);opacity:.55}
 .tile.zu .tag{font-size:1.1rem}
-.tile.w3{cursor:pointer;background:linear-gradient(160deg,#F2A91B,#C97A00);font:inherit}
-.tile.w3.zu{background:#9C98B3!important;color:#fff}
-.tile.w3.open{background:linear-gradient(160deg,#7C4DFF,#2A2346)}
-.codebox{font:700 2.4rem ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.18em;width:7.2em;text-align:center;border:4px solid var(--ink);border-radius:16px;padding:.2em}
+.tile.zu.cod{cursor:pointer;background:#6F6A92!important}.tile.zu.cod .tag{background:#FFD43B}.tile.zu.cod .e{opacity:.8;filter:none}
+.codebox{font:700 2.4rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;width:6em;max-width:100%;text-align:center;border:4px solid var(--ink);border-radius:16px;padding:.2em}
 .bigkey{font-size:5rem;line-height:1;margin:.1em 0}
 table.ueb{border-collapse:collapse;width:100%;font-size:1.05rem}
 table.ueb th,table.ueb td{padding:.35em .5em;border-bottom:2px dashed #ccc;text-align:center}
@@ -50,6 +48,12 @@ table.ueb td.c{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700
 .srow .e2{font-size:2rem}.srow b{flex:1}
 .sw{font:inherit;font-weight:700;font-size:1.05rem;border:3px solid var(--ink);border-radius:999px;padding:.4em 1em;cursor:pointer;min-width:9.5em}
 .sw.on{background:#7BD389}.sw.off{background:#F3B1B1}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:420px;margin:14px auto 0}.pad button{font:inherit;font-size:1.7rem;font-weight:700;padding:.3em 0;border:3px solid var(--ink);border-radius:16px;background:#FFF3C4;color:var(--ink);cursor:pointer}.pad button:active{background:#FFD43B}
+.set h3{margin:1.2em 0 .2em;font-size:1.3rem}.leg{margin:.5em 0;padding:.6em .9em;background:#F3F1FA;border-radius:14px;line-height:1.55}
+.zrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 4px;border-bottom:2px dashed #ccc;font-size:1.1rem}.zrow .e2{font-size:1.9rem}.zrow b{flex:1 1 9em}
+.zc{white-space:nowrap}.zc input{font:700 1.25rem ui-monospace,Menlo,Consolas,monospace;width:4.6em;text-align:center;letter-spacing:.1em;border:3px solid var(--ink);border-radius:12px;padding:.25em;color:var(--ink);background:#fff}
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden}.seg button{font:inherit;font-size:1rem;font-weight:700;border:0;background:#fff;color:var(--soft);padding:.5em .7em;cursor:pointer;white-space:nowrap}.seg button+button{border-left:2px solid var(--ink)}
+.seg .on{color:var(--ink)}.seg .on.auf{background:#7BD389}.seg .on.code{background:#FFD43B}.seg .on.zu{background:#F3B1B1}
 .msg{text-align:center;min-height:1.6em;margin:.8em 0 0;font-weight:700}
 .pin{display:flex;gap:10px;justify-content:center;margin:.6em 0}
 .pin input{font:inherit;font-size:2rem;width:7em;text-align:center;letter-spacing:.3em;border:3px solid var(--ink);border-radius:16px;padding:.2em}
@@ -68,25 +72,33 @@ table.ueb td.c{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700
    emoji      großes Symbol
    farbe      Kachelfarbe
    datei      Dateiname des Spiels (liegt im selben GitHub-Ordner)
+   code       Zahlen-Code zum Aufschließen (4 Ziffern, jeder nur einmal)
    bald:true  graue Kachel "Bald" (noch nicht spielbar)
    Wichtig: Jedes Spiel bekommt die Kindernummer automatisch mit (?kind=7).
    ============================================================ */
 const SPIELE = [
-  {titel:"Verb-Reisen",  text:"Verben im Weltall und unter Wasser mit Tuki", emoji:"🚀", farbe:"#6C4BD6", datei:"Verb_Reisen_Tuki.html"},
-  {titel:"Lesewelt",     text:"Geschichten lesen mit Lino", emoji:"📚", farbe:"#2F66D9", datei:"Lesewelt.html"},
-  {titel:"Diktat-Abenteuer", text:"Sätze abschreiben und Diktat üben", emoji:"✏️", farbe:"#E8890C", datei:"Abschreib_Abenteuer.html"},
-  {titel:"Lumi und die Leuchtwörter", text:"Nomen finden und groß schreiben", emoji:"🦊", farbe:"#3E9B4F", datei:"Lumi_Leuchtwoerter.html"},
-  {titel:"Wortarten-Wald", text:"Nomen, Verben, Adjektive und Fehler finden", emoji:"🌳", farbe:"#0F8A8A", datei:"Wortarten_Wald.html"},
-  {titel:"Adjektive",    text:"Kommt bald", emoji:"🎨", farbe:"#E0609E", datei:"", bald:true}
+  {titel:"Verb-Reisen",  text:"3 Welten mit Tuki: Verben und Adjektive", emoji:"🚀", farbe:"#6C4BD6", datei:"Verb_Reisen_Tuki.html", code:"1520"},
+  {titel:"Lesewelt",     text:"Geschichten lesen mit Lino", emoji:"📚", farbe:"#2F66D9", datei:"Lesewelt.html", code:"6247"},
+  {titel:"Diktat-Abenteuer", text:"Sätze abschreiben und Diktat üben", emoji:"✏️", farbe:"#E8890C", datei:"Abschreib_Abenteuer.html", code:"7183"},
+  {titel:"Lumi und die Leuchtwörter", text:"Nomen finden und groß schreiben", emoji:"🦊", farbe:"#3E9B4F", datei:"Lumi_Leuchtwoerter.html", code:"8364"},
+  {titel:"Wortarten-Wald", text:"Nomen, Verben, Adjektive und Fehler finden", emoji:"🌳", farbe:"#0F8A8A", datei:"Wortarten_Wald.html", code:"9416"}
 ];
 
-/* ===================== SPERREN =====================
-   Gesperrte Spiele sind grau mit 🔒 und lassen sich nicht öffnen.
-   Freigeben: unten rechts ⚙️ → Lehrer-Code → Spiel auf „Frei“ stellen.
+/* ===================== AUF- UND ZUSCHLIESSEN =====================
+   Jedes Spiel und jede Welt der Verb-Reisen hat drei Stellungen:
+     auf   = offen für alle Kinder
+     code  = zu, aber ein Kind kann mit dem Zahlen-Code selbst aufschließen
+     zu    = für alle geschlossen, auch mit Code
+   Einstellen: unten rechts ⚙️ → Lehrer-Code. Dort stehen auch alle Zahlen-Codes, und du kannst sie ändern.
    Die Einstellung gilt für alle 24 Kinder auf allen iPads (online gespeichert).
-   STANDARD_FREI = was frei ist, solange du noch nichts eingestellt hast. */
+   Die Werte hier gelten nur, solange du noch nichts gespeichert hast. Bei den Welten stehen sie auch in Verb_Reisen_Tuki.html. */
 const LEHRER_CODE = "2468";
 const STANDARD_FREI = ["Verb_Reisen_Tuki.html"];
+const WELTEN = [
+  {id:"w1", titel:"1. Welt: Weltall",     emoji:"🚀", stand:"auf",  code:"2035"},
+  {id:"w2", titel:"2. Welt: Unterwasser", emoji:"🤿", stand:"code", code:"4071"},
+  {id:"w3", titel:"3. Welt: Bonbonland (Adjektive)", emoji:"🍭", stand:"code", code:"5390"}
+];
 
 const KEY = "dr-kind";   /* eigener Schlüssel, damit die Spiele nicht durcheinanderkommen */
 const app = document.getElementById("app");
@@ -124,19 +136,27 @@ async function pushRow(k, daten){
   if(!r.ok) throw new Error("HTTP " + r.status);
 }
 const FKEY = "dr-freigabe";
-/* Schlüssel zur 3. Welt: Verb-Reisen schreibt den Code (PROG.key) in dieselbe Zeile; die Startseite vergleicht damit die Eingabe */
-const normCode = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-function localKey(){ const pr = lsGet("vws-prog"); return pr && pr.key && lsGet("vws-kind") === kind ? pr.key : ""; }
-let SCHL = localKey();
 let FREI = lsGet(FKEY);                          /* zuletzt bekannte Einstellung auf diesem iPad */
-function istFrei(datei){ return FREI && FREI.frei ? FREI.frei.includes(datei) : STANDARD_FREI.includes(datei); }
+const ALLE = () => [...SPIELE.filter(s => s.datei && !s.bald).map(s => ({id:s.datei, titel:s.titel, emoji:s.emoji, code:s.code || "", stand:STANDARD_FREI.includes(s.datei) ? "auf" : "code"})), ...WELTEN];
+function standOf(id){
+  if(FREI && FREI.stand && FREI.stand[id]) return FREI.stand[id];
+  if(FREI && FREI.frei && !/^w\d$/.test(id)) return FREI.frei.includes(id) ? "auf" : "code";   /* alte Einstellung (nur frei oder gesperrt) */
+  return (ALLE().find(x => x.id === id) || {stand:"auf"}).stand;
+}
+const codeOf = id => String((FREI && FREI.codes && FREI.codes[id]) || (ALLE().find(x => x.id === id) || {}).code || "");
+/* Was dieses Kind selbst aufgeschlossen hat (Fach "auf" in seiner Zeile) */
+const aufKey = () => "dr-auf-" + kind;
+let AUF = {};
+const offen = id => { const st = standOf(id); return st === "auf" || (st === "code" && !!AUF[id]); };
 async function ladeFreigabe(k){
   try{
     const d = await pullRow(k);
-    if(k === kind && d.key) SCHL = d.key;
-    if(d.freigabe && Array.isArray(d.freigabe.frei)){ FREI = d.freigabe; lsSet(FKEY, FREI); return true; }
+    if(k === kind){ const fehlt = Object.keys(AUF).some(x => !(d.auf || {})[x]); AUF = Object.assign({}, d.auf, AUF); lsSet(aufKey(), AUF);
+      if(fehlt){ d.auf = Object.assign({}, AUF); pushRow(k, d).catch(() => {}); } }   /* ohne Internet aufgeschlossen: jetzt nachtragen */
+    if(d.freigabe && Array.isArray(d.freigabe.frei)){ FREI = d.freigabe; lsSet(FKEY, FREI); }
+    return true;
   }catch(e){}
-  return false;
+  return null;
 }
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -156,43 +176,29 @@ function xmasTile(){
   if(heute !== "2026-12-22" && heute !== "2026-12-21" && !test) return "";
   return `<a class="tile" style="background:linear-gradient(135deg,#c8102e,#1f7a3a)" href="Weihnachtsreise.html?kind=${kind}${test ? "&test=2468" : ""}&t=${Date.now()}"><div class="e">🎄</div><b>Weihnachts-Reise</b><span>Nur heute! Rätsel, Codes und Geschenke</span></a>`;
 }
-const w3Offen = () => { const k = SCHL || localKey(); return !!k && lsGet("dr-w3-" + kind) === k; };
-function welt3Tile(){
-  const k = SCHL || localKey();
-  if(!k) return `<div class="tile zu w3" id="w3" role="button" tabindex="0"><div class="e">🔑</div><b>3. Welt</b><span class="tag">🔒 Schlüssel nötig</span></div>`;
-  if(w3Offen()) return `<div class="tile w3 open" id="w3" role="button" tabindex="0"><div class="e">🍭</div><b>3. Welt: Bonbonland</b><span>Die Tür ist offen!</span></div>`;
-  return `<div class="tile w3" id="w3" role="button" tabindex="0"><div class="e">🔑</div><b>3. Welt</b><span>Du hast einen Schlüssel! Tippe hier.</span></div>`;
-}
-function showW3(){
-  const k = SCHL || localKey();
-  if(!k){
-    app.innerHTML = `<h1>🔑 3. Welt</h1><div class="pick"><div class="bigkey">🔒</div><h2>Die Tür ist noch zu</h2>
-      <p style="font-size:1.25rem;line-height:1.5">Du brauchst den <b>goldenen Schlüssel</b>.<br>Den bekommst du in <b>Verb-Reisen</b>, wenn du <b>alle 20 Planeten</b> und <b>alle 20 Stationen unter Wasser</b> geschafft hast.<br>Was dahinter wartet? Das ist ein Geheimnis! 🤫</p>
-      <div class="btnrow"><button id="back">Zurück</button></div></div>`;
-    document.getElementById("back").onclick = showHome; return;
-  }
-  if(w3Offen()){
-    app.innerHTML = `<h1>🌟 3. Welt</h1><div class="pick"><div class="bigkey">🚪✨</div><h2>Die Tür geht auf!</h2>
-      <p style="font-size:1.25rem;line-height:1.5">Das war der richtige Code. Dahinter wartet das <b>Bonbonland</b>! 🍭<br>Hier dreht sich alles um <b>Adjektive</b>: Wie ist etwas?</p>
-      <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="rein">🍭 Hineingehen</button></div></div>`;
-    document.getElementById("rein").onclick = () => { location.href = `Verb_Reisen_Tuki.html?kind=${kind}&welt=3&t=${Date.now()}`; };
-    document.getElementById("back").onclick = showHome; return;
-  }
-  app.innerHTML = `<h1>🔑 3. Welt</h1><div class="pick"><div class="bigkey">🔑</div><h2>Gib deinen Schlüssel-Code ein</h2>
-    <p style="font-size:1.1rem">Du hast ihn in dein Hausaufgabenheft geschrieben.</p>
-    <input class="codebox" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123">
-    <p class="msg" id="cmsg"></p>
-    <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="ok">Öffnen</button></div></div>`;
-  const inp = document.getElementById("code"); inp.focus();
-  const go = async () => {
-    const m = document.getElementById("cmsg");
-    if(normCode(inp.value) === normCode(k)){
-      lsSet("dr-w3-" + kind, k);
-      showW3();
-      try{ const d = await pullRow(kind); d.welt3 = {offen:true, ts:Date.now()}; await pushRow(kind, d); }catch(e){}   /* nur für die Übersicht der Lehrkraft */
-    } else { m.style.color = "#B3261E"; m.textContent = "Das ist nicht dein Code. Schau noch einmal in dein Heft!"; inp.value = ""; inp.focus(); }
+/* ---------- Kind tippt einen Zahlen-Code ein ---------- */
+function showCode(id){
+  const s = SPIELE.find(x => x.datei === id);
+  app.innerHTML = `<h1>🔢 Zahlen-Code</h1><div class="pick"><div class="bigkey">${s.emoji}</div><h2>${esc(s.titel)} aufschließen</h2>
+    <p style="font-size:1.15rem;margin:.2em 0">Frag deine Lehrerin nach dem Code.</p>
+    <input class="codebox" id="code" maxlength="4" inputmode="none" autocomplete="off" aria-label="Zahlen-Code">
+    <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n => `<button data-z="${n}">${n}</button>`).join("")}</div>
+    <p class="msg" id="cmsg" aria-live="polite"></p>
+    <div class="btnrow"><button class="alt" id="back">Zurück</button><button class="alt" id="del">⌫ Löschen</button><button id="ok">Aufschließen</button></div></div>`;
+  const inp = document.getElementById("code"), m = document.getElementById("cmsg");
+  const ok = async () => {
+    const v = inp.value.trim(); if(!v) return;
+    if(v !== codeOf(id)){ m.style.color = "#B3261E"; m.textContent = "Das ist nicht der richtige Code. Probiere es noch einmal!"; inp.value = ""; return; }
+    AUF[id] = Date.now(); lsSet(aufKey(), AUF);
+    app.innerHTML = `<h1>🎉 Offen!</h1><div class="pick"><div class="bigkey">${s.emoji}</div><h2>Der Code stimmt!</h2><p style="font-size:1.25rem"><b>${esc(s.titel)}</b> ist jetzt für dich offen.</p>
+      <div class="btnrow"><button id="back">Weiter ▶</button></div></div>`;
+    document.getElementById("back").onclick = showHome;
+    const k = kind, auf = Object.assign({}, AUF);
+    try{ const d = await pullRow(k); d.auf = Object.assign({}, d.auf, auf); await pushRow(k, d); }catch(e){}   /* ohne Internet bleibt es auf diesem iPad offen und wird später nachgetragen */
   };
-  document.getElementById("ok").onclick = go; inp.onkeydown = e => { if(e.key === "Enter") go(); };
+  app.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { if(inp.value.length < 4) inp.value += b.dataset.z; m.textContent = ""; });
+  document.getElementById("del").onclick = () => { inp.value = inp.value.slice(0, -1); };
+  document.getElementById("ok").onclick = ok; inp.onkeydown = e => { if(e.key === "Enter") ok(); };
   document.getElementById("back").onclick = showHome;
 }
 
@@ -200,18 +206,19 @@ function showHome(){
   const name = lsGet("vws-name-" + kind);   /* nur wenn dieses iPad den Namen schon kennt */
   const tiles = SPIELE.map(s => {
     if(s.bald || !s.datei) return `<div class="tile bald" style="background:${s.farbe}"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span class="tag">Bald</span></div>`;
-    if(!istFrei(s.datei)) return `<div class="tile zu" aria-disabled="true"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span class="tag">🔒 Gesperrt</span></div>`;
+    if(!offen(s.datei) && standOf(s.datei) === "code") return `<div class="tile zu cod" data-c="${esc(s.datei)}" role="button" tabindex="0"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span class="tag">🔢 Code eingeben</span></div>`;
+    if(!offen(s.datei)) return `<div class="tile zu" aria-disabled="true"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span class="tag">🔒 Gesperrt</span></div>`;
     return `<a class="tile" style="background:${s.farbe}" href="${encodeURI(s.datei)}?kind=${kind}&t=${Date.now()}"><div class="e">${s.emoji}</div><b>${esc(s.titel)}</b><span>${esc(s.text)}</span></a>`;
   }).join("");
   app.innerHTML = `<h1>🌍 Deutsch-Reise</h1>
     <p class="hello">${name ? `Hallo ${esc(name)}! ` : "Hallo! "}Du bist <span class="nr">Nr. ${kind}</span></p>
     <p class="sub">Wähle dein Spiel.</p>
-    <div class="grid">${xmasTile()}${tiles}${welt3Tile()}</div>
+    <div class="grid">${xmasTile()}${tiles}</div>
     <button class="change" id="chg">Das ist nicht meine Nummer</button>
     <button class="gear" id="gear" aria-label="Einstellungen für Lehrkräfte">⚙️</button>`;
   document.getElementById("chg").onclick = showPick;
   document.getElementById("gear").onclick = showPin;
-  const w3 = document.getElementById("w3"); w3.onclick = showW3; w3.onkeydown = e => { if(e.key === "Enter" || e.key === " ") showW3(); };
+  app.querySelectorAll("[data-c]").forEach(b => { b.onclick = () => showCode(b.dataset.c); b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); b.click(); } }; });
 }
 
 /* ---------- Einstellungen für die Lehrkraft ---------- */
@@ -227,25 +234,33 @@ function showPin(){
   document.getElementById("back").onclick = () => kind ? showHome() : showPick();
 }
 async function showSettings(){
-  app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set"><h2>Welche Spiele sind frei?</h2><p class="msg">Einstellung wird geladen …</p></div>`;
-  await ladeFreigabe(kind || 1);
-  let frei = SPIELE.filter(s => s.datei && !s.bald && istFrei(s.datei)).map(s => s.datei);
-  const draw = (msg = "") => {
-    app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set"><h2>Welche Spiele sind frei?</h2>
-      <p style="text-align:center;margin:0 0 .6em">Gilt für <b>alle 24 Kinder</b> auf allen iPads.</p>
-      ${SPIELE.filter(s => s.datei && !s.bald).map(s => `<div class="srow"><span class="e2">${s.emoji}</span><b>${esc(s.titel)}</b>
-        <button class="sw ${frei.includes(s.datei) ? "on" : "off"}" data-d="${esc(s.datei)}">${frei.includes(s.datei) ? "✅ Frei" : "🔒 Gesperrt"}</button></div>`).join("")}
-      <p class="msg" id="smsg">${msg}</p>
-      <div class="btnrow"><button class="alt" id="ueb">🔑 Fortschritt und Schlüssel aller Kinder</button></div>
-      <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="save">Speichern für alle Kinder</button></div></div>`;
-    document.getElementById("ueb").onclick = showUeb;
-    app.querySelectorAll(".sw").forEach(b => b.onclick = () => {
-      const d = b.dataset.d; frei = frei.includes(d) ? frei.filter(x => x !== d) : [...frei, d]; draw();
-    });
-    document.getElementById("back").onclick = () => kind ? showHome() : showPick();
-    document.getElementById("save").onclick = () => speichern(frei);
+  app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set"><h2>Auf- und zuschließen</h2><p class="msg">Einstellung wird geladen …</p></div>`;
+  const geladen = await ladeFreigabe(kind || 1) !== null;
+  const L = ALLE().map(x => ({...x, stand:standOf(x.id), code:codeOf(x.id)}));
+  const zeile = x => `<div class="zrow"><span class="e2">${x.emoji}</span><b>${esc(x.titel)}</b>
+      <label class="zc">Code <input data-code="${esc(x.id)}" value="${esc(x.code)}" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="Code für ${esc(x.titel)}"></label>
+      <span class="seg" role="group" aria-label="${esc(x.titel)}">${[["auf","✅ Auf"],["code","🔢 Code"],["zu","🔒 Zu"]].map(([k,t]) => `<button data-id="${esc(x.id)}" data-st="${k}" class="${x.stand === k ? "on " + k : ""}" aria-pressed="${x.stand === k}">${t}</button>`).join("")}</span></div>`;
+  app.innerHTML = `<h1>⚙️ Einstellungen</h1><div class="set" style="max-width:860px"><h2>Auf- und zuschließen</h2>
+    <p style="text-align:center;margin:0 0 .6em">Gilt für <b>alle 24 Kinder</b> auf allen iPads.</p>
+    <p class="leg"><b>✅ Auf:</b> offen für alle.<br><b>🔢 Code:</b> zu. Ein Kind kann mit dem Zahlen-Code selbst aufschließen.<br><b>🔒 Zu:</b> geschlossen für alle, auch mit Code.</p>
+    <h3>Spiele</h3>${L.filter(x => !/^w\d$/.test(x.id)).map(zeile).join("")}
+    <h3>Welten in den Verb-Reisen</h3>${L.filter(x => /^w\d$/.test(x.id)).map(zeile).join("")}
+    <p class="leg">🍭 Das Bonbonland geht bei „Code“ auch mit dem 🔑 Schlüssel auf (nach allen 40 Stationen).</p>
+    <p class="msg" id="smsg">${geladen ? "" : "⚠️ Kein Internet: Du siehst die letzte bekannte Einstellung."}</p>
+    <div class="btnrow"><button class="alt" id="ueb">📊 Fortschritt und Schlüssel aller Kinder</button></div>
+    <div class="btnrow"><button class="alt" id="back">Zurück</button><button id="save">Speichern für alle Kinder</button></div></div>`;
+  const m = document.getElementById("smsg"), neu = () => { m.style.color = "#8A4B00"; m.textContent = "Noch nicht gespeichert."; };
+  document.getElementById("ueb").onclick = showUeb;
+  app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { const x = L.find(y => y.id === b.dataset.id); x.stand = b.dataset.st; neu();
+    app.querySelectorAll("[data-st]").forEach(q => { if(q.dataset.id === x.id){ const an = q.dataset.st === x.stand; q.className = an ? "on " + x.stand : ""; q.setAttribute("aria-pressed", an); } }); });
+  app.querySelectorAll("[data-code]").forEach(i => i.oninput = () => { L.find(y => y.id === i.dataset.code).code = i.value.trim(); neu(); });
+  document.getElementById("back").onclick = () => kind ? showHome() : showPick();
+  document.getElementById("save").onclick = () => {
+    const schlecht = L.find(x => !/^\d{4}$/.test(x.code)), doppelt = L.find((x, i) => L.findIndex(y => y.code === x.code) !== i), lehrer = L.find(x => x.code === LEHRER_CODE);
+    const f = schlecht ? `Der Code für „${schlecht.titel}“ braucht genau 4 Ziffern.` : doppelt ? `Der Code ${doppelt.code} ist doppelt. Bitte einen ändern.` : lehrer ? "Der Lehrer-Code darf kein Code für Kinder sein." : "";
+    if(f){ m.style.color = "#B3261E"; m.textContent = f; return; }
+    speichern({frei:L.filter(x => x.stand === "auf").map(x => x.id), stand:Object.fromEntries(L.map(x => [x.id, x.stand])), codes:Object.fromEntries(L.map(x => [x.id, x.code]))});
   };
-  draw();
 }
 async function showUeb(){
   app.innerHTML = `<h1>🔑 Übersicht</h1><div class="set"><h2>Fortschritt und Schlüssel</h2><p class="msg" id="umsg">Wird geladen … 0 / 24</p></div>`;
@@ -254,19 +269,19 @@ async function showUeb(){
   for(let k = 1; k <= 24; k++){
     document.getElementById("umsg").textContent = `Wird geladen … ${k} / 24`;
     try{ const d = await pullRow(k); rows.push({k, sp:zaehl(d.done), me:zaehl(d.seaDone), key:d.key || "",
-        le:(d.lese && d.lese.count) || 0, di:(d.diktat && d.diktat.done) || 0, lu:d.lumi ? zaehl(d.lumi.nomen) + zaehl(d.lumi.fehler) : 0, wo:d.wortarten ? zaehl(d.wortarten.w1) + zaehl(d.wortarten.w2) + zaehl(d.wortarten.w3) : 0, ws:d.wortarten ? zaehl(d.wortarten.w1s) + zaehl(d.wortarten.w2s) + zaehl(d.wortarten.w3s) : 0, w3:!!(d.welt3 && d.welt3.offen), ok:true}); }
+        le:(d.lese && d.lese.count) || 0, di:(d.diktat && d.diktat.done) || 0, lu:d.lumi ? zaehl(d.lumi.nomen) + zaehl(d.lumi.fehler) : 0, wo:d.wortarten ? zaehl(d.wortarten.w1) + zaehl(d.wortarten.w2) + zaehl(d.wortarten.w3) : 0, ws:d.wortarten ? zaehl(d.wortarten.w1s) + zaehl(d.wortarten.w2s) + zaehl(d.wortarten.w3s) : 0, auf:ALLE().filter(x => (d.auf || {})[x.id] || (x.id === "w3" && d.welt3 && d.welt3.offen)).map(x => x.emoji).join(" "), ok:true}); }
     catch(e){ rows.push({k, ok:false}); }
   }
   app.innerHTML = `<h1>🔑 Übersicht</h1><div class="set" style="max-width:1020px;overflow-x:auto"><h2>Fortschritt und Schlüssel</h2>
-    <table class="ueb"><tr><th>Nr.</th><th>🚀 Weltall</th><th>🤿 Meer</th><th>📚 Lesewelt</th><th>✏️ Diktat</th><th>🦊 Lumi</th><th>🌳 Wortarten</th><th>🔑 Code</th><th>🚪 offen</th></tr>
-    ${rows.map(r => r.ok ? `<tr><td><b>${r.k}</b></td><td>${r.sp}/20</td><td>${r.me}/20</td><td>${r.le}</td><td>${r.di}</td><td>${r.lu}/40</td><td>${r.wo}/60${r.ws ? `<br>⭐⭐ ${r.ws}/60` : ""}</td><td class="c">${esc(r.key) || "–"}</td><td>${r.w3 ? "✅" : ""}</td></tr>` : `<tr><td><b>${r.k}</b></td><td colspan="8">⚠️ nicht geladen</td></tr>`).join("")}</table>
+    <table class="ueb"><tr><th>Nr.</th><th>🚀 Weltall</th><th>🤿 Meer</th><th>📚 Lesewelt</th><th>✏️ Diktat</th><th>🦊 Lumi</th><th>🌳 Wortarten</th><th>🔑 Schlüssel</th><th>🔢 selbst aufgeschlossen</th></tr>
+    ${rows.map(r => r.ok ? `<tr><td><b>${r.k}</b></td><td>${r.sp}/20</td><td>${r.me}/20</td><td>${r.le}</td><td>${r.di}</td><td>${r.lu}/40</td><td>${r.wo}/60${r.ws ? `<br>⭐⭐ ${r.ws}/60` : ""}</td><td class="c">${esc(r.key) || "–"}</td><td>${r.auf || "–"}</td></tr>` : `<tr><td><b>${r.k}</b></td><td colspan="8">⚠️ nicht geladen</td></tr>`).join("")}</table>
     <div class="btnrow"><button class="alt" id="back">Zurück</button></div></div>`;
   document.getElementById("back").onclick = showSettings;
 }
-async function speichern(frei){
+async function speichern(neu){
   const m = document.getElementById("smsg"), btn = document.getElementById("save");
   btn.disabled = true;
-  const f = {frei, ts: Date.now()}; let ok = 0, fehler = 0;
+  const f = Object.assign({}, neu, {ts: Date.now()}); let ok = 0, fehler = 0;
   for(let k = 1; k <= 24; k++){
     m.textContent = `Wird gespeichert … ${k} / 24`;
     try{ const d = await pullRow(k); d.freigabe = f; await pushRow(k, d); ok++; }   /* Spielstände bleiben erhalten */
@@ -279,6 +294,7 @@ async function speichern(frei){
 
 async function start(){
   if(!kind){ showPick(); return; }
+  AUF = lsGet(aufKey()) || {};
   showHome();                                  /* sofort mit der zuletzt bekannten Einstellung */
   await ladeFreigabe(kind);
   if(document.getElementById("chg")) showHome();   /* dann mit der aktuellen Einstellung und dem Schlüssel aus dem Online-Speicher */
