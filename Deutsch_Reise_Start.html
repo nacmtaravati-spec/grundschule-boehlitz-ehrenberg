@@ -253,12 +253,12 @@ async function showUeb(){
   for(let k = 1; k <= 24; k++){
     document.getElementById("umsg").textContent = `Wird geladen … ${k} / 24`;
     try{ const d = await pullRow(k); rows.push({k, sp:zaehl(d.done), me:zaehl(d.seaDone), key:d.key || "",
-        le:(d.lese && d.lese.count) || 0, di:(d.diktat && d.diktat.done) || 0, lu:d.lumi ? zaehl(d.lumi.nomen) + zaehl(d.lumi.fehler) : 0, wo:d.wortarten ? zaehl(d.wortarten.w1) + zaehl(d.wortarten.w2) + zaehl(d.wortarten.w3) : 0, w3:!!(d.welt3 && d.welt3.offen), ok:true}); }
+        le:(d.lese && d.lese.count) || 0, di:(d.diktat && d.diktat.done) || 0, lu:d.lumi ? zaehl(d.lumi.nomen) + zaehl(d.lumi.fehler) : 0, wo:d.wortarten ? zaehl(d.wortarten.w1) + zaehl(d.wortarten.w2) + zaehl(d.wortarten.w3) : 0, ws:d.wortarten ? zaehl(d.wortarten.w1s) + zaehl(d.wortarten.w2s) + zaehl(d.wortarten.w3s) : 0, w3:!!(d.welt3 && d.welt3.offen), ok:true}); }
     catch(e){ rows.push({k, ok:false}); }
   }
   app.innerHTML = `<h1>🔑 Übersicht</h1><div class="set" style="max-width:1020px;overflow-x:auto"><h2>Fortschritt und Schlüssel</h2>
     <table class="ueb"><tr><th>Nr.</th><th>🚀 Weltall</th><th>🤿 Meer</th><th>📚 Lesewelt</th><th>✏️ Diktat</th><th>🦊 Lumi</th><th>🌳 Wortarten</th><th>🔑 Code</th><th>🚪 offen</th></tr>
-    ${rows.map(r => r.ok ? `<tr><td><b>${r.k}</b></td><td>${r.sp}/20</td><td>${r.me}/20</td><td>${r.le}</td><td>${r.di}</td><td>${r.lu}/40</td><td>${r.wo}/60</td><td class="c">${esc(r.key) || "–"}</td><td>${r.w3 ? "✅" : ""}</td></tr>` : `<tr><td><b>${r.k}</b></td><td colspan="8">⚠️ nicht geladen</td></tr>`).join("")}</table>
+    ${rows.map(r => r.ok ? `<tr><td><b>${r.k}</b></td><td>${r.sp}/20</td><td>${r.me}/20</td><td>${r.le}</td><td>${r.di}</td><td>${r.lu}/40</td><td>${r.wo}/60${r.ws ? `<br>⭐⭐ ${r.ws}/60` : ""}</td><td class="c">${esc(r.key) || "–"}</td><td>${r.w3 ? "✅" : ""}</td></tr>` : `<tr><td><b>${r.k}</b></td><td colspan="8">⚠️ nicht geladen</td></tr>`).join("")}</table>
     <div class="btnrow"><button class="alt" id="back">Zurück</button></div></div>`;
   document.getElementById("back").onclick = showSettings;
 }
