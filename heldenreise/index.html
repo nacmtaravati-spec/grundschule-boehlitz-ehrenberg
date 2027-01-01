@@ -401,7 +401,8 @@ textarea{width:100%;min-height:120px}
     <label hidden><input type="checkbox" id="sNeed"> Nur mit vollem Tank weiter</label>
     <label hidden><input type="checkbox" id="sHearts"></label>
   </div>
-  <p class="hint">Name der Aufgaben, zum Beispiel „S. 34“. Ohne Namen steht dort „Aufgabe 1“.</p><div id="sTnH"><div id="sTn"></div></div>
+  <p class="hint">Aufgaben: zuerst, was es ist (Sprachbuch, AH, AB), dann die Seite.</p><div id="sTnH"><div id="sTn"></div></div>
+  <div id="sGzH"><div id="sGz"></div></div>
   <p class="hint">Namen der Kinder, ein Name pro Zeile. Dahinter J für Junge oder M für Mädchen, zum Beispiel „Max J“ oder „Lisa M“:</p>
   <textarea id="sNames"></textarea>
   <div class="row"><button class="b" id="sWiz" style="background:#ffd23f;font-size:19px">👥 Figur und Auto für jedes Kind aussuchen</button></div>
@@ -872,10 +873,18 @@ textarea{width:100%;min-height:120px}
 <style>
 #hwPlan:not(.gross) .hps span{font-size:clamp(12px,min(1.75vw,calc((100vh - 250px)*.034)),29px)}
 /* Aufgaben benennen (Einstellungen) */
-#sTn{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:8px;margin:6px 0 14px}
+#sTn{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:8px;margin:6px 0 14px}
 #sTn label{display:flex;align-items:center;gap:8px;background:var(--c);border:3px solid var(--line);border-radius:14px;padding:5px 8px;font-weight:700;font-size:17px;white-space:nowrap}
-#sTn input{flex:1;width:100%;border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;font-size:18px;min-height:38px}#sTn input:disabled{background:#eee;color:#555}
+#sTn input.p{flex:0 0 31%;width:31%}#sTn input,#sGz input{flex:1;width:100%;min-width:0;border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;font-size:18px;min-height:38px}#sTn input:disabled{background:#eee;color:#555}
 #sTn .tnz{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff3b0;border:3px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px}
+#sTn .kz{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:18px}
+#sGz{border:3px dashed var(--line);border-radius:14px;padding:8px 12px 10px;margin:0 0 14px;background:#f1f1f6}#sGz p{margin:0 0 7px;font-size:17px;font-weight:600}#sGz p b{margin-right:8px}#sGz>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}#sGz label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.lineup .gl{left:14px!important}#tnP #sGz p b{display:none}
+#rfield [data-gz]{pointer-events:auto;cursor:pointer}
+#tnP.eins>div{width:min(620px,96vw)}#tnP.eins #sTn{grid-template-columns:1fr}#tnP.eins #sTn label{font-size:0;gap:10px;padding:10px}#tnP.eins #sTn input{font-size:26px;min-height:58px}#tnP #sGz input{font-size:24px;min-height:54px}#tnP [hidden]{display:none}
+.rdt .b{flex:none;margin-left:auto;min-height:0;padding:2px 12px;font-family:Fredoka,sans-serif;font-size:clamp(15px,1.3vw,24px)}
+.rdt.ed{flex-wrap:wrap;gap:0 10px;align-content:center;padding:2px 10px}.rdt.ed small{flex:1 0 100%;font-size:clamp(14px,1.3vw,24px);line-height:1.15;color:#444}.rdt.ed form{display:flex;flex:1;gap:10px;min-width:0}
+.rdt.ed input{flex:1;min-width:0;border:3px solid #1e88e5;border-radius:12px;background:#fff;padding:0 12px;font-family:Andika,Fredoka,sans-serif;font-size:clamp(22px,2.5vw,50px);height:clamp(40px,7.6vh,84px);color:#16162a}.rdt.ed .b{background:#9ef0a8}
 /* Namen der Aufgaben in Runde, Bahnen und Rennbahn */
 .sta.an{min-width:0;height:auto;padding:1px 12px;line-height:1.3;white-space:nowrap}
 .grp:not(.zg){background:color-mix(in srgb,var(--c) 30%,#14123a99);box-shadow:0 0 0 3px var(--c)}
@@ -933,7 +942,7 @@ textarea{width:100%;min-height:120px}
 #hwGrid.mits .ava img.me{transform:none}
 #hwGrid .hwo{min-height:25px;width:100%;display:grid;place-items:center}#hwGrid .hwo span{background:#ffe45c;border:2px solid #16162a;border-radius:9px;padding:0 6px;font-weight:700;line-height:1.25;max-width:100%;text-align:center;overflow-wrap:anywhere}
 </style>
-<div id="tnP" role="dialog" aria-label="Aufgaben benennen"><div><h2>✏️ Wie heißen die Aufgaben?</h2><div id="tnH"></div><button class="b" id="tnOkB">✔ Fertig</button></div></div>
+<div id="tnP" role="dialog" aria-label="Aufgaben benennen"><div><h2 id="tnT"></h2><div id="tnH"></div><button class="b" id="tnOkB">✔ Fertig</button></div></div>
 <div id="rdV" role="dialog" aria-label="Runde beenden"><div id="rdTop"><button class="b" id="rdPrev">◀ Zurück</button><div id="rdTabs"></div><button class="b" id="rdNext">Weiter ▶</button><button class="b" id="rdX" style="background:#ffd23f">✕ Schließen</button></div><div id="rdO"></div><div id="rdB"></div><div id="rdH"></div></div>
 
 <script>
@@ -1171,12 +1180,12 @@ function renderRace(){rdLive();renderRH();const w=world(),cp=curPic(),st=station
    svg+=T.sleep?E(`class="dash" stroke="${T.dash}" stroke-width="${rw*.9}" stroke-dasharray="5 16"`):T.dot?E(`class="dash" stroke="${T.dash}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 22"`):E(`class="dash" stroke="${T.dash}" stroke-width="4" stroke-dasharray="18 16"`)}
   if(T.rainbow)svg+=E(`class="dash" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 26" opacity=".9"`);
   const[sx,sy]=rpos(0,N,g);svg+=`<rect class="flag" x="${sx-8}" y="${sy-rw/2-6}" width="16" height="${rw+12}" fill="url(#chk)" stroke="#16162a" stroke-width="2"/></svg>`;
-  let h=svg;const PL=[],pill=(j,x,y,mw)=>{const nm=tName(j),f=rdPx(nm,mw,Math.min(30,g.W*.024),13),w=f*rdPx(nm,1e4,1e6,0)**-1*1e4+34,hh=f*1.3+10,X=Math.max(w/2+2,Math.min(g.W-w/2-2,x));PL[j]={x:X-w/2,y:y-hh/2,w,h:hh};h+=`<div class="sta an" data-j="${j}" title="Antippen: Aufgabe benennen" style="left:${X}px;top:${y}px;font-size:${f}px;background:${tCol(j)}">${esc(nm)}</div>`};for(let j=1;j<N;j++){const[x,y]=rpos(j,N,g);pill(j,x,y,N>6?130:190)}{const mw=N>6?130:190;pill(N,0,-999,mw);const w=PL[N].w;h=h.slice(0,h.lastIndexOf('<div class="sta an"'));pill(N,sx-96-w/2,sy,mw)}
-  h+=`<div class="sta goal" style="left:${sx}px;top:${sy}px">🏁 Start / Ziel</div>`;
+  let h=svg;let gw=192;const zt='🏁 '+gzS()+' / '+gzZ(),zf=rdPx(zt,N>6?170:290,20,11),PL=[],pill=(j,x,y,mw)=>{const nm=tName(j),f=rdPx(nm,mw,Math.min(30,g.W*.024),13),w=f*rdPx(nm,1e4,1e6,0)**-1*1e4+34,hh=f*1.3+10,X=Math.max(w/2+2,Math.min(g.W-w/2-2,x));PL[j]={x:X-w/2,y:y-hh/2,w,h:hh};h+=`<div class="sta an" data-j="${j}" title="Antippen: Aufgabe benennen" style="left:${X}px;top:${y}px;font-size:${f}px;background:${tCol(j)}">${esc(nm)}</div>`};for(let j=1;j<N;j++){const[x,y]=rpos(j,N,g);pill(j,x,y,N>6?130:190)}{const mw=N>6?130:190;pill(N,0,-999,mw);const w=PL[N].w;gw=zf*1e4/rdPx(zt,1e4,1e6,0)+34;h=h.slice(0,h.lastIndexOf('<div class="sta an"'));pill(N,sx-gw/2-4-w/2,sy,mw)}
+  h+=`<div class="sta goal an" data-gz="1" title="Antippen: Namen ändern" style="left:${sx}px;top:${sy}px;font-size:${zf}px">${esc(zt)}</div>`;
   /* Startaufstellung unten */
-  const st0=groups[0]||[];h+=`<div class="lineup" style="top:${g.top}px;height:${g.lh}px;--sz:${g.sz}px"><span class="gl">🚦 Start</span><div class="lrow">${st0.map(rkHTML).join('')}${st0.length?'':'<p class="empty">Alle sind unterwegs! 🚀</p>'}</div></div>`;
+  const st0=groups[0]||[];h+=`<div class="lineup" style="top:${g.top}px;height:${g.lh}px;--sz:${g.sz}px"><span class="gl" data-gz="1">🚦 ${esc(gzS())}</span><div class="lrow">${st0.map(rkHTML).join('')}${st0.length?'':'<p class="empty">Alle sind unterwegs! 🚀</p>'}</div></div>`;
   /* Stationen und Ziel */
-  let boxes=[];PL.push({x:sx-96,y:sy-24,w:192,h:48});
+  let boxes=[];PL.push({x:sx-gw/2,y:sy-24,w:gw,h:48});
   /* Gruppen an den Stationen: kleiner werden, bis sich nichts mehr überdeckt */
   for(const fk of[1,.9,.8,.72,.64,.57,.5,.44]){boxes=[];
   for(let j=1;j<N;j++){const ks=groups[j]||[];if(!ks.length)continue;const n_=ks.length,maxW=g.rx*.95,maxH=g.ry*1.25;
@@ -1197,9 +1206,9 @@ function renderRace(){rdLive();renderRH();const w=world(),cp=curPic(),st=station
   $('race').style.backgroundImage=`url(bg/${w.id}-top-${cp+1}.webp)`;
   const Y=j=>(y0-(y0-y1)*j/N)*bh/100,lo=sz*.42,m3=(y0-y1)/N*bh/100>sz*3.2&&n>14?3:2;let ln='';
   for(let j=1;j<=N;j++){const a_=Y(j-1)+lo,b_=Y(j)+lo;ln+=`<div class="tline${j===N?' z':''}" style="top:${b_}px;left:${gx0}%;right:${100-gx1}%"></div><span class="tlab an" data-j="${j}" style="top:${(a_+b_)/2}px;left:${gx0}%;background:${tCol(j)};font-size:${rdPx(tName(j),bw*gx0/100-34,Math.min(28,(b_<a_?a_-b_:b_-a_)*.62),12)}px">${esc(tName(j))}</span>`}
-  ln+=`<span class="tlab z" style="top:${Y(N)+lo-sz*1.3}px;left:${gx0}%">👑 Ziel</span>`;
+  ln+=`<span class="tlab z" style="top:${Y(N)+lo-sz*1.3}px;left:${gx0}%" data-gz="1">👑 ${esc(gzZ())}</span>`;
   F.innerHTML=`<div class="tbox" style="width:${bw}px;height:${bh}px;background-image:url(bg/${w.id}-top-${cp+1}.webp);--sz:${sz}px;--lw:${lw*m3/2.14}px;--nf:${Math.max(9,Math.min(14,sz*.24))}px">`+ln+RK().map((k,i)=>{const s_=Math.min(P(k).s,N),yy=(y0-(y0-y1)*s_/N)*bh/100-(i%m3)*sz*.95*(s_<N?1:0)+(s_>=N?(i%m3)*sz*.5:0);return`<div class="tpos" style="position:absolute;left:${gx0+1+(i+.5)*(gx1-gx0-2)/n}%;top:${yy}px">${rkHTML(k)}</div>`}).join('')+'</div>'}
- else{const n=RK().length,hh=Math.min(50,g.H*.085),lh=(g.H-hh)/n,cb=(g.W-200)/(N+1)-26;F.style.setProperty('--hh',hh+'px');let h=`<div class="lcols" style="--n:${N}">`;for(let j=0;j<=N;j++)h+=`<div class="lc${j===N?' z':''}"><span class="an${j?'':' s'}"${j?` data-j="${j}"`:''} style="--c:${j?tCol(j):'#fff'};font-size:${rdPx(j?(j===N?'🏁 ':'')+tName(j):'Start',cb,Math.min(30,hh*.6),11)}px">${j?(j===N?'🏁 ':'')+esc(tName(j)):'Start'}</span></div>`;h+='</div>';
+ else{const n=RK().length,hh=Math.min(50,g.H*.085),lh=(g.H-hh)/n,cb=(g.W-200)/(N+1)-26;F.style.setProperty('--hh',hh+'px');let h=`<div class="lcols" style="--n:${N}">`;for(let j=0;j<=N;j++)h+=`<div class="lc${j===N?' z':''}"><span class="an${j?'':' s'}"${j?` data-j="${j}"`:''} ${j?'':' data-gz="1"'} style="--c:${j?tCol(j):'#fff'};font-size:${rdPx(j?(j===N?'🏁 ':'')+tName(j):gzS(),cb,Math.min(30,hh*.6),11)}px">${j?(j===N?'🏁 ':'')+esc(tName(j)):esc(gzS())}</span></div>`;h+='</div>';
   h+=RK().map((k,i)=>{const s_=Math.min(P(k).s,N);return`<div class="lane" style="height:${lh}px;--h:${lh}px"><span class="ln">${esc(k.name)}</span><div class="lt" style="--n:${N}"><div class="lpos" style="left:${(s_+.5)/(N+1)*100}%">${rkHTML(k)}</div></div><span class="lh">${'❤'.repeat(k.hl)}</span></div>`}).join('');F.innerHTML=h}rdNamen()}
 function raceMove(k,a,b,done){const N=S.tasks,w=world();if(raceMode==='top'){const o=document.querySelector(`.tbox .rk[data-id="${k.id}"]`),r0=o&&o.getBoundingClientRect();renderRace();const e=document.querySelector(`.tbox .rk[data-id="${k.id}"]`);if(!e||!r0)return done();const r1=e.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top;
   w.move==='drive'?SND.drive():SND.fly();e.style.zIndex=6;const iv=setInterval(()=>{const[x,y]=ctr(e);burst(x,y+r1.height*.3,w.trail,1,18,0)},60);
@@ -1463,7 +1472,7 @@ $('rCars').onclick=()=>{const idx=shuffle(CARS.map((_,i)=>i));S.kids.forEach((k,
 $('rCols').onclick=()=>{S.kids.forEach(k=>k.col=1+(Math.random()*(COLS.length-1)|0));afterRand('🎨 Neue Autofarben!')};
 $('oCols').onclick=()=>{S.kids.forEach(k=>k.col=0);afterRand('↺ Alle Autos in Originalfarbe')};
 $('rHeroes').onclick=()=>{const pool={b:shuffle(HIMG.map((h,i)=>i).filter(i=>HIMG[i].g==='b')),g:shuffle(HIMG.map((h,i)=>i).filter(i=>HIMG[i].g==='g'))};S.kids.forEach(k=>k.hero=k.g?(pool[k.g].shift()??-1):-1);S.kids.filter(k=>k.hero<0).forEach(k=>{const r=[...pool.b,...pool.g];const h=r.shift();if(h!=null){k.hero=h;pool.b=pool.b.filter(x=>x!==h);pool.g=pool.g.filter(x=>x!==h)}});afterRand('🎲 Figuren neu verteilt!')};
-$('set').onclick=()=>{syncTasks();tnOk=false;$('sTnH').append($('sTn'));tnDraw();$('sTasksL').textContent=`Aufgaben (= Linien) in ${world().icon} ${world().name}`;$('sTasks').innerHTML=[2,3,4,5,6,7,8].map(n=>`<option${n===S.tasks?' selected':''}>${n}</option>`).join('');$('sMax').innerHTML=[3,4,5,6,7,8,10].map(n=>`<option${n===S.max?' selected':''}>${n}</option>`).join('');$('sNeed').checked=S.need;$('sHearts').checked=S.hearts;$('sLock').checked=S.lock!==false;$('sNames').value=S.kids.map(k=>k.name+(k.g?(k.g==='b'?' J':' M'):'')).join('\n');kidList();$('ovSet').classList.add('show')};
+$('set').onclick=()=>{syncTasks();tnOk=false;$('sTnH').append($('sTn'));tnNur=null;$('sTn').hidden=$('sGz').hidden=false;tnDraw();$('sGzH').append($('sGz'));gzDraw();$('sTasksL').textContent=`Aufgaben (= Linien) in ${world().icon} ${world().name}`;$('sTasks').innerHTML=[2,3,4,5,6,7,8].map(n=>`<option${n===S.tasks?' selected':''}>${n}</option>`).join('');$('sMax').innerHTML=[3,4,5,6,7,8,10].map(n=>`<option${n===S.max?' selected':''}>${n}</option>`).join('');$('sNeed').checked=S.need;$('sHearts').checked=S.hearts;$('sLock').checked=S.lock!==false;$('sNames').value=S.kids.map(k=>k.name+(k.g?(k.g==='b'?' J':' M'):'')).join('\n');kidList();$('ovSet').classList.add('show')};
 $('sLock').onchange=e=>{S.lock=e.target.checked;save();renderMap()};
 $('sTasks').onchange=e=>{S.tw=S.tw||{};S.tasks=S.tw[S.world]=+e.target.value;Object.values(S.prog[S.world]||{}).forEach(p=>p.s=Math.min(p.s,S.tasks));save();render();tnDraw();if($('race').classList.contains('show'))renderRace()};
 $('sMax').onchange=e=>{S.max=+e.target.value;Object.values(S.prog).forEach(g=>Object.values(g).forEach(p=>p.o=Math.min(p.o,S.max)));save();render()};
@@ -1872,7 +1881,16 @@ document.fonts?.ready.then(()=>{if($('hwPlan').classList.contains('show'))$('hpB
    S.rds[id]   = {id,w:Welt,day,t:[{id,n,name,c:Farbe,s:Fach,d:Abgabetag,k:[Kinder, die sie machen müssen],x:[ausgetragen],done:{Kind:Tag}}]}
    S.rnd[Welt] = id der laufenden Runde; „Von vorn“, „Stunde fertig“ usw. beginnen eine neue, die alten Hausaufgaben bleiben */
 const RDC=['#ffd84d','#ff9f6e','#8fd3ff','#f7a8da','#c9a7ff','#7fe0d0','#dcc49a','#c3ccd9'];
-const tName=n=>(((S.tn||{})[S.world]||[])[n-1]||'').trim()||`Aufgabe ${n}`,tCol=n=>RDC[(n-1)%RDC.length];
+/* Beschreibung einer Aufgabe: zuerst was es ist, dann die Seite, z. B. „AB S.34“ */
+const tnArt='(?:AH|AB|SB|ÜH|[\\p{L}]*(?:buch|heft|blatt|kartei))(?![\\p{L}])',tnSo=new RegExp('^(S\\.?\\s*|Seiten?\\s+)(\\d+(?:\\s*(?:[,+/–-]|und|u\\.)\\s*\\d+)*)[\\s,:;–-]+('+tnArt+')[\\s,:;–-]*(.*)$','iu'),tnSe=/(?:(?<![\p{L}])S\.?\s*|(?<![\p{L}])Seiten?\s+)(?=\d)/iu;
+const tnP=p=>{p=p.trim();return/^\d/.test(p)?'S.'+p:p.replace(/^S\.?\s*(?=\d)/i,'S.')},tnEnd=w=>w.replace(/[\s:,;–-]+$/,'');
+function tnTeil(x){x=(x||'').replace(/\s+/g,' ').trim();const m=x.match(tnSo);if(m)return{w:m[3],p:tnP(m[1]+m[2]+(m[4]?' '+m[4]:''))};const i=x.search(tnSe);return i<0?{w:x,p:''}:{w:tnEnd(x.slice(0,i)),p:tnP(x.slice(i))}}
+function tnBau(w,p){const t=tnTeil(w);p=tnP(p||'');if(p){const n=(p.match(/\d+/)||[])[0],q=(t.p.match(/\d+/)||[])[0];if(!t.p)t.p=p;else if(q===n)t.p=p.length>t.p.length?p:t.p;else t.p+=', '+p}return[t.w,t.p].filter(Boolean).join(' ')}
+const tnRoh=n=>(((S.tn||{})[S.world]||[])[n-1]||'').trim(),tName=n=>tnBau(tnRoh(n),'')||`Aufgabe ${n}`;
+function tnSet(i,x){S.tn=S.tn||{};const L=S.tn[S.world]=S.tn[S.world]||[];L[i]=x;for(let q=0;q<L.length;q++)L[q]=L[q]||'';save()}
+/* Start und Ziel heißen extra, sie sind keine Hausaufgabe */
+const gzX=f=>(((S.gz||{})[S.world]||{})[f]||'').trim(),gzS=()=>gzX('s')||'Start',gzZ=()=>gzX('z')||'Ziel';
+const rdAt=x=>esc(x).replace(/"/g,'&quot;'),tCol=n=>RDC[(n-1)%RDC.length];
 const rdDay=()=>dkey(new Date()),rdKurz=d=>{const x=dparse(d);return['So','Mo','Di','Mi','Do','Fr','Sa'][x.getDay()]+'\u00a0'+x.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})};
 const rdAlle=()=>Object.values(S.rds||{}).flatMap(r=>r.t.filter(Boolean));
 let rdCx=null;const rdPx=(t,w,mx,mn)=>{rdCx=rdCx||document.createElement('canvas').getContext('2d');rdCx.font='700 100px Fredoka,sans-serif';return Math.max(mn,Math.min(mx,w/rdCx.measureText(t).width*100))};
@@ -1892,23 +1910,30 @@ function heftSync(key){const[d,s]=key.split('|'),m=rdMon(d),i=rdIdx(d),L=[...new
  let wk=(S.hp||{})[m];if(!wk){if(!L.length)return;S.hp=S.hp||{};wk=S.hp[m]={d:HPT.map(()=>[{s:'de',t:''},{s:'su',t:''}]),n:'',w:null}}
  let z=wk.d[i].find(q=>q.s===s);if(!z)wk.d[i].push(z={s,t:''});if((z.p||'')===sig)return;
  let a=z.t,b='';if(z.a){let q=z.a,p=rdFind(a,q);if(p<0){q=q.replace(/^[,;\s]+/,'');p=rdFind(a,q)}if(p>=0){b=a.slice(p+q.length);a=a.slice(0,p)}}
- const own=(a+'\n'+b).split(/[,;\n]/).map(x=>x.trim()),add=L.filter(x=>!own.includes(x)).join(', '),sep=!add||!a||/\s$/.test(a)?'':/[.,;:!?]$/.test(a)?' ':', ';
+ const nz=x=>x.toLowerCase().replace(/[\s:.,;]+/g,''),own=(a+'\n'+b).split(/[,;\n]/).map(nz).filter(Boolean),hat=x=>own.some((_,i)=>own.some((_,k)=>k>=i&&own.slice(i,k+1).join('')===nz(x))),add=L.filter(x=>!hat(x)).join(', '),sep=!add||!a||/\s$/.test(a)?'':/[.,;:!?]$/.test(a)?' ':', ';
  if(!add&&!a)b=b.replace(/^[,;\s]+/,'');z.a=add?sep+add:'';z.t=a+z.a+b;z.p=sig}
 /* ---- Namen in den Einstellungen ---- */
 let tnOk=false;
-function tnDraw(){const r=rdGet(),zu=!tnOk&&r&&r.t.some(t=>t&&t.d);$('sTn').innerHTML=(zu?'<div class="tnz"><span>Für diese Aufgaben sind schon Hausaufgaben eingetragen.</span><button class="b" data-a="neu" style="background:#9ef0a8">➕ Neue Aufgaben eintragen</button><button class="b" data-a="alt">✏️ Nur Namen verbessern</button></div>':'')+Array.from({length:S.tasks},(_,i)=>`<label style="--c:${tCol(i+1)}">Aufgabe ${i+1}<input type="text" data-n="${i}" maxlength="28" placeholder="z. B. S. 34" value="${esc(((S.tn||{})[S.world]||[])[i]||'').replace(/"/g,'&quot;')}"${zu?' disabled':''}></label>`).join('')}
-$('sTn').addEventListener('input',e=>{const i=e.target.dataset.n;if(i==null)return;S.tn=S.tn||{};const L=S.tn[S.world]=S.tn[S.world]||[];L[+i]=e.target.value;for(let q=0;q<L.length;q++)L[q]=L[q]||'';save()});
+let tnNur=null;
+function tnDraw(){const r=rdGet(),zu=!tnOk&&r&&r.t.some(t=>t&&t.d);$('sTn').innerHTML=(zu?'<div class="tnz"><span>Für diese Aufgaben sind schon Hausaufgaben eingetragen.</span><button class="b" data-a="neu" style="background:#9ef0a8">➕ Neue Aufgaben eintragen</button><button class="b" data-a="alt">✏️ Nur Namen verbessern</button></div>':'')+Array.from({length:S.tasks},(_,i)=>{if(tnNur!=null&&tnNur!==i)return'';const t=tnTeil(tnRoh(i+1)),d=zu?' disabled':'';return`<label style="--c:${tCol(i+1)}">Aufgabe ${i+1}<input type="text" class="w" data-n="${i}" maxlength="40" placeholder="Was? z. B. AB" aria-label="Aufgabe ${i+1}: Was ist es?" value="${rdAt(t.w)}"${d}><input type="text" class="p" data-p="${i}" maxlength="24" placeholder="Seite" aria-label="Aufgabe ${i+1}: Seite" value="${rdAt(t.p.replace(/^S\./,''))}"${d}></label>`}).join('')+(tnNur!=null&&!zu?'<div class="kz">'+['Sprachbuch','AH','AB'].map(x=>`<button class="b" data-art="${x}">${x}</button>`).join('')+'</div>':'')}
+function tnLese(l){const w=l.querySelector('.w'),p=l.querySelector('.p');tnSet(+w.dataset.n,tnBau(w.value,p.value))}
+$('sTn').addEventListener('input',e=>{const l=e.target.closest('label');l&&tnLese(l)});
+function gzDraw(){$('sGz').innerHTML=`<p><b>🏁 Start und Ziel</b>Das ist keine Hausaufgabe.</p><div><label>Start<input type="text" data-f="s" maxlength="20" placeholder="Start" value="${rdAt(gzX('s'))}"></label><label>Ziel<input type="text" data-f="z" maxlength="20" placeholder="Ziel" value="${rdAt(gzX('z'))}"></label></div>`}
+$('sGz').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;S.gz=S.gz||{};(S.gz[S.world]=S.gz[S.world]||{})[f]=e.target.value;save()});
 $('sTn').addEventListener('change',()=>{const r=rdGet();if(r)rdEdit(r)});
-$('sTn').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;ac();if(b.dataset.a==='neu'){rdNew(false);S.tn=S.tn||{};S.tn[S.world]=[];save();toast('➕ Trage die neuen Aufgaben ein. Die alten Hausaufgaben bleiben gespeichert.')}else tnOk=true;tnDraw();$('sTn').querySelector('input').focus()});
-/* im Rennen auf eine Aufgabe tippen: gleich dort benennen */
-const tnZu=()=>{document.activeElement?.blur();$('tnP').classList.remove('show');renderRace()};
-$('rfield').addEventListener('click',e=>{const b=e.target.closest('.an[data-j]');if(!b)return;e.stopPropagation();ac();tnOk=false;$('tnH').append($('sTn'));tnDraw();$('tnP').classList.add('show');const i=$('sTn').querySelector(`input[data-n="${b.dataset.j-1}"]`);if(i&&!i.disabled){i.focus();i.select()}});
-$('tnOkB').onclick=tnZu;$('tnP').addEventListener('click',e=>{if(e.target===$('tnP'))tnZu()});$('tnP').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const L=[...$('sTn').querySelectorAll('input')],n=L[L.indexOf(e.target)+1];n?n.focus():tnZu()}});
+$('sTn').addEventListener('click',e=>{const a=e.target.closest('[data-art]');if(a){ac();const l=$('sTn').querySelector('label'),w=l.querySelector('.w');w.value=a.dataset.art;tnLese(l);const r=rdGet();if(r)rdEdit(r);l.querySelector('.p').focus();return}const b=e.target.closest('[data-a]');if(!b)return;ac();if(b.dataset.a==='neu'){rdNew(false);S.tn=S.tn||{};S.tn[S.world]=[];save();toast('➕ Trage die neuen Aufgaben ein. Die alten Hausaufgaben bleiben gespeichert.')}else tnOk=true;tnDraw();$('sTn').querySelector('input').focus()});
+/* im Rennen auf ein Schild tippen: nur dieses eine ändern */
+const tnZu=()=>{document.activeElement?.blur();$('tnP').classList.remove('show');tnNur=null;renderRace()};
+$('rfield').addEventListener('click',e=>{const b=e.target.closest('[data-j],[data-gz]');if(!b||e.target.closest('.rk'))return;e.stopPropagation();ac();const gz=b.dataset.gz,P_=$('tnP');tnOk=false;tnNur=gz?null:b.dataset.j-1;P_.classList.add('show','eins');
+ $('tnH').append($('sTn'),$('sGz'));$('sTn').hidden=!!gz;$('sGz').hidden=!gz;$('tnT').textContent=gz?'🏁 Start und Ziel':`✏️ Aufgabe ${b.dataset.j}`;gz?gzDraw():tnDraw();const i=(gz?$('sGz'):$('sTn')).querySelector('input');if(!i.disabled){i.focus();i.select()}});
+$('tnOkB').onclick=tnZu;$('tnP').addEventListener('click',e=>{if(e.target===$('tnP'))tnZu()});$('tnP').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const L=[...e.target.closest('#sTn,#sGz').querySelectorAll('input')],n=L[L.indexOf(e.target)+1];n?n.focus():tnZu()}});
 /* ---- Übersicht ---- */
-let rdI=0,rdW=null,rdG=false;
+let rdI=0,rdW=null,rdG=false,rdDr={},rdWarn=false;
+const rdOffen=i=>i in rdDr||!tnRoh(i+1);
+function rdOk(){const x=tnBau(($('rdIn')||{}).value||'','');if(!x)return toast('Schreib zuerst, was die Aufgabe ist.'),$('rdIn').focus();rdEdit(rdGet(true),()=>tnSet(rdI,x));delete rdDr[rdI];SND.ready();rdDraw()}
 const rdT=()=>rdGet(true).t[rdI];
 function rdGo(i){rdI=Math.max(0,Math.min(S.tasks-1,i));const t=rdT();rdG=!!t.d;if(t.d)rdW=rdMon(t.d);rdDraw()}
-function rdOpen(){const r=rdGet(true);rdEdit(r);rdW=rdMon(rdDay());$('rdV').classList.add('show');rdGo(0)}
+function rdOpen(){rdDr={};rdWarn=false;const r=rdGet(true);rdEdit(r);rdW=rdMon(rdDay());$('rdV').classList.add('show');rdGo(0)}
 const rdMark=(x,t)=>{const p=t?rdFind(x,t.name):-1;return p<0?esc(x):esc(x.slice(0,p))+'<mark>'+esc(t.name)+'</mark>'+esc(x.slice(p+t.name.length))};
 function rdDraw(){const r=rdGet(true),t=rdT(),N=S.tasks;if(!t.d||rdMon(t.d)!==rdW)rdG=false;$('rdV').style.setProperty('--ob',rdG?1.3:1.15);const wd=$('rdV').clientWidth;
  $('rdPrev').disabled=rdI===0;$('rdNext').disabled=rdI===N-1;
@@ -1916,21 +1941,24 @@ function rdDraw(){const r=rdGet(true),t=rdT(),N=S.tasks;if(!t.d||rdMon(t.d)!==rd
  const K=S.kids.filter(k=>t.need.includes(String(k.id))),n=t.k.length,ti=t.name===`Aufgabe ${t.n}`?t.name:`Aufgabe ${t.n}: ${t.name}`,O=$('rdO');O.style.setProperty('--c',t.c);
  O.innerHTML=`<h2><span>${esc(ti)}</span>${n?`<em>${n} ${n===1?'Kind':'Kinder'}</em>`:''}</h2>${n?`<p>${n===1?'Dieses Kind nimmt sein Hausaufgabenheft':'Diese Kinder nehmen ihr Hausaufgabenheft'}</p>`:`<div class="super${K.length?' klein':''}">🎉 Super, alle sind fertig!</div>`}${K.length?`<div id="rdK">${K.map(k=>{const id=String(k.id),aus=t.x.includes(id);return`<button data-id="${id}" class="${aus?'aus':t.done[id]?'ab':''}" aria-pressed="${aus}" title="${aus?'Antippen: wieder eintragen':'Antippen: austragen'}">${fsrc(k)?`<img src="${fsrc(k)}" alt="">`:'<i>🦸</i>'}<b>${esc(k.name)}</b></button>`}).join('')}</div>`:''}`;rdHeft(t);
  const G=$('rdK');if(G){const W=G.clientWidth,H=G.clientHeight,lang=K.reduce((a,k)=>rdPx(k.name,1e4,1e5,0)<rdPx(a,1e4,1e5,0)?k.name:a,K[0].name);let B=null;for(let c=1;c<=K.length;c++){const w=W/c,h=H/Math.ceil(K.length/c),nf=rdPx(lang,w-22,Math.min(30,wd*.0155),11),im=Math.min(w*.96,h-nf*1.2-8,220),q=im+nf*2.2;if(nf>=14||c===1)if(!B||q>B.q)B={c,nf,im,q}}G.style.cssText=`--cols:${B.c};--nf:${B.nf}px;--im:${Math.max(20,B.im)}px`}}
+function rdZeile(q,t){if(!rdOffen(rdI))return`<div class="rdt"><span>${rdMark(q.t,t)}</span><button class="b" data-a="aend">✏️ Ändern</button></div>`;
+ const p=rdFind(q.t,t.name),eig=p<0?q.t:(q.t.slice(0,p).replace(/[,;\s]+$/,'')+q.t.slice(p+t.name.length)).replace(/^[,;\s]+/,'');return`<div class="rdt ed">${eig?`<small>${esc(eig)}</small>`:''}<form><input id="rdIn" maxlength="60" autocomplete="off" placeholder="z. B. AB S.34" aria-label="Beschreibung der Aufgabe ${t.n}" value="${rdAt(rdI in rdDr?rdDr[rdI]:'')}"><button class="b">✔ Bestätigen</button></form></div>`}
 function rdHeft(t){const wk=(S.hp||{})[rdW],M=dparse(rdW),day=i=>{const x=dparse(rdW);x.setDate(x.getDate()+i);return dkey(x)},kz=i=>rdKurz(day(i)).slice(3),sel=t.d&&rdMon(t.d)===rdW?rdIdx(t.d):-1;if(sel<0)rdG=false;
  $('rdB').innerHTML=`<span>Fach:</span>${['de','su'].map(s=>`<button class="b fa${t.s===s?' on':''}" data-f="${s}" aria-pressed="${t.s===s}" style="--k:${HPF[s][1]}" title="${SUBJ.find(x=>x.id===s).n}"><i>${HPF[s][0]}</i></button>`).join('')}<button class="b" data-w="-1" aria-label="Woche davor">◀</button><label class="b dt">📅 ${kz(0)} – ${kz(4)}<input type="date" value="${rdW}" aria-label="Woche wählen"></label><button class="b" data-w="1" aria-label="Woche danach">▶</button>`+
   (rdG?HPT.map(([nm,c],i)=>`<button class="b tg${i===sel?' on':''}" data-t="${i}" style="--c:${c}" aria-label="${nm}">${nm.slice(0,2)}</button>`).join('')+'<button class="b" data-a="woche">📖 Woche</button>':t.d?`<span>Abgabe: ${rdKurz(t.d)}</span>`:'<span>👇 Tippe auf den Tag der Abgabe</span>')+
   (t.d?`<button class="b" data-a="alle" style="background:#c9f7cf;margin-left:auto">Für alle Aufgaben gleich</button><button class="b" data-a="weg" style="background:#ffd5cf">✕ Keine Hausaufgabe</button>`:'');
  const H=$('rdH');H.classList.toggle('gross',rdG);
- const tag=i=>{const R=wk?wk.d[i]:[{s:'de',t:''},{s:'su',t:''}],me=i===sel,zi=me&&t.k.length?R.findIndex(q=>q.s===t.s):-1;return`<section class="hpd${me?' sel':''}" style="--c:${HPT[i][1]}" data-t="${i}"><button class="hps" aria-label="${HPT[i][0]}, ${kz(i)}">${rdG?'':''}<span>${HPT[i][0]}</span><small>${kz(i)}</small></button><div class="hpr">${R.map((q,k)=>{const f=HPF[q.s]||HPF[''];return`<div class="hpz${k===zi?' ziel':''}"><div class="hpf" style="--k:${f[1]}"><i>${f[0]}</i></div><div class="rdt"><span>${rdMark(q.t,k===zi?t:null)}</span></div><div class="rde">${rdG&&k===zi?'👈':q.ok?'✔':''}</div></div>`}).join('')}</div></section>`};
+ const tag=i=>{const R=wk?wk.d[i]:[{s:'de',t:''},{s:'su',t:''}],me=i===sel,zi=me&&t.k.length?R.findIndex(q=>q.s===t.s):-1;return`<section class="hpd${me?' sel':''}" style="--c:${HPT[i][1]}" data-t="${i}"><button class="hps" aria-label="${HPT[i][0]}, ${kz(i)}">${rdG?'':''}<span>${HPT[i][0]}</span><small>${kz(i)}</small></button><div class="hpr">${R.map((q,k)=>{const f=HPF[q.s]||HPF[''];return`<div class="hpz${k===zi?' ziel':''}"><div class="hpf" style="--k:${f[1]}"><i>${f[0]}</i></div>${rdG&&k===zi?rdZeile(q,t):`<div class="rdt"><span>${rdMark(q.t,k===zi?t:null)}</span></div>`}<div class="rde">${rdG&&k===zi?'👈':q.ok?'✔':''}</div></div>`}).join('')}</div></section>`};
  H.innerHTML=rdG?tag(sel):`<div class="rdp">${tag(0)+tag(1)+tag(2)}</div><div class="rdp">${tag(3)+tag(4)}<div class="rdn"><div><b>Elternnotizen / Wochenaufgaben:</b>${esc(wk&&wk.n||'')}</div></div></div>`;
- H.querySelectorAll('.rdt').forEach(e=>{const h=e.clientHeight;let f=Math.min(rdG?92:34,h*.6);do{e.style.setProperty('--fs',f+'px');f*=.92}while((e.firstChild.offsetHeight>h||e.scrollWidth>e.clientWidth+1)&&f>9)})}
+ H.querySelectorAll('.rdt:not(.ed)').forEach(e=>{const h=e.clientHeight;let f=Math.min(rdG?92:34,h*.6);do{e.style.setProperty('--fs',f+'px');f*=.92}while((e.firstChild.offsetHeight>h||e.scrollWidth>e.clientWidth+1)&&f>9)})}
 function rdTag(i){const r=rdGet(true),t=rdT(),x=dparse(rdW);x.setDate(x.getDate()+i);rdEdit(r,()=>{t.d=dkey(x)});rdG=true;SND.plus();rdDraw();if(!t.k.length)toast('Alle sind fertig. Deshalb wird nichts ins Heft eingetragen.')}
 $('rEnd').onclick=()=>{ac();setBack(false);rdOpen()};
-$('rdX').onclick=()=>{$('rdV').classList.remove('show');renderRace()};
+$('rdX').onclick=()=>{const o=Object.keys(rdDr).find(i=>rdDr[i].trim()&&tnBau(rdDr[i],'')!==tnBau(tnRoh(+i+1),''));if(o!=null&&!rdWarn){rdWarn=true;rdGo(+o);toast('Dieser Text ist noch nicht bestätigt. Tippe auf „Bestätigen“ oder noch einmal auf „Schließen“.');return}$('rdV').classList.remove('show');renderRace()};
 $('rdPrev').onclick=()=>rdGo(rdI-1);$('rdNext').onclick=()=>rdGo(rdI+1);
 $('rdTabs').onclick=e=>{const b=e.target.closest('button');b&&rdGo(+b.dataset.i)};
 $('rdO').onclick=e=>{const b=e.target.closest('#rdK button');if(!b)return;ac();const t=rdT(),id=b.dataset.id,w=t.x.includes(id);rdEdit(rdGet(true),()=>{t.x=w?t.x.filter(i=>i!==id):[...t.x,id]});w?SND.plus():SND.minus();rdDraw()};
-$('rdH').onclick=e=>{const d=e.target.closest('.hpd');if(!d||rdG)return;ac();rdTag(+d.dataset.t)};
+$('rdH').addEventListener('submit',e=>{e.preventDefault();ac();rdOk()});$('rdH').addEventListener('input',e=>{if(e.target.id==='rdIn'){rdDr[rdI]=e.target.value;rdWarn=false}});
+$('rdH').onclick=e=>{if(e.target.closest('[data-a="aend"]')){ac();rdDr[rdI]=tName(rdI+1);rdDraw();$('rdIn').focus();return}const d=e.target.closest('.hpd');if(!d||rdG)return;ac();rdTag(+d.dataset.t)};
 $('rdB').onclick=e=>{const b=e.target.closest('button');if(!b)return;ac();const d=b.dataset,t=rdT(),r=rdGet(true);
  if(d.f)rdEdit(r,()=>{t.s=d.f});else if(d.w){const x=dparse(rdW);x.setDate(x.getDate()+7*d.w);rdW=dkey(x);rdG=false}else if(d.t)return rdTag(+d.t);
  else if(d.a==='woche')rdG=false;else if(d.a==='weg'){rdEdit(r,()=>{t.d=null});rdG=false;toast('Diese Aufgabe ist keine Hausaufgabe mehr')}
