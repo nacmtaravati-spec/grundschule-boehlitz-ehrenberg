@@ -401,7 +401,7 @@ textarea{width:100%;min-height:120px}
     <label hidden><input type="checkbox" id="sNeed"> Nur mit vollem Tank weiter</label>
     <label hidden><input type="checkbox" id="sHearts"></label>
   </div>
-  <p class="hint">Name der Aufgaben, zum Beispiel „S. 34“. Ohne Namen steht dort „Aufgabe 1“.</p><div id="sTn"></div>
+  <p class="hint">Name der Aufgaben, zum Beispiel „S. 34“. Ohne Namen steht dort „Aufgabe 1“.</p><div id="sTnH"><div id="sTn"></div></div>
   <p class="hint">Namen der Kinder, ein Name pro Zeile. Dahinter J für Junge oder M für Mädchen, zum Beispiel „Max J“ oder „Lisa M“:</p>
   <textarea id="sNames"></textarea>
   <div class="row"><button class="b" id="sWiz" style="background:#ffd23f;font-size:19px">👥 Figur und Auto für jedes Kind aussuchen</button></div>
@@ -878,7 +878,9 @@ textarea{width:100%;min-height:120px}
 #sTn .tnz{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff3b0;border:3px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px}
 /* Namen der Aufgaben in Runde, Bahnen und Rennbahn */
 .sta.an{min-width:0;height:auto;padding:1px 12px;line-height:1.3;white-space:nowrap}
-.gl.an{color:#16162a;border:2px solid #16162a;padding:0 8px;line-height:1.3;top:-27px}
+.grp:not(.zg){background:color-mix(in srgb,var(--c) 30%,#14123a99);box-shadow:0 0 0 3px var(--c)}
+.sta.an,.lc .an:not(.s),.tlab.an{pointer-events:auto;cursor:pointer}#race{-webkit-user-select:none;user-select:none}
+#tnP{position:fixed;inset:0;z-index:58;display:none;place-items:center;background:#0009;padding:12px}#tnP.show{display:grid}#tnP>div{background:#fffdf4;border:4px solid var(--line);border-radius:24px;padding:16px 20px;width:min(960px,96vw);max-height:94vh;overflow:auto}#tnP h2{margin:0 0 10px;font-size:clamp(24px,2.4vw,40px)}#tnP #sTn label{font-size:20px}#tnP #sTn input{font-size:22px;min-height:48px}#tnP #tnOkB{display:block;margin:0 0 0 auto;background:#9ef0a8;font-size:20px;min-height:50px}
 .tlab.an{color:#16162a;border-color:#16162a;line-height:1.25}
 #rfield.lanes{padding-top:var(--hh,0)}.lc .an{display:block;width:max-content;max-width:100%;margin:2px auto 0;background:var(--c);color:#16162a;border:2px solid #16162a;border-radius:12px;padding:1px 8px;line-height:1.3;text-shadow:none;white-space:nowrap}.lc{padding:2px 3px;text-align:center}.lc .an.s{background:#fff}.lc .an.z2{white-space:normal;line-height:1.05;padding:1px 4px;overflow-wrap:break-word}
 .rtop #rEnd{background:#9ef0a8}
@@ -931,6 +933,7 @@ textarea{width:100%;min-height:120px}
 #hwGrid.mits .ava img.me{transform:none}
 #hwGrid .hwo{min-height:25px;width:100%;display:grid;place-items:center}#hwGrid .hwo span{background:#ffe45c;border:2px solid #16162a;border-radius:9px;padding:0 6px;font-weight:700;line-height:1.25;max-width:100%;text-align:center;overflow-wrap:anywhere}
 </style>
+<div id="tnP" role="dialog" aria-label="Aufgaben benennen"><div><h2>✏️ Wie heißen die Aufgaben?</h2><div id="tnH"></div><button class="b" id="tnOkB">✔ Fertig</button></div></div>
 <div id="rdV" role="dialog" aria-label="Runde beenden"><div id="rdTop"><button class="b" id="rdPrev">◀ Zurück</button><div id="rdTabs"></div><button class="b" id="rdNext">Weiter ▶</button><button class="b" id="rdX" style="background:#ffd23f">✕ Schließen</button></div><div id="rdO"></div><div id="rdB"></div><div id="rdH"></div></div>
 
 <script>
@@ -1168,7 +1171,7 @@ function renderRace(){rdLive();renderRH();const w=world(),cp=curPic(),st=station
    svg+=T.sleep?E(`class="dash" stroke="${T.dash}" stroke-width="${rw*.9}" stroke-dasharray="5 16"`):T.dot?E(`class="dash" stroke="${T.dash}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 22"`):E(`class="dash" stroke="${T.dash}" stroke-width="4" stroke-dasharray="18 16"`)}
   if(T.rainbow)svg+=E(`class="dash" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 26" opacity=".9"`);
   const[sx,sy]=rpos(0,N,g);svg+=`<rect class="flag" x="${sx-8}" y="${sy-rw/2-6}" width="16" height="${rw+12}" fill="url(#chk)" stroke="#16162a" stroke-width="2"/></svg>`;
-  let h=svg;const PL=[],pill=(j,x,y,mw)=>{const nm=tName(j),f=rdPx(nm,mw,Math.min(30,g.W*.024),13),w=f*rdPx(nm,1e4,1e6,0)**-1*1e4+34,hh=f*1.3+10,X=Math.max(w/2+2,Math.min(g.W-w/2-2,x));PL[j]={x:X-w/2,y:y-hh/2,w,h:hh};h+=`<div class="sta an" style="left:${X}px;top:${y}px;font-size:${f}px;background:${tCol(j)}">${esc(nm)}</div>`};for(let j=1;j<N;j++){const[x,y]=rpos(j,N,g);pill(j,x,y,N>6?130:190)}{const mw=N>6?130:190;pill(N,0,-999,mw);const w=PL[N].w;h=h.slice(0,h.lastIndexOf('<div class="sta an"'));pill(N,sx-96-w/2,sy,mw)}
+  let h=svg;const PL=[],pill=(j,x,y,mw)=>{const nm=tName(j),f=rdPx(nm,mw,Math.min(30,g.W*.024),13),w=f*rdPx(nm,1e4,1e6,0)**-1*1e4+34,hh=f*1.3+10,X=Math.max(w/2+2,Math.min(g.W-w/2-2,x));PL[j]={x:X-w/2,y:y-hh/2,w,h:hh};h+=`<div class="sta an" data-j="${j}" title="Antippen: Aufgabe benennen" style="left:${X}px;top:${y}px;font-size:${f}px;background:${tCol(j)}">${esc(nm)}</div>`};for(let j=1;j<N;j++){const[x,y]=rpos(j,N,g);pill(j,x,y,N>6?130:190)}{const mw=N>6?130:190;pill(N,0,-999,mw);const w=PL[N].w;h=h.slice(0,h.lastIndexOf('<div class="sta an"'));pill(N,sx-96-w/2,sy,mw)}
   h+=`<div class="sta goal" style="left:${sx}px;top:${sy}px">🏁 Start / Ziel</div>`;
   /* Startaufstellung unten */
   const st0=groups[0]||[];h+=`<div class="lineup" style="top:${g.top}px;height:${g.lh}px;--sz:${g.sz}px"><span class="gl">🚦 Start</span><div class="lrow">${st0.map(rkHTML).join('')}${st0.length?'':'<p class="empty">Alle sind unterwegs! 🚀</p>'}</div></div>`;
@@ -1178,10 +1181,10 @@ function renderRace(){rdLive();renderRH();const w=world(),cp=curPic(),st=station
   for(const fk of[1,.9,.8,.72,.64,.57,.5,.44]){boxes=[];
   for(let j=1;j<N;j++){const ks=groups[j]||[];if(!ks.length)continue;const n_=ks.length,maxW=g.rx*.95,maxH=g.ry*1.25;
    let sz_=ss*fk,cols,rows;for(;;){cols=Math.max(1,Math.min(n_,Math.floor(maxW/(sz_*1.18)),Math.max(N<6?4:3,Math.ceil(Math.sqrt(n_*1.6)))));rows=Math.ceil(n_/cols);if(rows*sz_*1.3<=maxH||sz_<30)break;sz_-=3}
-   const cw=sz_*1.18,chh=sz_*1.3,[x,y]=rpos(j,N,g),vx=g.cx-x,vy=g.cy-y,L=Math.hypot(vx,vy)||1,nm=tName(j),lf=rdPx(nm,N>6?118:170,Math.max(15,20*Math.sqrt(fk)),11),lw=lf*1e4/rdPx(nm,1e4,1e6,0)+22,w=cols*cw,hh=rows*chh+8,
+   const cw=sz_*1.18,chh=sz_*1.3,[x,y]=rpos(j,N,g),vx=g.cx-x,vy=g.cy-y,L=Math.hypot(vx,vy)||1,w=cols*cw,hh=rows*chh+8,
     d=Math.max(rw*.6,Math.abs(vx/L)*PL[j].w/2+Math.abs(vy/L)*PL[j].h/2+6)+Math.abs(vx/L)*w/2+Math.abs(vy/L)*hh/2;
-   boxes.push({x:x+vx/L*d-w/2,y:y+vy/L*d-hh/2+12,w,h:hh,lx:Math.max(0,(lw-w)/2),html:o=>`<div class="grp" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;--sz:${sz_}px"><span class="gl an" style="background:${tCol(j)};font-size:${lf}px">${esc(nm)}</span>${ks.map(rkHTML).join('')}</div>`})}
-  const X0=g.cx-g.rx*.97,X1=g.cx+g.rx*.97,Y0=g.cy-g.ry+30,Y1=g.cy+g.ry-4,T_=28,ov=(A,B,gx,gy)=>[Math.min(A.x+A.w+A.lx,B.x+B.w+B.lx)-Math.max(A.x-A.lx,B.x-B.lx)+gx,Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y-A.t,B.y-B.t)+gy];
+   boxes.push({x:x+vx/L*d-w/2,y:y+vy/L*d-hh/2,w,h:hh,lx:0,html:o=>`<div class="grp" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;--sz:${sz_}px;--c:${tCol(j)}">${ks.map(rkHTML).join('')}</div>`})}
+  const X0=g.cx-g.rx*.97,X1=g.cx+g.rx*.97,Y0=g.cy-g.ry+8,Y1=g.cy+g.ry-4,T_=5,ov=(A,B,gx,gy)=>[Math.min(A.x+A.w+A.lx,B.x+B.w+B.lx)-Math.max(A.x-A.lx,B.x-B.lx)+gx,Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y-A.t,B.y-B.t)+gy];
   boxes.forEach(o=>o.t=T_);PL.forEach(q=>{q.lx=0;q.t=0});let mv=0;
   for(let it=0;it<260;it++){mv=0;
    for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++){const A=boxes[a],B=boxes[b],[ox,oy]=ov(A,B,8,5);if(ox>.5&&oy>.5){mv=1;if(ox<oy*1.4){const d=ox/2*(A.x+A.w/2<B.x+B.w/2?-1:1);A.x+=d;B.x-=d}else{const d=oy/2*(A.y+A.h/2<B.y+B.h/2?-1:1);A.y+=d;B.y-=d}}}
@@ -1193,10 +1196,10 @@ function renderRace(){rdLive();renderRH();const w=world(),cp=curPic(),st=station
  else if(raceMode==='top'){const n=RK().length,bw=Math.min(g.W,(g.H+22)*16/9),bh=bw*9/16,[gx0,gx1,gl,gf]=TOPG[w.id][cp],tw=bw*(gx1-gx0-2)/100,lw=tw/n,sz=Math.max(22,Math.min(lw*1.75,bh*.11,70)),y0=gl-3,y1=gf+4;
   $('race').style.backgroundImage=`url(bg/${w.id}-top-${cp+1}.webp)`;
   const Y=j=>(y0-(y0-y1)*j/N)*bh/100,lo=sz*.42,m3=(y0-y1)/N*bh/100>sz*3.2&&n>14?3:2;let ln='';
-  for(let j=1;j<=N;j++){const a_=Y(j-1)+lo,b_=Y(j)+lo;ln+=`<div class="tline${j===N?' z':''}" style="top:${b_}px;left:${gx0}%;right:${100-gx1}%"></div><span class="tlab an" style="top:${(a_+b_)/2}px;left:${gx0}%;background:${tCol(j)};font-size:${rdPx(tName(j),bw*gx0/100-34,Math.min(28,(b_<a_?a_-b_:b_-a_)*.62),12)}px">${esc(tName(j))}</span>`}
+  for(let j=1;j<=N;j++){const a_=Y(j-1)+lo,b_=Y(j)+lo;ln+=`<div class="tline${j===N?' z':''}" style="top:${b_}px;left:${gx0}%;right:${100-gx1}%"></div><span class="tlab an" data-j="${j}" style="top:${(a_+b_)/2}px;left:${gx0}%;background:${tCol(j)};font-size:${rdPx(tName(j),bw*gx0/100-34,Math.min(28,(b_<a_?a_-b_:b_-a_)*.62),12)}px">${esc(tName(j))}</span>`}
   ln+=`<span class="tlab z" style="top:${Y(N)+lo-sz*1.3}px;left:${gx0}%">👑 Ziel</span>`;
   F.innerHTML=`<div class="tbox" style="width:${bw}px;height:${bh}px;background-image:url(bg/${w.id}-top-${cp+1}.webp);--sz:${sz}px;--lw:${lw*m3/2.14}px;--nf:${Math.max(9,Math.min(14,sz*.24))}px">`+ln+RK().map((k,i)=>{const s_=Math.min(P(k).s,N),yy=(y0-(y0-y1)*s_/N)*bh/100-(i%m3)*sz*.95*(s_<N?1:0)+(s_>=N?(i%m3)*sz*.5:0);return`<div class="tpos" style="position:absolute;left:${gx0+1+(i+.5)*(gx1-gx0-2)/n}%;top:${yy}px">${rkHTML(k)}</div>`}).join('')+'</div>'}
- else{const n=RK().length,hh=Math.min(50,g.H*.085),lh=(g.H-hh)/n,cb=(g.W-200)/(N+1)-26;F.style.setProperty('--hh',hh+'px');let h=`<div class="lcols" style="--n:${N}">`;for(let j=0;j<=N;j++)h+=`<div class="lc${j===N?' z':''}"><span class="an${j?'':' s'}" style="--c:${j?tCol(j):'#fff'};font-size:${rdPx(j?(j===N?'🏁 ':'')+tName(j):'Start',cb,Math.min(30,hh*.6),11)}px">${j?(j===N?'🏁 ':'')+esc(tName(j)):'Start'}</span></div>`;h+='</div>';
+ else{const n=RK().length,hh=Math.min(50,g.H*.085),lh=(g.H-hh)/n,cb=(g.W-200)/(N+1)-26;F.style.setProperty('--hh',hh+'px');let h=`<div class="lcols" style="--n:${N}">`;for(let j=0;j<=N;j++)h+=`<div class="lc${j===N?' z':''}"><span class="an${j?'':' s'}"${j?` data-j="${j}"`:''} style="--c:${j?tCol(j):'#fff'};font-size:${rdPx(j?(j===N?'🏁 ':'')+tName(j):'Start',cb,Math.min(30,hh*.6),11)}px">${j?(j===N?'🏁 ':'')+esc(tName(j)):'Start'}</span></div>`;h+='</div>';
   h+=RK().map((k,i)=>{const s_=Math.min(P(k).s,N);return`<div class="lane" style="height:${lh}px;--h:${lh}px"><span class="ln">${esc(k.name)}</span><div class="lt" style="--n:${N}"><div class="lpos" style="left:${(s_+.5)/(N+1)*100}%">${rkHTML(k)}</div></div><span class="lh">${'❤'.repeat(k.hl)}</span></div>`}).join('');F.innerHTML=h}rdNamen()}
 function raceMove(k,a,b,done){const N=S.tasks,w=world();if(raceMode==='top'){const o=document.querySelector(`.tbox .rk[data-id="${k.id}"]`),r0=o&&o.getBoundingClientRect();renderRace();const e=document.querySelector(`.tbox .rk[data-id="${k.id}"]`);if(!e||!r0)return done();const r1=e.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top;
   w.move==='drive'?SND.drive():SND.fly();e.style.zIndex=6;const iv=setInterval(()=>{const[x,y]=ctr(e);burst(x,y+r1.height*.3,w.trail,1,18,0)},60);
@@ -1460,7 +1463,7 @@ $('rCars').onclick=()=>{const idx=shuffle(CARS.map((_,i)=>i));S.kids.forEach((k,
 $('rCols').onclick=()=>{S.kids.forEach(k=>k.col=1+(Math.random()*(COLS.length-1)|0));afterRand('🎨 Neue Autofarben!')};
 $('oCols').onclick=()=>{S.kids.forEach(k=>k.col=0);afterRand('↺ Alle Autos in Originalfarbe')};
 $('rHeroes').onclick=()=>{const pool={b:shuffle(HIMG.map((h,i)=>i).filter(i=>HIMG[i].g==='b')),g:shuffle(HIMG.map((h,i)=>i).filter(i=>HIMG[i].g==='g'))};S.kids.forEach(k=>k.hero=k.g?(pool[k.g].shift()??-1):-1);S.kids.filter(k=>k.hero<0).forEach(k=>{const r=[...pool.b,...pool.g];const h=r.shift();if(h!=null){k.hero=h;pool.b=pool.b.filter(x=>x!==h);pool.g=pool.g.filter(x=>x!==h)}});afterRand('🎲 Figuren neu verteilt!')};
-$('set').onclick=()=>{syncTasks();tnOk=false;tnDraw();$('sTasksL').textContent=`Aufgaben (= Linien) in ${world().icon} ${world().name}`;$('sTasks').innerHTML=[2,3,4,5,6,7,8].map(n=>`<option${n===S.tasks?' selected':''}>${n}</option>`).join('');$('sMax').innerHTML=[3,4,5,6,7,8,10].map(n=>`<option${n===S.max?' selected':''}>${n}</option>`).join('');$('sNeed').checked=S.need;$('sHearts').checked=S.hearts;$('sLock').checked=S.lock!==false;$('sNames').value=S.kids.map(k=>k.name+(k.g?(k.g==='b'?' J':' M'):'')).join('\n');kidList();$('ovSet').classList.add('show')};
+$('set').onclick=()=>{syncTasks();tnOk=false;$('sTnH').append($('sTn'));tnDraw();$('sTasksL').textContent=`Aufgaben (= Linien) in ${world().icon} ${world().name}`;$('sTasks').innerHTML=[2,3,4,5,6,7,8].map(n=>`<option${n===S.tasks?' selected':''}>${n}</option>`).join('');$('sMax').innerHTML=[3,4,5,6,7,8,10].map(n=>`<option${n===S.max?' selected':''}>${n}</option>`).join('');$('sNeed').checked=S.need;$('sHearts').checked=S.hearts;$('sLock').checked=S.lock!==false;$('sNames').value=S.kids.map(k=>k.name+(k.g?(k.g==='b'?' J':' M'):'')).join('\n');kidList();$('ovSet').classList.add('show')};
 $('sLock').onchange=e=>{S.lock=e.target.checked;save();renderMap()};
 $('sTasks').onchange=e=>{S.tw=S.tw||{};S.tasks=S.tw[S.world]=+e.target.value;Object.values(S.prog[S.world]||{}).forEach(p=>p.s=Math.min(p.s,S.tasks));save();render();tnDraw();if($('race').classList.contains('show'))renderRace()};
 $('sMax').onchange=e=>{S.max=+e.target.value;Object.values(S.prog).forEach(g=>Object.values(g).forEach(p=>p.o=Math.min(p.o,S.max)));save();render()};
@@ -1897,6 +1900,10 @@ function tnDraw(){const r=rdGet(),zu=!tnOk&&r&&r.t.some(t=>t&&t.d);$('sTn').inne
 $('sTn').addEventListener('input',e=>{const i=e.target.dataset.n;if(i==null)return;S.tn=S.tn||{};const L=S.tn[S.world]=S.tn[S.world]||[];L[+i]=e.target.value;for(let q=0;q<L.length;q++)L[q]=L[q]||'';save()});
 $('sTn').addEventListener('change',()=>{const r=rdGet();if(r)rdEdit(r)});
 $('sTn').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;ac();if(b.dataset.a==='neu'){rdNew(false);S.tn=S.tn||{};S.tn[S.world]=[];save();toast('➕ Trage die neuen Aufgaben ein. Die alten Hausaufgaben bleiben gespeichert.')}else tnOk=true;tnDraw();$('sTn').querySelector('input').focus()});
+/* im Rennen auf eine Aufgabe tippen: gleich dort benennen */
+const tnZu=()=>{document.activeElement?.blur();$('tnP').classList.remove('show');renderRace()};
+$('rfield').addEventListener('click',e=>{const b=e.target.closest('.an[data-j]');if(!b)return;e.stopPropagation();ac();tnOk=false;$('tnH').append($('sTn'));tnDraw();$('tnP').classList.add('show');const i=$('sTn').querySelector(`input[data-n="${b.dataset.j-1}"]`);if(i&&!i.disabled){i.focus();i.select()}});
+$('tnOkB').onclick=tnZu;$('tnP').addEventListener('click',e=>{if(e.target===$('tnP'))tnZu()});$('tnP').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const L=[...$('sTn').querySelectorAll('input')],n=L[L.indexOf(e.target)+1];n?n.focus():tnZu()}});
 /* ---- Übersicht ---- */
 let rdI=0,rdW=null,rdG=false;
 const rdT=()=>rdGet(true).t[rdI];
