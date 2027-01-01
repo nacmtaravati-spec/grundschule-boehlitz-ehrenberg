@@ -142,7 +142,6 @@ header .ic{min-width:42px}
   <div style="margin-left:auto;display:flex;gap:8px"><button class="b" id="hwUndo">↩️</button><button class="b" id="hwClose" style="background:#ffd23f">✕ Schließen</button></div></div>
  <div id="hwMain"><div id="hwGrid"></div><div id="hwSide"></div></div>
 </div>
-<div id="haV"><div id="haTop"><h2 id="haN"></h2><button class="b" data-m="k">🧒 Nach Kindern</button><button class="b" data-m="a">📚 Nach Aufgaben</button><button class="b" id="haX" style="background:#ffd23f">✕ Schließen</button></div><div id="haB"></div></div>
 <div id="hwView"><div id="hwVTop"><h2 id="hwVT"></h2><button class="b" id="hwVClose" style="margin-left:auto;background:#ffd23f">✕ Zurück</button></div><div id="hwVBody"></div></div>
 </div>
 <div class="ov" id="ovMap" style="z-index:46"><div class="box mbox"><div class="row" style="margin-top:0"><h2 style="margin:0" id="mapTitle"></h2><button class="b" id="mapClose" style="margin-left:auto;background:#ffd23f">✕ Schließen</button></div><div id="map"></div></div></div>
@@ -928,7 +927,7 @@ textarea{width:100%;min-height:120px}
 #rdH.gross .hpz>*{opacity:.5}#rdH.gross .hpz.ziel{z-index:1;outline:6px solid #ff2d8a;outline-offset:-1px;box-shadow:0 0 0 9px #ffffffb0,0 0 24px 8px #ff2d8a80;border-radius:4px}#rdH.gross .hpz.ziel>*{opacity:1;background:#fffdf0}#rdH.gross .rde{font-size:clamp(34px,4vw,70px)}
 .rdn{flex:1 1 0;min-height:0;background:#c4c4c4;border:3px solid #c4c4c4;display:flex}.rdn div{background:#fff;flex:1;padding:3px 10px;overflow:hidden;font-weight:600;font-size:clamp(13px,1.05vw,18px);line-height:1.25}.rdn b{display:block}
 /* Wer gibt was ab? */
-#haV{position:fixed;inset:0;z-index:3;display:none;flex-direction:column;gap:10px;padding:10px 12px;background:#eef7ff}#haV.show{display:flex}
+#haV{position:fixed;inset:0;z-index:62;color:#16162a;display:none;flex-direction:column;gap:10px;padding:10px 12px;background:#eef7ff}#haV.show{display:flex}
 #haTop{flex:none;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}#haTop h2{margin:0;font-size:clamp(24px,2.7vw,48px);line-height:1.1;flex:1 1 380px}#haTop .b{min-height:46px;font-size:clamp(15px,1.3vw,22px)}#haTop .b.on{background:#ffd23f}
 #haB{flex:1;min-height:0;overflow:auto;padding:4px 6px 12px;display:grid;gap:9px;align-content:start}#haB .kd{display:grid;gap:9px;grid-template-columns:repeat(auto-fill,minmax(clamp(300px,23vw,430px),1fr))}#haB .fe{display:flex;flex-wrap:wrap;gap:8px}#haB .fe .hak{display:flex;gap:6px;padding:2px 11px 2px 5px;border-radius:14px}#haB .fe .hak>div:first-child{flex-direction:row;gap:5px}#haB .fe img{height:clamp(36px,5vh,56px);width:auto}
 .hak{display:grid;grid-template-columns:clamp(82px,7vw,126px) minmax(0,1fr);gap:8px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:5px 9px 6px 5px}
@@ -938,13 +937,27 @@ textarea{width:100%;min-height:120px}
 .hat.spaet{border:5px solid #e11d2e}.hat.ok{background:#23a552;color:#fff;border-color:#0f5c2c}
 .haa{border:4px solid var(--line);border-radius:20px;background:var(--c);padding:8px 12px 10px}.haa.spaet{border-color:#e11d2e;border-width:6px}.haa h3{margin:0 0 7px;font-size:clamp(20px,1.9vw,34px);line-height:1.15;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.haa h3 em{font-style:normal;font-size:.72em;background:#fff;border:2px solid var(--line);border-radius:12px;padding:1px 10px}
 .haa>div{display:flex;flex-wrap:wrap;gap:8px}.haa button{border:3px solid var(--line);border-radius:14px;background:#fff;padding:2px 10px 2px 4px;display:flex;align-items:center;gap:5px;font-weight:700;font-size:clamp(16px,1.35vw,23px);min-height:50px;color:#16162a}.haa button img{height:clamp(42px,6vh,64px)}.haa button.ok{background:#23a552;color:#fff;border-color:#0f5c2c}
+#haC{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:9px;height:var(--hh)}
+.hac{min-width:0;min-height:0;display:flex;flex-direction:column;border:4px solid var(--line);border-radius:18px;background:var(--c);padding:3px 6px 5px}.hac.spaet{border-color:#e11d2e}
+.hac h3{margin:0;text-align:center;line-height:1.2;white-space:nowrap}.hac .kz{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;align-items:center;font-weight:700;font-size:clamp(14px,1.15vw,20px);margin-bottom:4px}
+.hac .tagk{border:3px solid var(--line);border-radius:12px;background:#fff;color:#16162a;font:inherit;font-size:.95em;min-height:34px;padding:0 9px;cursor:pointer}.hac .tagk.otag{background:#16162a;color:#ffe45c}
+.hkb{flex:1;min-height:0;display:grid;gap:3px;align-content:start;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:var(--ch)}
+.hkb button{position:relative;min-width:0;border:2px solid var(--line);border-radius:11px;background:#fff;color:#16162a;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-weight:700;font-size:var(--nf);line-height:1.15;white-space:nowrap;cursor:pointer}
+.hkb.q button{flex-direction:row;justify-content:flex-start;gap:4px;padding:0 4px}.hkb img{width:var(--im);height:var(--im);object-fit:contain;flex:none}
+.hkb button.ok{background:#23a552;color:#fff;border-color:#0f5c2c}.hkb button.ok::after{content:"✔";position:absolute;right:2px;top:1px;width:1.35em;height:1.35em;border-radius:50%;background:#fff;color:#14803c;display:grid;place-items:center;font-size:max(13px,calc(var(--nf)*.95));line-height:1}
+.hac .su{flex:1;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(19px,2vw,38px);line-height:1.2;padding:6px}.hac .su.kl{flex:none;padding:0 0 4px;font-size:clamp(16px,1.4vw,24px)}
+#haF h3 small{font-size:.58em;font-weight:600}#haF .wegk{margin-left:auto}#haF h4{margin:2px 0 7px;font-size:clamp(20px,1.8vw,32px)}#haF{display:grid;gap:9px}#haF .tagk{border:3px solid var(--line);border-radius:12px;background:#fff;padding:0 10px;min-height:38px;font-size:.62em}
+#haP{position:fixed;inset:0;z-index:63;display:none;place-items:center;background:#0009;padding:12px;color:#16162a}#haP.show{display:grid}#haP>div{background:#fffdf4;border:4px solid var(--line);border-radius:24px;padding:14px 20px 18px;width:min(760px,96vw);display:grid;gap:12px}#haP h2{margin:0;font-size:clamp(24px,2.3vw,40px)}#haP .z{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:20px}#haP .fa i{font:700 19px/1 Andika,Fredoka,sans-serif;border:4px solid var(--k);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;background:#fff}#haP .fa.on{background:#ffd23f}
+#haP .tage{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#haP .tage button{background:var(--c);border:4px solid var(--line);border-radius:16px;font-weight:700;font-size:clamp(15px,1.5vw,22px);min-height:92px;line-height:1.25;color:#16162a;padding:2px;cursor:pointer}#haP .tage button.on{outline:5px solid #ff2d8a}
 #haB .alle{grid-column:1/-1;text-align:center;font-weight:700;font-size:clamp(22px,2.6vw,46px);padding:8vh 0}
 /* Schild auf der Karte beim Abgeben */
 #hwGrid.mits .ava img.me{transform:none}
 #hwGrid .hwo{min-height:25px;width:100%;display:grid;place-items:center}#hwGrid .hwo span{background:#ffe45c;border:2px solid #16162a;border-radius:9px;padding:0 6px;font-weight:700;line-height:1.25;max-width:100%;text-align:center;overflow-wrap:anywhere}
 </style>
 <div id="tnP" role="dialog" aria-label="Aufgaben benennen"><div><h2 id="tnT"></h2><div id="tnH"></div><button class="b" id="tnOkB">✔ Fertig</button></div></div>
-<div id="rdV" role="dialog" aria-label="Runde beenden"><div id="rdTop"><button class="b" id="rdPrev">◀ Zurück</button><div id="rdTabs"></div><button class="b" id="rdNext">Weiter ▶</button><button class="b" id="rdX" style="background:#ffd23f">✕ Schließen</button></div><div id="rdO"></div><div id="rdB"></div><div id="rdH"></div></div>
+<div id="rdV" role="dialog" aria-label="Runde beenden"><div id="rdTop"><button class="b" id="rdPrev">◀ Zurück</button><div id="rdTabs"></div><button class="b" id="rdNext">Weiter ▶</button><button class="b" id="rdAll" style="background:#c9f7cf">📚 Alle Aufgaben</button><button class="b" id="rdX" style="background:#ffd23f">✕ Schließen</button></div><div id="rdO"></div><div id="rdB"></div><div id="rdH"></div></div>
+<div id="haV" role="dialog" aria-label="Wer gibt was ab?"><div id="haTop"><h2 id="haN"></h2><button class="b" data-m="a">📚 Nach Aufgaben</button><button class="b" data-m="k">🧒 Nach Kindern</button><button class="b" id="haX" style="background:#ffd23f">✕ Schließen</button></div><div id="haB"></div></div>
+<div id="haP" role="dialog" aria-label="Tag der Abgabe wählen"><div></div></div>
 
 <script>
 {
@@ -1895,15 +1908,14 @@ const rdAt=x=>esc(x).replace(/"/g,'&quot;'),tCol=n=>RDC[(n-1)%RDC.length];
 const rdDay=()=>dkey(new Date()),rdKurz=d=>{const x=dparse(d);return['So','Mo','Di','Mi','Do','Fr','Sa'][x.getDay()]+'\u00a0'+x.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})};
 const rdAlle=()=>Object.values(S.rds||{}).flatMap(r=>r.t.filter(Boolean));
 let rdCx=null;const rdPx=(t,w,mx,mn)=>{rdCx=rdCx||document.createElement('canvas').getContext('2d');rdCx.font='700 100px Fredoka,sans-serif';return Math.max(mn,Math.min(mx,w/rdCx.measureText(t).width*100))};
-function rdGet(make){S.rds=S.rds||{};S.rnd=S.rnd||{};const w=S.world;let r=S.rds[S.rnd[w]];if(!r&&make){const id='r'+Date.now().toString(36);r=S.rds[id]={id,w,day:rdDay(),t:[]};S.rnd[w]=id;
- const alt=dkey(new Date(Date.now()-12096e5));Object.values(S.rds).forEach(q=>{if(q.day<alt&&!q.t.some(t=>t&&t.d)&&!Object.values(S.rnd).includes(q.id))delete S.rds[q.id]})}return r||null}
+function rdGet(make){S.rds=S.rds||{};S.rnd=S.rnd||{};const w=S.world;let r=S.rds[S.rnd[w]];if(!r&&make){const id='r'+Date.now().toString(36);r=S.rds[id]={id,w,day:rdDay(),t:[]};S.rnd[w]=id;}return r||null}
 /* neue Runde beginnen; merkt sich die alte für „Rückgängig“ */
 function rdNew(undoable=true){const w=S.world,id=(S.rnd||{})[w];if(!id)return;if(undoable&&undoStack.length){const o=JSON.parse(undoStack.pop());o.r=id;undoStack.push(JSON.stringify(o))}delete S.rnd[w]}
 /* Namen und Kinderlisten der Runde auf den Stand des Rennens bringen */
-function rdSync(r){for(let n=1;n<=S.tasks;n++){const t=r.t[n-1]||(r.t[n-1]={id:r.id+'-'+n,n,s:'de',d:null,x:[],done:{}});t.name=tName(n);t.c=tCol(n);t.need=S.kids.filter(k=>{const p=P(k);return!p.f&&p.s<n}).map(k=>String(k.id));t.k=t.need.filter(i=>!t.x.includes(i))}}
+function rdSync(r){r.N=S.tasks;for(let n=1;n<=S.tasks;n++){const t=r.t[n-1]||(r.t[n-1]={id:r.id+'-'+n,n,s:'de',d:null,x:[],done:{}});t.name=tName(n);t.c=tCol(n);t.need=S.kids.filter(k=>{const p=P(k);return!p.f&&p.s<n}).map(k=>String(k.id));t.k=t.need.filter(i=>!t.x.includes(i))}}
 const rdKeys=r=>r.t.filter(t=>t&&t.d).map(t=>t.d+'|'+t.s);
 function rdEdit(r,fn){const a=rdKeys(r);fn&&fn();rdSync(r);new Set([...a,...rdKeys(r)]).forEach(heftSync);save()}
-function rdLive(){const r=rdGet();if(r&&r.day===rdDay()&&r.t.some(t=>t&&t.d))rdEdit(r)}
+function rdLive(){const r=rdGet();if(r&&r.N&&r.day===rdDay())rdEdit(r)}
 /* ---- Eintrag im echten Heft: eigener Text der Lehrerin bleibt, nur unser Stück (row.a) wird ersetzt ---- */
 const rdMon=d=>dkey(hpMon(dparse(d))),rdIdx=d=>(dparse(d).getDay()+6)%7,rdAl=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
 function rdFind(t,q){for(let i=t.lastIndexOf(q);i>=0;i=i?t.lastIndexOf(q,i-1):-1)if(!(rdAl(q[0])&&rdAl(t[i-1]))&&!(rdAl(q[q.length-1])&&rdAl(t[i+q.length])))return i;return-1}
@@ -1934,7 +1946,7 @@ const rdOffen=i=>i in rdDr||!tnRoh(i+1);
 function rdOk(){const x=tnBau(($('rdIn')||{}).value||'','');if(!x)return toast('Schreib zuerst, was die Aufgabe ist.'),$('rdIn').focus();rdEdit(rdGet(true),()=>tnSet(rdI,x));delete rdDr[rdI];SND.ready();rdDraw()}
 const rdT=()=>rdGet(true).t[rdI];
 function rdGo(i){rdI=Math.max(0,Math.min(S.tasks-1,i));const t=rdT();rdG=!!t.d;if(t.d)rdW=rdMon(t.d);rdDraw()}
-function rdOpen(){rdDr={};rdWarn=false;const r=rdGet(true);rdEdit(r);rdW=rdMon(rdDay());$('rdV').classList.add('show');rdGo(0)}
+function rdOpen(){rdDr={};rdWarn=false;const r=rdGet(true);S.rdL=r.id;rdEdit(r);rdW=rdMon(rdDay());$('rdV').classList.add('show');rdGo(0)}
 const rdMark=(x,t)=>{const p=t?rdFind(x,t.name):-1;return p<0?esc(x):esc(x.slice(0,p))+'<mark>'+esc(t.name)+'</mark>'+esc(x.slice(p+t.name.length))};
 function rdDraw(){const r=rdGet(true),t=rdT(),N=S.tasks;if(!t.d||rdMon(t.d)!==rdW)rdG=false;$('rdV').style.setProperty('--ob',rdG?1.3:1.15);const wd=$('rdV').clientWidth;
  $('rdPrev').disabled=rdI===0;$('rdNext').disabled=rdI===N-1;
@@ -1966,20 +1978,42 @@ $('rdB').onclick=e=>{const b=e.target.closest('button');if(!b||b.closest('form')
  else if(d.a==='woche')rdG=false;else if(d.a==='weg'){rdEdit(r,()=>{t.d=null});rdG=false;toast('Diese Aufgabe ist keine Hausaufgabe mehr')}
  else if(d.a==='alle'){rdEdit(r,()=>r.t.slice(0,S.tasks).forEach(q=>{q.d=t.d;q.s=t.s}));SND.ready();toast(`✅ Alle Aufgaben: ${SUBJ.find(x=>x.id===t.s).n}, bis ${rdKurz(t.d)}`)}rdDraw()};
 $('rdB').onchange=e=>{if(e.target.type==='date'&&e.target.value){rdW=rdMon(e.target.value);rdG=false;rdDraw()}};
-/* ---- Wer gibt was ab? ---- */
-const haOffen=(t,id)=>!!t.d&&t.k.includes(id)&&!t.done[id],haHeute=(t,id)=>!!t.d&&t.k.includes(id)&&t.done[id]===rdDay();
-const haList=id=>rdAlle().filter(t=>haOffen(t,id)||haHeute(t,id)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n-b.n);
-let haM='k';
-function haDraw(){const T=rdAlle(),n=S.kids.filter(k=>T.some(t=>haOffen(t,String(k.id)))).length,td=rdDay(),sp=t=>t.d<td;
+/* ---- Wer gibt was ab? ----
+   oben die Aufgaben der letzten Runde als Kategorien nebeneinander, darunter was von früher noch offen ist */
+const haOffen=(t,id)=>t.k.includes(id)&&!t.done[id],haDa=(t,id)=>t.k.includes(id)&&(!t.done[id]||t.done[id]===rdDay());
+const haNr=r=>parseInt(r.id.slice(1),36)||0,haR=()=>(S.rds||{})[S.rdL]||Object.values(S.rds||{}).sort((a,b)=>haNr(b)-haNr(a))[0]||null;
+const haLetzt=()=>{const r=haR();return r?r.t.filter(Boolean).slice(0,r.N||r.t.length):[]},haSort=(a,b)=>(a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:a.n-b.n;
+const haAlt=()=>{const L=haLetzt();return rdAlle().filter(t=>!L.includes(t)&&!t.weg&&S.kids.some(k=>haDa(t,String(k.id)))).sort((a,b)=>haTg(a)<haTg(b)?1:haTg(a)>haTg(b)?-1:a.n-b.n)},haTg=t=>((S.rds||{})[t.id.split('-')[0]]||{}).day||'';
+const haSp=t=>!!t.d&&t.d<rdDay(),haFach=t=>SUBJ.find(x=>x.id===t.s).n;
+let haM='a';
+function haDraw(){const L=haLetzt(),A=haAlt(),T=[...L,...A],n=S.kids.filter(k=>T.some(t=>haOffen(t,String(k.id)))).length,B=$('haB');
  $('haN').textContent=n?(n===1?'1 Kind muss noch etwas abgeben':`${n} Kinder müssen noch etwas abgeben`):'🎉 Alles ist abgegeben';document.querySelectorAll('#haTop [data-m]').forEach(b=>{b.classList.toggle('on',b.dataset.m===haM);b.setAttribute('aria-pressed',b.dataset.m===haM)});
- const B=$('haB'),fach=t=>SUBJ.find(x=>x.id===t.s).n,Kd=f=>S.kids.filter(k=>!!haList(String(k.id)).length===f);
- const card=k=>{const id=String(k.id),L=haList(id);return`<div class="hak${L.length?'':' leer'}"><div>${hwImg(k)}<b>${esc(k.name)}</b></div><div class="sc">${L.map(t=>{const ok=!haOffen(t,id);return`<button class="hat${ok?' ok':sp(t)?' spaet':''}" data-t="${t.id}" data-id="${id}" style="--c:${t.c}" aria-pressed="${ok}">${ok?'✔ ':''}${esc(t.name)}, ${fach(t)}, bis\u00a0${rdKurz(t.d)}</button>`}).join('')||'✔ nichts offen'}</div></div>`};
- if(haM==='k')B.innerHTML=`<div class="kd">${Kd(true).map(card).join('')}</div><div class="fe">${Kd(false).map(card).join('')}</div>`;
- else{const L=T.filter(t=>S.kids.some(k=>haOffen(t,String(k.id))||haHeute(t,String(k.id)))).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n-b.n);B.innerHTML=L.map(t=>{const K=S.kids.filter(k=>haOffen(t,String(k.id))||haHeute(t,String(k.id))),o=K.filter(k=>haOffen(t,String(k.id))).length;return`<section class="haa${o&&sp(t)?' spaet':''}" style="--c:${t.c}"><h3>${esc(t.name)}, ${fach(t)}, bis ${rdKurz(t.d)}<em>${o?`${o} ${o===1?'Kind fehlt':'Kinder fehlen'} noch`:'✔ alle abgegeben'}</em></h3><div>${K.map(k=>{const ok=!haOffen(t,String(k.id));return`<button data-t="${t.id}" data-id="${k.id}" class="${ok?'ok':''}" aria-pressed="${ok}">${hwImg(k)}${ok?'✔ ':''}${esc(k.name)}</button>`}).join('')}</div></section>`}).join('')||'<div class="alle">Es gibt gerade keine offenen Aufgaben.</div>'}}
-$('haBtn').onclick=()=>{ac();haDraw();$('haV').classList.add('show')};
-$('haX').onclick=()=>{$('haV').classList.remove('show');renderHw()};
+ if(haM==='k'){const Li=id=>T.filter(t=>haDa(t,id)).sort(haSort),Kd=f=>S.kids.filter(k=>!!Li(String(k.id)).length===f);
+  const card=k=>{const id=String(k.id),Q=Li(id);return`<div class="hak${Q.length?'':' leer'}"><div>${hwImg(k)}<b>${esc(k.name)}</b></div><div class="sc">${Q.map(t=>{const ok=!haOffen(t,id);return`<button class="hat${ok?' ok':haSp(t)?' spaet':''}" data-t="${t.id}" data-id="${id}" style="--c:${t.c}" aria-pressed="${ok}">${ok?'✔ ':''}${esc(t.name)}, ${t.d?`${haFach(t)}, bis\u00a0${rdKurz(t.d)}`:'noch kein\u00a0Tag'}</button>`}).join('')||'✔ nichts offen'}</div></div>`};
+  B.innerHTML=`<div class="kd">${Kd(true).map(card).join('')}</div><div class="fe">${Kd(false).map(card).join('')}</div>`;return}
+ const kn=(t,k)=>{const ok=!haOffen(t,String(k.id));return`<button data-t="${t.id}" data-id="${k.id}" class="${ok?'ok':''}" aria-pressed="${ok}">${hwImg(k)}${esc(k.name)}</button>`},fe=o=>o===1?'1 Kind fehlt':`${o} Kinder fehlen`;
+ if(!T.length){B.innerHTML='<div class="alle">Hier stehen die Aufgaben, sobald du im Rennen auf „🏁 Runde beenden“ tippst.</div>';return}
+ const H=B.clientHeight-16-(A.length?50:0),W=(B.clientWidth-12-9*(L.length-1))/Math.max(1,L.length);
+ B.innerHTML=(L.length?`<div id="haC" style="--n:${L.length};--hh:${H}px">${L.map(t=>{const K=S.kids.filter(k=>haDa(t,String(k.id))),o=K.filter(k=>haOffen(t,String(k.id))).length;return`<section class="hac${o&&haSp(t)?' spaet':''}" data-c="${t.id}" style="--c:${t.c}"><h3 style="font-size:${rdPx(t.name,W-26,Math.min(38,innerWidth*.022),11)}px">${esc(t.name)}</h3><div class="kz"><span>${o?fe(o):'✔ fertig'}</span><button class="tagk${t.d?'':' otag'}" data-tag="${t.id}">📅 ${t.d?`${HPF[t.s][0]} bis ${rdKurz(t.d)}`:'Tag wählen'}</button></div>${o?'':`<div class="su${K.length?' kl':''}">🎉 Alle haben es gemacht!</div>`}${K.length?`<div class="hkb">${K.map(k=>kn(t,k)).join('')}</div>`:''}</section>`}).join('')}</div>`:'')+
+  (A.length?`<div id="haF"><h4>Von früher noch offen</h4>${A.map(t=>{const K=S.kids.filter(k=>haDa(t,String(k.id))),o=K.filter(k=>haOffen(t,String(k.id))).length;return`<section class="haa${o&&haSp(t)?' spaet':''}" style="--c:${t.c}"><h3>${esc(t.name)}<button class="tagk" data-tag="${t.id}">📅 ${t.d?`${haFach(t)}, bis ${rdKurz(t.d)}`:'Tag wählen'}</button><em>${o?fe(o):'✔ alle abgegeben'}</em><small>Runde vom ${rdKurz(haTg(t)||rdDay())}</small><button class="tagk wegk" data-weg="${t.id}">✕ Ausblenden</button></h3><div>${K.map(k=>{const ok=!haOffen(t,String(k.id));return`<button data-t="${t.id}" data-id="${k.id}" class="${ok?'ok':''}" aria-pressed="${ok}">${hwImg(k)}${ok?'✔ ':''}${esc(k.name)}</button>`}).join('')}</div></section>`}).join('')}</div>`:'');
+ haFit()}
+/* Figuren und Namen so groß wie möglich, in allen Kategorien gleich */
+function haFit(){const C=[...document.querySelectorAll('.hkb')];if(!C.length)return;const n=Math.max(...C.map(e=>e.children.length)),W=C[0].clientWidth,H=Math.min(...C.map(e=>e.clientHeight)),w100=Math.max(...S.kids.map(k=>1e6/rdPx(k.name,1e4,1e6,0))),pas=w=>w*100/w100;let B=null;
+ for(let c=1;c<=8;c++){const r=Math.ceil(n/c),w=(W-3*(c-1))/c,h=(H-3*(r-1))/r;for(const q of[0,1]){let im,nf;if(q){im=Math.min(h-5,58);nf=Math.min(pas(w-im-18),h*.52,24)}else{nf=Math.min(pas(w-12),h*.34,24);im=Math.min(w-6,h-nf*1.15-7,92)}if(nf<12||im<20)continue;const p=Math.min(nf,18)*4+Math.min(im,60);if(!B||p>B.p)B={c,q,nf,im,p,ch:Math.min(h,q?im+8:im+nf*1.15+9)}}}
+ if(!B){const c=Math.max(1,Math.floor(W/74)),w=(W-3*(c-1))/c,nf=Math.max(9,Math.min(15,pas(w-10)));B={c,q:0,nf,im:38,ch:38+nf*1.15+9};$('haC').style.height='auto'}
+ C.forEach(e=>{e.classList.toggle('q',!!B.q);e.style.cssText=`--cols:${B.c};--nf:${B.nf}px;--im:${B.im}px;--ch:${B.ch}px`})}
+function haOpen(m='a'){const l=haR(),r=rdGet();if(r&&r===l)rdEdit(r);haM=m;$('haV').classList.add('show');haDraw();$('haB').scrollTop=0}
+$('haBtn').onclick=()=>{ac();haOpen()};$('rdAll').onclick=()=>{ac();haOpen()};
+$('haX').onclick=()=>{$('haV').classList.remove('show');if($('ovHw').classList.contains('show'))renderHw();if($('rdV').classList.contains('show'))rdGo(rdI)};
 $('haTop').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){haM=b.dataset.m;haDraw();$('haB').scrollTop=0}});
-$('haB').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;ac();const t=rdAlle().find(q=>q.id===b.dataset.t),id=b.dataset.id;if(!t)return;const[x,y]=ctr(b);if(t.done[id]){delete t.done[id];SND.heart()}else{t.done[id]=rdDay();SND.plus();burst(x,y,['✅','⭐','✨'],7,70)}save();haDraw()};
+$('haB').onclick=e=>{const v=e.target.closest('[data-weg]');if(v){ac();if(!v.dataset.ja){v.dataset.ja=1;v.textContent='Wirklich ausblenden?';return}rdAlle().find(q=>q.id===v.dataset.weg).weg=1;save();haDraw();return}const g=e.target.closest('[data-tag]');if(g){ac();return haTag(g.dataset.tag)}const b=e.target.closest('button[data-t]');if(!b)return;ac();const t=rdAlle().find(q=>q.id===b.dataset.t),id=b.dataset.id;if(!t)return;const[x,y]=ctr(b);if(t.done[id]){delete t.done[id];SND.heart()}else{t.done[id]=rdDay();SND.plus();burst(x,y,['✅','⭐','✨'],7,70)}save();haDraw()};
+/* Tag der Abgabe direkt in der Übersicht wählen */
+let haPt=null,haPw=null;
+function tEdit(t,fn){const a=t.d&&t.d+'|'+t.s;fn();const b=t.d&&t.d+'|'+t.s;new Set([a,b].filter(Boolean)).forEach(heftSync);save()}
+function haTag(id){haPt=rdAlle().find(q=>q.id===id);haPw=rdMon(haPt.d||rdDay());$('haP').classList.add('show');haPd()}
+function haPd(){const t=haPt,day=i=>{const x=dparse(haPw);x.setDate(x.getDate()+i);return dkey(x)};$('haP').firstElementChild.innerHTML=`<h2>📅 ${esc(t.name)}: Wann abgeben?</h2><div class="z">Fach:${['de','su'].map(s=>`<button class="b fa${t.s===s?' on':''}" data-f="${s}" style="--k:${HPF[s][1]}"><i>${HPF[s][0]}</i></button>`).join('')}<button class="b" data-w="-1" aria-label="Woche davor" style="margin-left:auto">◀</button>${rdKurz(day(0)).slice(3)} – ${rdKurz(day(4)).slice(3)}<button class="b" data-w="1" aria-label="Woche danach">▶</button></div><div class="tage">${HPT.map(([nm,c],i)=>`<button data-i="${i}" class="${t.d===day(i)?'on':''}" style="--c:${c}">${nm}<br>${rdKurz(day(i)).slice(3)}</button>`).join('')}</div><div class="z">${t.d?'<button class="b" data-a="weg" style="background:#ffd5cf">✕ Kein Tag</button>':''}<button class="b" data-a="zu" style="margin-left:auto">Fertig</button></div>`}
+$('haP').onclick=e=>{const zu=()=>{$('haP').classList.remove('show');haDraw()};if(e.target===$('haP'))return zu();const b=e.target.closest('button');if(!b)return;ac();const d=b.dataset,t=haPt;
+ if(d.f)tEdit(t,()=>{t.s=d.f});else if(d.w){const x=dparse(haPw);x.setDate(x.getDate()+7*d.w);haPw=dkey(x)}else if(d.i){const x=dparse(haPw);x.setDate(x.getDate()+ +d.i);tEdit(t,()=>{t.d=dkey(x)});SND.plus();return zu()}else{if(d.a==='weg')tEdit(t,()=>{t.d=null});return zu()}haPd()};
 /* Verbindung mit der bisherigen Abgabe */
 const rdTags=(id,d,s)=>rdAlle().filter(t=>t.d===d&&t.s===s&&t.k.includes(id));
 function rdGive(k,d,s,ab){const id=String(k.id);rdTags(id,d,s).forEach(t=>{if(ab)t.done[id]=t.done[id]||rdDay();else delete t.done[id]})}
@@ -1991,7 +2025,7 @@ const hwoTx=(k,an)=>{if(!an)return'';const x=rdTags(String(k.id),hwD,hwS).filter
 function rdNamen(){document.querySelectorAll('#rfield .rk b,#rwin .rk b').forEach(e=>{const c=getComputedStyle(e),f=parseFloat(c.fontSize),w=parseFloat(c.width)-['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((q,p)=>q+parseFloat(c[p]),0),t=f*1e4/rdPx(e.textContent,1e4,1e6,0);if(w>0&&t>w*.985)e.style.fontSize=f*w/t*.96+'px'});
  const hh=parseFloat($('rfield').style.getPropertyValue('--hh'))-3;document.querySelectorAll('#rfield .lc .an').forEach(e=>{let f=parseFloat(e.style.fontSize);if(f>=15&&e.scrollWidth<=e.clientWidth)return;e.classList.add('z2');for(f=16;f>8;f-=.5){e.style.fontSize=f+'px';if(e.scrollWidth<=e.clientWidth&&e.offsetHeight<=hh)break}})}
 const rdNeu=()=>{if($('rdV').classList.contains('show'))rdDraw();if($('race').classList.contains('show')&&!$('rdV').classList.contains('show'))renderRace()};
-addEventListener('resize',()=>{if($('rdV').classList.contains('show'))rdDraw()});document.fonts?.ready.then(()=>S&&rdNeu());
+addEventListener('resize',()=>{if($('rdV').classList.contains('show'))rdDraw();if($('haV').classList.contains('show'))haDraw()});document.fonts?.ready.then(()=>S&&rdNeu());
 
 /* Start */
 function start(d){const fresh=!load();let s=(d&&d.kids)?d:load();if(s&&s.v!==2)s=null;S=s||defaults();S.v=2;S.hearts=true;S.sound=true;if(!S.v4){S.v4=1;S.prog={};S.pic={}}if(!S.v3){S.v3=1;if(S.tasks===5){S.tasks=4;Object.values(S.prog).forEach(g=>Object.values(g).forEach(p=>p.s=Math.min(p.s,4)))}}S.kids.forEach(k=>{if(k.hl==null)k.hl=5;if(!Array.isArray(k.bank))k.bank=[0,0,0,0,0]});if(!S.kl){S.kl=1;if(!S.kids.some(k=>k.name==='Kind 23'))S.kids.push(newKid('Kind 23','b',S.kids.length))}if(!S.fx){S.fx=1;applyFixed()}if(!S.kh){S.kh=1;pinKarl()}assign();assignCars();render();requestAnimationFrame(drawBg);if(fresh)story();save()}
